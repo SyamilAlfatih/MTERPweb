@@ -16,7 +16,8 @@ router.get('/', auth, async (req, res) => {
     let query = {};
     
     // Workers can only see their own
-    if (req.user.role === 'worker') {
+    const isFieldWorker = ['worker', 'tukang', 'helper'].includes(req.user.role);
+    if (isFieldWorker) {
       query.userId = req.user._id;
     }
     
@@ -46,8 +47,21 @@ router.post('/', auth, async (req, res) => {
       return res.status(400).json({ msg: 'Invalid amount' });
     }
     
-    if (amount > 200000) {
+    if (Number(amount) > 200000) {
       return res.status(400).json({ msg: 'Maximum Kasbon limit is Rp 200.000' });
+    }
+
+    const activeKasbons = await Kasbon.find({
+      userId: req.user._id,
+      status: { $in: ['Pending', 'Approved'] },
+      $or: [{ deductedInSlipId: null }, { deductedInSlipId: { $exists: false } }],
+    }).select('amount').lean();
+
+    const activeBalance = activeKasbons.reduce((sum, k) => sum + (Number(k.amount) || 0), 0);
+    if (activeBalance + Number(amount) > 200000) {
+      return res.status(400).json({
+        msg: `Total saldo kasbon aktif tidak boleh melebihi Rp 200.000 (Sisa limit: Rp ${Math.max(0, 200000 - activeBalance).toLocaleString('id-ID')})`,
+      });
     }
     
     const kasbon = new Kasbon({
@@ -91,9 +105,26 @@ router.post('/', auth, async (req, res) => {
 router.put('/:id', auth, authorize('owner', 'director'), async (req, res) => {
   try {
     const { status, rejectionReason, passphrase } = req.body;
+
+    if (!['Approved', 'Rejected', 'Paid'].includes(status)) {
+      return res.status(400).json({ msg: 'Status kasbon tidak valid' });
+    }
+
+    const existingKasbon = await Kasbon.findById(req.params.id);
+    if (!existingKasbon) {
+      return res.status(404).json({ msg: 'Kasbon not found' });
+    }
+
+    if ((status === 'Approved' || status === 'Rejected') && existingKasbon.status !== 'Pending') {
+      return res.status(400).json({ msg: `Kasbon dengan status ${existingKasbon.status} tidak dapat diubah menjadi ${status}` });
+    }
+
+    if (status === 'Paid' && existingKasbon.status !== 'Approved') {
+      return res.status(400).json({ msg: 'Hanya kasbon berstatus Approved yang dapat ditandai Paid' });
+    }
     
-    // Require passphrase verification for approvals
-    if (status === 'Approved') {
+    // Require passphrase verification for approvals and payment settlement
+    if (status === 'Approved' || status === 'Paid') {
       if (!passphrase || passphrase.length < 4) {
         return res.status(400).json({ msg: 'Passphrase is required (min 4 characters)' });
       }

@@ -166,6 +166,7 @@ attendanceSchema.index({ userId: 1, date: -1 });
 attendanceSchema.index({ 'checkIn.geoPoint': '2dsphere' }, { sparse: true });
 // Compound indexes for dashboard and payroll lookups
 attendanceSchema.index({ date: 1, projectId: 1 });
+attendanceSchema.index({ projectId: 1, date: -1 });
 attendanceSchema.index({ paymentStatus: 1, projectId: 1 });
 attendanceSchema.index({ status: 1, date: 1 });
 

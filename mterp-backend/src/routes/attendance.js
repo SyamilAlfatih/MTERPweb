@@ -7,7 +7,7 @@ const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { uploadLimiter } = require('../middleware/rateLimiter');
 const { wibDayRange, nowWIB } = require('../utils/date');
-const { deduplicateAttendanceRecords, calculateStandardOvertime } = require('../utils/attendanceSSOT');
+const { getWibDateKey, deduplicateAttendanceRecords, calculateStandardOvertime } = require('../utils/attendanceSSOT');
 const { verifyFreshUniqueAttendancePhoto } = require('../utils/attendancePhotoGuard');
 
 const router = express.Router();
@@ -164,10 +164,7 @@ async function attachGroupPhotoProof(records) {
   if (stillMissing.length === 0) return records;
 
   try {
-    const dates = [...new Set(stillMissing.map(r => {
-      const d = new Date(r.date);
-      return d.toISOString().split('T')[0];
-    }))];
+    const dates = [...new Set(stillMissing.map(r => getWibDateKey(r.date)).filter(Boolean))];
 
     const dayRanges = dates.map(ds => wibDayRange(ds)).filter(Boolean);
     if (dayRanges.length > 0) {
@@ -182,13 +179,11 @@ async function attachGroupPhotoProof(records) {
 
       if (sessions.length > 0) {
         for (const r of stillMissing) {
-          const rDate = new Date(r.date).getTime();
+          const rDateKey = getWibDateKey(r.date);
           const rUserId = (r.userId?._id || r.userId)?.toString();
 
           const matchingSession = sessions.find(s => {
-            const sDate = new Date(s.date).getTime();
-            const isSameDay = Math.abs(sDate - rDate) < 24 * 60 * 60 * 1000;
-            if (!isSameDay) return false;
+            if (getWibDateKey(s.date) !== rDateKey) return false;
 
             const inWorkers = s.workerIds?.some(id => id.toString() === rUserId);
             const inLate = s.lateWorkerIds?.some(lw => (lw.workerId?._id || lw.workerId)?.toString() === rUserId);
@@ -232,7 +227,7 @@ router.get('/', auth, async (req, res) => {
     let sort = { date: -1 };
 
     // Filter by user (workers can only see their own)
-    if (req.user.role === 'worker') {
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
       query.userId = req.user._id;
     } else if (userId) {
       query.userId = userId;
@@ -325,7 +320,7 @@ router.get('/recap', auth, async (req, res) => {
     let query = {};
     
     // Workers can only see their own
-    if (req.user.role === 'worker') {
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
       query.userId = req.user._id;
     } else if (userId) {
       query.userId = userId;
@@ -436,16 +431,26 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
   try {
     const { projectId, lat, lng, clientTime, workType, officeLocation, notes } = req.body;
     
-    // Parse client time or current time
+    // Parse client time or current time (bounded to 15 minutes drift)
     let recordTime = nowWIB();
+    const isFieldWorker = ['worker', 'tukang', 'helper'].includes(req.user.role);
     if (clientTime) {
       const parsed = new Date(clientTime);
       if (!isNaN(parsed.getTime())) {
-        recordTime = parsed;
+        const driftMs = Math.abs(nowWIB().getTime() - parsed.getTime());
+        if (driftMs > 15 * 60 * 1000) {
+          if (isFieldWorker) {
+            if (req.file?.path) fs.unlink(req.file.path, () => {});
+            return res.status(400).json({ msg: 'Waktu perangkat tidak sinkron (> 15 menit dari waktu server)' });
+          }
+          recordTime = nowWIB();
+        } else {
+          recordTime = parsed;
+        }
       }
     }
 
-    const isOfficeUser = OFFICE_ROLES.includes(req.user.role) || ['WFO', 'WFH', 'Dinas'].includes(workType);
+    const isOfficeUser = OFFICE_ROLES.includes(req.user.role);
 
     // 1. Time Validation (08:00 - 16:00) - evaluate at recordTime in WIB timezone
     const localHour = parseInt(
@@ -488,10 +493,17 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
     }
     const checkInPhoto = req.file.path;
     
-    const determinedWorkType = workType || (isOfficeUser ? 'WFO' : 'Project');
+    const determinedWorkType = (isOfficeUser && ['WFO', 'WFH', 'Dinas'].includes(workType))
+      ? workType
+      : (isOfficeUser ? 'WFO' : 'Project');
     const resolvedOfficeInput = (officeLocation && !isDummyOfficeLoc(officeLocation)) ? officeLocation : '';
     const determinedOfficeLoc = resolvedOfficeInput || (isOfficeUser ? (determinedWorkType === 'WFH' ? 'Remote (Rumah)' : determinedWorkType === 'Dinas' ? 'Dinas Luar' : HEAD_OFFICE.name) : '');
     const determinedCategory = isOfficeUser ? 'office' : 'site';
+
+    const userId = req.user._id;
+    const workerDoc = await User.findById(userId).select('dailyRate').lean();
+    const baseDailyRate = workerDoc?.dailyRate || 0;
+    const baseHourlyRate = baseDailyRate > 0 ? Math.round(baseDailyRate / 8) : 0;
 
     // GeoJSON Point & Geofence Verification
     let geoPoint = undefined;
@@ -538,6 +550,10 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
       attendance.workType = determinedWorkType;
       attendance.officeLocation = determinedOfficeLoc;
       attendance.category = determinedCategory;
+      if (!attendance.dailyRate && baseDailyRate > 0) {
+        attendance.dailyRate = baseDailyRate;
+        attendance.hourlyRate = baseHourlyRate;
+      }
       if (notes) attendance.notes = notes;
     } else {
       attendance = new Attendance({
@@ -546,6 +562,8 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
         checkIn: checkInData,
         wageType: 'daily',
         wageMultiplier: 1,
+        dailyRate: baseDailyRate,
+        hourlyRate: baseHourlyRate,
         projectId: projectId || undefined,
         status: 'Present',
         workType: determinedWorkType,
@@ -563,6 +581,10 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
     
     res.status(201).json(attendance);
   } catch (error) {
+    if (error.code === 11000) {
+      if (req.file?.path) fs.unlink(req.file.path, () => {});
+      return res.status(400).json({ msg: 'Already checked in today' });
+    }
     console.error('Check in error:', error);
     res.status(500).json({ msg: 'Server error' });
   }
@@ -967,7 +989,7 @@ router.get('/recap-table', auth, authorize('owner', 'president_director', 'opera
       .filter(r => (r.paymentStatus || 'Unpaid') === 'Unpaid')
       .reduce((sum, r) => {
         if (r.status === 'Absent' || r.status === 'Permit') return sum;
-        const daily = r.status === 'Half-day' ? Math.round((r.dailyRate || 0) / 2) : (r.dailyRate || 0);
+        const daily = r.dailyRate || 0;
         const ot = r.overtimePay || 0;
         return sum + daily + ot;
       }, 0);
@@ -1134,12 +1156,16 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
 });
 
 // PUT /api/attendance/:id/rate - Update rate/wage (supervisor only)
-router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor', 'asset_admin'), async (req, res) => {
+router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor'), async (req, res) => {
   try {
     const { dailyRate, wageType, overtimePay, projectId, overtimeProjectId } = req.body;
     
     let attendance = await Attendance.findById(req.params.id);
     if (!attendance) return res.status(404).json({ msg: 'Record not found' });
+
+    if (attendance.paymentStatus === 'Paid') {
+      return res.status(400).json({ msg: 'Tidak dapat mengubah presensi yang sudah berstatus LUNAS (Paid)' });
+    }
 
     if (projectId !== undefined) {
       attendance.projectId = (projectId && mongoose.Types.ObjectId.isValid(projectId)) ? projectId : null;
@@ -1180,7 +1206,7 @@ router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operatio
        const hours = Math.max(0, (new Date(attendance.checkOut.time) - new Date(attendance.checkIn.time)) / (1000 * 60 * 60));
        attendance.overtimeHours = Math.round(hours * 10) / 10;
        const hrRate = attendance.hourlyRate || Math.round((attendance.dailyRate || 0) / 8);
-       attendance.overtimePay = Math.round(attendance.overtimeHours * hrRate);
+       attendance.overtimePay = Math.round(attendance.overtimeHours * hrRate * (attendance.wageMultiplier || 1));
     } else {
        // If not overtime type and no manual override, default to 0
        attendance.overtimePay = 0;
@@ -1235,14 +1261,23 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
         }).sort({ createdAt: 1 });
         if (matchingRecords.length > 0) {
           record = matchingRecords[0];
+          if (record.paymentStatus === 'Paid') {
+            return res.status(400).json({ msg: 'Tidak dapat mengubah presensi yang sudah berstatus LUNAS (Paid)' });
+          }
           // Clean up duplicates if any
           if (matchingRecords.length > 1) {
             for (let i = 1; i < matchingRecords.length; i++) {
-              await Attendance.findByIdAndDelete(matchingRecords[i]._id);
+              if (matchingRecords[i].paymentStatus !== 'Paid') {
+                await Attendance.findByIdAndDelete(matchingRecords[i]._id);
+              }
             }
           }
         }
       }
+    }
+
+    if (record && record.paymentStatus === 'Paid') {
+      return res.status(400).json({ msg: 'Tidak dapat mengubah presensi yang sudah berstatus LUNAS (Paid)' });
     }
 
     const targetUserId = userId || record?.userId;
@@ -1257,7 +1292,7 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
 
     const calculatedPay = (customPay !== undefined && Number(customPay) >= 0)
       ? Number(customPay)
-      : Math.round(otHours * hourlyRate);
+      : Math.round(otHours * hourlyRate * (Number(multiplier) || 1));
 
     const validOtProjId = (overtimeProjectId && mongoose.Types.ObjectId.isValid(overtimeProjectId))
       ? overtimeProjectId
@@ -1268,6 +1303,7 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
       record.overtimePay = calculatedPay;
       record.overtimeProjectId = validOtProjId || record.projectId;
       record.wageType = 'overtime';
+      record.wageMultiplier = Number(multiplier) || 1;
       record.hourlyRate = hourlyRate;
       if (notes) {
         record.notes = record.notes ? `${record.notes} | ${notes}` : notes;
@@ -1287,6 +1323,7 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
         projectId: validOtProjId,
         overtimeProjectId: validOtProjId,
         wageType: 'overtime',
+        wageMultiplier: Number(multiplier) || 1,
         paymentStatus: 'Unpaid',
         notes: notes || 'Lembur proyek',
       });
@@ -1312,7 +1349,7 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
 });
 
 // POST /api/attendance/pay - Mark records as Paid (supervisor only)
-router.post('/pay', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor', 'asset_admin'), async (req, res) => {
+router.post('/pay', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor'), async (req, res) => {
   try {
     const { attendanceIds } = req.body; // Array of IDs
     
@@ -1350,12 +1387,19 @@ router.put('/:id/invalidate', auth, authorize('owner', 'president_director', 'op
     const attendance = await Attendance.findById(req.params.id);
     if (!attendance) return res.status(404).json({ msg: 'Attendance record not found' });
 
+    if (attendance.paymentStatus === 'Paid') {
+      return res.status(400).json({ msg: 'Tidak dapat mengubah presensi yang sudah berstatus LUNAS (Paid)' });
+    }
+
     // Clear check-in and check-out data
     attendance.checkIn = undefined;
     attendance.checkOut = undefined;
 
-    // Set new status
+    // Set new status and reset wage/overtime fields
     attendance.status = newStatus;
+    attendance.dailyRate = 0;
+    attendance.overtimeHours = 0;
+    attendance.overtimePay = 0;
 
     // If invalidated as Permit, attach a minimal permit record with the reason
     if (newStatus === 'Permit') {
@@ -1422,9 +1466,14 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
       date: { $gte: startOfTargetDay, $lte: endOfTargetDay },
     });
     let record = existingRecords[0] || null;
+    if (record && record.paymentStatus === 'Paid') {
+      return res.status(400).json({ msg: 'Tidak dapat mengubah presensi yang sudah berstatus LUNAS (Paid)' });
+    }
     if (existingRecords.length > 1) {
-      const extraIds = existingRecords.slice(1).map(r => r._id);
-      await Attendance.deleteMany({ _id: { $in: extraIds } });
+      const extraIds = existingRecords.slice(1).filter(r => r.paymentStatus !== 'Paid').map(r => r._id);
+      if (extraIds.length > 0) {
+        await Attendance.deleteMany({ _id: { $in: extraIds } });
+      }
     }
 
     const targetUser = await User.findById(userId).select('dailyRate');

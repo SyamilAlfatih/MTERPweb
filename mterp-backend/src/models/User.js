@@ -55,9 +55,18 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  dailyRate: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
   otp: {
     code: String,
     expiresAt: Date,
+    attempts: {
+      type: Number,
+      default: 0,
+    },
   },
   phone: {
     type: String,
@@ -151,6 +160,7 @@ userSchema.methods.toJSON = function () {
 // Indexes for common queries (Auth, Users list, Role queries)
 userSchema.index({ role: 1 });
 userSchema.index({ isVerified: 1 });
+userSchema.index({ isVerified: 1, role: 1, fullName: 1 });
 userSchema.index({ createdAt: -1 });
 
 module.exports = mongoose.model('User', userSchema);

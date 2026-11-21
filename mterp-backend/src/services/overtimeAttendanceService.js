@@ -1,5 +1,6 @@
 const { Attendance, SPKL, SPKLBatch } = require('../models');
 const { wibDayRange } = require('../utils/date');
+const { getWibDateKey } = require('../utils/attendanceSSOT');
 
 /**
  * Parses time string "HH:mm" to minutes from midnight
@@ -110,8 +111,7 @@ async function generateNextSpklNumber(date, session = null) {
  * @returns {Promise<string>}
  */
 async function generateNextBatchNumber(date, session = null) {
-  const d = new Date(date);
-  const yyyymmdd = d.toISOString().slice(0, 10).replace(/-/g, '');
+  const yyyymmdd = getWibDateKey(date).replace(/-/g, '');
   const prefix = `BATCH-SPKL-${yyyymmdd}-`;
 
   const query = SPKLBatch.findOne({ batchNumber: new RegExp(`^${prefix}\\d{3}$`) })

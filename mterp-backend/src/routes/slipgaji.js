@@ -7,6 +7,7 @@ const upload = require('../middleware/upload');
 const { notify } = require('../utils/notify');
 const { wibDayRange, nowWIB, getProjectWeekRange } = require('../utils/date');
 const { deduplicateAttendanceRecords, calculateStandardOvertime } = require('../utils/attendanceSSOT');
+const { withTransaction } = require('../utils/transaction');
 const { tagPreviousWeeksPaid } = require('../scripts/tagPreviousWeeksPaid');
 
 const router = express.Router();
@@ -30,9 +31,6 @@ const router = express.Router();
             await SlipGaji.collection.dropIndex(oldNoProject.name);
             console.log('[SlipGaji] Dropped old slip index without projectId:', oldNoProject.name);
         }
-
-        // Production settlement migration: tag all previous weeks prior to this week as paid
-        await tagPreviousWeeksPaid({ autoClose: false });
     } catch (e) {
         // Ignore if collection doesn't exist yet
     }
@@ -65,8 +63,7 @@ const generateSlipNumber = async (startDate) => {
 
 const PAYROLL_ADMIN_ROLES = [
     'owner', 'president_director', 'operational_director',
-    'director', 'supervisor', 'site_manager', 'admin_project',
-    'asset_admin'
+    'director', 'supervisor', 'site_manager', 'admin_project'
 ];
 
 /**
@@ -76,20 +73,21 @@ const PAYROLL_ADMIN_ROLES = [
  * - Overtime belongs if (record.overtimeProjectId || record.projectId) == targetProjectId
  * - Standard OT formula: hourlyRate = dailyRate / 8, overtimePay = hours * hourlyRate
  */
-function computeProjectEarnings(attendanceRecords, targetProjectId) {
+function computeProjectEarnings(attendanceRecords, targetProjectId, workerDailyRate = 0) {
     const targetStr = targetProjectId ? targetProjectId.toString() : null;
     const deduplicated = deduplicateAttendanceRecords(attendanceRecords || []);
 
     let totalDays = 0;
     let presentDays = 0;
     let lateDays = 0;
+    let halfDays = 0;
     let absentDays = 0;
     let permitDays = 0;
     let totalHours = 0;
     let totalOvertimeHours = 0;
     let totalDailyWage = 0;
     let totalOvertime = 0;
-    let dailyRate = 0;
+    let dailyRate = Number(workerDailyRate) > 0 ? Number(workerDailyRate) : 0;
 
     for (const a of deduplicated) {
         const regularProjStr = a.projectId?._id?.toString() || a.projectId?.toString() || null;
@@ -97,26 +95,49 @@ function computeProjectEarnings(attendanceRecords, targetProjectId) {
 
         const isRegularMatch = (targetStr === null) ? !regularProjStr : (regularProjStr === targetStr);
         const isOtMatch = (targetStr === null) ? !otProjStr : (otProjStr === targetStr);
+        const isAbsentOrPermit = ['Absent', 'Permit'].includes(a.status);
 
         // Process regular day wage (single count per unique day)
         if (isRegularMatch) {
             totalDays++;
             if (a.status === 'Present') presentDays++;
             else if (a.status === 'Late') lateDays++;
+            else if (a.status === 'Half-day') halfDays++;
             else if (a.status === 'Absent') absentDays++;
             else if (a.status === 'Permit') permitDays++;
 
-            if (a.checkIn?.time && a.checkOut?.time) {
+            if (!isAbsentOrPermit && a.checkIn?.time && a.checkOut?.time) {
                 totalHours += (new Date(a.checkOut.time) - new Date(a.checkIn.time)) / (1000 * 60 * 60);
             }
-            totalDailyWage += a.dailyRate || 0;
-            if (a.dailyRate > 0) dailyRate = a.dailyRate;
+
+            if (['Present', 'Late', 'Half-day'].includes(a.status)) {
+                let effectiveRecordDaily = 0;
+                const recRate = Number(a.dailyRate) || 0;
+                const baseWorkerRate = Number(workerDailyRate) || 0;
+                if (recRate > 0) {
+                    if (a.status === 'Half-day' && baseWorkerRate > 0 && recRate === baseWorkerRate) {
+                        effectiveRecordDaily = Math.round(recRate / 2);
+                    } else {
+                        effectiveRecordDaily = recRate;
+                    }
+                } else if (baseWorkerRate > 0) {
+                    effectiveRecordDaily = a.status === 'Half-day' ? Math.round(baseWorkerRate / 2) : baseWorkerRate;
+                }
+                totalDailyWage += effectiveRecordDaily;
+                if (baseWorkerRate > 0) {
+                    dailyRate = baseWorkerRate;
+                } else if (recRate > 0) {
+                    dailyRate = a.status === 'Half-day' ? recRate * 2 : recRate;
+                }
+            }
         }
 
         // Process overtime
-        if (isOtMatch && (a.overtimePay > 0 || a.overtimeHours > 0)) {
+        if (!isAbsentOrPermit && isOtMatch && (a.overtimePay > 0 || a.overtimeHours > 0)) {
             let otHrs = a.overtimeHours || 0;
-            const effectiveDaily = a.dailyRate > 0 ? a.dailyRate : dailyRate;
+            const effectiveDaily = (Number(workerDailyRate) > 0)
+                ? Number(workerDailyRate)
+                : (a.dailyRate > 0 ? (a.status === 'Half-day' ? a.dailyRate * 2 : a.dailyRate) : dailyRate);
             const { hourlyRate, overtimePay: standardPay } = calculateStandardOvertime(effectiveDaily, otHrs);
 
             if (!otHrs && a.overtimePay > 0 && hourlyRate > 0) {
@@ -129,8 +150,8 @@ function computeProjectEarnings(attendanceRecords, targetProjectId) {
         }
 
         // Always capture baseline daily rate from any record if not yet set
-        if (dailyRate === 0) {
-            if (a.dailyRate > 0) dailyRate = a.dailyRate;
+        if (dailyRate === 0 && !isAbsentOrPermit) {
+            if (a.dailyRate > 0) dailyRate = a.status === 'Half-day' ? a.dailyRate * 2 : a.dailyRate;
             else if (a.hourlyRate > 0) dailyRate = a.hourlyRate * 8;
         }
     }
@@ -140,6 +161,7 @@ function computeProjectEarnings(attendanceRecords, targetProjectId) {
             totalDays,
             presentDays,
             lateDays,
+            halfDays,
             absentDays,
             permitDays,
             totalHours: Math.round(totalHours * 10) / 10,
@@ -366,22 +388,26 @@ router.get('/preview', auth, authorize(...PAYROLL_ADMIN_ROLES), async (req, res)
         }
 
         // Attendance query with project population
-        const attendanceRecords = await Attendance.find({
-            userId: workerId,
-            date: { $gte: periodStart, $lte: periodEnd },
-        })
-            .populate('projectId', 'nama lokasi')
-            .populate('overtimeProjectId', 'nama lokasi')
-            .lean();
+        const [workerDoc, attendanceRecords] = await Promise.all([
+            User.findById(workerId).select('dailyRate').lean(),
+            Attendance.find({
+                userId: workerId,
+                date: { $gte: periodStart, $lte: periodEnd },
+            })
+                .populate('projectId', 'nama lokasi')
+                .populate('overtimeProjectId', 'nama lokasi')
+                .lean(),
+        ]);
 
-        const computed = computeProjectEarnings(attendanceRecords, targetProjectId);
+        const computed = computeProjectEarnings(attendanceRecords, targetProjectId, workerDoc?.dailyRate || 0);
 
-        // Kasbon records for this date range
+        // Unclaimed approved kasbon records up to periodEnd
         const kasbonRecords = await Kasbon.find({
             userId: workerId,
             status: 'Approved',
-            createdAt: { $gte: periodStart, $lte: periodEnd },
-        }).lean();
+            $or: [{ deductedInSlipId: null }, { deductedInSlipId: { $exists: false } }],
+            createdAt: { $lte: periodEnd },
+        }).sort({ createdAt: 1 }).lean();
 
         res.json({
             project: {
@@ -489,55 +515,93 @@ router.post('/generate', auth, authorize(...PAYROLL_ADMIN_ROLES), async (req, re
             .populate('overtimeProjectId', 'nama lokasi')
             .lean();
 
-        const computed = computeProjectEarnings(attendanceRecords, targetProjectId);
+        const computed = computeProjectEarnings(attendanceRecords, targetProjectId, worker.dailyRate || 0);
 
-        // Kasbon deductions
+        const grossPay = computed.earnings.totalDailyWage + computed.earnings.totalOvertime + (Number(bonus) || 0);
+        const baseDeductions = Number(deductions) || 0;
+
+        // Kasbon deductions (single-deduction & claim logic)
+        const kasbonRecords = await Kasbon.find({
+            userId: workerId,
+            status: 'Approved',
+            $or: [{ deductedInSlipId: null }, { deductedInSlipId: { $exists: false } }],
+            createdAt: { $lte: periodEnd },
+        }).sort({ createdAt: 1 });
+
         let kasbonDeduction = 0;
         if (customKasbon !== undefined) {
             kasbonDeduction = Number(customKasbon) || 0;
         } else {
-            const kasbonRecords = await Kasbon.find({
-                userId: workerId,
-                status: 'Approved',
-                createdAt: { $gte: periodStart, $lte: periodEnd },
-            });
-            kasbonDeduction = kasbonRecords.reduce((sum, k) => sum + (k.amount || 0), 0);
+            const rawKasbonTotal = kasbonRecords.reduce((sum, k) => sum + (k.amount || 0), 0);
+            const maxAllowedKasbon = Math.max(0, grossPay - baseDeductions);
+            kasbonDeduction = Math.min(rawKasbonTotal, maxAllowedKasbon);
         }
 
-        const grossPay = computed.earnings.totalDailyWage + computed.earnings.totalOvertime + (bonus || 0);
-        const totalDeductions = (deductions || 0) + kasbonDeduction;
+        const totalDeductions = baseDeductions + kasbonDeduction;
         const netPay = grossPay - totalDeductions;
 
-        const slipNumber = await generateSlipNumber(periodStart);
+        // Select claimed kasbonIds up to the deducted amount
+        const claimedIds = [];
+        if (kasbonDeduction > 0 && kasbonRecords.length > 0) {
+            let accumulated = 0;
+            for (const k of kasbonRecords) {
+                if (accumulated >= kasbonDeduction) break;
+                claimedIds.push(k._id);
+                accumulated += (k.amount || 0);
+            }
+        }
 
-        const slip = new SlipGaji({
-            slipNumber,
-            workerId,
-            projectId: targetProjectId || undefined,
-            projectName,
-            projectLocation,
-            period: { startDate: periodStart, endDate: periodEnd },
-            attendanceSummary: computed.attendanceSummary,
-            earnings: {
-                dailyRate: computed.earnings.dailyRate,
-                totalDailyWage: computed.earnings.totalDailyWage,
-                totalOvertime: computed.earnings.totalOvertime,
-                bonus: bonus || 0,
-                deductions: deductions || 0,
-                kasbonDeduction,
-                netPay: Math.max(0, netPay),
-            },
-            workerPaymentInfo: {
-                bankAccount: worker.paymentInfo?.bankAccount || '',
-                bankPlatform: worker.paymentInfo?.bankPlatform || '',
-                accountName: worker.paymentInfo?.accountName || '',
-            },
-            createdBy: req.user._id,
-            notes: notes || '',
-            status: 'draft',
-        });
+        let slip = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const slipNumber = await generateSlipNumber(periodStart);
+            slip = new SlipGaji({
+                slipNumber,
+                workerId,
+                projectId: targetProjectId || undefined,
+                projectName,
+                projectLocation,
+                period: { startDate: periodStart, endDate: periodEnd },
+                attendanceSummary: computed.attendanceSummary,
+                earnings: {
+                    dailyRate: computed.earnings.dailyRate,
+                    totalDailyWage: computed.earnings.totalDailyWage,
+                    totalOvertime: computed.earnings.totalOvertime,
+                    bonus: Number(bonus) || 0,
+                    deductions: baseDeductions,
+                    kasbonDeduction,
+                    netPay: Math.max(0, netPay),
+                },
+                workerPaymentInfo: {
+                    bankAccount: worker.paymentInfo?.bankAccount || '',
+                    bankPlatform: worker.paymentInfo?.bankPlatform || '',
+                    accountName: worker.paymentInfo?.accountName || '',
+                },
+                kasbonIds: claimedIds,
+                createdBy: req.user._id,
+                notes: notes || '',
+                status: 'draft',
+            });
 
-        await slip.save();
+            try {
+                await slip.save();
+                break;
+            } catch (saveErr) {
+                const isSlipNumberConflict =
+                    saveErr.code === 11000 &&
+                    (saveErr.keyPattern?.slipNumber || String(saveErr.message || '').includes('slipNumber'));
+                if (isSlipNumberConflict && attempt < 2) {
+                    continue;
+                }
+                throw saveErr;
+            }
+        }
+
+        if (claimedIds.length > 0 && slip?._id) {
+            await Kasbon.updateMany(
+                { _id: { $in: claimedIds } },
+                { $set: { deductedInSlipId: slip._id } }
+            );
+        }
 
         const populated = await SlipGaji.findById(slip._id)
             .populate('workerId', 'fullName role position paymentInfo email phone')
@@ -670,54 +734,85 @@ router.post('/:id/finalize-payment', auth, authorize(...PAYROLL_ADMIN_ROLES), up
             paymentDate: req.body.paymentDate ? new Date(req.body.paymentDate) : paymentTime,
         };
 
-        await slip.save();
-
-        // === SINGLE SOURCE OF TRUTH (SSOT) SYNCHRONIZATION ===
-        // 1. Mark corresponding Attendance records as 'Paid'
-        const startRange = wibDayRange(slip.period.startDate);
-        const endRange = wibDayRange(slip.period.endDate);
-        const dateStart = startRange ? startRange.start : new Date(slip.period.startDate);
-        const dateEnd = endRange ? endRange.end : new Date(new Date(slip.period.endDate).setHours(23, 59, 59, 999));
-
-        const attendanceFilter = {
-            userId: slip.workerId,
-            date: { $gte: dateStart, $lte: dateEnd },
-        };
-        if (slip.projectId) {
-            attendanceFilter.$or = [
-                { projectId: slip.projectId },
-                { overtimeProjectId: slip.projectId },
-            ];
-        } else {
-            attendanceFilter.projectId = { $in: [null, undefined] };
-        }
-
-        await Attendance.updateMany(
-            attendanceFilter,
-            {
-                $set: {
-                    paymentStatus: 'Paid',
-                    paidAt: paymentTime,
-                },
+        await withTransaction(async (session) => {
+            if (session) {
+                await slip.save({ session });
+            } else {
+                await slip.save();
             }
-        );
 
-        // 2. Mark deducted Kasbon records as 'Paid' if any kasbon was deducted
-        if (slip.earnings?.kasbonDeduction > 0) {
-            await Kasbon.updateMany(
-                {
-                    userId: slip.workerId,
-                    status: 'Approved',
-                    createdAt: { $gte: slip.period.startDate, $lte: slip.period.endDate },
-                },
+            // === SINGLE SOURCE OF TRUTH (SSOT) SYNCHRONIZATION ===
+            // 1. Mark corresponding Attendance records as 'Paid'
+            const startRange = wibDayRange(slip.period.startDate);
+            const endRange = wibDayRange(slip.period.endDate);
+            const dateStart = startRange ? startRange.start : new Date(slip.period.startDate);
+            const dateEnd = endRange ? endRange.end : new Date(new Date(slip.period.endDate).setHours(23, 59, 59, 999));
+
+            const attendanceFilter = {
+                userId: slip.workerId,
+                date: { $gte: dateStart, $lte: dateEnd },
+            };
+            if (slip.projectId) {
+                attendanceFilter.$or = [
+                    { projectId: slip.projectId },
+                    { overtimeProjectId: slip.projectId },
+                ];
+            } else {
+                attendanceFilter.projectId = { $in: [null, undefined] };
+            }
+
+            const attUpdateOpts = session ? { session } : {};
+            await Attendance.updateMany(
+                attendanceFilter,
                 {
                     $set: {
-                        status: 'Paid',
+                        paymentStatus: 'Paid',
                         paidAt: paymentTime,
                     },
-                }
+                },
+                attUpdateOpts
             );
-        }
+
+            // 2. Mark deducted Kasbon records as 'Paid' if any kasbon was deducted
+            if (slip.earnings?.kasbonDeduction > 0) {
+                const kasbonUpdateOpts = session ? { session } : {};
+                const claimedFilter = (slip.kasbonIds && slip.kasbonIds.length > 0)
+                    ? { _id: { $in: slip.kasbonIds }, status: 'Approved' }
+                    : { deductedInSlipId: slip._id, status: 'Approved' };
+
+                const kasbonResult = await Kasbon.updateMany(
+                    claimedFilter,
+                    {
+                        $set: {
+                            status: 'Paid',
+                            paidAt: paymentTime,
+                            deductedInSlipId: slip._id,
+                        },
+                    },
+                    kasbonUpdateOpts
+                );
+
+                // Fallback to legacy period query only if kasbonIds is empty and no kasbons have deductedInSlipId: slip._id
+                if ((!slip.kasbonIds || slip.kasbonIds.length === 0) && (kasbonResult.matchedCount || 0) === 0) {
+                    await Kasbon.updateMany(
+                        {
+                            userId: slip.workerId,
+                            status: 'Approved',
+                            $or: [{ deductedInSlipId: null }, { deductedInSlipId: { $exists: false } }],
+                            createdAt: { $gte: slip.period.startDate, $lte: slip.period.endDate },
+                        },
+                        {
+                            $set: {
+                                status: 'Paid',
+                                paidAt: paymentTime,
+                                deductedInSlipId: slip._id,
+                            },
+                        },
+                        kasbonUpdateOpts
+                    );
+                }
+            }
+        });
 
         // 3. Fire-and-forget notification to worker
         try {
@@ -753,6 +848,10 @@ router.delete('/:id', auth, authorize(...PAYROLL_ADMIN_ROLES), async (req, res) 
         if (!slip) return res.status(404).json({ msg: 'Slip not found' });
         if (slip.status !== 'draft') return res.status(400).json({ msg: 'Only draft slips can be deleted' });
 
+        await Kasbon.updateMany(
+            { deductedInSlipId: slip._id, status: 'Approved' },
+            { $set: { deductedInSlipId: null } }
+        );
         await SlipGaji.findByIdAndDelete(req.params.id);
         res.json({ msg: 'Slip deleted' });
     } catch (error) {

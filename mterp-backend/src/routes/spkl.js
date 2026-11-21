@@ -98,7 +98,11 @@ router.get('/', auth, async (req, res) => {
     const query = {};
 
     if (projectId) query.projectId = projectId;
-    if (workerId) query.workerId = workerId;
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      query.workerId = req.user._id;
+    } else if (workerId) {
+      query.workerId = workerId;
+    }
     if (batchId) query.batchId = batchId;
     if (rateScheme && rateScheme !== 'all') query.rateScheme = rateScheme;
 
@@ -241,6 +245,13 @@ router.get('/:id', auth, async (req, res) => {
 
     if (!spkl) {
       return res.status(404).json({ msg: 'Dokumen SPKL tidak ditemukan' });
+    }
+
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      const spklWorkerId = (spkl.workerId?._id || spkl.workerId)?.toString();
+      if (spklWorkerId !== req.user._id.toString()) {
+        return res.status(403).json({ msg: 'Akses ditolak' });
+      }
     }
 
     res.json(spkl);
@@ -773,6 +784,10 @@ router.post(
       const spkl = await SPKL.findById(req.params.id);
       if (!spkl) return res.status(404).json({ msg: 'SPKL tidak ditemukan' });
 
+      if (spkl.workflowStatus !== 'submitted') {
+        return res.status(400).json({ msg: `SPKL dengan status '${spkl.workflowStatus}' tidak dapat diverifikasi Supervisor (harus berstatus 'submitted')` });
+      }
+
       // Verificator Assignment Check
       const currentUserId = (req.user._id || req.user.id).toString();
       const currentUserRole = (req.user.role || '').toLowerCase();
@@ -853,6 +868,10 @@ router.post(
 
       const spkl = await SPKL.findById(req.params.id);
       if (!spkl) return res.status(404).json({ msg: 'SPKL tidak ditemukan' });
+
+      if (spkl.workflowStatus !== 'supervisor_verified') {
+        return res.status(400).json({ msg: `SPKL dengan status '${spkl.workflowStatus}' tidak dapat disetujui PM (harus berstatus 'supervisor_verified')` });
+      }
 
       // Verificator Assignment Check
       const currentUserId = (req.user._id || req.user.id).toString();
@@ -943,6 +962,10 @@ router.post(
 
       const spkl = await SPKL.findById(req.params.id);
       if (!spkl) return res.status(404).json({ msg: 'SPKL tidak ditemukan' });
+
+      if (spkl.workflowStatus !== 'pm_approved') {
+        return res.status(400).json({ msg: `SPKL dengan status '${spkl.workflowStatus}' tidak dapat diverifikasi Finance (harus berstatus 'pm_approved')` });
+      }
 
       // Verificator Assignment Check
       const currentUserId = (req.user._id || req.user.id).toString();
@@ -1041,6 +1064,7 @@ router.post(
 
       for (const spkl of records) {
         if (step === 'supervisor') {
+          if (spkl.workflowStatus !== 'submitted') continue;
           const targetSupervisorId = (spkl.assignedSupervisorId || spkl.signatures?.supervisor?.assignedTo)?.toString();
           if (targetSupervisorId) {
             if (targetSupervisorId !== currentUserId && !isExecutive) continue;
@@ -1059,6 +1083,7 @@ router.post(
           await spkl.save();
           updatedCount++;
         } else if (step === 'pm') {
+          if (spkl.workflowStatus !== 'supervisor_verified') continue;
           const targetPmId = (spkl.assignedPmId || spkl.signatures?.projectManager?.assignedTo)?.toString();
           if (targetPmId) {
             if (targetPmId !== currentUserId && !isExecutive) continue;
@@ -1077,6 +1102,7 @@ router.post(
           await spkl.save();
           updatedCount++;
         } else if (step === 'finance') {
+          if (spkl.workflowStatus !== 'pm_approved') continue;
           const targetFinanceId = (spkl.assignedFinanceId || spkl.signatures?.financeDirector?.assignedTo)?.toString();
           if (targetFinanceId) {
             if (targetFinanceId !== currentUserId && !isExecutive) continue;
@@ -1084,16 +1110,22 @@ router.post(
             continue;
           }
 
-          spkl.signatures.financeDirector = {
-            signed: true,
-            signedAt: new Date(),
-            signedBy: (req.user._id || req.user.id),
-            assignedTo: targetFinanceId || (req.user._id || req.user.id),
-            note: note || 'Verifikasi Final Massal Finance',
-          };
-          spkl.workflowStatus = 'finance_verified';
-          await spkl.save();
-          await syncSpklToAttendance(spkl);
+          await withTransaction(async (session) => {
+            spkl.signatures.financeDirector = {
+              signed: true,
+              signedAt: new Date(),
+              signedBy: (req.user._id || req.user.id),
+              assignedTo: targetFinanceId || (req.user._id || req.user.id),
+              note: note || 'Verifikasi Final Massal Finance',
+            };
+            spkl.workflowStatus = 'finance_verified';
+            if (session) {
+              await spkl.save({ session });
+            } else {
+              await spkl.save();
+            }
+            await syncSpklToAttendance(spkl, session);
+          });
           updatedCount++;
         }
       }
@@ -1175,6 +1207,24 @@ router.post(
         return res.status(403).json({
           msg: 'Akses ditolak. Anda bukan verifikator yang ditugaskan untuk menolak dokumen SPKL ini.'
         });
+      }
+
+      if (spkl.workflowStatus === 'finance_verified') {
+        const dayRange = wibDayRange(spkl.overtimeDate);
+        const linkedFilter = spkl.attendanceId
+          ? { _id: spkl.attendanceId }
+          : (dayRange ? { userId: spkl.workerId, date: { $gte: dayRange.start, $lte: dayRange.end } } : { spklId: spkl._id });
+
+        const linkedAtt = await Attendance.findOne(linkedFilter);
+        if (linkedAtt) {
+          if (linkedAtt.paymentStatus === 'Paid') {
+            return res.status(400).json({ msg: 'SPKL tidak dapat ditolak karena presensi lembur terkait sudah berstatus LUNAS (Paid)' });
+          }
+          linkedAtt.overtimeHours = 0;
+          linkedAtt.overtimePay = 0;
+          linkedAtt.spklId = null;
+          await linkedAtt.save();
+        }
       }
 
       spkl.workflowStatus = 'rejected';

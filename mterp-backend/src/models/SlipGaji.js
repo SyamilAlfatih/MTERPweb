@@ -83,6 +83,10 @@ const slipGajiSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
     },
+    kasbonIds: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Kasbon',
+    }],
     notes: { type: String, default: '' },
     createdAt: {
         type: Date,
@@ -92,5 +96,6 @@ const slipGajiSchema = new mongoose.Schema({
 
 slipGajiSchema.index({ workerId: 1, projectId: 1, 'period.startDate': 1, 'period.endDate': 1 }, { unique: true });
 slipGajiSchema.index({ status: 1 });
+slipGajiSchema.index({ projectId: 1, status: 1, paidAt: -1 });
 
 module.exports = mongoose.model('SlipGaji', slipGajiSchema);

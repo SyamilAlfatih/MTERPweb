@@ -120,8 +120,14 @@ router.post(
       const created = [];
 
       const dayRange = wibDayRange(recordTime);
+      const workerDocs = await User.find({ _id: { $in: parsedWorkerIds } }).select('_id fullName dailyRate').lean();
+      const workerRateMap = new Map(workerDocs.map(u => [u._id.toString(), u]));
 
       for (const workerId of parsedWorkerIds) {
+        const wDoc = workerRateMap.get(workerId.toString());
+        const baseDailyRate = wDoc?.dailyRate || 0;
+        const baseHourlyRate = baseDailyRate > 0 ? Math.round(baseDailyRate / 8) : 0;
+
         // Check if worker already has attendance for today
         const existing = await Attendance.findOne({
           userId: workerId,
@@ -130,10 +136,9 @@ router.post(
 
         if (existing && existing.checkIn?.time) {
           // Worker already checked in individually — skip, record conflict
-          const user = await User.findById(workerId).select('fullName').lean();
           conflicts.push({
             workerId,
-            fullName: user?.fullName || 'Unknown',
+            fullName: wDoc?.fullName || 'Unknown',
             reason: 'Already checked in individually',
           });
           continue;
@@ -141,6 +146,8 @@ router.post(
 
         if (existing) {
           // Record exists but no check-in (e.g., permit) — update it
+          const effDaily = existing.dailyRate > 0 ? existing.dailyRate : baseDailyRate;
+          const effHourly = existing.hourlyRate > 0 ? existing.hourlyRate : baseHourlyRate;
           await Attendance.updateOne(
             { _id: existing._id },
             {
@@ -152,6 +159,8 @@ router.post(
                 status: 'Present',
                 projectId,
                 sessionId: session._id,
+                dailyRate: effDaily,
+                hourlyRate: effHourly,
               },
             }
           );
@@ -169,6 +178,8 @@ router.post(
             sessionId: session._id,
             wageType: 'daily',
             wageMultiplier: 1,
+            dailyRate: baseDailyRate,
+            hourlyRate: baseHourlyRate,
           });
         }
         created.push(workerId);
@@ -435,7 +446,13 @@ router.post(
         });
       }
 
+      const user = await User.findById(workerId).select('fullName dailyRate').lean();
+      const baseDailyRate = user?.dailyRate || 0;
+      const baseHourlyRate = baseDailyRate > 0 ? Math.round(baseDailyRate / 8) : 0;
+
       if (existing) {
+        const effDaily = existing.dailyRate > 0 ? existing.dailyRate : baseDailyRate;
+        const effHourly = existing.hourlyRate > 0 ? existing.hourlyRate : baseHourlyRate;
         await Attendance.updateOne(
           { _id: existing._id },
           {
@@ -447,6 +464,8 @@ router.post(
               status: 'Late',
               projectId: session.projectId,
               sessionId: session._id,
+              dailyRate: effDaily,
+              hourlyRate: effHourly,
             },
           }
         );
@@ -463,10 +482,11 @@ router.post(
           sessionId: session._id,
           wageType: 'daily',
           wageMultiplier: 1,
+          dailyRate: baseDailyRate,
+          hourlyRate: baseHourlyRate,
         });
       }
 
-      const user = await User.findById(workerId).select('fullName').lean();
       res.json({
         msg: `${user?.fullName || 'Worker'} added as late arrival`,
         session,
@@ -546,8 +566,11 @@ router.post(
             time: leaveDateWIB,
           };
 
-          // If leaving before 12:00 WIB, mark as Half-day
+          // If leaving before 12:00 WIB, mark as Half-day and halve dailyRate
           if (hours < 12) {
+            if (attendance.status !== 'Half-day') {
+              attendance.dailyRate = Math.round((attendance.dailyRate || 0) / 2);
+            }
             attendance.status = 'Half-day';
           }
 
@@ -649,7 +672,12 @@ router.post(
           });
           if (attendance) {
             attendance.checkOut = { time: leaveDateWIB };
-            if (hours < 12) attendance.status = 'Half-day';
+            if (hours < 12) {
+              if (attendance.status !== 'Half-day') {
+                attendance.dailyRate = Math.round((attendance.dailyRate || 0) / 2);
+              }
+              attendance.status = 'Half-day';
+            }
             await attendance.save();
           }
         }

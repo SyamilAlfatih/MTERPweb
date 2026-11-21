@@ -51,7 +51,12 @@ async function runTests() {
     });
     const data = await res.json();
     console.log(`Status: ${res.status}, Body:`, data);
-    if (res.status === 400 && data.msg && data.msg.includes('Foto bukti kehadiran wajib dilampirkan')) {
+    if (
+      res.status === 400 &&
+      data.msg &&
+      (data.msg.includes('Foto bukti kehadiran wajib dilampirkan') ||
+        data.msg.includes('Foto selfie langsung wajib dilampirkan'))
+    ) {
       console.log('✅ Test 1 PASSED: Rejected check-in with mandatory photo error.');
     } else {
       console.error('❌ Test 1 FAILED: Expected 400 with photo mandatory msg');
@@ -74,7 +79,12 @@ async function runTests() {
     });
     const data = await res.json();
     console.log(`Status: ${res.status}, Body:`, data);
-    if (res.status === 400 && data.msg && data.msg.includes('Foto bukti kehadiran wajib dilampirkan')) {
+    if (
+      res.status === 400 &&
+      data.msg &&
+      (data.msg.includes('Foto bukti kehadiran wajib dilampirkan') ||
+        data.msg.includes('Foto selfie langsung wajib dilampirkan'))
+    ) {
       console.log('✅ Test 2 PASSED: Rejected legacy check-in with mandatory photo error.');
     } else {
       console.error('❌ Test 2 FAILED: Expected 400 with photo mandatory msg');
@@ -85,8 +95,8 @@ async function runTests() {
     failed = true;
   }
 
-  // Test 3: POST /api/attendance/checkin with photoUrl passes photo validation
-  console.log('\n--- Test 3: Check-In with photo passes photo validation ---');
+  // Test 3: POST /api/attendance/checkin with photoUrl (legacy URL without live file) must be rejected (400)
+  console.log('\n--- Test 3: Check-In with legacy photoUrl (no live file) is rejected with 400 ---');
   try {
     const res = await fetch(`${baseUrl}/checkin`, {
       method: 'POST',
@@ -99,11 +109,8 @@ async function runTests() {
     });
     const data = await res.json();
     console.log(`Status: ${res.status}, Body:`, data);
-    if ([200, 201].includes(res.status) && data.checkIn?.photo === 'uploads/attendance/selfie-test.jpg') {
-      console.log('✅ Test 3 PASSED: Check-in succeeded with photo attached.');
-      // Clean up test attendance
-      const { Attendance } = require('../src/models');
-      await Attendance.deleteOne({ _id: data._id });
+    if (res.status === 400 && data.msg && data.msg.includes('Foto selfie langsung wajib dilampirkan')) {
+      console.log('✅ Test 3 PASSED: Legacy photoUrl check-in properly rejected in favor of live selfie.');
     } else {
       console.error('❌ Test 3 FAILED: Unexpected response:', data);
       failed = true;
