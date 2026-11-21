@@ -33,7 +33,16 @@ const transporter = nodemailer.createTransport({
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
-    const { username, email, password, fullName, role } = req.body;
+    const { username, email, password, fullName } = req.body;
+
+    if (
+      typeof username !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      (fullName !== undefined && typeof fullName !== 'string')
+    ) {
+      return res.status(400).json({ msg: 'Invalid input types' });
+    }
 
     // Check if user exists
     const existingUser = await User.findOne({
@@ -54,7 +63,7 @@ router.post('/register', async (req, res) => {
       email,
       password,
       fullName,
-      role: role || 'worker',
+      role: 'worker',
       otp: {
         code: otp,
         expiresAt: otpExpiry,
@@ -94,6 +103,11 @@ router.post('/register', async (req, res) => {
 router.post('/verify', async (req, res) => {
   try {
     const { email, otp } = req.body;
+
+    if (typeof email !== 'string' || typeof otp !== 'string') {
+      return res.status(400).json({ msg: 'Invalid input types' });
+    }
+
     res.locals.auditActorUsername = email || '';
 
     const user = await User.findOne({ email });
@@ -110,7 +124,17 @@ router.post('/verify', async (req, res) => {
       return res.status(400).json({ msg: 'User already verified' });
     }
 
-    if (!user.otp || user.otp.code !== otp) {
+    if (!user.otp || !user.otp.code) {
+      return res.status(400).json({ msg: 'Invalid OTP' });
+    }
+
+    if (user.otp.code !== otp) {
+      user.otp.attempts = (user.otp.attempts || 0) + 1;
+      if (user.otp.attempts >= 5) {
+        user.otp = undefined;
+      }
+      user.markModified('otp');
+      await user.save();
       return res.status(400).json({ msg: 'Invalid OTP' });
     }
 
@@ -134,6 +158,10 @@ router.post('/verify', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body;
+
+    if (typeof username !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ msg: 'Invalid input types' });
+    }
 
     // Find user by username or email
     const user = await User.findOne({

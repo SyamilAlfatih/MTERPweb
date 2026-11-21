@@ -3,8 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const ExcelJS = require('exceljs');
 const { User } = require('../models');
-const { auth, authorize } = require('../middleware/auth');
+const { auth, authorize, invalidateUserAuthCache } = require('../middleware/auth');
 const upload = require('../middleware/upload');
+const { escapeRegex } = require('../utils/regex');
 
 const router = express.Router();
 
@@ -97,7 +98,7 @@ const buildUserFilter = (query) => {
   const filter = {};
 
   if (search) {
-    const searchRegex = new RegExp(search.trim(), 'i');
+    const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
     filter.$or = [
       { fullName: searchRegex },
       { username: searchRegex },
@@ -466,6 +467,11 @@ router.post('/import', upload.single('file'), async (req, res) => {
         role = 'worker';
       }
 
+      if (role === 'owner' && req.user.role !== 'owner') {
+        errors.push({ row: rowNum, error: 'Only an owner can create or import an owner account' });
+        return;
+      }
+
       if (!VALID_EMPLOYMENT_TYPES.includes(employmentType)) {
         employmentType = 'tetap';
       }
@@ -632,6 +638,10 @@ router.post('/bulk', async (req, res) => {
 
       let role = u.role || 'worker';
       if (!VALID_ROLES.includes(role)) role = 'worker';
+      if (role === 'owner' && req.user.role !== 'owner') {
+        errors.push({ index: i, error: 'Only an owner can create an owner account' });
+        continue;
+      }
 
       let employmentType = u.employmentType || 'tetap';
       if (!VALID_EMPLOYMENT_TYPES.includes(employmentType)) employmentType = 'tetap';
@@ -717,6 +727,10 @@ router.post('/', async (req, res) => {
       bpjsKesehatan,
     } = req.body;
 
+    if (role === 'owner' && req.user.role !== 'owner') {
+      return res.status(403).json({ msg: 'Only an owner can create an owner account' });
+    }
+
     // Check if user exists
     const existingUser = await User.findOne({
       $or: [{ email }, { username }]
@@ -736,6 +750,7 @@ router.post('/', async (req, res) => {
       phone,
       address,
       position: position || '',
+      dailyRate: Math.max(0, Number(req.body.dailyRate) || 0),
       employmentType: VALID_EMPLOYMENT_TYPES.includes(employmentType) ? employmentType : 'tetap',
       contractStartDate: contractStartDate || null,
       contractEndDate: contractEndDate || null,
@@ -774,6 +789,9 @@ router.put('/:id', async (req, res) => {
     if (phone !== undefined) updateData.phone = phone.trim();
     if (address !== undefined) updateData.address = address.trim();
     if (position !== undefined) updateData.position = position.trim();
+    if (req.body.dailyRate !== undefined) {
+      updateData.dailyRate = Math.max(0, Number(req.body.dailyRate) || 0);
+    }
     if (employmentType !== undefined && VALID_EMPLOYMENT_TYPES.includes(employmentType)) {
       updateData.employmentType = employmentType;
     }
@@ -1008,6 +1026,19 @@ router.put('/:id/role', async (req, res) => {
       return res.status(400).json({ msg: 'Invalid role provided' });
     }
 
+    const targetUser = await User.findById(req.params.id);
+    if (!targetUser) {
+      return res.status(404).json({ msg: 'User not found' });
+    }
+
+    if (role === 'owner' && req.user.role !== 'owner') {
+      return res.status(403).json({ msg: 'Only an existing owner can assign the owner role' });
+    }
+
+    if (targetUser.role === 'owner' && req.user.role !== 'owner') {
+      return res.status(403).json({ msg: 'Only an owner can modify another owner account' });
+    }
+
     // Prevent owner from removing their own owner role through this endpoint 
     if (req.params.id === req.user._id.toString() && role !== 'owner') {
       const ownerCount = await User.countDocuments({ role: 'owner' });
@@ -1026,6 +1057,7 @@ router.put('/:id/role', async (req, res) => {
       return res.status(404).json({ msg: 'User not found' });
     }
 
+    invalidateUserAuthCache(req.params.id);
     res.json(user);
   } catch (error) {
     console.error('Update role error:', error);
@@ -1067,6 +1099,10 @@ router.put('/:id/reset-password', async (req, res) => {
       return res.status(404).json({ msg: 'User not found' });
     }
 
+    if (user.role === 'owner' && req.user.role !== 'owner') {
+      return res.status(403).json({ msg: 'Only an owner can modify or delete an owner account' });
+    }
+
     let finalPassword = typeof newPassword === 'string' ? newPassword.trim() : '';
 
     if (finalPassword) {
@@ -1086,6 +1122,7 @@ router.put('/:id/reset-password', async (req, res) => {
     }
 
     await user.save();
+    invalidateUserAuthCache(req.params.id);
 
     res.json({
       success: true,
@@ -1109,11 +1146,17 @@ router.delete('/:id', async (req, res) => {
       return res.status(400).json({ msg: 'Cannot delete your own account' });
     }
 
-    const user = await User.findByIdAndDelete(req.params.id);
-
-    if (!user) {
+    const targetUser = await User.findById(req.params.id);
+    if (!targetUser) {
       return res.status(404).json({ msg: 'User not found' });
     }
+
+    if (targetUser.role === 'owner' && req.user.role !== 'owner') {
+      return res.status(403).json({ msg: 'Only an owner can modify or delete an owner account' });
+    }
+
+    await User.findByIdAndDelete(req.params.id);
+    invalidateUserAuthCache(req.params.id);
 
     res.json({ msg: 'User removed successfully' });
   } catch (error) {

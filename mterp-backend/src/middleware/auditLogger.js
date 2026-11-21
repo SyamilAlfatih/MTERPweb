@@ -67,7 +67,7 @@ async function resolveActorDetails(actor, locals = {}) {
   };
 }
 
-const SENSITIVE_KEY_PATTERN = /(password|passcode|pin|otp|token|secret|apikey|api_key|authorization|cookie|privatekey|cvv)/i;
+const SENSITIVE_KEY_PATTERN = /(password|passphrase|passcode|pin|otp|token|secret|apikey|api_key|authorization|cookie|privatekey|cvv|p256dh)/i;
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
 const MAX_STRING_LENGTH = 500;
 const MAX_ARRAY_ITEMS = 25;
@@ -145,12 +145,21 @@ function sanitizePayload(value, depth = 0) {
  * Extracts client IP address safely behind proxies.
  */
 function getClientIp(req) {
+  if (req.ip || req.socket?.remoteAddress) {
+    return req.ip || req.socket?.remoteAddress || '';
+  }
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim() !== '') {
     return forwarded.split(',')[0].trim();
   }
-  return req.ip || req.socket?.remoteAddress || '';
+  return '';
 }
+
+// One-time non-blocking boot cleanup on AuditLog to scrub historical plaintext passphrases
+AuditLog.updateMany(
+  { 'changes.payload.passphrase': { $exists: true, $ne: '[REDACTED]' } },
+  { $set: { 'changes.payload.passphrase': '[REDACTED]' } }
+).catch(() => {});
 
 /**
  * Normalizes uploaded file metadata without storing binary buffers.

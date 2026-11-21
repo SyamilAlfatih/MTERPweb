@@ -48,9 +48,28 @@ const storage = multer.diskStorage({
   }
 });
 
+// Allowed and blocked file extensions
+const ALLOWED_EXTENSIONS = new Set([
+  '.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.heic', '.heif',
+  '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.csv', '.txt', '.xml',
+]);
+const BLOCKED_EXTENSIONS = new Set([
+  '.svg', '.html', '.htm', '.js', '.cjs', '.mjs', '.php', '.sh', '.exe',
+]);
+
 // File filter
 const fileFilter = (req, file, cb) => {
-  // Accept images
+  const ext = path.extname(file.originalname || '').toLowerCase();
+
+  if (
+    BLOCKED_EXTENSIONS.has(ext) ||
+    !ALLOWED_EXTENSIONS.has(ext) ||
+    file.mimetype === 'image/svg+xml'
+  ) {
+    return cb(new Error('Invalid file type. Allowed: images, PDFs, spreadsheets (.xlsx, .csv), and documents'), false);
+  }
+
+  // Accept images (excluding svg)
   if (file.mimetype.startsWith('image/')) {
     cb(null, true);
   }
@@ -65,6 +84,8 @@ const fileFilter = (req, file, cb) => {
     file.mimetype.includes('excel') ||
     file.mimetype.includes('csv') ||
     file.mimetype === 'text/plain' ||
+    file.mimetype === 'application/xml' ||
+    file.mimetype === 'text/xml' ||
     file.originalname.match(/\.(xlsx|xls|csv)$/i)
   ) {
     cb(null, true);

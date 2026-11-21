@@ -6,6 +6,7 @@ const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { parseWIBDate, nowWIB } = require('../utils/date');
 const { notify } = require('../utils/notify');
+const { escapeRegex } = require('../utils/regex');
 
 const router = express.Router();
 
@@ -53,7 +54,7 @@ router.get('/', auth, async (req, res) => {
 
     // Keyword search across title and description
     if (search && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [{ title: regex }, { description: regex }];
     }
     
@@ -190,6 +191,17 @@ router.get('/:id', auth, async (req, res) => {
     
     if (!task) {
       return res.status(404).json({ msg: 'Task not found' });
+    }
+
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      const userIdStr = req.user._id.toString();
+      const assignedIds = Array.isArray(task.assignedTo)
+        ? task.assignedTo.map(u => (u?._id || u)?.toString())
+        : [ (task.assignedTo?._id || task.assignedTo)?.toString() ].filter(Boolean);
+      const createdById = (task.createdBy?._id || task.createdBy || task.assignedBy?._id || task.assignedBy)?.toString();
+      if (!assignedIds.includes(userIdStr) && createdById !== userIdStr) {
+        return res.status(403).json({ msg: 'Not authorized to view this task' });
+      }
     }
     
     res.json(task);
@@ -632,7 +644,7 @@ router.delete('/:id', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) =>
 });
 
 // POST /api/tasks/:id/remind - Send deadline push notification reminder to assignee
-router.post('/:id/remind', auth, async (req, res) => {
+router.post('/:id/remind', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => {
   try {
     const task = await Task.findById(req.params.id).populate('assignedTo', 'fullName');
     if (!task) return res.status(404).json({ msg: 'Tugas tidak ditemukan' });

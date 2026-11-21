@@ -1,6 +1,36 @@
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 
+const USER_AUTH_CACHE_TTL_MS = 30 * 1000;
+const userAuthCache = new Map();
+
+function invalidateUserAuthCache(userId) {
+  if (!userId) return;
+  userAuthCache.delete(String(userId));
+}
+
+async function resolveAuthenticatedUser(decoded) {
+  const userId = decoded?.userId ? String(decoded.userId) : '';
+  if (!/^[0-9a-fA-F]{24}$/.test(userId)) {
+    return { _id: decoded.userId, role: decoded.role };
+  }
+
+  const cached = userAuthCache.get(userId);
+  if (cached && Date.now() - cached.cachedAt < USER_AUTH_CACHE_TTL_MS) {
+    return cached.user;
+  }
+
+  const dbUser = await User.findById(userId).select('role isVerified').lean();
+  if (!dbUser) {
+    userAuthCache.set(userId, { user: null, cachedAt: Date.now() });
+    return null;
+  }
+
+  const user = { _id: decoded.userId, role: dbUser.role };
+  userAuthCache.set(userId, { user, cachedAt: Date.now() });
+  return user;
+}
+
 // Verify JWT token middleware
 const auth = async (req, res, next) => {
   try {
@@ -11,9 +41,13 @@ const auth = async (req, res, next) => {
     }
     const token = authHeader.replace('Bearer ', '');
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
-    // Attach decoded payload directly instead of querying DB
-    req.user = { _id: decoded.userId, role: decoded.role }; 
+
+    const resolvedUser = await resolveAuthenticatedUser(decoded);
+    if (!resolvedUser) {
+      return res.status(401).json({ msg: 'User account no longer exists' });
+    }
+
+    req.user = resolvedUser;
     req.token = token;
     next();
   } catch (error) {
@@ -65,8 +99,11 @@ const optionalAuth = async (req, res, next) => {
     if (authHeader && authHeader.startsWith('Bearer ')) {
       const token = authHeader.replace('Bearer ', '');
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      req.user = { _id: decoded.userId, role: decoded.role }; 
-      req.token = token;
+      const resolvedUser = await resolveAuthenticatedUser(decoded);
+      if (resolvedUser) {
+        req.user = resolvedUser;
+        req.token = token;
+      }
     }
     next();
   } catch (error) {
@@ -93,4 +130,4 @@ const authOrApiKey = (req, res, next) => {
   return auth(req, res, next);
 };
 
-module.exports = { auth, authorize, optionalAuth, authOrApiKey };
+module.exports = { auth, authorize, optionalAuth, authOrApiKey, invalidateUserAuthCache };

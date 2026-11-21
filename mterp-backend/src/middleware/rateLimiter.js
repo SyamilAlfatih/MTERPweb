@@ -1,4 +1,5 @@
 const rateLimit = require('express-rate-limit');
+const { ipKeyGenerator } = rateLimit;
 
 // Rate limiter for file/document uploads
 // Max 10 uploads per user per 15-minute window
@@ -6,9 +7,9 @@ const uploadLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 10,
   keyGenerator: (req, res) => {
-    // Rate limit per authenticated user. If not authenticated, let it fall back
-    // to the default IP-based keyGenerator by returning undefined/a default string
-    return req.user?._id?.toString() || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    // Rate limit per authenticated user. If not authenticated, fall back to IPv6-safe IP key
+    if (req.user?._id) return req.user._id.toString();
+    return ipKeyGenerator(req.ip || req.socket?.remoteAddress || '127.0.0.1');
   },
   message: { msg: 'Too many uploads. Please try again after 15 minutes.' },
   standardHeaders: true,

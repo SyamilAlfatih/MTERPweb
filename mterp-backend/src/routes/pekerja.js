@@ -1,6 +1,7 @@
 const express = require('express');
 const { User } = require('../models');
 const apiKeyAuth = require('../middleware/apiKeyAuth');
+const { escapeRegex } = require('../utils/regex');
 
 const router = express.Router();
 
@@ -14,6 +15,7 @@ const PEKERJA_FIELDS = [
   'email',
   'role',
   'position',
+  'dailyRate',
   'employmentType',
   'contractStartDate',
   'contractEndDate',
@@ -34,7 +36,7 @@ const buildQuery = (query) => {
   const filter = {};
 
   if (search) {
-    const searchRegex = new RegExp(search.trim(), 'i');
+    const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
     filter.$or = [
       { fullName: searchRegex },
       { username: searchRegex },

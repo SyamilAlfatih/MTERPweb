@@ -96,7 +96,8 @@ async function compressImage(filePath, outputDir, options = {}) {
 function deleteLocalFile(fileUrl) {
   if (!fileUrl) return;
   try {
-    const cleanPath = fileUrl.replace(/\\/g, '/');
+    const uploadsRoot = path.resolve(__dirname, '../../uploads');
+    const cleanPath = String(fileUrl).replace(/\\/g, '/');
     const uploadIndex = cleanPath.indexOf('uploads/');
     let fullPath;
     if (uploadIndex !== -1) {
@@ -105,8 +106,13 @@ function deleteLocalFile(fileUrl) {
     } else {
       fullPath = fileUrl;
     }
-    if (fs.existsSync(fullPath)) {
-      fs.unlinkSync(fullPath);
+    const resolved = path.resolve(fullPath);
+    if (!resolved.startsWith(uploadsRoot + path.sep)) {
+      console.warn('Blocked attempt to delete file outside uploads directory:', resolved);
+      return;
+    }
+    if (fs.existsSync(resolved)) {
+      fs.unlinkSync(resolved);
     }
   } catch (err) {
     console.error('Error deleting local file:', err.message);
