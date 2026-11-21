@@ -288,6 +288,10 @@ const projectTaskSchema = new mongoose.Schema({
   },
 
   // Realization & Progress
+  committedQuantity: {
+    type: Number,
+    default: 0,
+  },
   realizedQuantity: {
     type: Number,
     default: 0,
@@ -323,6 +327,8 @@ const projectTaskSchema = new mongoose.Schema({
 
 projectTaskSchema.index({ projectId: 1, sortOrder: 1 });
 projectTaskSchema.index({ projectId: 1, wbsCode: 1 });
+projectTaskSchema.index({ projectId: 1, itemType: 1, sortOrder: 1 });
+projectTaskSchema.index({ projectId: 1, legacySupplyId: 1 });
 
 const ProjectTask = mongoose.model('ProjectTask', projectTaskSchema);
 

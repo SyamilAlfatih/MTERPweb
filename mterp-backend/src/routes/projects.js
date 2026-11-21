@@ -24,7 +24,7 @@ router.get('/', authOrApiKey, async (req, res) => {
     let query = {};
     
     // Workers can only see projects assigned to them or created by them
-    if (req.user.role === 'worker') {
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
       query = {
         $or: [
           { assignedTo: req.user._id },
@@ -206,7 +206,7 @@ router.get('/:id/supplies', auth, async (req, res) => {
 });
 
 // POST /api/projects/:id/supplies - Add a supply/material to project
-router.post('/:id/supplies', auth, async (req, res) => {
+router.post('/:id/supplies', auth, authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'), async (req, res) => {
   try {
     const { id } = req.params;
     const project = await Project.findById(id);
@@ -277,7 +277,7 @@ router.post('/:id/supplies', auth, async (req, res) => {
 });
 
 // PUT /api/projects/:id/supplies/:supplyId - Update project supply
-router.put('/:id/supplies/:supplyId', auth, async (req, res) => {
+router.put('/:id/supplies/:supplyId', auth, authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'), async (req, res) => {
   try {
     const { id, supplyId } = req.params;
     const supply = await Supply.findOne({ _id: supplyId, projectId: id });
@@ -337,7 +337,7 @@ router.put('/:id/supplies/:supplyId', auth, async (req, res) => {
 });
 
 // DELETE /api/projects/:id/supplies/:supplyId - Delete project supply
-router.delete('/:id/supplies/:supplyId', auth, async (req, res) => {
+router.delete('/:id/supplies/:supplyId', auth, authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'), async (req, res) => {
   try {
     const { id, supplyId } = req.params;
     const supply = await Supply.findOneAndDelete({ _id: supplyId, projectId: id });
@@ -546,24 +546,32 @@ router.post('/', auth, authorize('owner', 'director'), uploadLimiter,
         try {
           const calObj = calendar.toObject ? calendar.toObject() : calendar;
           recalculateProjectSchedule(taskDocs, project.startDate, calObj);
-          for (const td of taskDocs) {
-            await ProjectTask.findByIdAndUpdate(td._id, {
-              wbsCode: td.wbsCode,
-              startDate: td.startDate,
-              finishDate: td.finishDate,
-              duration: td.duration,
-              earlyStart: td.earlyStart,
-              earlyFinish: td.earlyFinish,
-              lateStart: td.lateStart,
-              lateFinish: td.lateFinish,
-              totalFloat: td.totalFloat,
-              freeFloat: td.freeFloat,
-              isCritical: td.isCritical,
-              baselineStart: td.startDate,
-              baselineFinish: td.finishDate,
-              baselineDuration: td.duration,
-              baselineCost: td.plannedCost,
-            });
+          const bulkOps = taskDocs.map(td => ({
+            updateOne: {
+              filter: { _id: td._id },
+              update: {
+                $set: {
+                  wbsCode: td.wbsCode,
+                  startDate: td.startDate,
+                  finishDate: td.finishDate,
+                  duration: td.duration,
+                  earlyStart: td.earlyStart,
+                  earlyFinish: td.earlyFinish,
+                  lateStart: td.lateStart,
+                  lateFinish: td.lateFinish,
+                  totalFloat: td.totalFloat,
+                  freeFloat: td.freeFloat,
+                  isCritical: td.isCritical,
+                  baselineStart: td.startDate,
+                  baselineFinish: td.finishDate,
+                  baselineDuration: td.duration,
+                  baselineCost: td.plannedCost,
+                },
+              },
+            },
+          }));
+          if (bulkOps.length > 0) {
+            await ProjectTask.bulkWrite(bulkOps);
           }
         } catch (schedErr) {
           console.warn('CPM schedule calculation warning:', schedErr.message);
@@ -864,23 +872,31 @@ router.post('/:id/duplicate', auth, authorize('owner', 'director'), async (req, 
       try {
         const calObj = newCalendar.toObject ? newCalendar.toObject() : newCalendar;
         recalculateProjectSchedule(clonedTasks, newProject.startDate, calObj);
-        for (const ct of clonedTasks) {
-          await ProjectTask.findByIdAndUpdate(ct._id, {
-            wbsCode: ct.wbsCode,
-            startDate: ct.startDate,
-            finishDate: ct.finishDate,
-            earlyStart: ct.earlyStart,
-            earlyFinish: ct.earlyFinish,
-            lateStart: ct.lateStart,
-            lateFinish: ct.lateFinish,
-            totalFloat: ct.totalFloat,
-            freeFloat: ct.freeFloat,
-            isCritical: ct.isCritical,
-            baselineStart: ct.startDate,
-            baselineFinish: ct.finishDate,
-            baselineDuration: ct.duration,
-            baselineCost: ct.plannedCost,
-          });
+        const bulkOps = clonedTasks.map(ct => ({
+          updateOne: {
+            filter: { _id: ct._id },
+            update: {
+              $set: {
+                wbsCode: ct.wbsCode,
+                startDate: ct.startDate,
+                finishDate: ct.finishDate,
+                earlyStart: ct.earlyStart,
+                earlyFinish: ct.earlyFinish,
+                lateStart: ct.lateStart,
+                lateFinish: ct.lateFinish,
+                totalFloat: ct.totalFloat,
+                freeFloat: ct.freeFloat,
+                isCritical: ct.isCritical,
+                baselineStart: ct.startDate,
+                baselineFinish: ct.finishDate,
+                baselineDuration: ct.duration,
+                baselineCost: ct.plannedCost,
+              },
+            },
+          },
+        }));
+        if (bulkOps.length > 0) {
+          await ProjectTask.bulkWrite(bulkOps);
         }
       } catch (cpmErr) {
         console.warn('Warning: CPM scheduling error during duplication:', cpmErr.message);
@@ -947,7 +963,7 @@ router.post('/:id/duplicate', auth, authorize('owner', 'director'), async (req, 
 });
 
 // POST /api/projects/:id/material-logs - Log material usage with ACID Transaction Safety
-router.post('/:id/material-logs', auth, async (req, res) => {
+router.post('/:id/material-logs', auth, authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'), async (req, res) => {
   try {
     const { supplyId, qtyUsed, notes, date } = req.body;
 
@@ -960,9 +976,23 @@ router.post('/:id/material-logs', auth, async (req, res) => {
     const log = await withTransaction(async (session) => {
       // Find the supply and validate within transaction session
       const query = { _id: supplyId, projectId: req.params.id };
-      const supply = session
+      let supply = session
         ? await Supply.findOne(query).session(session)
         : await Supply.findOne(query);
+
+      if (!supply) {
+        const taskQuery = ProjectTask.findOne({ _id: supplyId, projectId: req.params.id });
+        if (session) taskQuery.session(session);
+        const task = await taskQuery;
+        if (task) {
+          const fallbackFilter = task.legacySupplyId && mongoose.Types.ObjectId.isValid(task.legacySupplyId)
+            ? { _id: task.legacySupplyId, projectId: req.params.id }
+            : { projectId: req.params.id, item: task.name };
+          supply = session
+            ? await Supply.findOne(fallbackFilter).session(session)
+            : await Supply.findOne(fallbackFilter);
+        }
+      }
 
       if (!supply) {
         const err = new Error('Supply not found for this project');
@@ -978,46 +1008,51 @@ router.post('/:id/material-logs', auth, async (req, res) => {
       }
 
       // Atomically increment totalQtyUsed on supply with concurrency protection
+      const atomicFilter = {
+        _id: supply._id,
+        $expr: { $gte: [{ $subtract: ['$qty', { $ifNull: ['$totalQtyUsed', 0] }] }, numericQty] },
+      };
+      const updatedSupply = await Supply.findOneAndUpdate(
+        atomicFilter,
+        { $inc: { totalQtyUsed: numericQty } },
+        session ? { new: true, session } : { new: true }
+      );
+
+      if (!updatedSupply) {
+        const err = new Error(`Insufficient stock. Only ${remaining} ${supply.unit} remaining.`);
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const taskFilter = {
+        projectId: req.params.id,
+        $or: [
+          { _id: mongoose.Types.ObjectId.isValid(supplyId) ? supplyId : null },
+          { legacySupplyId: supply._id.toString() },
+          { legacySupplyId: supplyId.toString() },
+          { name: supply.item, itemType: 'supply' },
+        ],
+      };
+
       if (session) {
-        await Supply.updateOne(
-          { _id: supplyId },
-          { $inc: { totalQtyUsed: numericQty } },
-          { session }
-        );
         await ProjectTask.updateOne(
-          {
-            projectId: req.params.id,
-            $or: [
-              { legacySupplyId: supplyId.toString() },
-              { name: supply.item, itemType: 'supply' },
-            ],
-          },
+          taskFilter,
           { $inc: { realizedQuantity: numericQty } },
           { session }
         );
       } else {
-        await Supply.updateOne(
-          { _id: supplyId },
-          { $inc: { totalQtyUsed: numericQty } }
-        );
         await ProjectTask.updateOne(
-          {
-            projectId: req.params.id,
-            $or: [
-              { legacySupplyId: supplyId.toString() },
-              { name: supply.item, itemType: 'supply' },
-            ],
-          },
+          taskFilter,
           { $inc: { realizedQuantity: numericQty } }
         );
       }
 
-      const qtyLeft = remaining - numericQty;
+      const qtyLeft = updatedSupply.qty - (updatedSupply.totalQtyUsed || 0);
 
       // Create the material log within the session
       const newLog = new MaterialLog({
         projectId: req.params.id,
-        supplyId,
+        supplyId: supply._id,
         date: parseWIBDate(date) || nowWIB(),
         qtyUsed: numericQty,
         qtyLeft,
@@ -1106,7 +1141,7 @@ router.get('/:id/material-logs', auth, async (req, res) => {
 // === DAILY REPORT ROUTE ===
 
 // POST /api/projects/:id/daily-report - Submit a daily report
-router.post('/:id/daily-report', auth, uploadLimiter,
+router.post('/:id/daily-report', auth, authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'), uploadLimiter,
   upload.array('photos', 5),
   async (req, res) => {
     try {
@@ -1174,6 +1209,7 @@ router.post('/:id/daily-report', auth, uploadLimiter,
       }
 
       // Build DailyReport supplyUpdates with previous status
+      const STATUS_PROGRESS = { Pending: 0, Ordered: 50, Delivered: 100 };
       const reportSupplyUpdates = [];
       for (const su of supplyUpdates) {
         const supply = await Supply.findById(su.supplyId);

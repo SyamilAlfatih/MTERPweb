@@ -28,7 +28,8 @@ async function validateAndReserveBudget({ projectId, rabItemId, qty, amount, ses
   const taskItem = await taskQuery;
 
   const numQuantity = Number(qty) || 0;
-  const remainingQuota = rabItem.budgetQuantity - (rabItem.realizedQuantity || 0);
+  const budgetedQty = Number(rabItem.budgetedQuantity ?? rabItem.budgetQuantity ?? 0);
+  const remainingQuota = budgetedQty - (Number(rabItem.realizedQuantity) || 0) - (Number(rabItem.committedQuantity) || 0);
 
   if (numQuantity > remainingQuota) {
     const err = new Error(
@@ -76,15 +77,17 @@ async function commitPurchaseToRabAndSupply({ projectId, rabItemId, quantity, to
 }
 
 /**
- * Rolls back purchase realization from RABItem and ProjectTask.
+ * Rolls back purchase realization from RABItem, ProjectTask, and Supply.
  *
  * @param {object} params
+ * @param {string} [params.projectId]
  * @param {string} params.rabItemId
  * @param {number} params.quantity
  * @param {number} params.totalPrice
+ * @param {object} [params.taskItem]
  * @param {object} [params.session]
  */
-async function rollbackPurchaseFromRabAndSupply({ rabItemId, quantity, totalPrice, session = null }) {
+async function rollbackPurchaseFromRabAndSupply({ projectId, rabItemId, quantity, totalPrice, taskItem = null, session = null }) {
   const rollbackDoc = {
     $inc: {
       realizedQuantity: -quantity,
@@ -97,6 +100,22 @@ async function rollbackPurchaseFromRabAndSupply({ rabItemId, quantity, totalPric
 
   await RABItem.updateOne({ _id: rabItemId }, rollbackDoc, options);
   await ProjectTask.updateOne({ _id: rabItemId }, rollbackDoc, options);
+
+  let resolvedTask = taskItem;
+  if (!resolvedTask && rabItemId) {
+    const taskQuery = ProjectTask.findById(rabItemId);
+    if (session) taskQuery.session(session);
+    resolvedTask = await taskQuery;
+  }
+
+  if (resolvedTask && resolvedTask.itemType === 'supply') {
+    const resolvedProjectId = projectId || resolvedTask.projectId;
+    await Supply.updateOne(
+      { projectId: resolvedProjectId, item: resolvedTask.name },
+      { $inc: { totalQtyUsed: -quantity, actualCost: -totalPrice } },
+      options
+    );
+  }
 }
 
 module.exports = {

@@ -42,5 +42,6 @@ supplySchema.pre('findOneAndUpdate', function (next) {
 
 // Indexes for efficient queries
 supplySchema.index({ projectId: 1, status: 1 });
+supplySchema.index({ projectId: 1, item: 1, status: 1 });
 
 module.exports = mongoose.model('Supply', supplySchema);

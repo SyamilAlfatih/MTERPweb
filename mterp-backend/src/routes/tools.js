@@ -6,14 +6,21 @@ const { Tool, ToolMovement, Warehouse } = require('../models');
 const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { nowWIB } = require('../utils/date');
+const { escapeRegex } = require('../utils/regex');
+
+const UPLOADS_ROOT = path.resolve(__dirname, '../../uploads');
 
 // Helper to safely delete physical photo files from disk (Storage optimization rule)
 function deletePhysicalFile(filePath) {
   if (!filePath) return;
   try {
-    let resolvedPath = filePath;
-    if (!path.isAbsolute(resolvedPath)) {
-      resolvedPath = path.join(__dirname, '../../', filePath);
+    const normalizedRel = String(filePath).replace(/^\/+/, '');
+    const resolvedPath = path.isAbsolute(filePath) && !String(filePath).startsWith('/uploads/')
+      ? path.resolve(filePath)
+      : path.resolve(__dirname, '../../', normalizedRel);
+    if (!resolvedPath.startsWith(UPLOADS_ROOT + path.sep) && resolvedPath !== UPLOADS_ROOT) {
+      console.warn(`[Storage Cleanup] Blocked deletion outside uploads directory: ${resolvedPath}`);
+      return;
     }
     if (fs.existsSync(resolvedPath)) {
       fs.unlinkSync(resolvedPath);
@@ -35,10 +42,11 @@ router.get('/dashboard', auth, async (req, res) => {
     
     // Search filter
     if (search) {
+      const escapedSearch = escapeRegex(search);
       query.$or = [
-        { nama: { $regex: search, $options: 'i' } },
-        { kategori: { $regex: search, $options: 'i' } },
-        { lokasi: { $regex: search, $options: 'i' } },
+        { nama: { $regex: escapedSearch, $options: 'i' } },
+        { kategori: { $regex: escapedSearch, $options: 'i' } },
+        { lokasi: { $regex: escapedSearch, $options: 'i' } },
       ];
     }
     
@@ -48,7 +56,7 @@ router.get('/dashboard', auth, async (req, res) => {
     }
     
     // Get ALL tools first for stats, then filter for display
-    const allTools = await Tool.find()
+    const allTools = await Tool.find(query)
       .populate('assignedTo', 'fullName username role')
       .populate('projectId', 'nama code')
       .populate('warehouseId', 'name code type geo zones isDefault')
@@ -884,11 +892,16 @@ router.post('/bulk-relocate', auth, authorize('owner', 'director', 'asset_admin'
     if (!Array.isArray(toolIds) || toolIds.length === 0) {
       return res.status(400).json({ msg: 'Pilih setidaknya satu alat' });
     }
+    const tools = await Tool.find({ _id: { $in: toolIds } }).lean();
+    let warehouse = { name: 'Warehouse' };
     const updateFields = { lastChecked: new Date() };
     if (warehouseId) {
       updateFields.warehouseId = warehouseId;
       const wh = await Warehouse.findById(warehouseId).lean();
-      if (wh) updateFields.lokasi = wh.name;
+      if (wh) {
+        warehouse = wh;
+        updateFields.lokasi = wh.name;
+      }
     }
     if (binLocation !== undefined) {
       updateFields.binLocation = binLocation;
@@ -904,15 +917,17 @@ router.post('/bulk-relocate', auth, authorize('owner', 'director', 'asset_admin'
     );
 
     // Record movement history for tracking
-    const movementDocs = toolIds.map(id => ({
-      toolId: id,
-      action: projectId ? 'deploy_project' : 'warehouse_transfer',
-      toWarehouseId: warehouseId || null,
-      toBinLocation: binLocation || '',
-      toProjectId: projectId || null,
-      notes: notes || 'Relokasi massal via dashboard',
-      performedBy: req.user._id,
-      evidence: { serverTime: new Date() }
+    const movementDocs = tools.map(t => ({
+      toolId: t._id,
+      action: projectId ? 'transfer' : 'relocation',
+      fromWarehouseId: t.warehouseId || null,
+      toWarehouseId: warehouseId,
+      fromBin: t.binRef || '',
+      toBin: binLocation || '',
+      projectId: projectId || null,
+      byUserId: req.user._id,
+      byUserName: req.user.fullName || req.user.username || 'Admin',
+      notes: notes || `Bulk relocation to ${warehouse.name}${binLocation ? ' (' + binLocation + ')' : ''}`,
     }));
     try {
       await ToolMovement.insertMany(movementDocs);
@@ -1035,30 +1050,13 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
     const fromWarehouseId = tool.warehouseId || null;
     const fromBin = tool.binRef || '';
     const fromLokasi = tool.lokasi || '';
+    const oldToolPhoto = req.file && tool.photo ? tool.photo : null;
 
-    // STORAGE OPTIMIZATION RULE:
-    // When tools move, purge previous physical photos from server disk to save space while retaining metadata
-    let purgedCount = 0;
     const previousMovementsWithPhotos = await ToolMovement.find({
       toolId: tool._id,
       'evidence.photo': { $ne: null },
       'evidence.photoPurged': { $ne: true },
     });
-
-    for (const prev of previousMovementsWithPhotos) {
-      if (prev.evidence && prev.evidence.photo) {
-        deletePhysicalFile(prev.evidence.photo);
-        prev.evidence.photoPurged = true;
-        prev.evidence.photoPurgedAt = nowWIB();
-        await prev.save();
-        purgedCount++;
-      }
-    }
-
-    // Also purge previous tool.photo if a new photo is uploaded
-    if (req.file && tool.photo) {
-      deletePhysicalFile(tool.photo);
-    }
 
     // Target warehouse details
     let targetWh = null;
@@ -1189,6 +1187,23 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
     });
 
     await movement.save();
+
+    // STORAGE OPTIMIZATION RULE:
+    // Purge previous physical photos from server disk AFTER tool.save() and movement.save() succeed
+    let purgedCount = 0;
+    for (const prev of previousMovementsWithPhotos) {
+      if (prev.evidence && prev.evidence.photo) {
+        deletePhysicalFile(prev.evidence.photo);
+        prev.evidence.photoPurged = true;
+        prev.evidence.photoPurgedAt = nowWIB();
+        await prev.save();
+        purgedCount++;
+      }
+    }
+
+    if (oldToolPhoto) {
+      deletePhysicalFile(oldToolPhoto);
+    }
 
     const updatedTool = await Tool.findById(tool._id)
       .populate('assignedTo', 'fullName username role phone')

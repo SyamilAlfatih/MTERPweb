@@ -4,17 +4,25 @@ const path = require('path');
 const mongoose = require('mongoose');
 const ExcelJS = require('exceljs');
 const { PPEUsage, PPEItem, User, Project } = require('../models');
-const { auth } = require('../middleware/auth');
+const { auth, authorize, optionalAuth } = require('../middleware/auth');
 const upload = require('../middleware/upload');
+const { escapeRegex } = require('../utils/regex');
+const { withTransaction } = require('../utils/transaction');
 const { PPE_REGULATION_REPOSITORY } = require('../data/ppeRegulationRepository');
+
+const UPLOADS_ROOT = path.resolve(__dirname, '../../uploads');
 
 // Helper to safely delete physical photo files from disk (Storage optimization rule)
 function deletePhysicalFile(filePath) {
   if (!filePath) return;
   try {
-    let resolvedPath = filePath;
-    if (!path.isAbsolute(resolvedPath)) {
-      resolvedPath = path.join(__dirname, '../../', filePath);
+    const normalizedRel = String(filePath).replace(/^\/+/, '');
+    const resolvedPath = path.isAbsolute(filePath) && !String(filePath).startsWith('/uploads/')
+      ? path.resolve(filePath)
+      : path.resolve(__dirname, '../../', normalizedRel);
+    if (!resolvedPath.startsWith(UPLOADS_ROOT + path.sep) && resolvedPath !== UPLOADS_ROOT) {
+      console.warn(`[Storage Cleanup] Blocked deletion outside uploads directory: ${resolvedPath}`);
+      return;
     }
     if (fs.existsSync(resolvedPath)) {
       fs.unlinkSync(resolvedPath);
@@ -292,7 +300,7 @@ const PPE_GUIDE = [
 ];
 
 // GET /api/ppe-usages/guide - Get PPE standards and how-to guides (Dynamic + Repository)
-router.get('/guide', async (req, res) => {
+router.get('/guide', optionalAuth, async (req, res) => {
   try {
     const customItems = await PPEItem.find({ status: 'active' })
       .select('code name category categoryLabel brand modelNumber standardRegulation guide photo templateId')
@@ -409,7 +417,7 @@ router.get('/export/excel', auth, async (req, res) => {
     }
 
     if (search) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { workerName: searchRegex },
         { projectName: searchRegex },
@@ -688,7 +696,7 @@ router.get('/', auth, async (req, res) => {
     }
 
     if (search) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { workerName: searchRegex },
         { projectName: searchRegex },
@@ -872,10 +880,10 @@ router.post('/', auth, upload.single('photo'), async (req, res) => {
 
     await newUsage.save();
 
-    // Auto-update inventory stock for matching PPEItems
+    // Auto-update inventory stock for matching PPEItems (decrement ONLY ONE warehouse item per checked-out item)
     try {
       for (const itemKey of ppeItems) {
-        await PPEItem.updateMany(
+        await PPEItem.findOneAndUpdate(
           {
             $or: [
               { templateId: itemKey },
@@ -886,7 +894,8 @@ router.post('/', auth, upload.single('photo'), async (req, res) => {
           },
           {
             $inc: { availableQty: -1, inUseQty: 1 },
-          }
+          },
+          { sort: { availableQty: -1 }, new: true }
         );
       }
     } catch (invErr) {
@@ -929,6 +938,15 @@ router.put('/:id/return', auth, upload.single('photo'), async (req, res) => {
     if (!usage) {
       if (req.file) deletePhysicalFile(req.file.path);
       return res.status(404).json({ msg: 'Catatan pemakaian APD tidak ditemukan' });
+    }
+
+    if (usage.status === 'returned') {
+      if (req.file) deletePhysicalFile(req.file.path);
+      return res.status(400).json({
+        success: false,
+        message: 'APD ini sudah dikembalikan sebelumnya.',
+        msg: 'APD ini sudah dikembalikan sebelumnya.',
+      });
     }
 
     const returnPhotoPath = req.file ? req.file.path : null;
@@ -990,13 +1008,14 @@ router.put('/:id/return', auth, upload.single('photo'), async (req, res) => {
     try {
       const isDamaged = conditionAfter === 'Rusak / Afkir';
       for (const itemKey of usage.ppeItems) {
-        await PPEItem.updateMany(
+        await PPEItem.findOneAndUpdate(
           {
             $or: [
               { templateId: itemKey },
               { code: itemKey },
               ...(mongoose.isValidObjectId(itemKey) ? [{ _id: itemKey }] : []),
             ],
+            inUseQty: { $gt: 0 },
           },
           {
             $inc: {
@@ -1004,7 +1023,8 @@ router.put('/:id/return', auth, upload.single('photo'), async (req, res) => {
               availableQty: isDamaged ? 0 : 1,
               damagedQty: isDamaged ? 1 : 0,
             },
-          }
+          },
+          { sort: { inUseQty: -1 }, new: true }
         );
       }
     } catch (invErr) {
@@ -1068,30 +1088,59 @@ router.get('/:id/history', auth, async (req, res) => {
 });
 
 // DELETE /api/ppe-usages/:id - Delete a PPE usage log and clean up physical photos
-router.delete('/:id', auth, async (req, res) => {
-  try {
-    const { id } = req.params;
-    const usage = await PPEUsage.findById(id);
-    if (!usage) {
-      return res.status(404).json({ msg: 'Catatan pemakaian APD tidak ditemukan' });
-    }
-
-    // Clean up physical photo files
-    if (usage.photo) deletePhysicalFile(usage.photo);
-    if (usage.evidence?.photo) deletePhysicalFile(usage.evidence.photo);
-    if (usage.returnEvidence?.photo) deletePhysicalFile(usage.returnEvidence.photo);
-    if (Array.isArray(usage.history)) {
-      for (const h of usage.history) {
-        if (h.evidence?.photo) deletePhysicalFile(h.evidence.photo);
+router.delete(
+  '/:id',
+  auth,
+  authorize('owner', 'director', 'president_director', 'operational_director', 'asset_admin', 'supervisor', 'site_manager', 'admin_project', 'foreman'),
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+      const usage = await PPEUsage.findById(id);
+      if (!usage) {
+        return res.status(404).json({ msg: 'Catatan pemakaian APD tidak ditemukan' });
       }
-    }
 
-    await PPEUsage.findByIdAndDelete(id);
-    res.json({ success: true, msg: 'Catatan pemakaian APD berhasil dihapus' });
-  } catch (error) {
-    console.error('Error deleting PPE usage:', error);
-    res.status(500).json({ msg: 'Gagal menghapus catatan pemakaian APD', error: error.message });
+      // Restore stock if usage was still in_use
+      if (usage.status === 'in_use' && Array.isArray(usage.ppeItems)) {
+        try {
+          for (const itemKey of usage.ppeItems) {
+            await PPEItem.findOneAndUpdate(
+              {
+                $or: [
+                  { templateId: itemKey },
+                  { code: itemKey },
+                  ...(mongoose.isValidObjectId(itemKey) ? [{ _id: itemKey }] : []),
+                ],
+                inUseQty: { $gt: 0 },
+              },
+              {
+                $inc: { availableQty: 1, inUseQty: -1 },
+              },
+              { sort: { inUseQty: -1 }, new: true }
+            );
+          }
+        } catch (invErr) {
+          console.warn('Could not restore PPEItem stock on delete:', invErr.message);
+        }
+      }
+
+      // Clean up physical photo files
+      if (usage.photo) deletePhysicalFile(usage.photo);
+      if (usage.evidence?.photo) deletePhysicalFile(usage.evidence.photo);
+      if (usage.returnEvidence?.photo) deletePhysicalFile(usage.returnEvidence.photo);
+      if (Array.isArray(usage.history)) {
+        for (const h of usage.history) {
+          if (h.evidence?.photo) deletePhysicalFile(h.evidence.photo);
+        }
+      }
+
+      await PPEUsage.findByIdAndDelete(id);
+      res.json({ success: true, msg: 'Catatan pemakaian APD berhasil dihapus' });
+    } catch (error) {
+      console.error('Error deleting PPE usage:', error);
+      res.status(500).json({ msg: 'Gagal menghapus catatan pemakaian APD', error: error.message });
+    }
   }
-});
+);
 
 module.exports = router;

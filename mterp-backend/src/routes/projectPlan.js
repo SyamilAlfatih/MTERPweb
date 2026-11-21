@@ -26,6 +26,17 @@ const {
 } = require('../utils/projectSync');
 const { calculateProjectProgress } = require('../utils/projectProgress');
 
+const PLAN_EDIT_ROLES = [
+  'owner',
+  'director',
+  'president_director',
+  'operational_director',
+  'site_manager',
+  'supervisor',
+  'admin_project',
+  'foreman',
+];
+
 // Memory storage for Excel and XML imports
 const planUpload = multer({
   storage: multer.memoryStorage(),
@@ -156,7 +167,7 @@ router.get('/tasks', auth, async (req, res) => {
 // ==========================================
 // 2. POST /tasks - Create a new task
 // ==========================================
-router.post('/tasks', auth, async (req, res) => {
+router.post('/tasks', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const project = await Project.findById(projectId);
@@ -268,7 +279,7 @@ router.post('/tasks', auth, async (req, res) => {
 // ==========================================
 // 3. PUT /tasks/:taskId - Update a task
 // ==========================================
-router.put('/tasks/:taskId', auth, async (req, res) => {
+router.put('/tasks/:taskId', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const task = await ProjectTask.findOne({ _id: taskId, projectId });
@@ -354,7 +365,7 @@ router.put('/tasks/:taskId', auth, async (req, res) => {
 // ==========================================
 // 4. DELETE /tasks/:taskId - Delete a task
 // ==========================================
-router.delete('/tasks/:taskId', auth, async (req, res) => {
+router.delete('/tasks/:taskId', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const task = await ProjectTask.findOne({ _id: taskId, projectId });
@@ -413,7 +424,7 @@ router.delete('/tasks/:taskId', auth, async (req, res) => {
 // ==========================================
 // 5. PUT /tasks/:taskId/indent - Indent a task
 // ==========================================
-router.put('/tasks/:taskId/indent', auth, async (req, res) => {
+router.put('/tasks/:taskId/indent', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const tasks = await ProjectTask.find({ projectId }).sort({ sortOrder: 1 });
@@ -456,7 +467,7 @@ router.put('/tasks/:taskId/indent', auth, async (req, res) => {
 // ==========================================
 // 6. PUT /tasks/:taskId/outdent - Outdent a task
 // ==========================================
-router.put('/tasks/:taskId/outdent', auth, async (req, res) => {
+router.put('/tasks/:taskId/outdent', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const tasks = await ProjectTask.find({ projectId }).sort({ sortOrder: 1 });
@@ -496,7 +507,7 @@ router.put('/tasks/:taskId/outdent', auth, async (req, res) => {
 // ==========================================
 // 7. PUT /tasks/:taskId/move - Move task to new sortOrder
 // ==========================================
-router.put('/tasks/:taskId/move', auth, async (req, res) => {
+router.put('/tasks/:taskId/move', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const { newSortOrder } = req.body;
@@ -532,7 +543,7 @@ router.put('/tasks/:taskId/move', auth, async (req, res) => {
 // ==========================================
 // 8. PUT /tasks/:taskId/predecessors - Set predecessors
 // ==========================================
-router.put('/tasks/:taskId/predecessors', auth, async (req, res) => {
+router.put('/tasks/:taskId/predecessors', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, taskId } = req.params;
     const { predecessors = [] } = req.body;
@@ -577,7 +588,7 @@ router.put('/tasks/:taskId/predecessors', auth, async (req, res) => {
 // ==========================================
 // 9. POST /baseline/:baselineIndex? - Set baseline snapshot (0-10)
 // ==========================================
-router.post('/baseline/:baselineIndex?', auth, async (req, res) => {
+router.post('/baseline/:baselineIndex?', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const rawIdx = req.params.baselineIndex;
@@ -645,7 +656,7 @@ router.post('/baseline/:baselineIndex?', auth, async (req, res) => {
 // ==========================================
 // 10. DELETE /baseline/:baselineIndex? - Clear baseline
 // ==========================================
-router.delete('/baseline/:baselineIndex?', auth, async (req, res) => {
+router.delete('/baseline/:baselineIndex?', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const rawIdx = req.params.baselineIndex;
@@ -709,7 +720,7 @@ router.get('/calendar', auth, async (req, res) => {
 // ==========================================
 // 10c. PUT /calendar - Update project calendar
 // ==========================================
-router.put('/calendar', auth, async (req, res) => {
+router.put('/calendar', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     let calendar = await ProjectCalendar.findOne({ projectId, isDefault: true });
@@ -745,7 +756,7 @@ router.put('/calendar', auth, async (req, res) => {
 // ==========================================
 // 11. POST /recalculate - Force recalculate schedule
 // ==========================================
-router.post('/recalculate', auth, async (req, res) => {
+router.post('/recalculate', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const updatedTasks = await loadAndRecalculateSchedule(projectId);
@@ -759,7 +770,7 @@ router.post('/recalculate', auth, async (req, res) => {
 // ==========================================
 // 12. POST /import-workitems - Import from Project.workItems
 // ==========================================
-router.post('/import-workitems', auth, async (req, res) => {
+router.post('/import-workitems', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const project = await Project.findById(projectId);
@@ -977,6 +988,10 @@ router.get('/summary', auth, async (req, res) => {
 router.get('/resources', auth, async (req, res) => {
   try {
     const { projectId } = req.params;
+    const projectExists = await Project.exists({ _id: projectId });
+    if (!projectExists) {
+      return res.status(404).json({ msg: 'Project not found' });
+    }
     let resources = await ProjectResource.find({ projectId }).sort({ createdAt: 1 }).lean();
 
     if (resources.length === 0) {
@@ -1039,7 +1054,7 @@ router.get('/resources', auth, async (req, res) => {
 // ==========================================
 // 16. POST /resources - Create project resource
 // ==========================================
-router.post('/resources', auth, async (req, res) => {
+router.post('/resources', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const {
@@ -1091,7 +1106,7 @@ router.post('/resources', auth, async (req, res) => {
 // ==========================================
 // 17. PUT /resources/:resourceId - Update resource
 // ==========================================
-router.put('/resources/:resourceId', auth, async (req, res) => {
+router.put('/resources/:resourceId', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, resourceId } = req.params;
     const resource = await ProjectResource.findOne({ _id: resourceId, projectId });
@@ -1133,7 +1148,7 @@ router.put('/resources/:resourceId', auth, async (req, res) => {
 // ==========================================
 // 18. DELETE /resources/:resourceId - Delete resource
 // ==========================================
-router.delete('/resources/:resourceId', auth, async (req, res) => {
+router.delete('/resources/:resourceId', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId, resourceId } = req.params;
     await ProjectResource.deleteOne({ _id: resourceId, projectId });
@@ -1147,7 +1162,7 @@ router.delete('/resources/:resourceId', auth, async (req, res) => {
 // ==========================================
 // 19. POST /level-resources - Run Resource Leveling
 // ==========================================
-router.post('/level-resources', auth, async (req, res) => {
+router.post('/level-resources', auth, authorize(...PLAN_EDIT_ROLES), async (req, res) => {
   try {
     const { projectId } = req.params;
     const project = await Project.findById(projectId).lean();
@@ -1612,7 +1627,7 @@ ${resourceXmlNodes}
 // ==========================================
 // 24. POST /import-excel - Import Tasks from Excel (.xlsx/.xls)
 // ==========================================
-router.post('/import-excel', auth, planUpload.single('file'), async (req, res) => {
+router.post('/import-excel', auth, authorize(...PLAN_EDIT_ROLES), planUpload.single('file'), async (req, res) => {
   try {
     const { projectId } = req.params;
     const { mode = 'preview', replace = 'false' } = req.query;
@@ -1870,7 +1885,7 @@ router.post('/import-excel', auth, planUpload.single('file'), async (req, res) =
 // ==========================================
 // 25. POST /import-xml - Import Tasks from MS Project XML
 // ==========================================
-router.post('/import-xml', auth, planUpload.single('file'), async (req, res) => {
+router.post('/import-xml', auth, authorize(...PLAN_EDIT_ROLES), planUpload.single('file'), async (req, res) => {
   try {
     const { projectId } = req.params;
     const { mode = 'preview', replace = 'false' } = req.query;

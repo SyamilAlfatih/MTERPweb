@@ -273,6 +273,8 @@ const ppeUsageSchema = new mongoose.Schema(
 ppeUsageSchema.index({ status: 1, borrowedAt: -1 });
 ppeUsageSchema.index({ workerId: 1, status: 1 });
 ppeUsageSchema.index({ projectId: 1, borrowedAt: -1 });
+ppeUsageSchema.index({ ppeItems: 1, status: 1 });
+ppeUsageSchema.index({ createdAt: -1, borrowedAt: -1 });
 
 module.exports = mongoose.model('PPEUsage', ppeUsageSchema);
 

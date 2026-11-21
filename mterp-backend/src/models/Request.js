@@ -406,5 +406,7 @@ requestSchema.pre('findOneAndUpdate', function(next) {
 // Indexes for high performance querying
 requestSchema.index({ projectId: 1, status: 1 });
 requestSchema.index({ requestedBy: 1, createdAt: -1 });
+requestSchema.index({ status: 1, createdAt: -1 });
+requestSchema.index({ createdAt: -1 });
 
 module.exports = mongoose.model('Request', requestSchema);

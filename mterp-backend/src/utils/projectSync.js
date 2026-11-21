@@ -172,24 +172,32 @@ async function ensureProjectTasksFromLegacy(projectId) {
       try {
         const calObj = calendar.toObject ? calendar.toObject() : calendar;
         recalculateProjectSchedule(tasksToInsert, project.startDate, calObj);
-        for (const t of tasksToInsert) {
-          await ProjectTask.findByIdAndUpdate(t._id, {
-            wbsCode: t.wbsCode,
-            startDate: t.startDate,
-            finishDate: t.finishDate,
-            duration: t.duration,
-            earlyStart: t.earlyStart,
-            earlyFinish: t.earlyFinish,
-            lateStart: t.lateStart,
-            lateFinish: t.lateFinish,
-            totalFloat: t.totalFloat,
-            freeFloat: t.freeFloat,
-            isCritical: t.isCritical,
-            baselineStart: t.startDate,
-            baselineFinish: t.finishDate,
-            baselineDuration: t.duration,
-            baselineCost: t.plannedCost,
-          });
+        const bulkOps = tasksToInsert.map(t => ({
+          updateOne: {
+            filter: { _id: t._id },
+            update: {
+              $set: {
+                wbsCode: t.wbsCode,
+                startDate: t.startDate,
+                finishDate: t.finishDate,
+                duration: t.duration,
+                earlyStart: t.earlyStart,
+                earlyFinish: t.earlyFinish,
+                lateStart: t.lateStart,
+                lateFinish: t.lateFinish,
+                totalFloat: t.totalFloat,
+                freeFloat: t.freeFloat,
+                isCritical: t.isCritical,
+                baselineStart: t.startDate,
+                baselineFinish: t.finishDate,
+                baselineDuration: t.duration,
+                baselineCost: t.plannedCost,
+              },
+            },
+          },
+        }));
+        if (bulkOps.length > 0) {
+          await ProjectTask.bulkWrite(bulkOps);
         }
       } catch (schedErr) {
         console.warn(`[ProjectSync] CPM schedule warning for project ${projectId}:`, schedErr.message);
@@ -279,41 +287,49 @@ async function syncProjectTasksToProjectEntities(projectId) {
 
     // Synchronize supply tasks to Supply collection
     const supplyTasks = tasks.filter(t => t.itemType === 'supply');
-    for (const st of supplyTasks) {
-      const supplyFilter = st.legacySupplyId && mongoose.Types.ObjectId.isValid(st.legacySupplyId)
-        ? { _id: st.legacySupplyId }
-        : { projectId, item: st.name };
-
-      const cost = st.plannedCost || (st.quantity || 1) * (st.unitRate || 0);
-
-      await Supply.findOneAndUpdate(
-        supplyFilter,
-        {
-          $set: {
-            projectId,
-            item: st.name,
-            qty: st.quantity || 1,
-            unit: st.unit || 'pcs',
-            cost,
-            actualCost: st.actualCost || 0,
-            totalQtyUsed: st.realizedQuantity || 0,
-            status: st.supplyStatus || (st.percentComplete === 100 ? 'Delivered' : st.percentComplete > 0 ? 'Ordered' : 'Pending'),
-            startDate: st.startDate,
-            endDate: st.finishDate,
-            deliveryDate: st.deliveryDate,
+    if (supplyTasks.length > 0) {
+      const supplyBulkOps = supplyTasks.map(st => {
+        const supplyFilter = st.legacySupplyId && mongoose.Types.ObjectId.isValid(st.legacySupplyId)
+          ? { _id: new mongoose.Types.ObjectId(st.legacySupplyId) }
+          : { projectId, item: st.name };
+        const cost = st.plannedCost || (st.quantity || 1) * (st.unitRate || 0);
+        return {
+          updateOne: {
+            filter: supplyFilter,
+            update: {
+              $set: {
+                projectId,
+                item: st.name,
+                qty: st.quantity || 1,
+                unit: st.unit || 'pcs',
+                cost,
+                actualCost: st.actualCost || 0,
+                totalQtyUsed: st.realizedQuantity || 0,
+                status: st.supplyStatus || (st.percentComplete === 100 ? 'Delivered' : st.percentComplete > 0 ? 'Ordered' : 'Pending'),
+                startDate: st.startDate,
+                endDate: st.finishDate,
+                deliveryDate: st.deliveryDate,
+                updatedAt: new Date(),
+              },
+            },
+            upsert: true,
           },
-        },
-        { upsert: true, new: true }
-      );
+        };
+      });
+      await Supply.bulkWrite(supplyBulkOps);
     }
 
     // Clean up any supplies in Supply collection that were deleted from WBS tasks
+    // CRITICAL: do NOT delete supplies that have been delivered/received via PO GRN or have actual cost / usage
     const activeSupplyIds = supplyTasks.map(st => st.legacySupplyId).filter(Boolean);
     const activeNames = supplyTasks.map(st => st.name);
     await Supply.deleteMany({
       projectId,
       _id: { $nin: activeSupplyIds },
       item: { $nin: activeNames },
+      status: { $ne: 'Delivered' },
+      actualCost: { $lte: 0 },
+      totalQtyUsed: { $lte: 0 },
     });
 
     console.log(`[ProjectSync] Successfully synchronized unified WBS to Project & Supplies for project ${projectId}.`);

@@ -1,6 +1,7 @@
 const express = require('express');
-const { Warehouse, Tool } = require('../models');
+const { Warehouse, Tool, PPEItem } = require('../models');
 const { auth, authorize } = require('../middleware/auth');
+const { escapeRegex } = require('../utils/regex');
 
 const router = express.Router();
 
@@ -92,10 +93,11 @@ router.get('/', auth, async (req, res) => {
     }
 
     if (search) {
+      const safeSearch = escapeRegex(search.trim());
       query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { code: { $regex: search, $options: 'i' } },
-        { address: { $regex: search, $options: 'i' } },
+        { name: { $regex: safeSearch, $options: 'i' } },
+        { code: { $regex: safeSearch, $options: 'i' } },
+        { address: { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -161,7 +163,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // POST /api/warehouses - Create warehouse
-router.post('/', auth, authorize('owner', 'director', 'asset_admin', 'pm'), async (req, res) => {
+router.post('/', auth, authorize('owner', 'director', 'asset_admin', 'pm', 'site_manager'), async (req, res) => {
   try {
     const { name, code, type, address, geo, projectId, managerId, zones, isDefault, isActive } = req.body;
 
@@ -205,7 +207,7 @@ router.post('/', auth, authorize('owner', 'director', 'asset_admin', 'pm'), asyn
 });
 
 // PUT /api/warehouses/:id - Update warehouse
-router.put('/:id', auth, authorize('owner', 'director', 'asset_admin', 'pm'), async (req, res) => {
+router.put('/:id', auth, authorize('owner', 'director', 'asset_admin', 'pm', 'site_manager'), async (req, res) => {
   try {
     const { name, code, type, address, geo, projectId, managerId, zones, isDefault, isActive } = req.body;
 
@@ -275,6 +277,16 @@ router.delete('/:id', auth, authorize('owner', 'asset_admin'), async (req, res) 
     if (assignedToolsCount > 0) {
       return res.status(400).json({
         msg: `Tidak dapat menghapus gudang karena masih terdapat ${assignedToolsCount} alat yang tersimpan di dalamnya. Silakan pindahkan alat terlebih dahulu.`,
+      });
+    }
+
+    const assignedPpeCount = await PPEItem.countDocuments({
+      warehouseId: warehouse._id,
+      status: { $ne: 'retired' },
+    });
+    if (assignedPpeCount > 0) {
+      return res.status(400).json({
+        msg: `Tidak dapat menghapus gudang karena masih terdapat ${assignedPpeCount} item APD aktif di dalamnya. Silakan pindahkan item APD terlebih dahulu.`,
       });
     }
 

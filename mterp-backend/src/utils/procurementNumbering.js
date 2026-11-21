@@ -68,16 +68,23 @@ async function generatePrNumber(projectId, requesterId) {
 
   const prefix = `PR/${projectCapitals}/${requesterInitials}/${yyyymm}`;
 
-  // Count existing PRs with this prefix in current month
-  const count = await Request.countDocuments({
-    prNumber: new RegExp(`^PR/${projectCapitals}/`),
-    createdAt: {
-      $gte: new Date(yyyy, now.getMonth(), 1),
-      $lt: new Date(yyyy, now.getMonth() + 1, 1),
-    },
-  });
+  // Deletion-safe max-sequence lookup for PRs in this project and month
+  const existingPrs = await Request.find({
+    prNumber: { $regex: new RegExp(`^PR/${projectCapitals}/[^/]+/${yyyymm}/\\d+$`) },
+  })
+    .select('prNumber')
+    .lean();
 
-  const seq = String(count + 1).padStart(3, '0');
+  let maxSeq = 0;
+  for (const doc of existingPrs) {
+    if (doc.prNumber) {
+      const parts = doc.prNumber.split('/');
+      const num = parseInt(parts[parts.length - 1], 10);
+      if (!isNaN(num) && num > maxSeq) maxSeq = num;
+    }
+  }
+
+  const seq = String(maxSeq + 1).padStart(3, '0');
   return `${prefix}/${seq}`;
 }
 
@@ -101,16 +108,23 @@ async function generatePoNumber(projectId, supplierName) {
 
   const prefix = `PO/${projectCapitals}/${supplierCode}/${yyyymm}`;
 
-  // Count existing POs in current month
-  const count = await Request.countDocuments({
-    poNumber: { $exists: true, $ne: null },
-    'financeApprovedBy.approvedAt': {
-      $gte: new Date(yyyy, now.getMonth(), 1),
-      $lt: new Date(yyyy, now.getMonth() + 1, 1),
-    },
-  });
+  // Deletion-safe max-sequence lookup for POs in current month
+  const existingPos = await Request.find({
+    poNumber: { $regex: new RegExp(`^PO/[^/]+/[^/]+/${yyyymm}/\\d+$`) },
+  })
+    .select('poNumber')
+    .lean();
 
-  const seq = String(count + 1).padStart(3, '0');
+  let maxSeq = 0;
+  for (const doc of existingPos) {
+    if (doc.poNumber) {
+      const parts = doc.poNumber.split('/');
+      const num = parseInt(parts[parts.length - 1], 10);
+      if (!isNaN(num) && num > maxSeq) maxSeq = num;
+    }
+  }
+
+  const seq = String(maxSeq + 1).padStart(3, '0');
   return `${prefix}/${seq}`;
 }
 

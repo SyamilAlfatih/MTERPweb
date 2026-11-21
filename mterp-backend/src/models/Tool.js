@@ -72,5 +72,8 @@ toolSchema.pre('findOneAndUpdate', function(next) {
 
 // Text search index
 toolSchema.index({ nama: 'text', kategori: 'text', lokasi: 'text' });
+toolSchema.index({ warehouseId: 1 });
+toolSchema.index({ projectId: 1, kondisi: 1 });
+toolSchema.index({ assignedTo: 1, updatedAt: -1 });
 
 module.exports = mongoose.model('Tool', toolSchema);

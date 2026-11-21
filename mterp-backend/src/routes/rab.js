@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const { RABItem, Project, ProjectTask } = require('../models');
 const { auth, authorize } = require('../middleware/auth');
 const { withTransaction } = require('../utils/transaction');
@@ -9,7 +10,10 @@ const router = express.Router({ mergeParams: true });
 // GET /api/projects/:projectId/rab - Get all RAB items for a project
 router.get('/', auth, async (req, res) => {
   try {
-    const { projectId } = req.params;
+    const projectId = req.params.projectId || req.query.projectId || req.body.projectId;
+    if (!projectId || !mongoose.Types.ObjectId.isValid(projectId)) {
+      return res.status(400).json({ msg: 'Valid projectId is required' });
+    }
     await ensureProjectTasksFromLegacy(projectId);
 
     let tasks = await ProjectTask.find({ projectId }).sort({ sortOrder: 1 }).lean();
@@ -26,7 +30,7 @@ router.get('/', auth, async (req, res) => {
         budgetedQuantity: t.quantity || 1,
         unitRate: t.unitRate || 0,
         totalBudget: t.plannedCost || ((t.quantity || 1) * (t.unitRate || 0)),
-        committedQuantity: 0,
+        committedQuantity: t.committedQuantity || 0,
         realizedQuantity: t.realizedQuantity || 0,
         realizedAmount: t.actualCost || t.realizedAmount || 0,
         isSummary: t.isSummary,
@@ -71,7 +75,10 @@ router.get('/', auth, async (req, res) => {
 // POST /api/projects/:projectId/rab - Create single or bulk RAB items
 router.post('/', auth, authorize('owner', 'director', 'project_manager'), async (req, res) => {
   try {
-    const { projectId } = req.params;
+    const projectId = req.params.projectId || req.query.projectId || req.body.projectId;
+    if (!projectId || !mongoose.Types.ObjectId.isValid(projectId)) {
+      return res.status(400).json({ msg: 'Valid projectId is required' });
+    }
     const project = await Project.findById(projectId);
     if (!project) {
       return res.status(404).json({ msg: 'Project not found' });
@@ -82,6 +89,7 @@ router.post('/', auth, authorize('owner', 'director', 'project_manager'), async 
     // Support bulk import (array of items) or single item
     if (Array.isArray(items) && items.length > 0) {
       const docsToInsert = items.map((it) => ({
+        _id: new mongoose.Types.ObjectId(),
         projectId,
         wbsCode: it.wbsCode,
         description: it.description,
@@ -94,9 +102,10 @@ router.post('/', auth, authorize('owner', 'director', 'project_manager'), async 
 
       const inserted = await RABItem.insertMany(docsToInsert);
 
-      // Also create ProjectTask items
+      // Also create ProjectTask items with matching _id
       let currentOrder = await ProjectTask.countDocuments({ projectId });
-      const taskDocs = items.map((it) => ({
+      const taskDocs = items.map((it, idx) => ({
+        _id: docsToInsert[idx]._id,
         projectId,
         wbsCode: it.wbsCode,
         name: it.description,
@@ -127,7 +136,9 @@ router.post('/', auth, authorize('owner', 'director', 'project_manager'), async 
       return res.status(400).json({ msg: `Mata anggaran WBS "${wbsCode}" sudah terdaftar pada proyek ini` });
     }
 
+    const sharedId = new mongoose.Types.ObjectId();
     const newItem = new RABItem({
+      _id: sharedId,
       projectId,
       wbsCode,
       description,
@@ -140,10 +151,11 @@ router.post('/', auth, authorize('owner', 'director', 'project_manager'), async 
 
     await newItem.save();
 
-    // Create unified ProjectTask
+    // Create unified ProjectTask with matching _id
     const currentOrder = await ProjectTask.countDocuments({ projectId });
     const isMat = (category || '').toLowerCase() === 'material';
     const newTask = new ProjectTask({
+      _id: sharedId,
       projectId,
       wbsCode,
       name: description,
@@ -171,39 +183,90 @@ router.post('/', auth, authorize('owner', 'director', 'project_manager'), async 
 // PUT /api/projects/:projectId/rab/:itemId - Update RAB item allocation
 router.put('/:itemId', auth, authorize('owner', 'director', 'project_manager'), async (req, res) => {
   try {
-    const { projectId, itemId } = req.params;
+    const projectId = req.params.projectId || req.query.projectId || req.body.projectId;
+    if (!projectId || !mongoose.Types.ObjectId.isValid(projectId)) {
+      return res.status(400).json({ msg: 'Valid projectId is required' });
+    }
+    const { itemId } = req.params;
     const { description, budgetedQuantity, unitRate, category } = req.body;
 
-    const item = await RABItem.findOne({ _id: itemId, projectId });
-    if (!item) {
+    let item = await RABItem.findOne({ _id: itemId, projectId });
+    let taskItem = await ProjectTask.findOne({ _id: itemId, projectId });
+
+    if (!item && taskItem && taskItem.wbsCode) {
+      item = await RABItem.findOne({ projectId, wbsCode: taskItem.wbsCode });
+    }
+    if (!taskItem && item && item.wbsCode) {
+      taskItem = await ProjectTask.findOne({ projectId, wbsCode: item.wbsCode });
+    }
+
+    if (!item && !taskItem) {
       return res.status(404).json({ msg: 'RAB line item not found' });
     }
+
+    const currentRealized = Math.max(
+      item ? (item.realizedQuantity || 0) : 0,
+      taskItem ? (taskItem.realizedQuantity || 0) : 0
+    );
 
     // Safety: Budgeted quantity cannot be reduced below already realized quantity
     if (budgetedQuantity !== undefined) {
       const newBudgetQty = Number(budgetedQuantity);
-      if (newBudgetQty < item.realizedQuantity) {
+      if (newBudgetQty < currentRealized) {
         return res.status(400).json({
-          msg: `Kuantitas anggaran (${newBudgetQty}) tidak boleh lebih kecil dari kuantitas yang telah terealisasi (${item.realizedQuantity})`,
+          msg: `Kuantitas anggaran (${newBudgetQty}) tidak boleh lebih kecil dari kuantitas yang telah terealisasi (${currentRealized})`,
         });
       }
-      item.budgetedQuantity = newBudgetQty;
+      if (item) item.budgetedQuantity = newBudgetQty;
+      if (taskItem) taskItem.quantity = newBudgetQty;
     }
 
     if (unitRate !== undefined) {
-      item.unitRate = Number(unitRate);
+      if (item) item.unitRate = Number(unitRate);
+      if (taskItem) taskItem.unitRate = Number(unitRate);
     }
     if (description) {
-      item.description = description;
+      if (item) item.description = description;
+      if (taskItem) taskItem.name = description;
     }
     if (category) {
-      item.category = category;
+      if (item) item.category = category;
+      if (taskItem) {
+        const lowerCat = category.toLowerCase();
+        taskItem.category = ['general', 'material', 'labor', 'equipment', 'subcontractor', 'overhead'].includes(lowerCat)
+          ? lowerCat
+          : (lowerCat === 'upah' ? 'labor' : 'general');
+      }
     }
 
-    item.totalBudget = item.budgetedQuantity * item.unitRate;
-    await item.save();
+    if (item) {
+      item.totalBudget = item.budgetedQuantity * item.unitRate;
+      await item.save();
+    }
 
-    res.json(item);
+    if (taskItem) {
+      const qty = taskItem.quantity || 1;
+      const rate = taskItem.unitRate || 0;
+      taskItem.plannedCost = qty * rate;
+      taskItem.totalBudget = qty * rate;
+      await taskItem.save();
+      await syncProjectTasksToProjectEntities(projectId);
+    }
+
+    res.json(item || {
+      _id: taskItem._id,
+      projectId: taskItem.projectId,
+      wbsCode: taskItem.wbsCode,
+      description: taskItem.name,
+      category: taskItem.category,
+      unitOfMeasure: (taskItem.unit || 'PCS').toUpperCase(),
+      budgetedQuantity: taskItem.quantity,
+      unitRate: taskItem.unitRate,
+      totalBudget: taskItem.totalBudget,
+      committedQuantity: taskItem.committedQuantity || 0,
+      realizedQuantity: taskItem.realizedQuantity || 0,
+      realizedAmount: taskItem.actualCost || taskItem.realizedAmount || 0,
+    });
   } catch (error) {
     console.error('Update RAB item error:', error);
     res.status(500).json({ msg: 'Server error updating RAB item' });
@@ -213,19 +276,49 @@ router.put('/:itemId', auth, authorize('owner', 'director', 'project_manager'), 
 // DELETE /api/projects/:projectId/rab/:itemId - Delete RAB item
 router.delete('/:itemId', auth, authorize('owner', 'director'), async (req, res) => {
   try {
-    const { projectId, itemId } = req.params;
-    const item = await RABItem.findOne({ _id: itemId, projectId });
-    if (!item) {
+    const projectId = req.params.projectId || req.query.projectId || req.body.projectId;
+    if (!projectId || !mongoose.Types.ObjectId.isValid(projectId)) {
+      return res.status(400).json({ msg: 'Valid projectId is required' });
+    }
+    const { itemId } = req.params;
+
+    let item = await RABItem.findOne({ _id: itemId, projectId });
+    let taskItem = await ProjectTask.findOne({ _id: itemId, projectId });
+
+    if (!item && taskItem && taskItem.wbsCode) {
+      item = await RABItem.findOne({ projectId, wbsCode: taskItem.wbsCode });
+    }
+    if (!taskItem && item && item.wbsCode) {
+      taskItem = await ProjectTask.findOne({ projectId, wbsCode: item.wbsCode });
+    }
+
+    if (!item && !taskItem) {
       return res.status(404).json({ msg: 'RAB item not found' });
     }
 
-    if (item.realizedQuantity > 0 || item.committedQuantity > 0) {
+    const realizedQty = Math.max(
+      item ? (item.realizedQuantity || 0) : 0,
+      taskItem ? (taskItem.realizedQuantity || 0) : 0
+    );
+    const committedQty = Math.max(
+      item ? (item.committedQuantity || 0) : 0,
+      taskItem ? (taskItem.committedQuantity || 0) : 0
+    );
+
+    if (realizedQty > 0 || committedQty > 0) {
       return res.status(400).json({
         msg: 'Mata anggaran yang telah memiliki realisasi atau komitmen tidak dapat dihapus',
       });
     }
 
-    await item.deleteOne();
+    if (item) {
+      await item.deleteOne();
+    }
+    if (taskItem) {
+      await taskItem.deleteOne();
+      await syncProjectTasksToProjectEntities(projectId);
+    }
+
     res.json({ msg: 'RAB item deleted successfully' });
   } catch (error) {
     console.error('Delete RAB item error:', error);

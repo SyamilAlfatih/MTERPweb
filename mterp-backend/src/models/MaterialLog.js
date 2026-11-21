@@ -39,5 +39,6 @@ const materialLogSchema = new mongoose.Schema({
 // Indexes for efficient queries
 materialLogSchema.index({ projectId: 1, date: -1 });
 materialLogSchema.index({ supplyId: 1, date: -1 });
+materialLogSchema.index({ projectId: 1, createdAt: -1 });
 
 module.exports = mongoose.model('MaterialLog', materialLogSchema);

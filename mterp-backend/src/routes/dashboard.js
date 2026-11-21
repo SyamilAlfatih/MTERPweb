@@ -51,6 +51,7 @@ router.get('/', auth, authorize('owner', 'director', 'supervisor', 'asset_admin'
 
         const [
             allProjects,
+            projectListDocs,
             tasks,
             attendanceToday,
             weeklyRecords,
@@ -60,7 +61,8 @@ router.get('/', auth, authorize('owner', 'director', 'supervisor', 'asset_admin'
             pendingRequests,
             projectSlips
         ] = await Promise.all([
-            Project.find().select('_id nama status progress totalBudget workItems startDate endDate').sort({ createdAt: -1 }).lean(),
+            Project.find(projectId ? { _id: projectId } : {}).select('_id nama status progress totalBudget workItems startDate endDate').sort({ createdAt: -1 }).lean(),
+            projectId ? Project.find().select('_id nama').sort({ createdAt: -1 }).lean() : Promise.resolve(null),
             Task.find(taskQuery).select('status priority').lean(),
             Attendance.find(attendanceQuery).populate('userId', 'fullName role').populate('projectId', 'nama').select('status checkIn checkOut userId projectId dailyRate overtimePay wageType paymentStatus').lean(),
             Attendance.find(weeklyAttendanceQuery).select('date status dailyRate overtimePay paymentStatus').lean(),
@@ -81,8 +83,8 @@ router.get('/', auth, authorize('owner', 'director', 'supervisor', 'asset_admin'
             SlipGaji.find(slipQuery).select('status earnings period paidAt projectId').lean()
         ]);
 
-        const projectList = allProjects.map(p => ({ _id: p._id, nama: p.nama }));
-        const projects = projectId ? allProjects.filter(p => p._id.toString() === projectId) : allProjects;
+        const projectList = (projectListDocs || allProjects).map(p => ({ _id: p._id, nama: p.nama }));
+        const projects = allProjects;
         const projectIds = projects.map(p => p._id);
 
         const reportsQuery = {

@@ -124,4 +124,7 @@ const toolMovementSchema = new mongoose.Schema({
   },
 });
 
+toolMovementSchema.index({ toolId: 1, createdAt: -1 });
+toolMovementSchema.index({ toolId: 1, 'evidence.photoPurged': 1 });
+
 module.exports = mongoose.model('ToolMovement', toolMovementSchema);

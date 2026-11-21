@@ -5,14 +5,21 @@ const { PPEItem, Project, Warehouse } = require('../models');
 const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { PPE_REGULATION_REPOSITORY } = require('../data/ppeRegulationRepository');
+const { escapeRegex } = require('../utils/regex');
 
 // Helper to safely delete physical photo files from disk (Storage optimization rule)
 function deletePhysicalFile(filePath) {
   if (!filePath) return;
   try {
-    let resolvedPath = filePath;
-    if (!path.isAbsolute(resolvedPath)) {
-      resolvedPath = path.join(__dirname, '../../', filePath);
+    const uploadsRoot = path.resolve(__dirname, '../../uploads');
+    let candidatePath = filePath;
+    if (!path.isAbsolute(candidatePath)) {
+      candidatePath = path.join(__dirname, '../../', filePath);
+    }
+    const resolvedPath = path.resolve(candidatePath);
+    if (!resolvedPath.startsWith(uploadsRoot + path.sep)) {
+      console.warn(`[Storage Cleanup] Blocked deletion outside uploads directory: ${resolvedPath}`);
+      return;
     }
     if (fs.existsSync(resolvedPath)) {
       fs.unlinkSync(resolvedPath);
@@ -39,7 +46,7 @@ const CATEGORY_PREFIXES = {
 };
 
 // GET /api/ppe-items/repo-templates - Browse standard regulation repository
-router.get('/repo-templates', (req, res) => {
+router.get('/repo-templates', auth, (req, res) => {
   res.json({
     success: true,
     data: PPE_REGULATION_REPOSITORY,
@@ -81,7 +88,7 @@ router.get('/', auth, async (req, res) => {
     }
 
     if (search) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { code: searchRegex },
         { name: searchRegex },
@@ -164,7 +171,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // POST /api/ppe-items - Add new PPE item to master catalog
-router.post('/', auth, upload.single('photo'), async (req, res) => {
+router.post('/', auth, authorize('owner', 'director', 'asset_admin', 'supervisor', 'site_manager', 'admin_project'), upload.single('photo'), async (req, res) => {
   try {
     let {
       code,
@@ -327,7 +334,7 @@ router.post('/', auth, upload.single('photo'), async (req, res) => {
 });
 
 // PUT /api/ppe-items/:id - Update PPE item and customized SOP
-router.put('/:id', auth, upload.single('photo'), async (req, res) => {
+router.put('/:id', auth, authorize('owner', 'director', 'asset_admin', 'supervisor', 'site_manager', 'admin_project'), upload.single('photo'), async (req, res) => {
   try {
     const { id } = req.params;
     const item = await PPEItem.findById(id);
@@ -447,7 +454,7 @@ router.put('/:id', auth, upload.single('photo'), async (req, res) => {
 });
 
 // DELETE /api/ppe-items/:id - Remove PPE item from master
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, authorize('owner', 'director', 'asset_admin'), async (req, res) => {
   try {
     const { id } = req.params;
     const item = await PPEItem.findById(id);

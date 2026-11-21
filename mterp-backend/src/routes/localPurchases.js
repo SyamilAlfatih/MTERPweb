@@ -72,6 +72,7 @@ router.get('/', auth, async (req, res) => {
 router.post(
   '/',
   auth,
+  authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'),
   uploadLimiter,
   upload.single('receiptPhoto'),
   async (req, res) => {
@@ -127,6 +128,7 @@ router.post(
               unitOfMeasure: taskItem.unit || 'pcs',
               budgetedQuantity: taskItem.quantity || 1,
               realizedQuantity: taskItem.realizedQuantity || 0,
+              committedQuantity: taskItem.committedQuantity || 0,
             };
           }
         }
@@ -137,7 +139,7 @@ router.post(
           throw err;
         }
 
-        const remainingQuota = rabItem.budgetedQuantity - rabItem.realizedQuantity;
+        const remainingQuota = rabItem.budgetedQuantity - (rabItem.realizedQuantity || 0) - (rabItem.committedQuantity || 0);
         if (numQuantity > remainingQuota) {
           const err = new Error(
             `Kuantitas melebihi batas anggaran! Sisa kuota mata anggaran ${rabItem.wbsCode} hanya ${remainingQuota} ${rabItem.unitOfMeasure}`
@@ -229,6 +231,7 @@ router.post(
 router.post(
   '/batch',
   auth,
+  authorize('owner', 'director', 'president_director', 'operational_director', 'site_manager', 'supervisor', 'admin_project', 'foreman', 'asset_admin'),
   uploadLimiter,
   upload.single('receiptPhoto'),
   async (req, res) => {
@@ -302,6 +305,7 @@ router.post(
                 unitOfMeasure: taskItem.unit || 'pcs',
                 budgetedQuantity: taskItem.quantity || 1,
                 realizedQuantity: taskItem.realizedQuantity || 0,
+                committedQuantity: taskItem.committedQuantity || 0,
               };
             }
           }
@@ -312,7 +316,7 @@ router.post(
             throw err;
           }
 
-          const remainingQuota = rabItem.budgetedQuantity - rabItem.realizedQuantity;
+          const remainingQuota = rabItem.budgetedQuantity - (rabItem.realizedQuantity || 0) - (rabItem.committedQuantity || 0);
           if (numQuantity > remainingQuota) {
             const err = new Error(
               `Kuantitas melebihi batas anggaran untuk ${rabItem.description}! Sisa kuota hanya ${remainingQuota} ${rabItem.unitOfMeasure}`
@@ -421,12 +425,30 @@ const handleVerifyPurchase = async (req, res) => {
         // If previously submitted/verified and now rejected, rollback the realized amount via domain service
         if (status === 'REJECTED' && purchase.status !== 'REJECTED') {
           await rabBudgetService.rollbackPurchaseFromRabAndSupply({
+            projectId: purchase.projectId,
             rabItemId: purchase.rabItemId,
             quantity: purchase.quantity,
             totalPrice: purchase.totalPrice,
             session,
           });
           purchase.rejectionReason = rejectionReason || 'Ditolak oleh verifikator anggaran';
+        } else if (purchase.status === 'REJECTED' && status === 'VERIFIED') {
+          const { taskItem } = await rabBudgetService.validateAndReserveBudget({
+            projectId: purchase.projectId,
+            rabItemId: purchase.rabItemId,
+            qty: purchase.quantity,
+            amount: purchase.totalPrice,
+            session,
+          });
+          await rabBudgetService.commitPurchaseToRabAndSupply({
+            projectId: purchase.projectId,
+            rabItemId: purchase.rabItemId,
+            quantity: purchase.quantity,
+            totalPrice: purchase.totalPrice,
+            taskItem,
+            session,
+          });
+          purchase.rejectionReason = undefined;
         }
 
         purchase.status = status;

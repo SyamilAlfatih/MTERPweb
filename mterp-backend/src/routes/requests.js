@@ -6,6 +6,7 @@ const { notify, notifyByRole, notifyUserWithWA } = require('../utils/notify');
 const { withTransaction } = require('../utils/transaction');
 const upload = require('../middleware/upload');
 const { generatePrNumber, generatePoNumber } = require('../utils/procurementNumbering');
+const { escapeRegex } = require('../utils/regex');
 const whatsappGateway = require('../services/whatsappGateway');
 const whatsappTemplates = require('../utils/whatsappTemplates');
 
@@ -137,7 +138,7 @@ router.get('/', auth, async (req, res) => {
 
     // Search query by PR Number, PO Number, or Item name
     if (search) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { prNumber: searchRegex },
         { poNumber: searchRegex },
@@ -613,6 +614,12 @@ router.put('/:id/ops-approve', auth, authorize('owner', 'president_director', 'o
         throw err;
       }
 
+      if (!['PR_REVIEWED', 'PR_PENDING'].includes(reqDoc.status)) {
+        const err = new Error('Request is not in a valid state for Operational Approval');
+        err.statusCode = 400;
+        throw err;
+      }
+
       reqDoc.opsApprovedBy = {
         user: req.user._id,
         approvedAt: new Date(),
@@ -686,6 +693,9 @@ router.put('/:id/ops-approve', auth, authorize('owner', 'president_director', 'o
     }
   } catch (error) {
     console.error('Ops approve error:', error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ msg: error.message });
+    }
     res.status(500).json({ msg: error.message || 'Server error' });
   }
 });
@@ -982,7 +992,7 @@ router.put('/:id/finance-approve', auth, authorize('owner', 'president_director'
       return res.status(404).json({ msg: 'Request not found' });
     }
 
-    if (request.status !== 'PO_PENDING_FINANCE') {
+    if (!['PO_PENDING_FINANCE', 'PR_APPROVED'].includes(request.status)) {
       return res.status(400).json({ msg: `Cannot process PO in status: ${request.status}` });
     }
 
@@ -991,14 +1001,41 @@ router.put('/:id/finance-approve', auth, authorize('owner', 'president_director'
       if (!reason) {
         return res.status(400).json({ msg: 'Alasan penolakan wajib diisi' });
       }
-      request.status = 'PR_REJECTED';
-      request.rejectionReason = reason;
-      request.financeApprovedBy = {
-        user: req.user._id,
-        approvedAt: new Date(),
-        notes: reason,
-      };
-      await request.save();
+      const hadCommitted = ['PR_APPROVED', 'PO_PENDING_FINANCE'].includes(request.status);
+      await withTransaction(async (session) => {
+        const reqDoc = session
+          ? await Request.findById(req.params.id).session(session)
+          : await Request.findById(req.params.id);
+
+        if (hadCommitted && Array.isArray(reqDoc.items)) {
+          for (const itm of reqDoc.items) {
+            if (itm.isRabBased && itm.rabItemId) {
+              const qtyToRelease = Number(itm.qty) || 0;
+              await RABItem.findByIdAndUpdate(
+                itm.rabItemId,
+                { $inc: { committedQuantity: -qtyToRelease } },
+                session ? { session } : {}
+              );
+              if (ProjectTask) {
+                await ProjectTask.findByIdAndUpdate(
+                  itm.rabItemId,
+                  { $inc: { committedQuantity: -qtyToRelease } },
+                  session ? { session } : {}
+                );
+              }
+            }
+          }
+        }
+
+        reqDoc.status = 'PR_REJECTED';
+        reqDoc.rejectionReason = reason;
+        reqDoc.financeApprovedBy = {
+          user: req.user._id,
+          approvedAt: new Date(),
+          notes: reason,
+        };
+        await reqDoc.save(session ? { session } : {});
+      });
       const populated = await populateProcurement(Request.findById(request._id));
       res.json(populated);
 
@@ -1182,6 +1219,17 @@ router.put(
 
       const updated = await withTransaction(async (session) => {
         const reqDoc = await Request.findById(req.params.id).session(session);
+        if (!reqDoc) {
+          const err = new Error('Request not found');
+          err.statusCode = 404;
+          throw err;
+        }
+
+        if (['DELIVERED', 'PAID'].includes(reqDoc.status)) {
+          const err = new Error('Goods have already been received for this order');
+          err.statusCode = 400;
+          throw err;
+        }
 
         // Update line items receivedQty & condition
         if (Array.isArray(reqDoc.items)) {
@@ -1245,14 +1293,16 @@ router.put(
               await newSupply.save({ session });
             }
 
-            // Realize RAB expenditure for RAB-linked items
+            // Realize RAB expenditure for RAB-linked items and release committedQuantity
             if (itm.isRabBased && itm.rabItemId) {
+              const qtyToCommit = Number(itm.qty) || qtyToAdd;
               await RABItem.findByIdAndUpdate(
                 itm.rabItemId,
                 {
                   $inc: {
                     realizedQuantity: qtyToAdd,
                     realizedAmount: qtyToAdd * itemCost,
+                    committedQuantity: -qtyToCommit,
                   },
                 },
                 { session }
@@ -1265,6 +1315,7 @@ router.put(
                       realizedQuantity: qtyToAdd,
                       actualCost: qtyToAdd * itemCost,
                       realizedAmount: qtyToAdd * itemCost,
+                      committedQuantity: -qtyToCommit,
                     },
                   },
                   { session }
@@ -1304,6 +1355,9 @@ router.put(
       }
     } catch (error) {
       console.error('Receive goods error:', error);
+      if (error.statusCode) {
+        return res.status(error.statusCode).json({ msg: error.message });
+      }
       res.status(500).json({ msg: error.message || 'Server error' });
     }
   }
