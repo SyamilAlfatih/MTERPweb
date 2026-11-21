@@ -23,6 +23,7 @@ import { useSetBreadcrumb } from '../contexts/BreadcrumbContext';
 import { formatDate as formatWIBDate, todayWIB, wibDate } from '../utils/date';
 import { getImageUrl } from '../utils/image';
 import { formatRupiah } from '../utils/currency';
+import { canViewProjectFinancials } from '../utils/roleClassifier';
 import { getMonday, monthRange, dayRange, weekRange, costInMonth, costInDay, costInWeek } from '../utils/projectCostEngine';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
@@ -153,7 +154,7 @@ export default function ProjectDetail() {
   useFocusTrap(editModalRef, { isActive: !!editingReport, onEscape: () => setEditingReport(null) });
 
   const userRole = user?.role?.toLowerCase() || 'worker';
-  const canSeeFinancials = ['owner', 'director', 'supervisor', 'asset_admin'].includes(userRole);
+  const canSeeFinancials = canViewProjectFinancials(user?.role);
   const canEditReports = ['owner', 'director', 'supervisor'].includes(userRole);
 
   useEffect(() => {

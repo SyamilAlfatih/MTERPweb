@@ -37,6 +37,7 @@ import { useSwakelola } from '../contexts/SwakelolaContext';
 import { useSetBreadcrumb } from '../contexts/BreadcrumbContext';
 import { getImageUrl } from '../utils/image';
 import { formatDate } from '../utils/date';
+import { canManageSwakelola } from '../utils/roleClassifier';
 import { offlineDb, OfflinePurchaseRecord } from '../services/offlineDb';
 import { syncPendingPurchases } from '../services/syncEngine';
 import LocalPurchaseForm from '../components/swakelola/LocalPurchaseForm';
@@ -1215,7 +1216,7 @@ export default function ProjectSwakelola() {
                 />
               </div>
 
-              {['owner', 'director', 'project_manager'].includes(user?.role || '') && (
+              {canManageSwakelola(user?.role) && (
                 <button
                   onClick={() => setShowAddRABModal(true)}
                   className="px-3.5 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer"

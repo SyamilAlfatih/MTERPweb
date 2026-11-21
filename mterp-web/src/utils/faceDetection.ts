@@ -1,4 +1,11 @@
-import * as faceapi from '@vladmandic/face-api';
+let faceapiModule: typeof import('@vladmandic/face-api') | null = null;
+
+async function getFaceApi() {
+  if (!faceapiModule) {
+    faceapiModule = await import('@vladmandic/face-api');
+  }
+  return faceapiModule;
+}
 
 export interface FaceVerificationResult {
   valid: boolean;
@@ -12,10 +19,12 @@ let modelLoadPromise: Promise<void> | null = null;
 
 async function ensureFaceModelLoaded(): Promise<void> {
   if (!modelLoadPromise) {
-    modelLoadPromise = faceapi.nets.tinyFaceDetector.loadFromUri('/models').catch((err) => {
-      modelLoadPromise = null;
-      throw err;
-    });
+    modelLoadPromise = getFaceApi()
+      .then((faceapi) => faceapi.nets.tinyFaceDetector.loadFromUri('/models'))
+      .catch((err) => {
+        modelLoadPromise = null;
+        throw err;
+      });
   }
   return modelLoadPromise;
 }
@@ -118,6 +127,7 @@ export async function verifySelfieHasFace(file: File | Blob): Promise<FaceVerifi
     }
 
     await ensureFaceModelLoaded();
+    const faceapi = await getFaceApi();
     const detections = await faceapi.detectAllFaces(
       loaded.img,
       new faceapi.TinyFaceDetectorOptions({

@@ -1,5 +1,60 @@
 {
   "curatedCommits": {
+    "8a7d051": {
+      "humanTitle": "Pengecekan Pembaruan Aplikasi Lebih Pintar & Stabil",
+      "humanDescription": "Notifikasi pembaruan aplikasi kini hanya muncul jika tampilan aplikasi (frontend) benar-benar berubah, sehingga petugas lapangan dan kantor tidak terganggu saat hanya ada pemeliharaan server belakang.",
+      "highlights": [
+        "Tidak ada lagi peringatan update berulang saat hanya server backend yang diperbarui",
+        "Pembaruan cache browser berjalan otomatis di latar belakang"
+      ]
+    },
+    "c4d89fc": {
+      "humanTitle": "Perbaikan Peringatan Pembaruan Berulang (Update Loop)",
+      "humanDescription": "Mengatasi masalah halaman yang meminta muat ulang terus-menerus ketika versi aplikasi di perangkat petugas sudah sama dengan versi terbaru di server.",
+      "highlights": [
+        "Mencegah layar refresh berulang saat membuka aplikasi di HP maupun komputer",
+        "Pencocokan versi aplikasi antara perangkat dan server lebih akurat"
+      ]
+    },
+    "c91b6d2": {
+      "humanTitle": "Pencatatan Nama Petugas Asli pada Riwayat Audit Logs",
+      "humanDescription": "Riwayat aktivitas sistem (Audit Logs) kini menampilkan nama lengkap dan jabatan petugas yang sebenarnya, bukan lagi tertulis sebagai System atau Anonymous.",
+      "highlights": [
+        "Nama dan peran pengguna tercatat jelas di setiap aktivitas penting",
+        "Memudahkan pimpinan menelusuri riwayat persetujuan dan perubahan data"
+      ]
+    },
+    "c7f305e": {
+      "humanTitle": "Wajib Foto Selfie Langsung Saat Check-In & Check-Out Absensi",
+      "humanDescription": "Meningkatkan kejujuran presensi lapangan dan kantor dengan mewajibkan pengambilan foto selfie secara langsung dari kamera dan menolak penggunaan foto lama dari galeri.",
+      "highlights": [
+        "Pengambilan selfie langsung melalui kamera saat jam masuk dan pulang",
+        "Penolakan otomatis terhadap foto lama atau kiriman tautan gambar"
+      ]
+    },
+    "512b834": {
+      "humanTitle": "Perapian Tampilan Halaman Persetujuan (Approvals)",
+      "humanDescription": "Merapikan tata letak halaman kerja persetujuan agar daftar pengajuan lebih nyaman dibaca oleh Direksi dan Manajer.",
+      "highlights": [
+        "Tampilan kartu dan tabel persetujuan lebih bersih serta konsisten"
+      ]
+    },
+    "839946a": {
+      "humanTitle": "Pusat Persetujuan Terpadu (Unified Approval Workbench)",
+      "humanDescription": "Menggabungkan berbagai antrean persetujuan (Pengadaan Material, Kasbon, SPKL, dan Slip Gaji) ke dalam satu halaman kerja terpadu yang lebih cepat diproses.",
+      "highlights": [
+        "Semua pengajuan yang menunggu persetujuan terkumpul dalam satu halaman",
+        "Proses verifikasi dan persetujuan oleh pimpinan menjadi jauh lebih ringkas"
+      ]
+    },
+    "fa91143": {
+      "humanTitle": "Halaman Informasi Versi & Riwayat Pembaruan Aplikasi",
+      "humanDescription": "Menambahkan halaman Versi & Pembaruan yang menampilkan daftar perubahan fitur dan perbaikan sistem dalam bahasa yang mudah dipahami oleh petugas kantor maupun lapangan.",
+      "highlights": [
+        "Penjelasan fitur baru dan perbaikan bug dalam bahasa operasional sehari-hari",
+        "Notifikasi otomatis saat versi aplikasi terbaru tersedia"
+      ]
+    },
     "cc3f9b5": {
       "humanTitle": "Verifikasi Wajah Otomatis pada Foto Selfie Absensi",
       "humanDescription": "Mendeteksi wajah secara langsung di perangkat saat karyawan mengambil foto selfie absensi. Foto kosong atau tanpa wajah akan ditolak otomatis dan diminta mengambil ulang.",

@@ -272,14 +272,12 @@ export async function applyEnforcedUpdate(targetCommit?: string, targetBuildTime
       const registrations = await navigator.serviceWorker.getRegistrations();
       await Promise.all(
         registrations.map(async (reg) => {
-          if (reg.waiting) {
-            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-          await reg.unregister();
+          reg.waiting?.postMessage({ type: 'SKIP_WAITING' });
+          await reg.update().catch(() => {});
         })
       );
     } catch {
-      // continue reload even if SW cleanup fails
+      // continue reload even if SW update fails
     }
   }
 

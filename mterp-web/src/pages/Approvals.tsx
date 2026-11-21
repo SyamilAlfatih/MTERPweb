@@ -26,6 +26,7 @@ import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
 import { Badge, Button, EmptyState, AriaLiveRegion } from '../components/shared';
 import { formatDate as formatWIBDate } from '../utils/date';
+import { formatRupiah } from '../utils/currency';
 import {
   ApprovalModule,
   UnifiedApprovalRecord,
@@ -53,11 +54,7 @@ type ModuleFilter = 'all' | ApprovalModule;
 const SESSION_UNLOCK_MS = 10 * 60 * 1000;
 
 function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(amount || 0);
+  return formatRupiah(amount);
 }
 
 function getModuleMeta(module: ApprovalModule): {

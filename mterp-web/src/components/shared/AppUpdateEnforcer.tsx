@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshCw, ArrowRight, Sparkles, Check, Loader2 } from 'lucide-react';
+import { RefreshCw, ArrowRight, Sparkles, Check, Loader2, Clock } from 'lucide-react';
 import { registerSW } from 'virtual:pwa-register';
 import {
   CLIENT_BUILD_INFO,
@@ -13,11 +13,41 @@ import {
 
 const POLL_INTERVAL_MS = 60_000;
 const AUTO_UPDATE_COUNTDOWN_SEC = 5;
+const SNOOZE_DURATION_MS = 5 * 60 * 1000; // 5 minutes
+
+function isUserActivelyEditingOrDirty(): boolean {
+  if (typeof document !== 'undefined') {
+    const active = document.activeElement as HTMLElement | null;
+    if (
+      active &&
+      (active.tagName === 'INPUT' ||
+        active.tagName === 'TEXTAREA' ||
+        active.tagName === 'SELECT' ||
+        active.isContentEditable)
+    ) {
+      return true;
+    }
+  }
+  try {
+    const raw = sessionStorage.getItem('mterp_tabs_session_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.tabs) && parsed.tabs.some((t: any) => Boolean(t?.dirty))) {
+        return true;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
 
 export const AppUpdateEnforcer: React.FC = () => {
   const [pendingUpdate, setPendingUpdate] = useState<UpdateCheckResult | null>(null);
   const [countdown, setCountdown] = useState<number>(AUTO_UPDATE_COUNTDOWN_SEC);
   const [isApplying, setIsApplying] = useState(false);
+  const [snoozedUntil, setSnoozedUntil] = useState<number>(0);
+  const [isPausedByEditing, setIsPausedByEditing] = useState<boolean>(false);
   const swWaitingRef = useRef(false);
   const isCheckingRef = useRef(false);
 
@@ -123,9 +153,36 @@ export const AppUpdateEnforcer: React.FC = () => {
     };
   }, [runCheck]);
 
+  const handleSnooze = useCallback(() => {
+    setSnoozedUntil(Date.now() + SNOOZE_DURATION_MS);
+    setCountdown(AUTO_UPDATE_COUNTDOWN_SEC);
+  }, []);
+
+  // Re-surface update prompt after snooze expires
+  useEffect(() => {
+    if (!snoozedUntil) return;
+    const remaining = snoozedUntil - Date.now();
+    if (remaining <= 0) {
+      setSnoozedUntil(0);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setSnoozedUntil(0);
+      setCountdown(AUTO_UPDATE_COUNTDOWN_SEC);
+    }, remaining);
+    return () => window.clearTimeout(timer);
+  }, [snoozedUntil]);
+
   // Countdown & automatic enforcement when a new commit/build is detected
   useEffect(() => {
     if (!pendingUpdate?.updateAvailable || isApplying) return;
+    if (snoozedUntil > Date.now()) return;
+
+    const editing = isUserActivelyEditingOrDirty();
+    setIsPausedByEditing(editing);
+    if (editing) {
+      return;
+    }
 
     if (countdown <= 0) {
       void handleApplyUpdate();
@@ -137,9 +194,9 @@ export const AppUpdateEnforcer: React.FC = () => {
     }, 1000);
 
     return () => window.clearTimeout(timer);
-  }, [pendingUpdate, isApplying, countdown, handleApplyUpdate]);
+  }, [pendingUpdate, isApplying, countdown, snoozedUntil, handleApplyUpdate]);
 
-  if (!pendingUpdate?.updateAvailable) return null;
+  if (!pendingUpdate?.updateAvailable || snoozedUntil > Date.now()) return null;
 
   return (
     <div
@@ -219,24 +276,36 @@ export const AppUpdateEnforcer: React.FC = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          disabled={isApplying}
-          onClick={() => void handleApplyUpdate()}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
-        >
-          {isApplying ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Memperbarui Aplikasi...
-            </>
-          ) : (
-            <>
-              <RefreshCw className="h-4 w-4" />
-              Perbarui Sekarang ({countdown}d)
-            </>
-          )}
-        </button>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            disabled={isApplying}
+            onClick={() => void handleApplyUpdate()}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            {isApplying ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Memperbarui Aplikasi...
+              </>
+            ) : (
+              <>
+                <RefreshCw className="h-4 w-4" />
+                {isPausedByEditing ? 'Perbarui Sekarang' : `Perbarui Sekarang (${countdown}d)`}
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            disabled={isApplying}
+            onClick={handleSnooze}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            <Clock className="h-3.5 w-3.5 text-slate-500" />
+            Tunda 5 Menit
+          </button>
+        </div>
       </div>
     </div>
   );

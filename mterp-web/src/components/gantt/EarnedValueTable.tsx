@@ -1,5 +1,6 @@
 import React from 'react';
 import { EarnedValueMetrics } from '../../types';
+import { formatRupiah } from '../../utils/currency';
 import {
   TrendingUp,
   TrendingDown,
@@ -17,9 +18,7 @@ interface EarnedValueTableProps {
 }
 
 export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) => {
-  const formatIDR = (amount: number) => {
-    return `Rp ${Math.round(amount || 0).toLocaleString('id-ID')}`;
-  };
+  const formatIDR = (amount: number) => formatRupiah(amount);
 
   const isScheduleGood = metrics.spi >= 1.0;
   const isScheduleWarning = metrics.spi >= 0.9 && metrics.spi < 1.0;

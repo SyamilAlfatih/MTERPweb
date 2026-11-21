@@ -28,6 +28,7 @@ import {
 } from '../utils/date';
 import { useDataGridKeyboard } from '../hooks/useDataGridKeyboard';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { formatRupiah, formatRupiahCompact } from '../utils/currency';
 
 interface DayAttendanceData {
   attendanceId?: string;
@@ -644,13 +645,8 @@ export default function AttendanceRecap() {
   });
 
   // Formatters
-  const formatRp = (val: number) => `Rp ${new Intl.NumberFormat('id-ID').format(val)}`;
-  const formatRpShort = (val: number) => {
-    if (val >= 1_000_000_000) return `Rp ${(val / 1_000_000_000).toFixed(1)}B`;
-    if (val >= 1_000_000) return `Rp ${(val / 1_000_000).toFixed(1)}M`;
-    if (val >= 1_000) return `Rp ${(val / 1_000).toFixed(0)}K`;
-    return `Rp ${val}`;
-  };
+  const formatRp = (val: number) => formatRupiah(val);
+  const formatRpShort = (val: number) => formatRupiahCompact(val);
 
   const renderStatusIcon = (dayData: { status: string; score: number; overtimeHours: number } | null) => {
     if (!dayData) {

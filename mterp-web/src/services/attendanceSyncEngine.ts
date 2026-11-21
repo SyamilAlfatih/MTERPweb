@@ -194,6 +194,10 @@ export async function syncPendingAttendance(): Promise<AttendanceSyncResult> {
 
             if (res.data?.session?._id) {
               sessionMap.set(record.localUuid, res.data.session._id);
+              await attendanceOfflineDb.offlineAttendance
+                .where('targetSessionId')
+                .equals(record.localUuid)
+                .modify({ targetSessionId: res.data.session._id });
             }
             break;
           }

@@ -118,9 +118,15 @@ function humanizeCommit(rawEntry, curatedCommits) {
   const bodyHighlights = parseBodyHighlights(body);
 
   const humanTitle = curated?.humanTitle || capitalizeSentence(cleanSubject);
+  const nonBulletLine = body
+    ? body
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line && !/^[-*•]\s+/.test(line))[0] || ''
+    : '';
   const humanDescription =
     curated?.humanDescription ||
-    (body && !bodyHighlights.length ? body.trim().split('\n')[0] : '') ||
+    nonBulletLine ||
     `${typeInfo.label} pada modul ${moduleLabel}: ${capitalizeSentence(cleanSubject)}.`;
   const highlights =
     curated?.highlights?.length

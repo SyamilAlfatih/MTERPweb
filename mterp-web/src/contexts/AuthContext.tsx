@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User } from '../types';
 import api from '../api/api';
+import { invalidateApiCache } from '../api/client';
 import { syncAttendanceMasterData } from '../services/attendanceSyncEngine';
 
 interface AuthContextType {
@@ -77,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = (userData: User, token: string) => {
+    invalidateApiCache();
     localStorage.setItem('userToken', token);
     localStorage.setItem('cachedUserData', JSON.stringify(userData));
     setUser(userData);
@@ -87,8 +89,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     localStorage.removeItem('userToken');
     localStorage.removeItem('cachedUserData');
+    try {
+      sessionStorage.removeItem('mterp_tabs_session_v1');
+    } catch {
+      // ignore
+    }
+    invalidateApiCache();
     setUser(null);
     setCachedUser(null);
+    window.dispatchEvent(new Event('auth:logout'));
   };
 
   const loginOffline = (): boolean => {

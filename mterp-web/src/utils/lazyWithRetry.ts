@@ -28,11 +28,9 @@ export function lazyWithRetry<T extends ComponentType<any>>(
     } catch (error: any) {
       const errorMsg = String(error?.message || error || '');
       const isDynamicImportError =
-        errorMsg.includes('dynamically imported module') ||
-        errorMsg.includes('Failed to fetch dynamically imported module') ||
-        errorMsg.includes('Loading chunk') ||
-        errorMsg.includes('Importing a module script failed') ||
-        error?.name === 'TypeError';
+        /dynamically imported module|Failed to fetch dynamically imported module|Loading chunk|Importing a module script failed|Unable to preload CSS/i.test(
+          errorMsg
+        );
 
       if (isDynamicImportError && !alreadyRetried) {
         sessionStorage.setItem(storageKey, Date.now().toString());

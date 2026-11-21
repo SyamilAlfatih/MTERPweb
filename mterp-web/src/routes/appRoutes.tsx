@@ -22,6 +22,8 @@ import {
   GitCommit,
 } from 'lucide-react';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
+import { useAuth } from '../contexts/AuthContext';
+import { EXECUTIVE_ROLES } from '../utils/roleClassifier';
 
 // Lazy-loaded page components
 export const Home             = lazyWithRetry(() => import('../pages/Home'), 'Home');
@@ -136,6 +138,55 @@ export function getRouteMetadata(pathname: string, translate?: (key: string, def
   return { title: 'MTERP', icon: Briefcase };
 }
 
+const USERS_ALLOWED_ROLES = [
+  'owner',
+  'director',
+  'president_director',
+  'operational_director',
+  'admin_project',
+  'supervisor',
+  'site_manager',
+] as const;
+
+const FIELD_WORKER_ROLES = ['worker', 'tukang', 'helper'] as const;
+
+const NON_FIELD_ROLES = [
+  'owner',
+  'director',
+  'president_director',
+  'operational_director',
+  'site_manager',
+  'supervisor',
+  'foreman',
+  'admin_project',
+  'asset_admin',
+  'device_admin',
+] as const;
+
+export function RoleRoute({
+  allowedRoles,
+  excludedRoles,
+  children,
+}: {
+  allowedRoles?: readonly string[];
+  excludedRoles?: readonly string[];
+  children: React.ReactElement;
+}) {
+  const { user } = useAuth();
+  const userRole = user?.role?.toLowerCase() || '';
+
+  if (user) {
+    if (excludedRoles && excludedRoles.includes(userRole)) {
+      return <Navigate to="/home" replace />;
+    }
+    if (allowedRoles && !allowedRoles.includes(userRole)) {
+      return <Navigate to="/home" replace />;
+    }
+  }
+
+  return children;
+}
+
 /**
  * Standard Protected Routes JSX for Tabbed Router
  */
@@ -147,12 +198,26 @@ export function renderProtectedRoutes() {
       <Route path="/projects" element={<Projects />} />
       <Route path="/project/:id" element={<ProjectDetail />} />
       <Route path="/project-tools/:id" element={<ProjectTools />} />
-      <Route path="/add-project" element={<AddProject />} />
+      <Route
+        path="/add-project"
+        element={
+          <RoleRoute allowedRoles={NON_FIELD_ROLES} excludedRoles={FIELD_WORKER_ROLES}>
+            <AddProject />
+          </RoleRoute>
+        }
+      />
       <Route path="/tools" element={<Tools />} />
       <Route path="/materials" element={<Materials />} />
       <Route path="/project-materials/:id" element={<ProjectMaterials />} />
       <Route path="/project-material-usage/:id" element={<MaterialUsage />} />
-      <Route path="/approvals" element={<Approvals />} />
+      <Route
+        path="/approvals"
+        element={
+          <RoleRoute allowedRoles={NON_FIELD_ROLES} excludedRoles={FIELD_WORKER_ROLES}>
+            <Approvals />
+          </RoleRoute>
+        }
+      />
       <Route path="/tasks" element={<Tasks />} />
       <Route path="/attendance" element={<Attendance />} />
       <Route path="/group-attendance" element={<GroupAttendance />} />
@@ -162,24 +227,59 @@ export function renderProtectedRoutes() {
       <Route path="/daily-report" element={<DailyReport />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/my-payments" element={<MyPayments />} />
-      <Route path="/slip-gaji" element={<SlipGaji />} />
+      <Route
+        path="/slip-gaji"
+        element={
+          <RoleRoute allowedRoles={NON_FIELD_ROLES} excludedRoles={FIELD_WORKER_ROLES}>
+            <SlipGaji />
+          </RoleRoute>
+        }
+      />
       <Route path="/project-reports/:id" element={<ProjectReports />} />
       <Route path="/project-documents/:id" element={<ProjectDocuments />} />
       <Route path="/project-plan/:id" element={<ProjectPlan />} />
       <Route path="/project/:id/plan" element={<ProjectPlan />} />
-      <Route path="/users" element={<Users />} />
-      <Route path="/project-assign" element={<ProjectAssign />} />
+      <Route
+        path="/users"
+        element={
+          <RoleRoute allowedRoles={USERS_ALLOWED_ROLES}>
+            <Users />
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/project-assign"
+        element={
+          <RoleRoute allowedRoles={NON_FIELD_ROLES} excludedRoles={FIELD_WORKER_ROLES}>
+            <ProjectAssign />
+          </RoleRoute>
+        }
+      />
       <Route path="/notifications" element={<Notifications />} />
       <Route path="/swakelola" element={<ProjectSwakelola />} />
       <Route path="/project-swakelola/:id" element={<ProjectSwakelola />} />
       <Route path="/project/:id/swakelola" element={<ProjectSwakelola />} />
       <Route path="/spkl" element={<OvertimeSPKL />} />
       <Route path="/overtime" element={<OvertimeSPKL />} />
-      <Route path="/approval-config" element={<ApprovalConfig />} />
+      <Route
+        path="/approval-config"
+        element={
+          <RoleRoute allowedRoles={EXECUTIVE_ROLES}>
+            <ApprovalConfig />
+          </RoleRoute>
+        }
+      />
       <Route path="/ppe-usages" element={<PPEUsages />} />
       <Route path="/ppe" element={<PPEUsages />} />
       <Route path="/apd" element={<PPEUsages />} />
-      <Route path="/audit-logs" element={<AuditLogs />} />
+      <Route
+        path="/audit-logs"
+        element={
+          <RoleRoute allowedRoles={EXECUTIVE_ROLES}>
+            <AuditLogs />
+          </RoleRoute>
+        }
+      />
       <Route path="/versioning" element={<AppVersioning />} />
       <Route path="/app-updates" element={<AppVersioning />} />
       <Route path="*" element={<Navigate to="/home" replace />} />

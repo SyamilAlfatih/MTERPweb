@@ -209,13 +209,7 @@ export default function MyPayments() {
     }
   };
 
-  const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      minimumFractionDigits: 0,
-    }).format(val);
-  };
+  const formatCurrency = (val: number) => formatRp(val);
 
   const formatDate = (dateStr: string) => {
     return formatWIBDate(dateStr, {

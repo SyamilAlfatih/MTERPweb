@@ -82,7 +82,8 @@ api.get = function <T = unknown, R = AxiosResponse<T>>(
     return originalGet(url, config) as unknown as Promise<R>;
   }
 
-  const cacheKey = `${url}?${JSON.stringify(config?.params || {})}`;
+  const tokenTag = (localStorage.getItem('userToken') || 'anon').slice(-12);
+  const cacheKey = `${tokenTag}:${url}?${JSON.stringify(config?.params || {})}`;
 
   // 1. Return fresh cached response if available
   const cached = memoryCache.get(cacheKey);

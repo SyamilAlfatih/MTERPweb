@@ -24,11 +24,9 @@ export class ErrorBoundary extends Component<Props, State> {
   public static getDerivedStateFromError(error: Error): State {
     const errorMsg = String(error?.message || error || '');
     const isChunkLoadError =
-      errorMsg.includes('dynamically imported module') ||
-      errorMsg.includes('Failed to fetch dynamically imported module') ||
-      errorMsg.includes('Loading chunk') ||
-      errorMsg.includes('Importing a module script failed') ||
-      error?.name === 'TypeError';
+      /dynamically imported module|Failed to fetch dynamically imported module|Loading chunk|Importing a module script failed|Unable to preload CSS/i.test(
+        errorMsg
+      );
 
     return {
       hasError: true,

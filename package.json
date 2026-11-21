@@ -1,0 +1,9 @@
+{
+  "name": "mterpweb",
+  "private": true,
+  "scripts": {
+    "dev": "bash ./dev.sh",
+    "dev:backend": "npm --prefix mterp-backend run dev",
+    "dev:frontend": "npm --prefix mterp-web run dev"
+  }
+}

@@ -84,7 +84,10 @@ export default function ApprovalConfig() {
 
   // Fetch Master Approval Config
   const fetchData = async () => {
-    if (!isOwner) return;
+    if (!isOwner) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const res = await getMasterApprovalConfig();

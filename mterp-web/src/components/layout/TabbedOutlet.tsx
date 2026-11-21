@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { Routes } from 'react-router-dom';
-import { useTabs, TabContextProvider } from '../../contexts/TabsContext';
+import { useTabs, TabContextProvider, isTabIdle } from '../../contexts/TabsContext';
 import { renderProtectedRoutes } from '../../routes/appRoutes';
 import { ErrorBoundary } from '../shared';
 
@@ -22,6 +22,9 @@ export default function TabbedOutlet() {
     <div className="relative flex-1 flex flex-col min-w-0 w-full min-h-0">
       {tabs.map((tab) => {
         const isActive = tab.id === activeTabId;
+        if (!isActive && isTabIdle(tab)) {
+          return null;
+        }
 
         return (
           <div

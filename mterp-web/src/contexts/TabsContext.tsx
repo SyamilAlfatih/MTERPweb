@@ -203,7 +203,7 @@ export const TabsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setActiveTabId(newTabId);
   }, [location.pathname, location.search, currentPathWithSearch, t]);
 
-  // Clear tabs on auth:unauthorized
+  // Clear tabs on auth:unauthorized or auth:logout
   useEffect(() => {
     const handleLogout = () => {
       try {
@@ -211,9 +211,23 @@ export const TabsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } catch {
         // ignore
       }
+      const homeId = generateTabId('/home');
+      setTabs([
+        {
+          id: homeId,
+          path: '/home',
+          title: 'Home',
+          lastAccessed: Date.now(),
+        },
+      ]);
+      setActiveTabId(homeId);
     };
     window.addEventListener('auth:unauthorized', handleLogout);
-    return () => window.removeEventListener('auth:unauthorized', handleLogout);
+    window.addEventListener('auth:logout', handleLogout);
+    return () => {
+      window.removeEventListener('auth:unauthorized', handleLogout);
+      window.removeEventListener('auth:logout', handleLogout);
+    };
   }, []);
 
   const switchTab = useCallback(

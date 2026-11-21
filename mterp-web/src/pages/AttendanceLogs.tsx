@@ -28,6 +28,7 @@ import {
   DEFAULT_MANAGEMENT_CUTOFF_DAY,
 } from '../utils/date';
 import { getImageUrl } from '../utils/image';
+import { formatRupiah } from '../utils/currency';
 import { AttendanceRecord, ProjectOption, UserOption } from '../types';
 
 interface PhotoEvidenceItem {
@@ -748,7 +749,7 @@ export default function AttendanceLogs() {
   const formatTimeDisplay = (dateStr: string) =>
     formatWIBTime(dateStr);
 
-  const formatRp = (val: number) => `Rp ${new Intl.NumberFormat('id-ID').format(val)}`;
+  const formatRp = (val: number) => formatRupiah(val);
 
   const WAGE_OPTIONS = [
     { label: 'Harian Standar (1.0x)', value: 'daily', multiplier: 1 },

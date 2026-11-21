@@ -44,7 +44,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       {
         id: 'home',
-        label: 'Home',
+        label: 'sidebar.home',
         icon: Home,
         route: '/home',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'foreman', 'admin_project', 'asset_admin', 'worker', 'tukang', 'helper'],
@@ -79,7 +79,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'daily-report',
-        label: 'Daily Report',
+        label: 'sidebar.dailyReport',
         icon: FileText,
         route: '/daily-report',
         roles: ['site_manager', 'supervisor', 'foreman', 'asset_admin', 'admin_project'],
@@ -100,7 +100,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'ppe-usages',
-        label: 'Alat Pelindung Diri (APD)',
+        label: 'sidebar.ppeUsages',
         icon: HardHat,
         route: '/ppe-usages',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'admin_project', 'asset_admin', 'foreman', 'worker', 'tukang', 'helper'],
@@ -114,7 +114,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'swakelola',
-        label: 'Swakelola SCM',
+        label: 'sidebar.swakelola',
         icon: Receipt,
         route: '/swakelola',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'admin_project', 'asset_admin'],
@@ -128,14 +128,14 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       {
         id: 'office-attendance',
-        label: 'Presensi Kantor',
+        label: 'sidebar.officeAttendance',
         icon: Building2,
         route: '/office-attendance',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'admin_project', 'asset_admin', 'device_admin'],
       },
       {
         id: 'attendance',
-        label: 'Presensi Lapangan',
+        label: 'sidebar.fieldAttendance',
         icon: Clock,
         route: '/group-attendance',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'asset_admin', 'admin_project', 'foreman'],
@@ -149,7 +149,7 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       },
       {
         id: 'spkl',
-        label: 'Surat Lembur (SPKL)',
+        label: 'sidebar.spkl',
         icon: FileText,
         route: '/spkl',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'admin_project', 'asset_admin', 'foreman', 'worker', 'tukang', 'helper'],
@@ -192,35 +192,35 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       {
         id: 'users',
-        label: 'User Management',
+        label: 'sidebar.users',
         icon: User,
         route: '/users',
         roles: ['owner'],
       },
       {
         id: 'approval-config',
-        label: 'Kebijakan Approval',
+        label: 'sidebar.approvalConfig',
         icon: ShieldCheck,
         route: '/approval-config',
         roles: ['owner'],
       },
       {
         id: 'project-assign',
-        label: 'Project Assignments',
+        label: 'sidebar.projectAssign',
         icon: UserCog,
         route: '/project-assign',
         roles: ['owner', 'director', 'supervisor', 'asset_admin', 'admin_project'],
       },
       {
         id: 'audit-logs',
-        label: 'Audit Logs',
+        label: 'sidebar.auditLogs',
         icon: ScrollText,
         route: '/audit-logs',
         roles: ['owner', 'director', 'president_director', 'operational_director'],
       },
       {
         id: 'versioning',
-        label: 'Versi & Pembaruan',
+        label: 'sidebar.versioning',
         icon: GitCommit,
         route: '/versioning',
         roles: ['owner', 'president_director', 'operational_director', 'director', 'site_manager', 'supervisor', 'foreman', 'admin_project', 'asset_admin', 'worker', 'tukang', 'helper'],

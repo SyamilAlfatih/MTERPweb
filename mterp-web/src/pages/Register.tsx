@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api/api';
-import { Input, Button, Chip } from '../components/shared';
+import { Input, Button } from '../components/shared';
 
 export default function Register() {
   const { t } = useTranslation();
@@ -105,22 +105,6 @@ export default function Register() {
             value={formData.fullName}
             onChangeText={(t) => setFormData({ ...formData, fullName: t })}
           />
-
-          <div className="mb-2">
-            <label className="block text-xs font-bold text-text-muted mb-2 tracking-[1px]">{t('auth.register.roleLabel')}</label>
-            <div className="flex flex-wrap gap-2">
-              {['supervisor', 'asset_admin', 'director'].map((r) => (
-                <Chip
-                  key={r}
-                  label={r === 'asset_admin' ? 'Admin Aset' : r.toUpperCase()}
-                  onPress={() => setFormData({ ...formData, role: r })}
-                  selected={formData.role === r}
-                  variant="outline"
-                  size="medium"
-                />
-              ))}
-            </div>
-          </div>
 
           <Input
             placeholder={t('auth.register.companyEmailPlaceholder')}

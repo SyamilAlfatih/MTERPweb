@@ -40,7 +40,7 @@ export async function syncPendingPurchases(): Promise<SyncResult> {
   try {
     const pendingPurchases = await offlineDb.offlinePurchases
       .where('syncStatus')
-      .equals('PENDING')
+      .anyOf(['PENDING', 'ERROR'])
       .toArray();
 
     if (pendingPurchases.length === 0) {

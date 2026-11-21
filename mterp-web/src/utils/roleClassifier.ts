@@ -1,8 +1,30 @@
+export const EXECUTIVE_ROLES = ['owner', 'director', 'president_director', 'operational_director'] as const;
+
+export const PROJECT_FINANCIAL_ROLES = [
+    'owner', 'director', 'president_director', 'operational_director',
+    'site_manager', 'supervisor', 'admin_project', 'asset_admin'
+] as const;
+
+export const SWAKELOLA_MANAGE_ROLES = [
+    'owner', 'director', 'president_director', 'operational_director',
+    'site_manager', 'supervisor', 'admin_project'
+] as const;
+
 export const PAYROLL_ALLOWED_ROLES = [
     'owner', 'president_director', 'operational_director',
     'director', 'supervisor', 'site_manager', 'admin_project',
     'asset_admin'
 ];
+
+export function canViewProjectFinancials(role?: string | null): boolean {
+    if (!role) return false;
+    return (PROJECT_FINANCIAL_ROLES as readonly string[]).includes(role.toLowerCase());
+}
+
+export function canManageSwakelola(role?: string | null): boolean {
+    if (!role) return false;
+    return (SWAKELOLA_MANAGE_ROLES as readonly string[]).includes(role.toLowerCase());
+}
 
 export const ROLE_BADGES: Record<string, { label: string; bg: string; text: string; border: string }> = {
     worker: { label: 'Worker', bg: 'bg-slate-100', text: 'text-slate-700', border: 'border-slate-300' },
