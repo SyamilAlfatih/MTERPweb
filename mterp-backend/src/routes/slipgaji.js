@@ -6,7 +6,12 @@ const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { notify } = require('../utils/notify');
 const { wibDayRange, nowWIB, getProjectWeekRange } = require('../utils/date');
-const { deduplicateAttendanceRecords, calculateStandardOvertime } = require('../utils/attendanceSSOT');
+const {
+    deduplicateAttendanceRecords,
+    calculateStandardOvertime,
+    isOvertimeOnlyRecord,
+    isIncompletePastCheckoutRecord,
+} = require('../utils/attendanceSSOT');
 const { withTransaction } = require('../utils/transaction');
 const { tagPreviousWeeksPaid } = require('../scripts/tagPreviousWeeksPaid');
 
@@ -96,15 +101,25 @@ function computeProjectEarnings(attendanceRecords, targetProjectId, workerDailyR
         const isRegularMatch = (targetStr === null) ? !regularProjStr : (regularProjStr === targetStr);
         const isOtMatch = (targetStr === null) ? !otProjStr : (otProjStr === targetStr);
         const isAbsentOrPermit = ['Absent', 'Permit'].includes(a.status);
+        const isOtOnly = isOvertimeOnlyRecord(a);
+        const isIncompletePast = !isOtOnly && isIncompletePastCheckoutRecord(a);
 
-        // Process regular day wage (single count per unique day)
-        if (isRegularMatch) {
+        // Process regular day wage (single count per unique day; skip overtime-only records)
+        if (isRegularMatch && !isOtOnly) {
             totalDays++;
-            if (a.status === 'Present') presentDays++;
-            else if (a.status === 'Late') lateDays++;
-            else if (a.status === 'Half-day') halfDays++;
-            else if (a.status === 'Absent') absentDays++;
-            else if (a.status === 'Permit') permitDays++;
+            if (isIncompletePast) {
+                halfDays++;
+            } else if (a.status === 'Present') {
+                presentDays++;
+            } else if (a.status === 'Late') {
+                lateDays++;
+            } else if (a.status === 'Half-day') {
+                halfDays++;
+            } else if (a.status === 'Absent') {
+                absentDays++;
+            } else if (a.status === 'Permit') {
+                permitDays++;
+            }
 
             if (!isAbsentOrPermit && a.checkIn?.time && a.checkOut?.time) {
                 totalHours += (new Date(a.checkOut.time) - new Date(a.checkIn.time)) / (1000 * 60 * 60);
@@ -114,14 +129,15 @@ function computeProjectEarnings(attendanceRecords, targetProjectId, workerDailyR
                 let effectiveRecordDaily = 0;
                 const recRate = Number(a.dailyRate) || 0;
                 const baseWorkerRate = Number(workerDailyRate) || 0;
+                const treatAsHalfDay = a.status === 'Half-day' || isIncompletePast;
                 if (recRate > 0) {
-                    if (a.status === 'Half-day' && baseWorkerRate > 0 && recRate === baseWorkerRate) {
+                    if (treatAsHalfDay && ((baseWorkerRate > 0 && recRate === baseWorkerRate) || isIncompletePast)) {
                         effectiveRecordDaily = Math.round(recRate / 2);
                     } else {
                         effectiveRecordDaily = recRate;
                     }
                 } else if (baseWorkerRate > 0) {
-                    effectiveRecordDaily = a.status === 'Half-day' ? Math.round(baseWorkerRate / 2) : baseWorkerRate;
+                    effectiveRecordDaily = treatAsHalfDay ? Math.round(baseWorkerRate / 2) : baseWorkerRate;
                 }
                 totalDailyWage += effectiveRecordDaily;
                 if (baseWorkerRate > 0) {

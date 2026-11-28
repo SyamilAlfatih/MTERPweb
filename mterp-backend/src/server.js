@@ -258,6 +258,18 @@ mongoose.connect(MONGODB_URI)
     // Wire up the notify utility with the io instance
     setIO(io);
 
+    // Periodic 17:30 WIB Forgot-Checkout Reminder & Incomplete Sweep (runs every 10 minutes)
+    if (process.env.NODE_ENV !== 'test') {
+      setInterval(() => {
+        if (typeof attendanceRoutes.runForgotCheckoutReminderJob === 'function') {
+          attendanceRoutes.runForgotCheckoutReminderJob().catch(() => {});
+        }
+        if (typeof attendanceRoutes.sweepIncompletePastCheckouts === 'function') {
+          attendanceRoutes.sweepIncompletePastCheckouts().catch(() => {});
+        }
+      }, 10 * 60 * 1000).unref();
+    }
+
     server.listen(PORT, () => {
       console.log(`✅ Server running on port ${PORT}`);
       console.log(`   API: http://localhost:${PORT}/api`);

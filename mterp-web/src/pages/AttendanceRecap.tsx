@@ -5,7 +5,7 @@ import {
   ChevronLeft, ChevronRight, ArrowRight, PenLine, CheckCircle, XCircle, Clock,
   Users, TrendingUp, Wallet, Loader, Calendar, Minus,
   X, Plus, Edit3, Building, Check, DollarSign, AlertCircle, Layers,
-  Briefcase, ArrowLeft, RefreshCw, Sparkles, Table as TableIcon,
+  Briefcase, ArrowLeft, RefreshCw, Sparkles, Table as TableIcon, ShieldCheck, AlertTriangle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api/api';
@@ -37,6 +37,23 @@ interface DayAttendanceData {
   overtimeHours: number;
   checkInTime?: string;
   checkOutTime?: string;
+  hasCheckInPhoto?: boolean;
+  entrySource?: 'self_camera' | 'group_session' | 'manual_override' | 'overtime_only' | 'permit';
+  trustStatus?: 'verified_camera' | 'verified_session' | 'incomplete_checkout' | 'manual_override' | 'overtime_only' | 'permit';
+  manualAdjustment?: {
+    adjustedByName?: string;
+    adjustedByRole?: string;
+    adjustedAt?: string;
+    reason?: string;
+    authMethod?: string;
+    previousStatus?: string;
+  } | null;
+  forgotCheckoutClaim?: {
+    status?: string;
+    requestedCheckOutTime?: string;
+    workSummary?: string;
+    reason?: string;
+  } | null;
   projectId?: string;
   projectName?: string;
   dailyRate?: number;
@@ -365,7 +382,7 @@ export default function AttendanceRecap() {
     return Math.max(0, Math.round((totalMins / 60) * 10) / 10);
   };
 
-  // Day Adjustment Modal State (Full attendance log sync)
+  // Day Adjustment Modal State (Full attendance log sync + Step-Up Auth)
   const [editDayModal, setEditDayModal] = useState<{
     worker: WorkerRecap;
     date: string;
@@ -377,6 +394,10 @@ export default function AttendanceRecap() {
     overtimeProjectId?: string;
     dailyRate: number;
     notes: string;
+    authMode: 'totp' | 'passphrase';
+    totpCode: string;
+    passphrase: string;
+    errorMsg?: string;
   } | null>(null);
   const [isSavingDay, setIsSavingDay] = useState(false);
 
@@ -388,7 +409,8 @@ export default function AttendanceRecap() {
 
   const openEditDayModal = (worker: WorkerRecap, date: string) => {
     const dayData = worker.days[date];
-    const currentStatus = dayData?.status || 'Present';
+    const currentStatus =
+      dayData?.status && dayData.status !== 'OvertimeOnly' ? dayData.status : 'Present';
 
     let initialCheckIn = '08:00';
     let initialCheckOut = '17:00';
@@ -415,7 +437,11 @@ export default function AttendanceRecap() {
       projectId: dayData?.projectId || selectedProject || (projects[0]?._id || ''),
       overtimeProjectId: (dayData as any)?.overtimeProjectId || dayData?.projectId || selectedProject || (projects[0]?._id || ''),
       dailyRate: dayData?.dailyRate || worker.dailyRate || 150000,
-      notes: dayData?.notes || dayData?.permitReason || '',
+      notes: dayData?.manualAdjustment?.reason || dayData?.notes || dayData?.permitReason || '',
+      authMode: (user as any)?.twoFactorEnabled ? 'totp' : 'passphrase',
+      totpCode: '',
+      passphrase: '',
+      errorMsg: '',
     });
   };
 
@@ -508,51 +534,38 @@ export default function AttendanceRecap() {
       overtimeProjectId?: string;
       dailyRate: number;
       notes: string;
+      authMode: 'totp' | 'passphrase';
+      totpCode: string;
+      passphrase: string;
     }
   ) => {
+    if (!data.notes || data.notes.trim().length < 5) {
+      setEditDayModal((prev) =>
+        prev
+          ? {
+              ...prev,
+              errorMsg: 'Alasan koreksi/override kehadiran wajib diisi (minimal 5 karakter) untuk jejak audit.',
+            }
+          : null
+      );
+      return;
+    }
+    if (data.authMode === 'totp' && !data.totpCode.trim()) {
+      setEditDayModal((prev) =>
+        prev ? { ...prev, errorMsg: 'Masukkan kode 6-digit dari aplikasi Authenticator 2FA Anda.' } : null
+      );
+      return;
+    }
+    if (data.authMode === 'passphrase' && !data.passphrase) {
+      setEditDayModal((prev) =>
+        prev ? { ...prev, errorMsg: 'Masukkan passphrase akun Anda untuk otorisasi Step-Up.' } : null
+      );
+      return;
+    }
+
     setIsSavingDay(true);
 
-    // Apply the correction to workers state
-    const nextWorkers = workers.map((w) => {
-      if (w.userId !== userId) return w;
-      const oldDay = w.days[date];
-      const newScore =
-        data.status === 'Present' ? 1 : data.status === 'Late' || data.status === 'Half-day' ? 0.5 : 0;
-      const hourlyRate = Math.round((data.dailyRate || w.dailyRate || 120000) / 8);
-      const calculatedOtPay = Math.round(data.otHours * hourlyRate);
-
-      return {
-        ...w,
-        dailyRate: data.dailyRate > 0 ? data.dailyRate : w.dailyRate,
-        days: {
-          ...w.days,
-          [date]: {
-            ...(oldDay || {}),
-            status: data.status,
-            score: newScore,
-            overtimeHours: data.otHours,
-            overtimePay: calculatedOtPay,
-            checkInTime: data.checkInTime ? `${date}T${data.checkInTime}:00+07:00` : undefined,
-            checkOutTime: data.checkOutTime ? `${date}T${data.checkOutTime}:00+07:00` : undefined,
-            projectId: data.projectId,
-            dailyRate: data.dailyRate,
-            notes: data.notes,
-          } as any,
-        },
-      };
-    });
-
-    // Recalculate correspondence of correction immediately!
-    const { workers: recalculated, summary: recalculatedSummary } = recalculateRecap(
-      nextWorkers,
-      dateColumns
-    );
-
-    setWorkers(recalculated);
-    setSummary(recalculatedSummary);
-    setEditDayModal(null);
-
-    // Sync to backend API
+    // Sync to backend API with Step-Up credentials first before closing modal
     try {
       await api.put('/attendance/recap-table/adjust', {
         userId,
@@ -564,65 +577,26 @@ export default function AttendanceRecap() {
         projectId: data.projectId || undefined,
         overtimeProjectId: data.overtimeProjectId || undefined,
         dailyRate: data.dailyRate,
-        notes: data.notes,
+        notes: data.notes.trim(),
+        reason: data.notes.trim(),
+        totpCode: data.authMode === 'totp' ? data.totpCode.trim() : undefined,
+        passphrase: data.authMode === 'passphrase' ? data.passphrase : undefined,
       });
-      // Silent refresh without flicker
+
+      setEditDayModal(null);
       await fetchData(false);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to adjust attendance/overtime:', err);
-      alert('Gagal menyimpan perubahan kehadiran.');
-      fetchData(true); // Rollback on error
+      setEditDayModal((prev) =>
+        prev
+          ? {
+              ...prev,
+              errorMsg: err.response?.data?.msg || 'Gagal menyimpan perubahan kehadiran. Periksa kredensial Step-Up Anda.',
+            }
+          : null
+      );
     } finally {
       setIsSavingDay(false);
-    }
-  };
-
-  const handleCycleStatus = async (userId: string, date: string) => {
-    const targetWorker = workers.find((w) => w.userId === userId);
-    if (!targetWorker) return;
-    const currentStatus = targetWorker.days[date]?.status || 'Absent';
-    const nextIdx = (STATUS_CYCLE.indexOf(currentStatus as any) + 1) % STATUS_CYCLE.length;
-    const nextStatus = STATUS_CYCLE[nextIdx];
-    const newScore =
-      nextStatus === 'Present' ? 1 : nextStatus === 'Late' || nextStatus === 'Half-day' ? 0.5 : 0;
-
-    const nextWorkers = workers.map((w) => {
-      if (w.userId !== userId) return w;
-      const oldDay = w.days[date];
-      return {
-        ...w,
-        days: {
-          ...w.days,
-          [date]: {
-            ...(oldDay || {}),
-            status: nextStatus,
-            score: newScore,
-            overtimeHours: oldDay?.overtimeHours || 0,
-          } as any,
-        },
-      };
-    });
-
-    const { workers: recalculated, summary: recalculatedSummary } = recalculateRecap(
-      nextWorkers,
-      dateColumns
-    );
-    setWorkers(recalculated);
-    setSummary(recalculatedSummary);
-
-    // Sync to backend
-    try {
-      await api.put('/attendance/recap-table/adjust', {
-        userId,
-        date,
-        status: nextStatus,
-        projectId: selectedProject || undefined,
-        dailyRate: targetWorker.dailyRate || 150000,
-      });
-      fetchData(false);
-    } catch (err) {
-      console.error('Failed to adjust attendance:', err);
-      fetchData(true); // Rollback on error
     }
   };
 
@@ -648,9 +622,39 @@ export default function AttendanceRecap() {
   const formatRp = (val: number) => formatRupiah(val);
   const formatRpShort = (val: number) => formatRupiahCompact(val);
 
-  const renderStatusIcon = (dayData: { status: string; score: number; overtimeHours: number } | null) => {
+  const renderStatusIcon = (dayData: DayAttendanceData | null) => {
     if (!dayData) {
       return <Minus size={18} className="text-text-muted opacity-40" />;
+    }
+    if (dayData.status === 'OvertimeOnly' || dayData.trustStatus === 'overtime_only') {
+      return (
+        <div
+          className="w-7 h-7 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center"
+          title="Hanya Lembur (Skor Reguler 0.0)"
+        >
+          <Clock size={14} color="#D97706" strokeWidth={2.5} />
+        </div>
+      );
+    }
+    if (dayData.trustStatus === 'incomplete_checkout') {
+      return (
+        <div
+          className="w-7 h-7 rounded-full bg-amber-100 border-2 border-amber-500 flex items-center justify-center"
+          title="Incomplete / Lupa Check-Out (Skor 0.5x)"
+        >
+          <AlertTriangle size={14} color="#D97706" strokeWidth={2.5} />
+        </div>
+      );
+    }
+    if (dayData.trustStatus === 'manual_override' && ['Present', 'Late', 'Half-day'].includes(dayData.status)) {
+      return (
+        <div
+          className="w-7 h-7 rounded-full bg-purple-100 border-2 border-purple-500 flex items-center justify-center"
+          title={`Manual Override oleh ${dayData.manualAdjustment?.adjustedByName || 'Supervisor'}: ${dayData.manualAdjustment?.reason || ''}`}
+        >
+          <ShieldCheck size={14} color="#7C3AED" strokeWidth={2.5} />
+        </div>
+      );
     }
     switch (dayData.status) {
       case 'Present':
@@ -1217,7 +1221,7 @@ export default function AttendanceRecap() {
                           className={`p-2 text-center focus:ring-2 focus:ring-primary focus:outline-none select-none transition-colors ${
                             canEdit ? 'cursor-pointer hover:bg-primary/10 rounded' : ''
                           }`}
-                          onClick={() => canEdit && handleCycleStatus(worker.userId, date)}
+                          onClick={() => canEdit && openEditDayModal(worker, date)}
                           onDoubleClick={(e) => {
                             e.preventDefault();
                             if (canEdit) openEditDayModal(worker, date);
@@ -1226,10 +1230,37 @@ export default function AttendanceRecap() {
                             e.preventDefault();
                             if (canEdit) openEditDayModal(worker, date);
                           }}
-                          title={canEdit ? 'Klik: ubah status | Double-klik / Klik Kanan: atur jam lembur (OT)' : undefined}
+                          title={
+                            dayData?.trustStatus === 'manual_override'
+                              ? `Manual Override oleh ${dayData.manualAdjustment?.adjustedByName || 'Atasan'} (${dayData.manualAdjustment?.reason || '-'}) — Klik untuk detail / verifikasi Step-Up`
+                              : dayData?.trustStatus === 'incomplete_checkout'
+                                ? 'Incomplete / Lupa Check-Out (Skor 0.5x) — Klik untuk verifikasi Step-Up'
+                                : dayData?.trustStatus === 'verified_session'
+                                  ? 'Verified Group Session — Klik untuk verifikasi Step-Up'
+                                  : dayData?.trustStatus === 'verified_camera'
+                                    ? 'Verified Camera + GPS — Klik untuk verifikasi Step-Up'
+                                    : canEdit
+                                      ? 'Klik untuk membuka Modal Verifikasi & Penyesuaian Step-Up'
+                                      : undefined
+                          }
                         >
                           <div className="flex flex-col items-center gap-0.5">
                             {renderStatusIcon(dayData)}
+                            {dayData?.trustStatus === 'manual_override' && (
+                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-purple-100 text-purple-800 border border-purple-300">
+                                MANUAL
+                              </span>
+                            )}
+                            {dayData?.trustStatus === 'incomplete_checkout' && (
+                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-100 text-amber-900 border border-amber-300">
+                                LUPA CO 0.5x
+                              </span>
+                            )}
+                            {dayData?.status === 'OvertimeOnly' && (
+                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-50 text-amber-800 border border-amber-200">
+                                OT ONLY
+                              </span>
+                            )}
                             {dayData?.workType && dayData.workType !== 'Project' && (
                               <span className={`text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none ${
                                 dayData.workType === 'WFH'
@@ -1811,20 +1842,88 @@ export default function AttendanceRecap() {
                 </div>
               )}
 
-              {/* 5. Notes / Reason */}
+              {/* 5. Mandatory Reason + Step-Up Authentication (TOTP 2FA / Passphrase) */}
               <div>
                 <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                   <FileSpreadsheet size={13} className="text-primary" />
-                  <span>{editDayModal.status === 'Permit' ? 'Alasan Izin / Sakit' : 'Catatan Kerja / Keterangan'}</span>
+                  <span>Alasan Penyesuaian / Override Kehadiran (Wajib Audit, Min. 5 Karakter)</span>
                 </label>
                 <input
                   type="text"
+                  required
                   value={editDayModal.notes}
-                  onChange={(e) => setEditDayModal({ ...editDayModal, notes: e.target.value })}
-                  placeholder={editDayModal.status === 'Permit' ? 'Masukkan alasan izin/sakit (mis: Sakit demam, Izin keluarga)...' : 'Catatan pekerjaan lapangan atau alasan koreksi kehadiran...'}
+                  onChange={(e) => setEditDayModal({ ...editDayModal, notes: e.target.value, errorMsg: '' })}
+                  placeholder={
+                    editDayModal.status === 'Permit'
+                      ? 'Masukkan alasan izin/sakit (mis: Sakit demam dengan surat dokter)...'
+                      : 'Wajib: jelaskan alasan penyesuaian presensi manual ini...'
+                  }
                   className="w-full px-3 py-2.5 rounded-xl border border-border-light bg-bg-white text-xs text-text-primary focus:border-primary outline-none"
                 />
               </div>
+
+              <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[11px] font-black text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
+                    <ShieldCheck size={14} className="text-indigo-600" />
+                    <span>Otorisasi Step-Up (Wajib)</span>
+                  </span>
+                  <div className="flex items-center gap-1 text-[10px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setEditDayModal({ ...editDayModal, authMode: 'totp', errorMsg: '' })}
+                      className={`px-2 py-1 rounded-lg cursor-pointer ${
+                        editDayModal.authMode === 'totp'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-white text-indigo-700 border border-indigo-200'
+                      }`}
+                    >
+                      Kode 2FA (6-Digit)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditDayModal({ ...editDayModal, authMode: 'passphrase', errorMsg: '' })}
+                      className={`px-2 py-1 rounded-lg cursor-pointer ${
+                        editDayModal.authMode === 'passphrase'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-white text-indigo-700 border border-indigo-200'
+                      }`}
+                    >
+                      Passphrase Akun
+                    </button>
+                  </div>
+                </div>
+
+                {editDayModal.authMode === 'totp' ? (
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={9}
+                    value={editDayModal.totpCode}
+                    onChange={(e) => setEditDayModal({ ...editDayModal, totpCode: e.target.value, errorMsg: '' })}
+                    placeholder="Masukkan 6-digit kode Authenticator 2FA atau Backup Code"
+                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white font-mono text-xs font-bold tracking-widest text-text-primary outline-none focus:border-indigo-600"
+                  />
+                ) : (
+                  <input
+                    type="password"
+                    value={editDayModal.passphrase}
+                    onChange={(e) => setEditDayModal({ ...editDayModal, passphrase: e.target.value, errorMsg: '' })}
+                    placeholder="Masukkan password akun Anda untuk verifikasi Step-Up"
+                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs text-text-primary outline-none focus:border-indigo-600"
+                  />
+                )}
+                <p className="text-[10px] text-indigo-800 m-0">
+                  Perubahan ini akan diberi badge <strong>Manual Override oleh {user?.fullName}</strong> dan dicatat ke Audit Trail.
+                </p>
+              </div>
+
+              {editDayModal.errorMsg && (
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                  <AlertCircle size={14} className="shrink-0" />
+                  <span>{editDayModal.errorMsg}</span>
+                </div>
+              )}
             </div>
 
             {/* Footer Actions */}
@@ -1850,8 +1949,12 @@ export default function AttendanceRecap() {
                       checkInTime: editDayModal.checkInTime,
                       checkOutTime: editDayModal.checkOutTime,
                       projectId: editDayModal.projectId,
+                      overtimeProjectId: editDayModal.overtimeProjectId,
                       dailyRate: editDayModal.dailyRate,
                       notes: editDayModal.notes,
+                      authMode: editDayModal.authMode,
+                      totpCode: editDayModal.totpCode,
+                      passphrase: editDayModal.passphrase,
                     }
                   )
                 }

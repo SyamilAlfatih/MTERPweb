@@ -1,25 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, RefreshCw, AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
 import { verifySelfieHasFace } from '../../utils/faceDetection';
-
-const MAX_MOBILE_CAPTURE_AGE_MS = 90_000;
+import { burnSelfieTelemetryWatermark, SelfieWatermarkPayload } from '../../utils/watermarkSelfie';
+import api from '../../api/api';
 
 interface LiveSelfieCaptureProps {
   previewUrl: string | null;
-  onCapture: (file: File, previewUrl: string) => void;
+  onCapture: (file: File, previewUrl: string, nonce?: string) => void;
   onClear: () => void;
   onError?: (msg: string) => void;
   title?: string;
   accent?: 'emerald' | 'red' | 'primary';
-}
-
-function isTouchDevice(): boolean {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia?.('(pointer: coarse)').matches ||
-    'ontouchstart' in window ||
-    navigator.maxTouchPoints > 0
-  );
+  watermarkMeta?: Omit<SelfieWatermarkPayload, 'nonce' | 'timestampDisplay'>;
 }
 
 export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
@@ -29,16 +21,17 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
   onError,
   title = 'Ambil Foto Selfie Langsung',
   accent = 'emerald',
+  watermarkMeta,
 }) => {
   const [cameraOpen, setCameraOpen] = useState(false);
   const [startingCamera, setStartingCamera] = useState(false);
   const [verifyingFace, setVerifyingFace] = useState(false);
   const [localError, setLocalError] = useState('');
-  const [allowMobileFallback, setAllowMobileFallback] = useState(false);
+  const [challengeNonce, setChallengeNonce] = useState<string>('');
+  const [challengeTimeDisplay, setChallengeTimeDisplay] = useState<string>('');
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const mobileInputRef = useRef<HTMLInputElement | null>(null);
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
@@ -62,56 +55,30 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
     onError?.(msg);
   };
 
-  const processCandidateFile = async (file: File, fromLiveCanvas: boolean) => {
-    setLocalError('');
-
-    // Reject stale / previously saved gallery files when coming from mobile capture fallback
-    if (!fromLiveCanvas && file.lastModified) {
-      const ageMs = Date.now() - file.lastModified;
-      if (ageMs > MAX_MOBILE_CAPTURE_AGE_MS) {
-        reportError(
-          'Foto lama atau dari galeri tidak diperbolehkan. Silakan ambil foto selfie langsung menggunakan kamera saat ini.'
-        );
-        return;
-      }
-    }
-
-    setVerifyingFace(true);
-    try {
-      const faceResult = await verifySelfieHasFace(file);
-      if (!faceResult.valid) {
-        reportError(
-          faceResult.message ||
-            'Wajah tidak terdeteksi pada foto. Pastikan wajah terlihat jelas dan tidak gelap.'
-        );
-        return;
-      }
-
-      const url = URL.createObjectURL(file);
-      onCapture(file, url);
-    } finally {
-      setVerifyingFace(false);
-    }
-  };
-
   const startLiveCamera = async () => {
     setLocalError('');
-    setAllowMobileFallback(false);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (isTouchDevice()) {
-        setAllowMobileFallback(true);
-        mobileInputRef.current?.click();
-      } else {
-        reportError(
-          'Kamera langsung tidak tersedia pada browser ini. Gunakan browser dengan akses kamera aktif (HTTPS) — unggah dari galeri dinonaktifkan.'
-        );
-      }
+      reportError(
+        'Kamera langsung tidak tersedia pada browser ini. Gunakan browser dengan akses kamera aktif (HTTPS) — unggah dari galeri dinonaktifkan demi keamanan presensi.'
+      );
       return;
     }
 
     setStartingCamera(true);
     try {
+      // Fetch server challenge nonce in background (fallback to deterministic offline token if offline)
+      api
+        .get('/attendance/challenge')
+        .then((res) => {
+          if (res.data?.nonce) setChallengeNonce(res.data.nonce);
+          if (res.data?.wibDisplay) setChallengeTimeDisplay(res.data.wibDisplay);
+        })
+        .catch(() => {
+          const fallback = `OFFLINE-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+          setChallengeNonce(fallback);
+        });
+
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: 'user',
@@ -131,16 +98,9 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
         }
       });
     } catch {
-      if (isTouchDevice()) {
-        setAllowMobileFallback(true);
-        reportError(
-          'Izin kamera browser ditolak. Anda dapat menggunakan kamera perangkat langsung (foto galeri tetap ditolak).'
-        );
-      } else {
-        reportError(
-          'Akses kamera ditolak atau tidak ditemukan. Harap izinkan kamera untuk mengambil selfie langsung.'
-        );
-      }
+      reportError(
+        'Akses kamera ditolak atau tidak ditemukan. Harap izinkan kamera pada browser untuk mengambil selfie langsung.'
+      );
     } finally {
       setStartingCamera(false);
     }
@@ -153,28 +113,70 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
       return;
     }
 
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const rawCanvas = document.createElement('canvas');
+    rawCanvas.width = video.videoWidth;
+    rawCanvas.height = video.videoHeight;
+    const rawCtx = rawCanvas.getContext('2d');
+    if (!rawCtx) return;
 
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    rawCtx.drawImage(video, 0, 0, rawCanvas.width, rawCanvas.height);
 
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
+    const rawBlob = await new Promise<Blob | null>((resolve) =>
+      rawCanvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
     );
-    if (!blob) {
+    if (!rawBlob) {
       reportError('Gagal mengambil gambar dari kamera.');
       return;
     }
 
-    stopCamera();
-    const freshFile = new File([blob], `selfie-${Date.now()}.jpg`, {
-      type: 'image/jpeg',
-      lastModified: Date.now(),
-    });
-    await processCandidateFile(freshFile, true);
+    setVerifyingFace(true);
+    try {
+      const rawFile = new File([rawBlob], `selfie-raw-${Date.now()}.jpg`, {
+        type: 'image/jpeg',
+        lastModified: Date.now(),
+      });
+      const faceResult = await verifySelfieHasFace(rawFile);
+      if (!faceResult.valid) {
+        reportError(
+          faceResult.message ||
+            'Wajah tidak terdeteksi pada foto. Pastikan wajah terlihat jelas dan tidak gelap.'
+        );
+        return;
+      }
+
+      const activeNonce =
+        challengeNonce || `LIVE-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+      burnSelfieTelemetryWatermark(rawCanvas, {
+        actionLabel: watermarkMeta?.actionLabel || (accent === 'red' ? 'CHECK-OUT' : 'CHECK-IN'),
+        fullName: watermarkMeta?.fullName || 'Pegawai MTERP',
+        role: watermarkMeta?.role || 'staff',
+        workType: watermarkMeta?.workType,
+        locationLabel: watermarkMeta?.locationLabel,
+        lat: watermarkMeta?.lat,
+        lng: watermarkMeta?.lng,
+        distanceMeters: watermarkMeta?.distanceMeters,
+        nonce: activeNonce,
+        timestampDisplay: challengeTimeDisplay || undefined,
+      });
+
+      const finalBlob = await new Promise<Blob | null>((resolve) =>
+        rawCanvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
+      );
+      if (!finalBlob) {
+        reportError('Gagal memproses watermark foto selfie.');
+        return;
+      }
+
+      stopCamera();
+      const freshFile = new File([finalBlob], `selfie-${Date.now()}.jpg`, {
+        type: 'image/jpeg',
+        lastModified: Date.now(),
+      });
+      const url = URL.createObjectURL(freshFile);
+      onCapture(freshFile, url, activeNonce);
+    } finally {
+      setVerifyingFace(false);
+    }
   };
 
   const borderAccent =
@@ -296,31 +298,6 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
           </span>
         </div>
       </button>
-
-      {/* Mobile-only capture="user" fallback when getUserMedia is unavailable */}
-      {allowMobileFallback && (
-        <div className="text-center">
-          <label className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-            <Camera className="h-3.5 w-3.5" />
-            Buka Kamera Perangkat
-            <input
-              ref={mobileInputRef}
-              type="file"
-              accept="image/*"
-              capture="user"
-              disabled={verifyingFace}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  void processCandidateFile(file, false);
-                }
-                e.target.value = '';
-              }}
-              className="hidden"
-            />
-          </label>
-        </div>
-      )}
 
       {localError && (
         <div className="mx-auto max-w-[320px] flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 text-left">

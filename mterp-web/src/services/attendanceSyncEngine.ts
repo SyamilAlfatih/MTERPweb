@@ -102,6 +102,24 @@ export async function syncPendingAttendance(): Promise<AttendanceSyncResult> {
       try {
         await attendanceOfflineDb.offlineAttendance.update(record.id, { syncStatus: 'SYNCING' });
 
+        // Reject stale cross-day SELF_CHECKIN / SELF_CHECKOUT from previous WIB calendar days
+        if (record.type === 'SELF_CHECKIN' || record.type === 'SELF_CHECKOUT') {
+          const toWibDay = (d: string | Date) =>
+            new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(d));
+          const recordDay = record.recordedAt ? toWibDay(record.recordedAt) : '';
+          const todayDay = toWibDay(new Date());
+          if (recordDay && recordDay !== todayDay) {
+            throw new Error(
+              `Absensi offline dari tanggal ${recordDay} telah kedaluwarsa dan tidak dapat disinkronkan pada hari ${todayDay}.`
+            );
+          }
+          if (!record.photoBase64) {
+            throw new Error(
+              'Data absensi offline tidak memiliki foto selfie kamera langsung dan ditolak oleh sistem keamanan.'
+            );
+          }
+        }
+
         switch (record.type) {
           case 'SELF_CHECKIN': {
             const payload: any = {
@@ -115,22 +133,18 @@ export async function syncPendingAttendance(): Promise<AttendanceSyncResult> {
               lng: record.lng,
               clientTime: record.recordedAt,
             };
-            if (record.photoBase64) {
-              const formData = new FormData();
-              const file = base64ToFile(
-                record.photoBase64,
-                `selfie_checkin_${record.localUuid}.jpg`
-              );
-              formData.append('photo', file);
-              Object.entries(payload).forEach(([k, v]) => {
-                if (v !== undefined) formData.append(k, String(v));
-              });
-              await api.post('/attendance/checkin', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' },
-              });
-            } else {
-              await api.post('/attendance/checkin', payload);
-            }
+            const formData = new FormData();
+            const file = base64ToFile(
+              record.photoBase64!,
+              `selfie_checkin_${record.localUuid}.jpg`
+            );
+            formData.append('photo', file);
+            Object.entries(payload).forEach(([k, v]) => {
+              if (v !== undefined) formData.append(k, String(v));
+            });
+            await api.post('/attendance/checkin', formData, {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            });
             break;
           }
 

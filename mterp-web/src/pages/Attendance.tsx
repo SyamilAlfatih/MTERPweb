@@ -60,9 +60,16 @@ export default function Attendance() {
   const [kasbonAmount, setKasbonAmount] = useState('');
   const [kasbonReason, setKasbonReason] = useState('');
 
-  // Recent history
+  // Recent history & Incomplete Checkout claims
   const [recentRecords, setRecentRecords] = useState<AttendanceRecord[]>([]);
   const [loadingRecent, setLoadingRecent] = useState(true);
+  const [myIncompleteRecords, setMyIncompleteRecords] = useState<any[]>([]);
+  const [claimModalRecord, setClaimModalRecord] = useState<any | null>(null);
+  const [claimOutTime, setClaimOutTime] = useState('17:00');
+  const [claimWorkSummary, setClaimWorkSummary] = useState('');
+  const [claimReason, setClaimReason] = useState('');
+  const [claimSubmitting, setClaimSubmitting] = useState(false);
+  const [watermarkNonce, setWatermarkNonce] = useState('');
 
   const isSupervisor = user?.role && ['owner', 'president_director', 'operational_director', 'director', 'supervisor', 'asset_admin'].includes(user.role);
   const isActiveTab = useIsActiveTab();
@@ -82,7 +89,48 @@ export default function Attendance() {
     fetchTodayAttendance();
     fetchProjects();
     fetchRecentHistory();
+    fetchIncompleteClaims();
   }, []);
+
+  const fetchIncompleteClaims = async () => {
+    try {
+      const res = await api.get('/attendance/incomplete-claims');
+      setMyIncompleteRecords(res.data?.myIncompleteRecords || []);
+    } catch {
+      // ignore if offline
+    }
+  };
+
+  const handleSubmitForgotCheckoutClaim = async () => {
+    if (!claimModalRecord) return;
+    setClaimSubmitting(true);
+    try {
+      await api.post(`/attendance/${claimModalRecord._id}/claim-checkout`, {
+        requestedCheckOutTime: claimOutTime,
+        workSummary: claimWorkSummary,
+        reason: claimReason,
+      });
+      setAlertData({
+        visible: true,
+        type: 'success',
+        title: 'Klaim Lupa Check-Out Terkirim',
+        message: 'Klaim Anda telah dikirim ke atasan untuk verifikasi Step-Up.',
+      });
+      setClaimModalRecord(null);
+      setClaimWorkSummary('');
+      setClaimReason('');
+      await fetchIncompleteClaims();
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Klaim Gagal',
+        message: err.response?.data?.msg || 'Gagal mengajukan klaim lupa check-out.',
+      });
+    } finally {
+      setClaimSubmitting(false);
+    }
+  };
 
   const fetchProjects = async () => {
     try {
@@ -246,6 +294,7 @@ export default function Attendance() {
       const formData = new FormData();
       formData.append('projectId', selectedProjectId);
       formData.append('photo', checkInPhoto);
+      if (watermarkNonce) formData.append('watermarkNonce', watermarkNonce);
 
       await api.post('/attendance/checkin', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -368,6 +417,7 @@ export default function Attendance() {
     try {
       const formData = new FormData();
       formData.append('photo', photo);
+      if (watermarkNonce) formData.append('watermarkNonce', watermarkNonce);
       await api.put('/attendance/checkout', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
       setAlertData({ visible: true, type: 'success', title: t('attendance.messages.checkOutSuccessTitle'), message: t('attendance.messages.checkOutSuccess', { time: formatWIBTime(new Date()) }) });
       setPhoto(null);
@@ -573,6 +623,50 @@ export default function Attendance() {
           fetchRecentHistory();
         }}
       />
+
+      {myIncompleteRecords.length > 0 && (
+        <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2.5">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-bold text-amber-900 m-0">
+                Terdeteksi Presensi Lupa Check-Out ({myIncompleteRecords.length} Hari) — Tercatat 0.5x Hari
+              </p>
+              <p className="text-[11px] text-amber-800 m-0 mt-0.5">
+                Ajukan Klaim Lupa Check-Out agar supervisor dapat memverifikasi dan memulihkan skor penuh (1.0x).
+              </p>
+            </div>
+          </div>
+          {myIncompleteRecords.map((rec) => (
+            <div key={rec._id} className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-amber-200 text-xs">
+              <div>
+                <span className="font-bold text-text-primary">{formatDay(rec.date)}</span>
+                <span className="text-text-muted ml-2">
+                  Check-In {rec.checkIn?.time ? formatTimeDisplay(rec.checkIn.time) : '-'}
+                </span>
+              </div>
+              {rec.forgotCheckoutClaim?.status === 'Pending' ? (
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700">
+                  Menunggu Verifikasi
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setClaimModalRecord(rec);
+                    setClaimOutTime('17:00');
+                    setClaimWorkSummary(rec.workSummary || '');
+                    setClaimReason('');
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  Ajukan Klaim
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Deprecation Banner for Supervisors */}
       {isSupervisor && (
@@ -788,9 +882,17 @@ export default function Attendance() {
               previewUrl={checkInPhotoPreview}
               title="Ambil Foto Selfie Check-In"
               accent="emerald"
-              onCapture={(file, url) => {
+              watermarkMeta={{
+                actionLabel: 'CHECK-IN',
+                fullName: user?.fullName || 'Pekerja',
+                role: user?.role || 'worker',
+                workType: 'Project',
+                locationLabel: projects.find((p) => p._id === selectedProjectId)?.nama || 'Project Site',
+              }}
+              onCapture={(file, url, nonce) => {
                 setCheckInPhoto(file);
                 setCheckInPhotoPreview(url);
+                if (nonce) setWatermarkNonce(nonce);
               }}
               onClear={() => {
                 setCheckInPhoto(null);
@@ -854,9 +956,17 @@ export default function Attendance() {
               previewUrl={photoPreview}
               title="Ambil Foto Selfie Check-Out"
               accent="red"
-              onCapture={(file, url) => {
+              watermarkMeta={{
+                actionLabel: 'CHECK-OUT',
+                fullName: user?.fullName || 'Pekerja',
+                role: user?.role || 'worker',
+                workType: 'Project',
+                locationLabel: (todayRecord?.projectId as any)?.nama || 'Project Site',
+              }}
+              onCapture={(file, url, nonce) => {
                 setPhoto(file);
                 setPhotoPreview(url);
+                if (nonce) setWatermarkNonce(nonce);
               }}
               onClear={() => {
                 setPhoto(null);
@@ -1058,6 +1168,44 @@ export default function Attendance() {
              <div className="flex gap-3 mt-5 justify-end max-sm:flex-col [&>button]:max-sm:w-full">
               <Button title={t('attendance.modals.common.cancel')} onClick={() => setKasbonOpen(false)} variant="outline" />
               <Button title={t('attendance.modals.common.submitRequest')} onClick={handleKasbonSubmit} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Claim Forgot Check-Out Modal */}
+      {claimModalRecord && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[1000] p-4 backdrop-blur-[4px]" onClick={() => setClaimModalRecord(null)}>
+          <div className="bg-bg-white rounded-xl w-full max-w-[420px] p-6 shadow-xl space-y-3" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-base font-bold text-text-primary m-0">
+              Klaim Lupa Check-Out ({formatDay(claimModalRecord.date)})
+            </h3>
+            <div>
+              <label className="text-xs font-bold text-text-muted block mb-1">Jam Pulang Aktual (WIB)</label>
+              <input
+                type="time"
+                value={claimOutTime}
+                onChange={(e) => setClaimOutTime(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-border text-sm font-mono font-bold"
+              />
+            </div>
+            <Input
+              label="Ringkasan Pekerjaan Hari Tersebut (Wajib)"
+              placeholder="Tuliskan pekerjaan yang diselesaikan..."
+              value={claimWorkSummary}
+              onChangeText={setClaimWorkSummary}
+              multiline
+            />
+            <Input
+              label="Alasan Lupa Check-Out (Wajib)"
+              placeholder="Contoh: HP mati saat pulang dari proyek..."
+              value={claimReason}
+              onChangeText={setClaimReason}
+              multiline
+            />
+            <div className="flex gap-2 justify-end pt-2">
+              <Button title="Batal" onClick={() => setClaimModalRecord(null)} variant="outline" />
+              <Button title="Kirim Klaim" onClick={handleSubmitForgotCheckoutClaim} loading={claimSubmitting} />
             </div>
           </div>
         </div>

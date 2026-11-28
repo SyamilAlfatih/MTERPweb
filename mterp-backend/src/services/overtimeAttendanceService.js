@@ -174,6 +174,8 @@ async function syncSpklToAttendance(spkl, session = null) {
       userId: spkl.workerId,
       date: dayRange.start, // Always anchored to WIB day start
       status: 'Present',
+      entrySource: 'overtime_only',
+      trustStatus: 'overtime_only',
       workType: 'Project',
       dailyRate: 0,
       hourlyRate: spkl.workerSnapshot?.hourlyRate || Math.round((spkl.workerSnapshot?.dailyRate || 150000) / 8),

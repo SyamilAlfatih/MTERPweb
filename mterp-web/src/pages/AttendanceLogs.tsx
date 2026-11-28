@@ -1540,14 +1540,48 @@ export default function AttendanceLogs() {
                             )}
                           </td>
 
-                          {/* Status */}
+                          {/* Status & 4-Tier Trust Badge */}
                           <td className="py-3.5 px-4">
-                            <span
-                              className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider inline-block"
-                              style={{ backgroundColor: statusStyle.bg, color: statusStyle.color }}
-                            >
-                              {statusStyle.label}
-                            </span>
+                            <div className="flex flex-col items-start gap-1">
+                              <span
+                                className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider inline-block"
+                                style={{ backgroundColor: statusStyle.bg, color: statusStyle.color }}
+                              >
+                                {statusStyle.label}
+                              </span>
+                              {(record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override' ? (
+                                <span
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800 border border-purple-300"
+                                  title={`Manual Override oleh ${(record as any).manualAdjustment?.adjustedByName || 'Atasan'} (${((record as any).manualAdjustment?.authMethod || 'step-up').toUpperCase()}): ${(record as any).manualAdjustment?.reason || '-'}`}
+                                >
+                                  <ShieldCheck size={10} />
+                                  <span>Manual Override ({(record as any).manualAdjustment?.adjustedByName || 'Atasan'})</span>
+                                </span>
+                              ) : (record as any).trustStatus === 'incomplete_checkout' ? (
+                                <span
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300"
+                                  title="Check-In tanpa Check-Out setelah tengah malam WIB (Skor 0.5x)"
+                                >
+                                  <AlertTriangle size={10} />
+                                  <span>Incomplete (Lupa CO • 0.5x)</span>
+                                </span>
+                              ) : (record as any).entrySource === 'overtime_only' || (record as any).trustStatus === 'overtime_only' ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                                  <Clock size={10} />
+                                  <span>Hanya Lembur (Skor Reguler 0)</span>
+                                </span>
+                              ) : record.sessionId || (record as any).trustStatus === 'verified_session' ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                  <Users size={10} />
+                                  <span>Verified Group Session</span>
+                                </span>
+                              ) : record.checkIn?.photo ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                  <ShieldCheck size={10} />
+                                  <span>Verified Camera + GPS</span>
+                                </span>
+                              ) : null}
+                            </div>
                           </td>
 
                           {/* Photo Evidence (Quick Preview) */}
@@ -1724,13 +1758,34 @@ export default function AttendanceLogs() {
                               <p className="text-[11px] text-text-muted m-0 capitalize">{record.userId?.role || '-'}</p>
                             </div>
                           </div>
-                          <div className="text-right">
+                          <div className="text-right flex flex-col items-end gap-1">
                             <span
-                              className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider block mb-1"
+                              className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider block"
                               style={{ backgroundColor: statusStyle.bg, color: statusStyle.color }}
                             >
                               {statusStyle.label}
                             </span>
+                            {(record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override' ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800 border border-purple-300">
+                                <ShieldCheck size={10} />
+                                <span>Manual Override ({(record as any).manualAdjustment?.adjustedByName || 'Atasan'})</span>
+                              </span>
+                            ) : (record as any).trustStatus === 'incomplete_checkout' ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                                <AlertTriangle size={10} />
+                                <span>Incomplete (Lupa CO • 0.5x)</span>
+                              </span>
+                            ) : record.sessionId || (record as any).trustStatus === 'verified_session' ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                <Users size={10} />
+                                <span>Verified Group Session</span>
+                              </span>
+                            ) : record.checkIn?.photo ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <ShieldCheck size={10} />
+                                <span>Verified Camera + GPS</span>
+                              </span>
+                            ) : null}
                             <span className="text-[11px] font-bold text-text-muted">{formatDateDisplay(record.date)}</span>
                           </div>
                         </div>

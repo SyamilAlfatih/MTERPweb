@@ -42,6 +42,7 @@ const attendanceSchema = new mongoose.Schema({
       default: 'in_radius',
     },
     isGroupPhoto: Boolean,
+    watermarkNonce: String,
   },
   checkOut: {
     time: Date,
@@ -59,6 +60,7 @@ const attendanceSchema = new mongoose.Schema({
       enum: ['in_radius', 'out_of_range', 'exempt_wfh', 'exempt_dinas'],
       default: 'in_radius',
     },
+    watermarkNonce: String,
   },
   wageType: {
     type: String,
@@ -145,6 +147,52 @@ const attendanceSchema = new mongoose.Schema({
       default: 'Pending',
     }
   },
+  // Provenance & trust classification
+  entrySource: {
+    type: String,
+    enum: ['self_camera', 'group_session', 'manual_override', 'overtime_only', 'permit'],
+    default: 'self_camera',
+    index: true,
+  },
+  trustStatus: {
+    type: String,
+    enum: ['verified_camera', 'verified_session', 'incomplete_checkout', 'manual_override', 'overtime_only', 'permit'],
+    default: 'verified_camera',
+    index: true,
+  },
+  manualAdjustment: {
+    adjustedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    adjustedByName: String,
+    adjustedByRole: String,
+    adjustedAt: Date,
+    reason: String,
+    authMethod: String,
+    previousStatus: String,
+  },
+  forgotCheckoutClaim: {
+    status: {
+      type: String,
+      enum: ['None', 'Pending', 'Approved', 'Rejected'],
+      default: 'None',
+    },
+    requestedCheckOutTime: Date,
+    workSummary: String,
+    reason: String,
+    requestedAt: Date,
+    reviewedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    reviewedByName: String,
+    reviewedByRole: String,
+    reviewedAt: Date,
+    reviewNotes: String,
+    authMethod: String,
+  },
+  checkoutReminderSentAt: Date,
   // Invalidation audit trail (supervisor correcting accidental check-ins)
   invalidatedBy: {
     type: mongoose.Schema.Types.ObjectId,

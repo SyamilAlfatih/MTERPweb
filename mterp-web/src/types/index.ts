@@ -160,6 +160,7 @@ export interface User {
   profileImage?: string;
   profilePhoto?: string;
   isVerified?: boolean;
+  twoFactorEnabled?: boolean;
   createdAt?: string;
 }
 
@@ -909,6 +910,27 @@ export interface AttendanceRecord {
   invalidatedBy?: { fullName: string };
   invalidatedAt?: string;
   invalidatedReason?: string;
+  entrySource?: 'self_camera' | 'group_session' | 'manual_override' | 'overtime_only' | 'permit' | string;
+  trustStatus?: 'verified_camera' | 'verified_session' | 'incomplete_checkout' | 'manual_override' | 'overtime_only' | 'permit' | string;
+  manualAdjustment?: {
+    adjustedBy?: string;
+    adjustedByName?: string;
+    adjustedByRole?: string;
+    adjustedAt?: string;
+    reason?: string;
+    authMethod?: string;
+    previousStatus?: string;
+  };
+  forgotCheckoutClaim?: {
+    status?: 'None' | 'Pending' | 'Approved' | 'Rejected' | string;
+    requestedCheckOutTime?: string;
+    workSummary?: string;
+    reason?: string;
+    requestedAt?: string;
+    reviewedByName?: string;
+    reviewedAt?: string;
+    reviewNotes?: string;
+  };
   isOffline?: boolean;
 }
 

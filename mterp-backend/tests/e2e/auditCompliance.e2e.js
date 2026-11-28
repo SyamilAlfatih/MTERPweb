@@ -321,7 +321,18 @@ async function runAuditComplianceE2E() {
       body: JSON.stringify({ dailyRate: 999999 }),
     });
     assert(mutatePaidRes.status === 400, `Expected 400 mutating Paid attendance record, got ${mutatePaidRes.status}`);
-    await Attendance.updateOne({ _id: attDoc._id }, { $set: { paymentStatus: 'Unpaid', status: 'Present', dailyRate: 160000 } });
+    await Attendance.updateOne(
+      { _id: attDoc._id },
+      {
+        $set: {
+          paymentStatus: 'Unpaid',
+          status: 'Present',
+          entrySource: 'self_camera',
+          trustStatus: 'verified_camera',
+          dailyRate: 160000,
+        },
+      }
+    );
     console.log('✅ 2.4 Paid attendance record rejects post-payment rate mutations (400)');
 
     // 2.4 Kasbon state machine, passphrase redaction & multi-project single-deduction claim
@@ -330,6 +341,7 @@ async function runAuditComplianceE2E() {
       amount: 50000,
       reason: 'E2E Kasbon Test',
       status: 'Pending',
+      createdAt: new Date('2026-11-20T10:00:00.000+07:00'),
     });
     cleanupCallbacks.push(() => Kasbon.deleteMany({ userId: workerUser._id }));
 

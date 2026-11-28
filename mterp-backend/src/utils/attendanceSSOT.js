@@ -2,6 +2,67 @@ const mongoose = require('mongoose');
 const { wibDayRange, nowWIB } = require('./date');
 
 /**
+ * Returns true if an attendance record was created purely for overtime (quick-overtime / SPKL)
+ * without an actual regular check-in or manual attendance override.
+ */
+function isOvertimeOnlyRecord(record) {
+  if (!record) return false;
+  if (record.entrySource === 'overtime_only' || record.trustStatus === 'overtime_only') return true;
+  const hasCheckIn = Boolean(record.checkIn?.time || record.checkIn?.photo);
+  const hasSession = Boolean(record.sessionId);
+  const isManualOverride = record.entrySource === 'manual_override' || Boolean(record.manualAdjustment?.adjustedAt);
+  const hasOvertime = Number(record.overtimeHours || 0) > 0 || Number(record.overtimePay || 0) > 0;
+  return !hasCheckIn && !hasSession && !isManualOverride && hasOvertime && Number(record.dailyRate || 0) === 0;
+}
+
+/**
+ * Returns true if an attendance record is an unclosed self check-in from a strict prior WIB day
+ * that has not been resolved by an approved Forgot-Checkout Claim.
+ */
+function isIncompletePastCheckoutRecord(record, todayStartInput) {
+  if (!record) return false;
+  if (record.forgotCheckoutClaim?.status === 'Approved') return false;
+  if (record.trustStatus === 'incomplete_checkout') return true;
+
+  if (!['Present', 'Late'].includes(record.status)) return false;
+  if (!record.checkIn?.time || record.checkOut?.time) return false;
+  if (record.sessionId || record.entrySource === 'group_session') return false;
+  if (record.entrySource === 'manual_override' || record.entrySource === 'overtime_only') return false;
+
+  const todayRange = todayStartInput
+    ? { start: todayStartInput instanceof Date ? todayStartInput : new Date(todayStartInput) }
+    : wibDayRange(nowWIB());
+  if (!todayRange?.start || !record.date) return false;
+
+  return new Date(record.date).getTime() < todayRange.start.getTime();
+}
+
+/**
+ * Computes the canonical trust tier for any attendance record:
+ * - 'verified_camera'
+ * - 'verified_session'
+ * - 'incomplete_checkout'
+ * - 'manual_override'
+ * - 'overtime_only'
+ * - 'permit'
+ */
+function resolveTrustStatus(record, todayStartInput) {
+  if (!record) return 'verified_camera';
+  if (record.status === 'Permit' || record.entrySource === 'permit') return 'permit';
+  if (isOvertimeOnlyRecord(record)) return 'overtime_only';
+  if (record.entrySource === 'manual_override' || record.trustStatus === 'manual_override' || record.manualAdjustment?.adjustedAt) {
+    return 'manual_override';
+  }
+  if (record.sessionId || record.entrySource === 'group_session' || record.checkIn?.isGroupPhoto) {
+    return 'verified_session';
+  }
+  if (isIncompletePastCheckoutRecord(record, todayStartInput)) {
+    return 'incomplete_checkout';
+  }
+  return 'verified_camera';
+}
+
+/**
  * Returns date key in YYYY-MM-DD format anchored to Asia/Jakarta (WIB).
  * @param {string|Date} dateInput
  * @returns {string}
@@ -315,4 +376,7 @@ module.exports = {
   deduplicateAttendanceRecords,
   findAttendanceRecordsForDay,
   canonicalUpsertAttendance,
+  isOvertimeOnlyRecord,
+  isIncompletePastCheckoutRecord,
+  resolveTrustStatus,
 };

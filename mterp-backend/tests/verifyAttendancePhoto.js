@@ -95,6 +95,9 @@ async function runTests() {
     failed = true;
   }
 
+  const todayDateStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  const todayMorningWib = `${todayDateStr}T09:00:00.000+07:00`;
+
   // Test 3: POST /api/attendance/checkin with photoUrl (legacy URL without live file) must be rejected (400)
   console.log('\n--- Test 3: Check-In with legacy photoUrl (no live file) is rejected with 400 ---');
   try {
@@ -103,7 +106,7 @@ async function runTests() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         projectId: new mongoose.Types.ObjectId().toString(),
-        clientTime: '2026-10-31T09:00:00.000+07:00',
+        clientTime: todayMorningWib,
         photoUrl: 'uploads/attendance/selfie-test.jpg',
       }),
     });
@@ -132,7 +135,7 @@ async function runTests() {
 
     const form = new FormData();
     form.append('projectId', new mongoose.Types.ObjectId().toString());
-    form.append('clientTime', '2026-10-31T09:00:00.000+07:00');
+    form.append('clientTime', todayMorningWib);
     form.append('photo', new Blob([blankBuffer], { type: 'image/jpeg' }), 'blank.jpg');
 
     const res = await fetch(`${baseUrl}/checkin`, {

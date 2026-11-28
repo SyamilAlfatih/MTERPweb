@@ -49,6 +49,7 @@ import { useImageCompression } from '../utils/useImageCompression';
 import { AttendanceRecord } from '../types';
 import { useAttendanceOfflineSync } from '../hooks/useAttendanceOfflineSync';
 import { verifySelfieHasFace } from '../utils/faceDetection';
+import { burnSelfieTelemetryWatermark } from '../utils/watermarkSelfie';
 
 type WorkType = 'WFO' | 'WFH' | 'Dinas';
 type ActiveTab = 'presence' | 'team';
@@ -208,15 +209,33 @@ export default function OfficeAttendance() {
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsError, setGpsError] = useState<string | null>(null);
 
-  // Camera / Selfie
+  // Camera / Selfie (Live getUserMedia stream only — gallery file input disabled)
   const [selfiePhoto, setSelfiePhoto] = useState<File | null>(null);
   const [selfiePreview, setSelfiePreview] = useState<string | null>(null);
+  const [watermarkNonce, setWatermarkNonce] = useState<string>('');
+  const [challengeTimeDisplay, setChallengeTimeDisplay] = useState<string>('');
   const [verifyingFace, setVerifyingFace] = useState(false);
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Forgot-Checkout Claims & Step-Up Review States
+  const [myIncompleteRecords, setMyIncompleteRecords] = useState<any[]>([]);
+  const [pendingTeamClaims, setPendingTeamClaims] = useState<any[]>([]);
+  const [claimModalRecord, setClaimModalRecord] = useState<any | null>(null);
+  const [claimOutTime, setClaimOutTime] = useState<string>('17:00');
+  const [claimWorkSummary, setClaimWorkSummary] = useState<string>('');
+  const [claimReason, setClaimReason] = useState<string>('');
+  const [claimSubmitting, setClaimSubmitting] = useState<boolean>(false);
+
+  const [reviewClaimModalRecord, setReviewClaimModalRecord] = useState<any | null>(null);
+  const [reviewAction, setReviewAction] = useState<'approve' | 'reject'>('approve');
+  const [reviewNotes, setReviewNotes] = useState<string>('');
+  const [reviewAuthMode, setReviewAuthMode] = useState<'totp' | 'passphrase'>('totp');
+  const [reviewTotpCode, setReviewTotpCode] = useState<string>('');
+  const [reviewPassphrase, setReviewPassphrase] = useState<string>('');
+  const [reviewSubmitting, setReviewSubmitting] = useState<boolean>(false);
 
   // Team States
   const [teamData, setTeamData] = useState<OfficeTodayResponse | null>(null);
@@ -300,6 +319,7 @@ export default function OfficeAttendance() {
     fetchLocation();
     loadTeamData();
     fetchMyTasks();
+    loadIncompleteClaims();
   }, []);
 
   // Stop camera on unmount
@@ -336,8 +356,19 @@ export default function OfficeAttendance() {
     setCameraError(null);
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('Kamera tidak didukung pada browser ini.');
+        throw new Error('Kamera langsung tidak didukung pada browser ini. Unggah dari galeri dinonaktifkan.');
       }
+      // Fetch server challenge nonce in background
+      api
+        .get('/attendance/challenge')
+        .then((res) => {
+          if (res.data?.nonce) setWatermarkNonce(res.data.nonce);
+          if (res.data?.wibDisplay) setChallengeTimeDisplay(res.data.wibDisplay);
+        })
+        .catch(() => {
+          setWatermarkNonce(`OFFLINE-${Date.now().toString(36).slice(-6).toUpperCase()}`);
+        });
+
       // Stop any existing stream first
       stopCameraStream();
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -345,12 +376,10 @@ export default function OfficeAttendance() {
         audio: false,
       });
       mediaStreamRef.current = stream;
-      // setIsCameraActive triggers useEffect which attaches stream to the video element
-      // after React renders the <video> tag into the DOM
       setIsCameraActive(true);
     } catch (err: any) {
       console.warn('Camera stream error:', err);
-      setCameraError(err.message || 'Tidak dapat mengakses kamera. Silakan pilih opsi unggah foto.');
+      setCameraError(err.message || 'Tidak dapat mengakses kamera langsung. Harap izinkan akses kamera pada browser.');
       setIsCameraActive(false);
     }
   };
@@ -366,77 +395,165 @@ export default function OfficeAttendance() {
       if (!ctx) return;
 
       // Mirror front camera
+      ctx.save();
       ctx.translate(canvas.width, 0);
       ctx.scale(-1, 1);
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
 
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], `selfie_${Date.now()}.jpg`, { type: 'image/jpeg' });
-        let candidate = file;
-        try {
-          candidate = await compress(file);
-        } catch {
-          candidate = file;
+      const rawBlob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
+      );
+      if (!rawBlob) return;
+
+      setVerifyingFace(true);
+      try {
+        const rawFile = new File([rawBlob], `selfie_raw_${Date.now()}.jpg`, { type: 'image/jpeg' });
+        const faceResult = await verifySelfieHasFace(rawFile);
+        if (!faceResult.valid) {
+          setSelfiePhoto(null);
+          setSelfiePreview(null);
+          setAlertData({
+            visible: true,
+            type: 'error',
+            title: 'Verifikasi Wajah Gagal',
+            message: faceResult.message,
+          });
+          return;
         }
-        await validateAndAcceptSelfie(candidate);
-      }, 'image/jpeg', 0.85);
+
+        const activeNonce = watermarkNonce || `LIVE-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+        setWatermarkNonce(activeNonce);
+        const resolvedLoc =
+          workType === 'WFO'
+            ? HEAD_OFFICE.name
+            : officeLocation === 'Custom' || customLocation
+              ? customLocation
+              : officeLocation;
+
+        burnSelfieTelemetryWatermark(canvas, {
+          actionLabel: todayRecord?.checkIn?.time ? 'CHECK-OUT' : 'CHECK-IN',
+          fullName: user?.fullName || 'Office Staff',
+          role: user?.role || 'staff',
+          workType,
+          locationLabel: resolvedLoc,
+          lat: coords?.lat ?? null,
+          lng: coords?.lng ?? null,
+          distanceMeters: distanceToHeadOffice,
+          nonce: activeNonce,
+          timestampDisplay: challengeTimeDisplay || undefined,
+        });
+
+        const watermarkedBlob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.88)
+        );
+        if (!watermarkedBlob) return;
+
+        const watermarkedFile = new File([watermarkedBlob], `selfie_${Date.now()}.jpg`, {
+          type: 'image/jpeg',
+          lastModified: Date.now(),
+        });
+        let candidate = watermarkedFile;
+        try {
+          candidate = await compress(watermarkedFile);
+        } catch {
+          candidate = watermarkedFile;
+        }
+        setSelfiePhoto(candidate);
+        setSelfiePreview(URL.createObjectURL(candidate));
+        stopCameraStream();
+      } finally {
+        setVerifyingFace(false);
+      }
     } catch (err) {
       console.error('Snapshot capture error:', err);
     }
-  };
-
-  const validateAndAcceptSelfie = async (candidate: File) => {
-    setVerifyingFace(true);
-    try {
-      const result = await verifySelfieHasFace(candidate);
-      if (!result.valid) {
-        setSelfiePhoto(null);
-        setSelfiePreview(null);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-        setAlertData({
-          visible: true,
-          type: 'error',
-          title: 'Verifikasi Wajah Gagal',
-          message: result.message,
-        });
-        return;
-      }
-      setSelfiePhoto(candidate);
-      setSelfiePreview(URL.createObjectURL(candidate));
-      stopCameraStream();
-    } finally {
-      setVerifyingFace(false);
-    }
-  };
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.lastModified && Date.now() - file.lastModified > 90_000) {
-      e.target.value = '';
-      setAlertData({
-        visible: true,
-        type: 'error',
-        title: 'Foto Lama Ditolak',
-        message: 'Foto dari galeri atau yang diambil lebih dari 90 detik lalu tidak diperbolehkan. Ambil foto selfie langsung.',
-      });
-      return;
-    }
-    let candidate = file;
-    try {
-      candidate = await compress(file);
-    } catch {
-      candidate = file;
-    }
-    await validateAndAcceptSelfie(candidate);
   };
 
   const removePhoto = () => {
     setSelfiePhoto(null);
     setSelfiePreview(null);
     stopCameraStream();
-    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const loadIncompleteClaims = async () => {
+    try {
+      const res = await api.get('/attendance/incomplete-claims');
+      setMyIncompleteRecords(res.data?.myIncompleteRecords || []);
+      setPendingTeamClaims(res.data?.pendingTeamClaims || []);
+    } catch (err) {
+      console.warn('Failed to fetch incomplete claims', err);
+    }
+  };
+
+  const handleSubmitForgotCheckoutClaim = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!claimModalRecord) return;
+    setClaimSubmitting(true);
+    try {
+      await api.post(`/attendance/${claimModalRecord._id}/claim-checkout`, {
+        requestedCheckOutTime: claimOutTime,
+        workSummary: claimWorkSummary,
+        reason: claimReason,
+      });
+      setAlertData({
+        visible: true,
+        type: 'success',
+        title: 'Klaim Lupa Check-Out Terkirim',
+        message: 'Klaim Anda telah diajukan dan menunggu verifikasi Step-Up dari atasan/manajemen.',
+      });
+      setClaimModalRecord(null);
+      setClaimWorkSummary('');
+      setClaimReason('');
+      await loadIncompleteClaims();
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Gagal Mengajukan Klaim',
+        message: err.response?.data?.msg || 'Terjadi kesalahan saat mengirim klaim lupa check-out.',
+      });
+    } finally {
+      setClaimSubmitting(false);
+    }
+  };
+
+  const handleReviewForgotCheckoutClaim = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewClaimModalRecord) return;
+    setReviewSubmitting(true);
+    try {
+      await api.put(`/attendance/${reviewClaimModalRecord._id}/review-checkout-claim`, {
+        action: reviewAction,
+        reviewNotes,
+        totpCode: reviewAuthMode === 'totp' ? reviewTotpCode : undefined,
+        passphrase: reviewAuthMode === 'passphrase' ? reviewPassphrase : undefined,
+      });
+      setAlertData({
+        visible: true,
+        type: 'success',
+        title: reviewAction === 'approve' ? 'Klaim Disetujui (1.0x Dipulihkan)' : 'Klaim Ditolak',
+        message:
+          reviewAction === 'approve'
+            ? 'Presensi pekerja telah diperbarui dengan waktu check-out terverifikasi.'
+            : 'Klaim lupa check-out ditolak.',
+      });
+      setReviewClaimModalRecord(null);
+      setReviewTotpCode('');
+      setReviewPassphrase('');
+      setReviewNotes('');
+      await loadIncompleteClaims();
+      await loadTeamData();
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Verifikasi Step-Up Gagal',
+        message: err.response?.data?.msg || 'Gagal memproses klaim lupa check-out.',
+      });
+    } finally {
+      setReviewSubmitting(false);
+    }
   };
 
   const fetchLocation = () => {
@@ -671,6 +788,7 @@ export default function OfficeAttendance() {
       if (distanceCalc !== null) formData.append('distanceToOffice', String(distanceCalc));
       formData.append('geofenceStatus', geofenceStatus);
       formData.append('clientTime', nowIso);
+      if (watermarkNonce) formData.append('watermarkNonce', watermarkNonce);
       if (selfiePhoto) formData.append('photo', selfiePhoto);
 
       const res = await api.post('/attendance/checkin', formData, {
@@ -783,6 +901,7 @@ export default function OfficeAttendance() {
       if (coords?.lat) formData.append('lat', String(coords.lat));
       if (coords?.lng) formData.append('lng', String(coords.lng));
       formData.append('clientTime', nowIso);
+      if (watermarkNonce) formData.append('watermarkNonce', watermarkNonce);
       if (selfiePhoto) formData.append('photo', selfiePhoto);
 
       const res = await api.put('/attendance/checkout', formData, {
@@ -1131,6 +1250,148 @@ export default function OfficeAttendance() {
           </div>
         </div>
       </div>
+
+      {/* ── FORGOT-CHECKOUT WARNING BANNER & PENDING TEAM CLAIMS ─────────── */}
+      {myIncompleteRecords.length > 0 && (
+        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                <AlertTriangle size={20} />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-amber-950 m-0">
+                  Terdeteksi Presensi Lupa Check-Out ({myIncompleteRecords.length} Hari) — Tercatat 0.5x Hari
+                </h3>
+                <p className="text-xs text-amber-800 m-0 mt-0.5 leading-relaxed">
+                  Presensi tanpa check-out otomatis ditandai sebagai <strong>Incomplete (0.5x)</strong> pada tengah malam WIB. Ajukan <strong>Klaim Lupa Check-Out</strong> beserta ringkasan kerja agar atasan dapat memverifikasi dan memulihkan skor penuh (1.0x).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {myIncompleteRecords.map((rec) => {
+              const claimStatus = rec.forgotCheckoutClaim?.status || 'None';
+              return (
+                <div
+                  key={rec._id}
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-amber-200"
+                >
+                  <div className="text-xs space-y-0.5">
+                    <div className="font-black text-text-primary flex items-center gap-2">
+                      <span>{formatWIBDate(rec.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                        {rec.workType || 'WFO'} • Check-In {rec.checkIn?.time ? formatWIBTime(rec.checkIn.time) : '-'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-text-muted">
+                      Status Klaim:{' '}
+                      <strong className={claimStatus === 'Pending' ? 'text-blue-600' : claimStatus === 'Rejected' ? 'text-red-600' : 'text-amber-700'}>
+                        {claimStatus === 'Pending'
+                          ? 'Menunggu Verifikasi Atasan'
+                          : claimStatus === 'Rejected'
+                            ? `Ditolak (${rec.forgotCheckoutClaim?.reviewNotes || '-'})`
+                            : 'Belum Diajukan (Skor 0.5x)'}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {claimStatus !== 'Pending' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClaimModalRecord(rec);
+                        setClaimOutTime('17:00');
+                        setClaimWorkSummary(rec.workSummary || '');
+                        setClaimReason('');
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors"
+                    >
+                      Ajukan Klaim Check-Out
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {pendingTeamClaims.length > 0 && (
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+                <ShieldCheck size={17} />
+              </div>
+              <div>
+                <h3 className="text-sm font-black text-indigo-950 m-0">
+                  Antrean Verifikasi Klaim Lupa Check-Out Tim ({pendingTeamClaims.length})
+                </h3>
+                <p className="text-xs text-indigo-800 m-0">
+                  Memerlukan verifikasi Step-Up (Kode 6-Digit 2FA Authenticator atau Passphrase) untuk memulihkan skor 1.0x.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {pendingTeamClaims.map((claimRec) => (
+              <div
+                key={claimRec._id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-white border border-indigo-200"
+              >
+                <div className="text-xs space-y-1">
+                  <div className="font-black text-text-primary">
+                    {claimRec.userId?.fullName || 'Pegawai'} •{' '}
+                    <span className="text-indigo-700">
+                      {formatWIBDate(claimRec.date, { day: 'numeric', month: 'short', year: 'numeric' })}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-text-secondary">
+                    Check-In: <strong>{claimRec.checkIn?.time ? formatWIBTime(claimRec.checkIn.time) : '-'}</strong> → Klaim Pulang:{' '}
+                    <strong>
+                      {claimRec.forgotCheckoutClaim?.requestedCheckOutTime
+                        ? formatWIBTime(claimRec.forgotCheckoutClaim.requestedCheckOutTime)
+                        : '17:00'}
+                    </strong>
+                  </div>
+                  <div className="text-[11px] text-text-muted line-clamp-1">
+                    Alasan: {claimRec.forgotCheckoutClaim?.reason} | Kerja: {claimRec.forgotCheckoutClaim?.workSummary}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReviewClaimModalRecord(claimRec);
+                      setReviewAction('approve');
+                      setReviewNotes('');
+                      setReviewAuthMode(user?.twoFactorEnabled ? 'totp' : 'passphrase');
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Setujui (Step-Up)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReviewClaimModalRecord(claimRec);
+                      setReviewAction('reject');
+                      setReviewNotes('');
+                      setReviewAuthMode(user?.twoFactorEnabled ? 'totp' : 'passphrase');
+                    }}
+                    className="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer"
+                  >
+                    Tolak
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── TAB 1: PRESENSI SAYA (MY PRESENCE) ────────────────────────────── */}
       {activeTab === 'presence' && (
@@ -1570,32 +1831,24 @@ export default function OfficeAttendance() {
                       </div>
                     </div>
                   ) : (
-                    /* Camera Action Buttons */
-                    <div className="space-y-2.5">
+                    /* Camera Action Buttons (Live Stream Only — Gallery Disabled) */
+                    <div className="space-y-2">
                       <button
                         type="button"
                         onClick={startCamera}
-                        className="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl border-2 border-dashed border-border-medium hover:border-primary hover:bg-primary/5 transition-all text-text-secondary hover:text-primary font-bold text-xs sm:text-sm cursor-pointer"
+                        disabled={verifyingFace}
+                        className="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl border-2 border-dashed border-border-medium hover:border-primary hover:bg-primary/5 transition-all text-text-secondary hover:text-primary font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-60"
                       >
                         <Camera size={18} className="text-primary" />
-                        <span>Buka Kamera Langsung (Wajib Selfie Baru)</span>
+                        <span>
+                          {verifyingFace
+                            ? 'Memverifikasi Wajah & Watermark...'
+                            : 'Buka Kamera Langsung (Wajib Selfie Baru + Watermark)'}
+                        </span>
                       </button>
-
-                      {typeof window !== 'undefined' &&
-                        (window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window) && (
-                          <label className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-border-light hover:border-primary text-text-muted hover:text-primary font-semibold text-xs cursor-pointer">
-                            <Camera size={15} />
-                            <span>Kamera Perangkat (Mobile Fallback)</span>
-                            <input
-                              ref={fileInputRef}
-                              type="file"
-                              accept="image/*"
-                              capture="user"
-                              onChange={handleFileUpload}
-                              className="hidden"
-                            />
-                          </label>
-                        )}
+                      <p className="text-[11px] text-text-muted text-center m-0">
+                        Keamanan Aktif: Unggah foto dari galeri dinonaktifkan. Sistem menyematkan watermark waktu WIB, GPS, dan kode verifikasi.
+                      </p>
                     </div>
                   )}
 
@@ -1930,26 +2183,19 @@ export default function OfficeAttendance() {
                       <button
                         type="button"
                         onClick={startCamera}
-                        className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-dashed border-border-medium hover:border-primary text-text-secondary hover:text-primary font-bold text-xs cursor-pointer"
+                        disabled={verifyingFace}
+                        className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-dashed border-border-medium hover:border-primary text-text-secondary hover:text-primary font-bold text-xs cursor-pointer disabled:opacity-60"
                       >
                         <Camera size={16} />
-                        <span>Buka Kamera Langsung (Wajib Selfie Baru)</span>
+                        <span>
+                          {verifyingFace
+                            ? 'Memverifikasi Wajah & Watermark...'
+                            : 'Buka Kamera Langsung (Wajib Selfie Baru + Watermark)'}
+                        </span>
                       </button>
-
-                      {typeof window !== 'undefined' &&
-                        (window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window) && (
-                          <label className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-border-light hover:border-primary text-text-muted hover:text-primary font-semibold text-xs cursor-pointer">
-                            <Camera size={14} />
-                            <span>Kamera Perangkat (Mobile Fallback)</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              capture="user"
-                              onChange={handleFileUpload}
-                              className="hidden"
-                            />
-                          </label>
-                        )}
+                      <p className="text-[11px] text-text-muted text-center m-0">
+                        Unggah galeri dinonaktifkan. Selfie langsung wajib diambil untuk check-out.
+                      </p>
                     </div>
                   )}
                 </div>
@@ -2263,6 +2509,30 @@ export default function OfficeAttendance() {
                           📋 {item.workSummary}
                         </div>
                       )}
+                      {/* 4-Tier Trust Badge in Office Team Card */}
+                      <div className="pt-1.5 flex items-center justify-between gap-2 border-t border-border-light/50 mt-1">
+                        {item.record?.entrySource === 'manual_override' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                            <ShieldCheck size={11} />
+                            <span>Manual Override ({item.record?.manualAdjustment?.adjustedByName || 'Admin'})</span>
+                          </span>
+                        ) : item.record?.trustStatus === 'incomplete_checkout' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                            <AlertTriangle size={11} />
+                            <span>Incomplete (Lupa Check-Out • 0.5x)</span>
+                          </span>
+                        ) : item.checkInPhoto ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <ShieldCheck size={11} />
+                            <span>Verified Camera + GPS</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                            <AlertCircle size={11} />
+                            <span>Tanpa Foto Check-In</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ) : item.status === 'Permit' ? (
                     <div className="p-2.5 rounded-xl bg-purple-50/50 border border-purple-100 text-xs text-purple-800">
@@ -2391,6 +2661,221 @@ export default function OfficeAttendance() {
                   loading={permitSubmitting}
                   disabled={permitSubmitting}
                   className="!rounded-xl font-bold !bg-purple-600 hover:!bg-purple-700"
+                />
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL: AJUKAN KLAIM LUPA CHECK-OUT (WORKER) ─────────────────── */}
+      {claimModalRecord && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl border border-border-light">
+            <div className="flex items-center justify-between border-b border-border-light pb-3">
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-text-primary m-0">
+                  Klaim Lupa Check-Out
+                </h3>
+                <p className="text-xs text-text-muted m-0">
+                  Tanggal: {formatWIBDate(claimModalRecord.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setClaimModalRecord(null)}
+                className="p-1 rounded-xl text-text-muted hover:text-text-primary cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmitForgotCheckoutClaim} className="space-y-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                  Jam Pulang / Check-Out Aktual (WIB)
+                </label>
+                <input
+                  type="time"
+                  required
+                  value={claimOutTime}
+                  onChange={(e) => setClaimOutTime(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light font-mono font-bold text-text-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                  Ringkasan Pekerjaan Hari Tersebut (Wajib, Min. 5 Karakter)
+                </label>
+                <textarea
+                  rows={3}
+                  required
+                  value={claimWorkSummary}
+                  onChange={(e) => setClaimWorkSummary(e.target.value)}
+                  placeholder="Tuliskan hasil kerja yang Anda selesaikan pada hari tersebut..."
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                  Alasan Lupa Check-Out (Wajib)
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={claimReason}
+                  onChange={(e) => setClaimReason(e.target.value)}
+                  placeholder="Contoh: Baterai HP habis saat perjalanan pulang dari rapat klien..."
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
+                <button
+                  type="button"
+                  onClick={() => setClaimModalRecord(null)}
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
+                >
+                  Batal
+                </button>
+                <Button
+                  type="submit"
+                  title="Kirim Klaim ke Atasan"
+                  variant="primary"
+                  size="medium"
+                  loading={claimSubmitting}
+                  disabled={claimSubmitting}
+                  className="!rounded-xl font-bold !bg-amber-600 hover:!bg-amber-700"
+                />
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL: STEP-UP VERIFICATION KLAIM LUPA CHECK-OUT (SUPERVISOR) ── */}
+      {reviewClaimModalRecord && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl border border-border-light">
+            <div className="flex items-center justify-between border-b border-border-light pb-3">
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-text-primary m-0">
+                  {reviewAction === 'approve' ? 'Setujui Klaim Lupa Check-Out' : 'Tolak Klaim Lupa Check-Out'}
+                </h3>
+                <p className="text-xs text-text-muted m-0">
+                  Pegawai: <strong>{reviewClaimModalRecord.userId?.fullName}</strong> •{' '}
+                  {formatWIBDate(reviewClaimModalRecord.date, { day: 'numeric', month: 'short', year: 'numeric' })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewClaimModalRecord(null)}
+                className="p-1 rounded-xl text-text-muted hover:text-text-primary cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleReviewForgotCheckoutClaim} className="space-y-4">
+              <div className="p-3 rounded-xl bg-bg-secondary/50 border border-border-light text-xs space-y-1">
+                <div>
+                  <strong>Ringkasan Kerja:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.workSummary || '-'}
+                </div>
+                <div>
+                  <strong>Alasan Lupa Check-Out:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.reason || '-'}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                  Catatan Verifikasi Atasan (Opsional)
+                </label>
+                <input
+                  type="text"
+                  value={reviewNotes}
+                  onChange={(e) => setReviewNotes(e.target.value)}
+                  placeholder="Catatan persetujuan / penolakan..."
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+                />
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-indigo-950 flex items-center gap-1.5">
+                    <ShieldCheck size={15} className="text-indigo-600" />
+                    Verifikasi Step-Up (Pilih Metode Otorisasi)
+                  </span>
+                  <div className="flex items-center gap-1 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setReviewAuthMode('totp')}
+                      className={`px-2.5 py-1 rounded-lg cursor-pointer ${
+                        reviewAuthMode === 'totp'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-white text-indigo-700 border border-indigo-200'
+                      }`}
+                    >
+                      Kode 2FA (6-Digit)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReviewAuthMode('passphrase')}
+                      className={`px-2.5 py-1 rounded-lg cursor-pointer ${
+                        reviewAuthMode === 'passphrase'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-white text-indigo-700 border border-indigo-200'
+                      }`}
+                    >
+                      Passphrase Akun
+                    </button>
+                  </div>
+                </div>
+
+                {reviewAuthMode === 'totp' ? (
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={9}
+                    required
+                    value={reviewTotpCode}
+                    onChange={(e) => setReviewTotpCode(e.target.value)}
+                    placeholder="Masukkan 6-digit kode Authenticator / Backup Code"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-white border border-indigo-300 text-text-primary"
+                  />
+                ) : (
+                  <input
+                    type="password"
+                    required
+                    value={reviewPassphrase}
+                    onChange={(e) => setReviewPassphrase(e.target.value)}
+                    placeholder="Masukkan password akun Anda untuk otorisasi Step-Up"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-indigo-300 text-text-primary"
+                  />
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
+                <button
+                  type="button"
+                  onClick={() => setReviewClaimModalRecord(null)}
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
+                >
+                  Batal
+                </button>
+                <Button
+                  type="submit"
+                  title={reviewAction === 'approve' ? 'Verifikasi & Setujui Klaim' : 'Verifikasi & Tolak Klaim'}
+                  variant="primary"
+                  size="medium"
+                  loading={reviewSubmitting}
+                  disabled={reviewSubmitting}
+                  className={`!rounded-xl font-bold ${
+                    reviewAction === 'approve'
+                      ? '!bg-emerald-600 hover:!bg-emerald-700'
+                      : '!bg-rose-600 hover:!bg-rose-700'
+                  }`}
                 />
               </div>
             </form>

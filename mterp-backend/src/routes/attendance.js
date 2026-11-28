@@ -1,14 +1,24 @@
 const express = require('express');
 const fs = require('fs');
+const crypto = require('crypto');
 const mongoose = require('mongoose');
 const sharp = require('sharp');
-const { Attendance, User, Project, AttendanceSession } = require('../models');
+const { Attendance, User, Project, AttendanceSession, AuditLog } = require('../models');
 const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { uploadLimiter } = require('../middleware/rateLimiter');
 const { wibDayRange, nowWIB } = require('../utils/date');
-const { getWibDateKey, deduplicateAttendanceRecords, calculateStandardOvertime } = require('../utils/attendanceSSOT');
+const {
+  getWibDateKey,
+  deduplicateAttendanceRecords,
+  calculateStandardOvertime,
+  isOvertimeOnlyRecord,
+  isIncompletePastCheckoutRecord,
+  resolveTrustStatus,
+} = require('../utils/attendanceSSOT');
 const { verifyFreshUniqueAttendancePhoto } = require('../utils/attendancePhotoGuard');
+const { verifyStepUpAuth } = require('../utils/totp');
+const { notify, notifyByRole } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -136,6 +146,134 @@ function parseDateParam(dateStr, endOfDay = false) {
 }
 
 /**
+ * Generates an 8-character uppercase challenge nonce bound to (userId, 5-min time bucket).
+ */
+function generateAttendanceChallengeNonce(userId, timestampMs = Date.now()) {
+  const bucket = Math.floor(timestampMs / (5 * 60 * 1000));
+  const secret = process.env.JWT_SECRET || 'mterp-attendance-challenge-secret';
+  return crypto
+    .createHmac('sha256', secret)
+    .update(`${userId}:${bucket}`)
+    .digest('hex')
+    .slice(0, 8)
+    .toUpperCase();
+}
+
+/**
+ * Automatically sweeps any unclosed individual self check-ins from strict prior WIB days
+ * into trustStatus = 'incomplete_checkout' so they are flagged as Lupa Check-Out (0.5x score).
+ */
+async function sweepIncompletePastCheckouts(filterUserId = null) {
+  try {
+    const todayRange = wibDayRange(nowWIB());
+    if (!todayRange) return 0;
+
+    const query = {
+      date: { $lt: todayRange.start },
+      status: { $in: ['Present', 'Late'] },
+      'checkIn.time': { $exists: true, $ne: null },
+      'checkOut.time': { $exists: false },
+      sessionId: { $exists: false },
+      entrySource: { $nin: ['group_session', 'manual_override', 'overtime_only', 'permit'] },
+      trustStatus: { $ne: 'incomplete_checkout' },
+      'forgotCheckoutClaim.status': { $ne: 'Approved' },
+    };
+    if (filterUserId) {
+      query.userId = filterUserId;
+    }
+
+    const res = await Attendance.updateMany(query, {
+      $set: {
+        trustStatus: 'incomplete_checkout',
+      },
+    });
+    return res.modifiedCount || 0;
+  } catch (err) {
+    console.error('sweepIncompletePastCheckouts error:', err.message);
+    return 0;
+  }
+}
+
+/**
+ * Sends a 17:30 WIB WebPush & in-app reminder notification to any user who checked in today
+ * via self camera and has not checked out yet.
+ */
+async function runForgotCheckoutReminderJob({ force = false } = {}) {
+  try {
+    const now = nowWIB();
+    const wibHour = parseInt(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', hour: 'numeric', hourCycle: 'h23' }).format(now),
+      10
+    );
+    const wibMinute = parseInt(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', minute: 'numeric' }).format(now),
+      10
+    );
+
+    const isReminderWindow = (wibHour === 17 && wibMinute >= 30) || wibHour === 18;
+    if (!force && !isReminderWindow) {
+      return { sent: 0, skipped: true };
+    }
+
+    const todayRange = wibDayRange(now);
+    if (!todayRange) return { sent: 0 };
+
+    const openRecords = await Attendance.find({
+      date: { $gte: todayRange.start, $lte: todayRange.end },
+      status: { $in: ['Present', 'Late'] },
+      'checkIn.time': { $exists: true, $ne: null },
+      'checkOut.time': { $exists: false },
+      sessionId: { $exists: false },
+      entrySource: { $nin: ['group_session', 'manual_override', 'overtime_only', 'permit'] },
+      checkoutReminderSentAt: { $exists: false },
+    }).select('_id userId workType officeLocation');
+
+    if (openRecords.length === 0) return { sent: 0 };
+
+    const notifItems = openRecords.map((rec) => ({
+      recipient: rec.userId,
+      type: 'general',
+      title: 'Pengingat Check-Out Presensi',
+      message:
+        'Anda tercatat sudah Check-In hari ini namun belum melakukan Check-Out. Mohon segera Check-Out sebelum meninggalkan lokasi kerja agar presensi hari ini tidak tercatat Incomplete (0.5x hari).',
+      data: { attendanceId: rec._id.toString() },
+    }));
+
+    await notify(notifItems);
+    await Attendance.updateMany(
+      { _id: { $in: openRecords.map((r) => r._id) } },
+      { $set: { checkoutReminderSentAt: now } }
+    );
+
+    return { sent: openRecords.length };
+  } catch (err) {
+    console.error('runForgotCheckoutReminderJob error:', err.message);
+    return { sent: 0, error: err.message };
+  }
+}
+
+// GET /api/attendance/challenge - Generate short-lived cryptographic challenge nonce for live camera watermark
+router.get('/challenge', auth, async (req, res) => {
+  try {
+    const now = nowWIB();
+    const nonce = generateAttendanceChallengeNonce(req.user._id.toString(), now.getTime());
+    const wibDisplay = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      dateStyle: 'medium',
+      timeStyle: 'medium',
+    }).format(now);
+    res.json({
+      nonce,
+      serverTime: now.toISOString(),
+      wibDisplay: `${wibDisplay} WIB`,
+    });
+  } catch (error) {
+    console.error('Get attendance challenge error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+/**
  * Ensures any attendance record that doesn't have an individual checkIn photo,
  * but was part of a group attendance session (AttendanceSession), gets the session's
  * group photo attached as proof of attendance.
@@ -155,7 +293,7 @@ async function attachGroupPhotoProof(records) {
       Attendance.updateOne(
         { _id: r._id },
         { $set: { 'checkIn.photo': r.sessionId.photoUrl } }
-      ).catch(() => {});
+      ).catch(() => { });
     } else {
       stillMissing.push(r);
     }
@@ -198,13 +336,13 @@ async function attachGroupPhotoProof(records) {
 
             Attendance.updateOne(
               { _id: r._id },
-              { 
-                $set: { 
+              {
+                $set: {
                   sessionId: matchingSession._id,
-                  'checkIn.photo': matchingSession.photoUrl 
-                } 
+                  'checkIn.photo': matchingSession.photoUrl
+                }
               }
-            ).catch(() => {});
+            ).catch(() => { });
           }
         }
       }
@@ -220,9 +358,9 @@ async function attachGroupPhotoProof(records) {
 router.get('/', auth, async (req, res) => {
   try {
     const { userId, startDate, endDate, workforceType, workType } = req.query;
-    
+
     let query = {};
-    
+
     // Default sort by date desc
     let sort = { date: -1 };
 
@@ -232,7 +370,7 @@ router.get('/', auth, async (req, res) => {
     } else if (userId) {
       query.userId = userId;
     }
-    
+
     // Date range filter — use timezone-aware parser so dates match stored values
     if (startDate || endDate) {
       query.date = {};
@@ -247,7 +385,7 @@ router.get('/', auth, async (req, res) => {
         query.date.$lte = d;
       }
     }
-    
+
     let rawAttendance = (await Attendance.find(query)
       .populate('userId', 'fullName role profileImage')
       .populate('projectId', 'nama lokasi')
@@ -269,11 +407,18 @@ router.get('/', auth, async (req, res) => {
     }
 
     const attendance = await attachGroupPhotoProof(rawAttendance);
+    const todayRange = wibDayRange(nowWIB());
     const sanitizedAttendance = attendance.map(a => {
-      if (a.officeLocation && isDummyOfficeLoc(a.officeLocation)) {
-        return { ...a, officeLocation: HEAD_OFFICE.name };
+      const computedTrust = resolveTrustStatus(a, todayRange?.start);
+      const next = {
+        ...a,
+        trustStatus: computedTrust,
+        entrySource: a.entrySource || (a.sessionId ? 'group_session' : 'self_camera'),
+      };
+      if (next.officeLocation && isDummyOfficeLoc(next.officeLocation)) {
+        next.officeLocation = HEAD_OFFICE.name;
       }
-      return a;
+      return next;
     });
     res.json(sanitizedAttendance);
   } catch (error) {
@@ -289,14 +434,14 @@ router.get('/today', auth, async (req, res) => {
     if (!todayRange) {
       return res.json(null);
     }
-    
+
     let attendance = await Attendance.findOne({
       userId: req.user._id,
       date: { $gte: todayRange.start, $lte: todayRange.end },
     })
       .populate('sessionId', 'photoUrl notes createdAt')
       .lean();
-    
+
     if (attendance) {
       const [enriched] = await attachGroupPhotoProof([attendance]);
       attendance = enriched;
@@ -316,9 +461,9 @@ router.get('/today', auth, async (req, res) => {
 router.get('/recap', auth, async (req, res) => {
   try {
     const { startDate, endDate, userId, projectId, workforceType, workType } = req.query;
-    
+
     let query = {};
-    
+
     // Workers can only see their own
     if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
       query.userId = req.user._id;
@@ -329,7 +474,7 @@ router.get('/recap', auth, async (req, res) => {
     if (projectId) {
       query.projectId = projectId;
     }
-    
+
     // Date range filter — use timezone-aware parser so dates match stored values
     if (startDate || endDate) {
       query.date = {};
@@ -344,7 +489,7 @@ router.get('/recap', auth, async (req, res) => {
         query.date.$lte = d;
       }
     }
-    
+
     let rawAttendance = (await Attendance.find(query)
       .populate('userId', 'fullName role position profileImage')
       .populate('projectId', 'nama lokasi')
@@ -367,7 +512,7 @@ router.get('/recap', auth, async (req, res) => {
 
     const rawWithPhotos = await attachGroupPhotoProof(rawAttendance);
     const attendance = deduplicateAttendanceRecords(rawWithPhotos);
-    
+
     // Calculate summary
     const summary = {
       total: attendance.length,
@@ -378,7 +523,7 @@ router.get('/recap', auth, async (req, res) => {
       totalOvertimeHours: 0,
       wageMultiplierTotal: 0,
     };
-    
+
     // Calculate hours worked
     attendance.forEach(a => {
       if (a.checkIn?.time && a.checkOut?.time) {
@@ -397,14 +542,14 @@ router.get('/recap', auth, async (req, res) => {
     });
     summary.totalHours = Math.round(summary.totalHours * 10) / 10;
     summary.totalOvertimeHours = Math.round(summary.totalOvertimeHours * 10) / 10;
-    
+
     // Calculate total payment (SSOT: deduplicated records)
     summary.totalPayment = attendance.reduce((sum, a) => {
       const daily = a.dailyRate || 0;
       const overtime = a.overtimePay || 0;
       return sum + daily + overtime;
     }, 0);
-    
+
     res.json({ records: attendance, summary });
   } catch (error) {
     console.error('Get attendance recap error:', error);
@@ -429,21 +574,31 @@ router.get('/users', auth, authorize('owner', 'president_director', 'operational
 // POST /api/attendance/checkin - Check in with time & project validation
 router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req, res) => {
   try {
-    const { projectId, lat, lng, clientTime, workType, officeLocation, notes } = req.body;
-    
-    // Parse client time or current time (bounded to 15 minutes drift)
+    const { projectId, lat, lng, clientTime, workType, officeLocation, notes, watermarkNonce } = req.body;
+
+    // Parse client time or current time (reject stale cross-day offline syncs for ALL roles!)
     let recordTime = nowWIB();
+    const serverNow = nowWIB();
     const isFieldWorker = ['worker', 'tukang', 'helper'].includes(req.user.role);
     if (clientTime) {
       const parsed = new Date(clientTime);
       if (!isNaN(parsed.getTime())) {
-        const driftMs = Math.abs(nowWIB().getTime() - parsed.getTime());
+        // 1. Strict same-day WIB calendar check for all roles (prevents stale offline check-in from Day N landing on Day M)
+        if (getWibDateKey(parsed) !== getWibDateKey(serverNow)) {
+          if (req.file?.path) fs.unlink(req.file.path, () => { });
+          return res.status(400).json({
+            code: 'stale_cross_day_sync',
+            msg: `Data absensi offline dari tanggal ${getWibDateKey(parsed)} sudah kedaluwarsa dan tidak dapat disinkronkan sebagai absensi hari ini (${getWibDateKey(serverNow)}).`,
+          });
+        }
+        const driftMs = Math.abs(serverNow.getTime() - parsed.getTime());
         if (driftMs > 15 * 60 * 1000) {
           if (isFieldWorker) {
-            if (req.file?.path) fs.unlink(req.file.path, () => {});
+            if (req.file?.path) fs.unlink(req.file.path, () => { });
             return res.status(400).json({ msg: 'Waktu perangkat tidak sinkron (> 15 menit dari waktu server)' });
           }
-          recordTime = nowWIB();
+          // Same WIB day offline sync for office staff preserves actual recorded timestamp on that same day
+          recordTime = parsed;
         } else {
           recordTime = parsed;
         }
@@ -458,7 +613,7 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
       10
     );
     const hour = localHour;
-    
+
     // Strict time validation only for field workers
     if (req.user.role === 'worker' || req.user.role === 'tukang' || req.user.role === 'helper') {
       if (hour < 8 || hour >= 16) {
@@ -470,16 +625,16 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
     if (!isOfficeUser && !projectId) {
       return res.status(400).json({ msg: 'Please select a project to check in' });
     }
-    
+
     const todayRange = wibDayRange(recordTime);
     const today = todayRange.start;
-    
+
     // Check if already checked in today
     let attendance = await Attendance.findOne({
       userId: req.user._id,
       date: { $gte: todayRange.start, $lte: todayRange.end },
     });
-    
+
     if (attendance && attendance.checkIn?.time) {
       return res.status(400).json({ msg: 'Already checked in today' });
     }
@@ -492,7 +647,7 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
       return res.status(400).json({ msg: photoCheck.msg });
     }
     const checkInPhoto = req.file.path;
-    
+
     const determinedWorkType = (isOfficeUser && ['WFO', 'WFH', 'Dinas'].includes(workType))
       ? workType
       : (isOfficeUser ? 'WFO' : 'Project');
@@ -541,12 +696,15 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
       photo: checkInPhoto,
       photoHash: photoCheck.photoHash,
       photoDHash: photoCheck.photoDHash,
+      watermarkNonce: watermarkNonce ? String(watermarkNonce).slice(0, 64) : undefined,
     };
-    
+
     if (attendance) {
       attendance.checkIn = checkInData;
       if (projectId) attendance.projectId = projectId;
       attendance.status = 'Present';
+      attendance.entrySource = 'self_camera';
+      attendance.trustStatus = 'verified_camera';
       attendance.workType = determinedWorkType;
       attendance.officeLocation = determinedOfficeLoc;
       attendance.category = determinedCategory;
@@ -560,6 +718,8 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
         userId: req.user._id,
         date: today,
         checkIn: checkInData,
+        entrySource: 'self_camera',
+        trustStatus: 'verified_camera',
         wageType: 'daily',
         wageMultiplier: 1,
         dailyRate: baseDailyRate,
@@ -572,17 +732,17 @@ router.post('/checkin', auth, uploadLimiter, upload.single('photo'), async (req,
         notes: notes || '',
       });
     }
-    
+
     await attendance.save();
     await attendance.populate('userId', 'fullName role position profileImage');
     if (projectId) {
       await attendance.populate('projectId', 'nama lokasi');
     }
-    
+
     res.status(201).json(attendance);
   } catch (error) {
     if (error.code === 11000) {
-      if (req.file?.path) fs.unlink(req.file.path, () => {});
+      if (req.file?.path) fs.unlink(req.file.path, () => { });
       return res.status(400).json({ msg: 'Already checked in today' });
     }
     console.error('Check in error:', error);
@@ -595,7 +755,7 @@ router.post('/permit', auth, uploadLimiter, upload.single('evidence'), async (re
   try {
     const { reason, clientTime, permitType } = req.body;
     const isOffice = OFFICE_ROLES.includes(req.user.role);
-    
+
     if (!reason) {
       return res.status(400).json({ msg: 'Reason is required' });
     }
@@ -632,6 +792,8 @@ router.post('/permit', auth, uploadLimiter, upload.single('evidence'), async (re
         return res.status(400).json({ msg: 'Cannot request permit, you are already checked in.' });
       }
       attendance.status = 'Permit';
+      attendance.entrySource = 'permit';
+      attendance.trustStatus = 'permit';
       attendance.category = isOffice ? 'office' : 'site';
       attendance.permit = permitData;
     } else {
@@ -639,6 +801,8 @@ router.post('/permit', auth, uploadLimiter, upload.single('evidence'), async (re
         userId: req.user._id,
         date: today,
         status: 'Permit',
+        entrySource: 'permit',
+        trustStatus: 'permit',
         category: isOffice ? 'office' : 'site',
         permit: permitData,
       });
@@ -655,32 +819,40 @@ router.post('/permit', auth, uploadLimiter, upload.single('evidence'), async (re
 // PUT /api/attendance/checkout - Check out (with selfie photo supported & daily workSummary)
 router.put('/checkout', auth, uploadLimiter, upload.single('photo'), async (req, res) => {
   try {
-    const { lat, lng, clientTime, workSummary, notes } = req.body;
-    
+    const { lat, lng, clientTime, workSummary, notes, watermarkNonce } = req.body;
+
     let recordTime = nowWIB();
+    const serverNow = nowWIB();
     if (clientTime) {
       const parsed = new Date(clientTime);
       if (!isNaN(parsed.getTime())) {
+        if (getWibDateKey(parsed) !== getWibDateKey(serverNow)) {
+          if (req.file?.path) fs.unlink(req.file.path, () => { });
+          return res.status(400).json({
+            code: 'stale_cross_day_sync',
+            msg: `Data check-out offline dari tanggal ${getWibDateKey(parsed)} sudah kedaluwarsa. Silakan ajukan Klaim Lupa Check-Out.`,
+          });
+        }
         recordTime = parsed;
       }
     }
 
     const todayRange = wibDayRange(recordTime);
     const today = todayRange.start;
-    
+
     const attendance = await Attendance.findOne({
       userId: req.user._id,
       date: { $gte: todayRange.start, $lte: todayRange.end },
     });
-    
+
     if (!attendance) {
       return res.status(400).json({ msg: 'No check-in record found for today' });
     }
-    
+
     if (attendance.checkOut?.time) {
       return res.status(400).json({ msg: 'Already checked out today' });
     }
-    
+
     const isOffice = OFFICE_ROLES.includes(req.user.role) || attendance.category === 'office';
     if (!req.file) {
       return res.status(400).json({ msg: 'Foto selfie langsung wajib diambil untuk check-out. Foto lama tidak diperbolehkan.' });
@@ -689,7 +861,7 @@ router.put('/checkout', auth, uploadLimiter, upload.single('photo'), async (req,
     if (!photoCheck.valid) {
       return res.status(400).json({ msg: photoCheck.msg });
     }
-    
+
     let checkOutGeoPoint = undefined;
     let checkOutDistance = undefined;
     let checkOutGeofenceStatus = 'in_radius';
@@ -725,7 +897,11 @@ router.put('/checkout', auth, uploadLimiter, upload.single('photo'), async (req,
       geoPoint: checkOutGeoPoint,
       distanceToOffice: checkOutDistance,
       geofenceStatus: checkOutGeofenceStatus,
+      watermarkNonce: watermarkNonce ? String(watermarkNonce).slice(0, 64) : undefined,
     };
+    if (attendance.entrySource !== 'manual_override') {
+      attendance.trustStatus = 'verified_camera';
+    }
 
     if (workSummary) {
       attendance.workSummary = workSummary;
@@ -733,7 +909,7 @@ router.put('/checkout', auth, uploadLimiter, upload.single('photo'), async (req,
     if (notes) {
       attendance.notes = attendance.notes ? `${attendance.notes} | ${notes}` : notes;
     }
-    
+
     await attendance.save();
     await attendance.populate('userId', 'fullName role position profileImage');
 
@@ -761,7 +937,7 @@ router.put('/checkout', auth, uploadLimiter, upload.single('photo'), async (req,
     } catch (sErr) {
       console.error('Auto close session on supervisor checkout error:', sErr);
     }
-    
+
     res.json(attendance);
   } catch (error) {
     console.error('Check out error:', error);
@@ -855,14 +1031,18 @@ router.get('/recap-table', auth, authorize('owner', 'president_director', 'opera
     if (!gteDate || !lteDate) {
       return res.status(400).json({ msg: 'Invalid date format. Use YYYY-MM-DD.' });
     }
+
+    await sweepIncompletePastCheckouts();
+    const todayRange = wibDayRange(nowWIB());
+
     const attendanceQuery = {
       date: { $gte: gteDate, $lte: lteDate },
     };
     if (projectId) attendanceQuery.projectId = projectId;
 
-    // 2. Fetch all attendance records in range with projection (excluding heavy checkIn/checkOut photos)
+    // 2. Fetch all attendance records in range with projection
     let allRecords = (await Attendance.find(attendanceQuery)
-      .select('userId date status dailyRate hourlyRate overtimeHours overtimePay projectId overtimeProjectId checkIn.time checkOut.time notes workType officeLocation workSummary permit.reason paymentStatus category')
+      .select('userId date status entrySource trustStatus manualAdjustment forgotCheckoutClaim sessionId dailyRate hourlyRate overtimeHours overtimePay projectId overtimeProjectId checkIn.time checkIn.photo checkIn.isGroupPhoto checkOut.time notes workType officeLocation workSummary permit.reason paymentStatus category')
       .populate('userId', 'fullName role position')
       .populate('projectId', 'nama')
       .populate('overtimeProjectId', 'nama lokasi')
@@ -918,12 +1098,26 @@ router.get('/recap-table', auth, authorize('owner', 'president_director', 'opera
       }
       // We can use wibDayRange logic directly or Intl object to get WIB date string
       const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(record.date));
+      const isOtOnly = isOvertimeOnlyRecord(record);
+      const isIncompletePast = !isOtOnly && isIncompletePastCheckoutRecord(record, todayRange?.start);
+      const trustStatus = resolveTrustStatus(record, todayRange?.start);
+
       let score = 0;
-      if (record.status === 'Present') score = 1;
-      else if (record.status === 'Late') score = 0.5;
-      else if (record.status === 'Half-day') score = 0.5;
-      else if (record.status === 'Absent') score = 0;
-      else if (record.status === 'Permit') score = 0;
+      if (isOtOnly) {
+        score = 0;
+      } else if (isIncompletePast) {
+        score = 0.5;
+      } else if (record.status === 'Present') {
+        score = 1;
+      } else if (record.status === 'Late') {
+        score = 0.5;
+      } else if (record.status === 'Half-day') {
+        score = 0.5;
+      } else if (record.status === 'Absent') {
+        score = 0;
+      } else if (record.status === 'Permit') {
+        score = 0;
+      }
 
       // Calculate overtime hours for this record using standard dailyRate / 8
       let overtimeHours = 0;
@@ -937,16 +1131,21 @@ router.get('/recap-table', auth, authorize('owner', 'president_director', 'opera
 
       workerMap[uid].days[dateKey] = {
         attendanceId: record._id,
-        status: record.status,
+        status: isOtOnly ? 'OvertimeOnly' : record.status,
         score,
         overtimeHours,
         checkInTime: record.checkIn?.time,
         checkOutTime: record.checkOut?.time,
+        hasCheckInPhoto: Boolean(record.checkIn?.photo),
+        entrySource: record.entrySource || (record.sessionId ? 'group_session' : 'self_camera'),
+        trustStatus,
+        manualAdjustment: record.manualAdjustment || null,
+        forgotCheckoutClaim: record.forgotCheckoutClaim || null,
         projectId: record.projectId?._id || record.projectId,
         projectName: record.projectId?.nama,
         overtimeProjectId: record.overtimeProjectId?._id || record.overtimeProjectId,
         overtimeProjectName: record.overtimeProjectId?.nama,
-        dailyRate: record.dailyRate || 0,
+        dailyRate: isIncompletePast ? Math.round((record.dailyRate || 0) / 2) : (record.dailyRate || 0),
         overtimePay: record.overtimePay || 0,
         notes: record.notes || '',
         workType: record.workType || '',
@@ -989,7 +1188,9 @@ router.get('/recap-table', auth, authorize('owner', 'president_director', 'opera
       .filter(r => (r.paymentStatus || 'Unpaid') === 'Unpaid')
       .reduce((sum, r) => {
         if (r.status === 'Absent' || r.status === 'Permit') return sum;
-        const daily = r.dailyRate || 0;
+        const isOtOnly = isOvertimeOnlyRecord(r);
+        const isIncompletePast = !isOtOnly && isIncompletePastCheckoutRecord(r, todayRange?.start);
+        const daily = isOtOnly ? 0 : (isIncompletePast ? Math.round((r.dailyRate || 0) / 2) : (r.dailyRate || 0));
         const ot = r.overtimePay || 0;
         return sum + daily + ot;
       }, 0);
@@ -1045,8 +1246,11 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
     };
     if (projectId) attendanceQuery.projectId = projectId;
 
+    await sweepIncompletePastCheckouts();
+    const todayRange = wibDayRange(nowWIB());
+
     let allRecords = (await Attendance.find(attendanceQuery)
-      .select('userId date status dailyRate hourlyRate overtimeHours overtimePay projectId overtimeProjectId checkIn.time checkOut.time notes workType officeLocation workSummary permit.reason paymentStatus category')
+      .select('userId date status entrySource trustStatus manualAdjustment forgotCheckoutClaim sessionId dailyRate hourlyRate overtimeHours overtimePay projectId overtimeProjectId checkIn.time checkIn.photo checkIn.isGroupPhoto checkOut.time notes workType officeLocation workSummary permit.reason paymentStatus category')
       .populate('userId', 'fullName role position')
       .populate('projectId', 'nama')
       .lean())
@@ -1084,14 +1288,35 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
           dailyRate: record.dailyRate || 0,
           days: {},
           totalScore: 0,
+          trustAuditNotes: [],
         };
       }
       const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(record.date));
+      const isOtOnly = isOvertimeOnlyRecord(record);
+      const isIncompletePast = !isOtOnly && isIncompletePastCheckoutRecord(record, todayRange?.start);
+      const trustStatus = resolveTrustStatus(record, todayRange?.start);
+
       let score = 0;
-      if (record.status === 'Present') score = 1;
+      if (isOtOnly) score = 0;
+      else if (isIncompletePast) score = 0.5;
+      else if (record.status === 'Present') score = 1;
       else if (record.status === 'Late' || record.status === 'Half-day') score = 0.5;
-      
-      workerMap[uid].days[dateKey] = record.status;
+
+      let cellLabel = record.status;
+      if (isOtOnly) {
+        cellLabel = `OT Only (${record.overtimeHours || 0}h)`;
+      } else if (isIncompletePast) {
+        cellLabel = `${record.status} (Lupa CO 0.5x)`;
+        workerMap[uid].trustAuditNotes.push(`${dateKey}: Lupa Check-Out (0.5x)`);
+      } else if (trustStatus === 'manual_override') {
+        const actor = record.manualAdjustment?.adjustedByName || 'Supervisor';
+        cellLabel = `${record.status} [Manual: ${actor}]`;
+        workerMap[uid].trustAuditNotes.push(
+          `${dateKey}: Manual Override oleh ${actor} (${record.manualAdjustment?.reason || '-'})`
+        );
+      }
+
+      workerMap[uid].days[dateKey] = cellLabel;
       workerMap[uid].totalScore += score;
       if (record.dailyRate > 0) workerMap[uid].dailyRate = record.dailyRate;
     });
@@ -1122,6 +1347,7 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
     });
 
     columns.push({ header: 'Total', key: 'total', width: 10 });
+    columns.push({ header: 'Sumber & Audit Verifikasi', key: 'auditVerification', width: 38 });
     sheet.columns = columns;
 
     // Style header
@@ -1136,8 +1362,12 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
         position: worker.position,
         dailyRate: worker.dailyRate,
         total: `${worker.totalScore}/${dateColumns.length}`,
+        auditVerification:
+          worker.trustAuditNotes && worker.trustAuditNotes.length > 0
+            ? worker.trustAuditNotes.join(' | ')
+            : 'Verified Camera / Session',
       };
-      
+
       dateColumns.forEach(date => {
         rowData[date] = worker.days[date] || '-';
       });
@@ -1159,7 +1389,7 @@ router.get('/recap-table/export-excel', auth, authorize('owner', 'president_dire
 router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor'), async (req, res) => {
   try {
     const { dailyRate, wageType, overtimePay, projectId, overtimeProjectId } = req.body;
-    
+
     let attendance = await Attendance.findById(req.params.id);
     if (!attendance) return res.status(404).json({ msg: 'Record not found' });
 
@@ -1173,7 +1403,7 @@ router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operatio
     if (overtimeProjectId !== undefined) {
       attendance.overtimeProjectId = (overtimeProjectId && mongoose.Types.ObjectId.isValid(overtimeProjectId)) ? overtimeProjectId : null;
     }
-    
+
     // Basic Wage Type update
     if (wageType) {
       const wageMultipliers = {
@@ -1192,25 +1422,25 @@ router.put('/:id/rate', auth, authorize('owner', 'president_director', 'operatio
       attendance.dailyRate = rate;
       attendance.hourlyRate = Math.round(rate / 8);
     }
-    
+
     // Calculate Overtime Pay
     // Priority: 1. Manual Override (from body) 2. Auto-calculation (if wageType is overtime)
     if (overtimePay !== undefined) {
-       attendance.overtimePay = Number(overtimePay);
-       if (req.body.overtimeHours !== undefined) {
-         attendance.overtimeHours = Number(req.body.overtimeHours);
-       } else if (attendance.hourlyRate > 0) {
-         attendance.overtimeHours = Math.round((attendance.overtimePay / attendance.hourlyRate) * 10) / 10;
-       }
+      attendance.overtimePay = Number(overtimePay);
+      if (req.body.overtimeHours !== undefined) {
+        attendance.overtimeHours = Number(req.body.overtimeHours);
+      } else if (attendance.hourlyRate > 0) {
+        attendance.overtimeHours = Math.round((attendance.overtimePay / attendance.hourlyRate) * 10) / 10;
+      }
     } else if (attendance.wageType && attendance.wageType.startsWith('overtime') && attendance.checkIn?.time && attendance.checkOut?.time) {
-       const hours = Math.max(0, (new Date(attendance.checkOut.time) - new Date(attendance.checkIn.time)) / (1000 * 60 * 60));
-       attendance.overtimeHours = Math.round(hours * 10) / 10;
-       const hrRate = attendance.hourlyRate || Math.round((attendance.dailyRate || 0) / 8);
-       attendance.overtimePay = Math.round(attendance.overtimeHours * hrRate * (attendance.wageMultiplier || 1));
+      const hours = Math.max(0, (new Date(attendance.checkOut.time) - new Date(attendance.checkIn.time)) / (1000 * 60 * 60));
+      attendance.overtimeHours = Math.round(hours * 10) / 10;
+      const hrRate = attendance.hourlyRate || Math.round((attendance.dailyRate || 0) / 8);
+      attendance.overtimePay = Math.round(attendance.overtimeHours * hrRate * (attendance.wageMultiplier || 1));
     } else {
-       // If not overtime type and no manual override, default to 0
-       attendance.overtimePay = 0;
-       attendance.overtimeHours = 0;
+      // If not overtime type and no manual override, default to 0
+      attendance.overtimePay = 0;
+      attendance.overtimeHours = 0;
     }
 
     await attendance.save();
@@ -1315,6 +1545,8 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
         userId: targetUserId,
         date: targetDate,
         status: 'Present',
+        entrySource: 'overtime_only',
+        trustStatus: 'overtime_only',
         workType: 'Project',
         dailyRate: 0, // No full-day attendance on regular project, overtime only
         hourlyRate,
@@ -1352,18 +1584,18 @@ router.post('/quick-overtime', auth, authorize('owner', 'president_director', 'o
 router.post('/pay', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor'), async (req, res) => {
   try {
     const { attendanceIds } = req.body; // Array of IDs
-    
+
     if (!attendanceIds || !Array.isArray(attendanceIds) || attendanceIds.length === 0) {
       return res.status(400).json({ msg: 'No records selected' });
     }
 
     await Attendance.updateMany(
       { _id: { $in: attendanceIds } },
-      { 
-        $set: { 
-          paymentStatus: 'Paid', 
-          paidAt: nowWIB() 
-        } 
+      {
+        $set: {
+          paymentStatus: 'Paid',
+          paidAt: nowWIB()
+        }
       }
     );
 
@@ -1429,7 +1661,245 @@ router.put('/:id/invalidate', auth, authorize('owner', 'president_director', 'op
   }
 });
 
-// PUT /api/attendance/recap-table/adjust - Fast inline attendance adjustment for recap matrix
+// GET /api/attendance/incomplete-claims - Get current user's unclosed past check-ins & pending team claims
+router.get('/incomplete-claims', auth, async (req, res) => {
+  try {
+    await sweepIncompletePastCheckouts();
+    const todayRange = wibDayRange(nowWIB());
+    const lookbackStart = new Date((todayRange?.start || new Date()).getTime() - 14 * 24 * 60 * 60 * 1000);
+
+    const myIncompleteRecords = await Attendance.find({
+      userId: req.user._id,
+      date: { $gte: lookbackStart, $lt: todayRange.start },
+      $or: [
+        { trustStatus: 'incomplete_checkout' },
+        {
+          status: { $in: ['Present', 'Late'] },
+          'checkIn.time': { $exists: true, $ne: null },
+          'checkOut.time': { $exists: false },
+          sessionId: { $exists: false },
+          entrySource: { $nin: ['group_session', 'manual_override', 'overtime_only', 'permit'] },
+        },
+      ],
+      'forgotCheckoutClaim.status': { $ne: 'Approved' },
+    })
+      .populate('projectId', 'nama lokasi')
+      .sort({ date: -1 })
+      .lean();
+
+    const reviewerRoles = [
+      'owner',
+      'president_director',
+      'operational_director',
+      'director',
+      'supervisor',
+      'site_manager',
+      'admin_project',
+      'asset_admin',
+    ];
+    let pendingTeamClaims = [];
+    if (reviewerRoles.includes(req.user.role)) {
+      pendingTeamClaims = await Attendance.find({
+        'forgotCheckoutClaim.status': 'Pending',
+      })
+        .populate('userId', 'fullName username role position profileImage')
+        .populate('projectId', 'nama lokasi')
+        .sort({ 'forgotCheckoutClaim.requestedAt': -1, date: -1 })
+        .limit(50)
+        .lean();
+    }
+
+    res.json({
+      myIncompleteRecords,
+      pendingTeamClaims,
+    });
+  } catch (error) {
+    console.error('Get incomplete-claims error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/attendance/:id/claim-checkout - Worker submits next-day Forgot-Checkout Claim
+router.post('/:id/claim-checkout', auth, async (req, res) => {
+  try {
+    const { requestedCheckOutTime, workSummary, reason } = req.body;
+    const attendance = await Attendance.findById(req.params.id);
+    if (!attendance) {
+      return res.status(404).json({ msg: 'Data presensi tidak ditemukan.' });
+    }
+
+    if (attendance.userId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ msg: 'Anda hanya dapat mengajukan klaim untuk presensi Anda sendiri.' });
+    }
+
+    if (!attendance.checkIn?.time) {
+      return res.status(400).json({ msg: 'Presensi ini tidak memiliki data Check-In.' });
+    }
+    if (attendance.checkOut?.time && attendance.forgotCheckoutClaim?.status === 'Approved') {
+      return res.status(400).json({ msg: 'Presensi ini sudah memiliki Check-Out yang terverifikasi.' });
+    }
+
+    const cleanSummary = typeof workSummary === 'string' ? workSummary.trim() : '';
+    const cleanReason = typeof reason === 'string' ? reason.trim() : '';
+    if (cleanSummary.length < 5) {
+      return res.status(400).json({ msg: 'Ringkasan pekerjaan hari tersebut wajib diisi (minimal 5 karakter).' });
+    }
+    if (cleanReason.length < 5) {
+      return res.status(400).json({ msg: 'Alasan lupa check-out wajib diisi (minimal 5 karakter).' });
+    }
+
+    const dateKey = getWibDateKey(attendance.date);
+    let parsedOutTime = null;
+    if (typeof requestedCheckOutTime === 'string' && /^\d{1,2}:\d{2}$/.test(requestedCheckOutTime.trim())) {
+      const [h, m] = requestedCheckOutTime.trim().split(':').map(Number);
+      const padH = String(h).padStart(2, '0');
+      const padM = String(m).padStart(2, '0');
+      parsedOutTime = new Date(`${dateKey}T${padH}:${padM}:00+07:00`);
+    } else if (requestedCheckOutTime) {
+      const candidate = new Date(requestedCheckOutTime);
+      if (!isNaN(candidate.getTime())) parsedOutTime = candidate;
+    }
+
+    if (!parsedOutTime || isNaN(parsedOutTime.getTime())) {
+      return res.status(400).json({ msg: 'Jam check-out aktual wajib diisi (format HH:MM).' });
+    }
+
+    if (parsedOutTime.getTime() <= new Date(attendance.checkIn.time).getTime()) {
+      return res.status(400).json({ msg: 'Jam check-out harus setelah jam check-in.' });
+    }
+
+    attendance.trustStatus = 'incomplete_checkout';
+    attendance.forgotCheckoutClaim = {
+      status: 'Pending',
+      requestedCheckOutTime: parsedOutTime,
+      workSummary: cleanSummary,
+      reason: cleanReason,
+      requestedAt: nowWIB(),
+    };
+    await attendance.save();
+
+    notifyByRole(
+      ['owner', 'president_director', 'operational_director', 'director', 'supervisor', 'site_manager'],
+      {
+        type: 'general',
+        title: 'Klaim Lupa Check-Out Baru',
+        message: `${req.user.fullName} mengajukan klaim lupa check-out untuk tanggal ${dateKey} (Jam pulang: ${requestedCheckOutTime}).`,
+        data: { attendanceId: attendance._id.toString() },
+      },
+      req.user._id.toString()
+    ).catch(() => { });
+
+    res.json({
+      msg: 'Klaim Lupa Check-Out berhasil diajukan dan menunggu verifikasi atasan.',
+      attendance,
+    });
+  } catch (error) {
+    console.error('Claim forgot checkout error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// PUT /api/attendance/:id/review-checkout-claim - Supervisor/Director approves or rejects Forgot-Checkout Claim with Step-Up Auth
+router.put(
+  '/:id/review-checkout-claim',
+  auth,
+  authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor', 'site_manager', 'admin_project', 'asset_admin'),
+  async (req, res) => {
+    try {
+      const { action, reviewNotes, passphrase, totpCode } = req.body;
+      if (!['approve', 'reject'].includes(action)) {
+        return res.status(400).json({ msg: 'Action harus berupa "approve" atau "reject".' });
+      }
+
+      const attendance = await Attendance.findById(req.params.id).populate('userId', 'fullName role dailyRate');
+      if (!attendance) {
+        return res.status(404).json({ msg: 'Data presensi tidak ditemukan.' });
+      }
+
+      if (
+        attendance.userId?._id?.toString() === req.user._id.toString() &&
+        req.user.role !== 'owner'
+      ) {
+        return res.status(403).json({ msg: 'Anda tidak dapat menyetujui klaim lupa check-out milik sendiri.' });
+      }
+
+      const approverDoc = await User.findById(req.user._id).select(
+        '+password +twoFactorSecretEnc +twoFactorBackupCodes +stepUpFailedAttempts +stepUpLockedUntil'
+      );
+      const stepUp = await verifyStepUpAuth(approverDoc, { passphrase, totpCode });
+      if (!stepUp.verified) {
+        return res.status(stepUp.status || 401).json({ msg: stepUp.msg });
+      }
+
+      const claim = attendance.forgotCheckoutClaim || {};
+      if (action === 'approve') {
+        const outTime = claim.requestedCheckOutTime || new Date(`${getWibDateKey(attendance.date)}T17:00:00+07:00`);
+        if (!attendance.checkOut) attendance.checkOut = {};
+        attendance.checkOut.time = outTime;
+        if (claim.workSummary) {
+          attendance.workSummary = claim.workSummary;
+        }
+        attendance.trustStatus = 'verified_camera';
+        attendance.forgotCheckoutClaim = {
+          ...claim.toObject?.() || claim,
+          status: 'Approved',
+          reviewedBy: req.user._id,
+          reviewedByName: req.user.fullName,
+          reviewedByRole: req.user.role,
+          reviewedAt: nowWIB(),
+          reviewNotes: reviewNotes || 'Disetujui melalui verifikasi Step-Up',
+          authMethod: stepUp.method,
+        };
+      } else {
+        attendance.trustStatus = 'incomplete_checkout';
+        attendance.forgotCheckoutClaim = {
+          ...claim.toObject?.() || claim,
+          status: 'Rejected',
+          reviewedBy: req.user._id,
+          reviewedByName: req.user.fullName,
+          reviewedByRole: req.user.role,
+          reviewedAt: nowWIB(),
+          reviewNotes: reviewNotes || 'Ditolak oleh atasan',
+          authMethod: stepUp.method,
+        };
+      }
+
+      await attendance.save();
+
+      try {
+        await AuditLog.create({
+          action: action === 'approve' ? 'APPROVE_FORGOT_CHECKOUT_CLAIM' : 'REJECT_FORGOT_CHECKOUT_CLAIM',
+          module: 'attendance',
+          method: 'PUT',
+          endpoint: `/api/attendance/${attendance._id}/review-checkout-claim`,
+          actorId: req.user._id,
+          actorName: req.user.fullName,
+          actorUsername: req.user.username,
+          actorRole: req.user.role,
+          entityType: 'Attendance',
+          entityId: attendance._id.toString(),
+          summary: `${req.user.fullName} (${stepUp.method.toUpperCase()}) ${action === 'approve' ? 'menyetujui' : 'menolak'} klaim lupa check-out ${attendance.userId?.fullName || ''}`,
+          statusCode: 200,
+          success: true,
+        });
+      } catch (e) {
+        console.error('AuditLog review-checkout-claim error:', e.message);
+      }
+
+      res.json({
+        msg: action === 'approve'
+          ? 'Klaim Lupa Check-Out disetujui. Skor kehadiran penuh (1.0x) telah dipulihkan.'
+          : 'Klaim Lupa Check-Out ditolak. Presensi tetap tercatat Incomplete (0.5x).',
+        attendance,
+      });
+    } catch (error) {
+      console.error('Review forgot checkout claim error:', error);
+      res.status(500).json({ msg: 'Server error' });
+    }
+  }
+);
+
+// PUT /api/attendance/recap-table/adjust - Step-Up verified attendance adjustment for recap matrix
 router.put('/recap-table/adjust', auth, authorize('owner', 'president_director', 'operational_director', 'director', 'supervisor', 'site_manager', 'admin_project', 'asset_admin'), async (req, res) => {
   try {
     const {
@@ -1443,10 +1913,28 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
       overtimeProjectId,
       dailyRate,
       notes,
+      reason,
+      passphrase,
+      totpCode,
     } = req.body;
 
     if (!userId || !date) {
       return res.status(400).json({ msg: 'userId and date are required' });
+    }
+
+    const cleanReason = typeof (reason || notes) === 'string' ? String(reason || notes).trim() : '';
+    if (cleanReason.length < 5) {
+      return res.status(400).json({
+        msg: 'Alasan perubahan presensi manual wajib diisi (minimal 5 karakter) untuk jejak audit.',
+      });
+    }
+
+    const approverDoc = await User.findById(req.user._id).select(
+      '+password +twoFactorSecretEnc +twoFactorBackupCodes +stepUpFailedAttempts +stepUpLockedUntil'
+    );
+    const stepUp = await verifyStepUpAuth(approverDoc, { passphrase, totpCode });
+    if (!stepUp.verified) {
+      return res.status(stepUp.status || 401).json({ msg: stepUp.msg });
     }
 
     const validStatuses = ['Present', 'Late', 'Half-day', 'Absent', 'Permit'];
@@ -1476,7 +1964,7 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
       }
     }
 
-    const targetUser = await User.findById(userId).select('dailyRate');
+    const targetUser = await User.findById(userId).select('fullName role dailyRate');
     const existingRate = record?.dailyRate || 0;
     const userDailyRate = (dailyRate !== undefined && Number(dailyRate) >= 0)
       ? Number(dailyRate)
@@ -1490,6 +1978,7 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
     let checkInDate = null;
     let checkOutDate = null;
 
+    const previousStatus = record?.status || 'None';
     const targetStatus = status || record?.status || 'Present';
     if (['Present', 'Late', 'Half-day'].includes(targetStatus)) {
       const inTimeStr = checkInTime || (targetStatus === 'Late' ? '09:30' : '08:00');
@@ -1509,9 +1998,24 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
       }
     }
 
+    const manualAdjustmentData = {
+      adjustedBy: req.user._id,
+      adjustedByName: req.user.fullName,
+      adjustedByRole: req.user.role,
+      adjustedAt: nowWIB(),
+      reason: cleanReason,
+      authMethod: stepUp.method,
+      previousStatus,
+    };
+
+    const effectiveNotes = notes !== undefined ? notes : cleanReason;
+
     if (record) {
       if (status) record.status = status;
       record.date = startOfTargetDay; // Normalize to WIB day start
+      record.entrySource = 'manual_override';
+      record.trustStatus = targetStatus === 'Permit' ? 'permit' : 'manual_override';
+      record.manualAdjustment = manualAdjustmentData;
       record.dailyRate = targetStatus === 'Absent' ? 0 : (targetStatus === 'Half-day' ? Math.round(userDailyRate / 2) : userDailyRate);
       record.hourlyRate = userHourlyRate;
       record.overtimeHours = targetStatus === 'Absent' ? 0 : otHours;
@@ -1525,8 +2029,8 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
       if (overtimeProjectId !== undefined) {
         record.overtimeProjectId = (overtimeProjectId && mongoose.Types.ObjectId.isValid(overtimeProjectId)) ? overtimeProjectId : null;
       }
-      if (notes !== undefined) {
-        record.notes = notes;
+      if (effectiveNotes !== undefined) {
+        record.notes = effectiveNotes;
       }
 
       if (targetStatus === 'Absent') {
@@ -1536,7 +2040,7 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
         record.checkIn = undefined;
         record.checkOut = undefined;
         record.permit = {
-          reason: notes || 'Izin / Sakit via Rekapitulasi',
+          reason: cleanReason || 'Izin / Sakit via Rekapitulasi',
           status: 'Approved',
         };
       } else {
@@ -1555,6 +2059,9 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
         userId,
         date: startOfTargetDay,
         status: targetStatus,
+        entrySource: 'manual_override',
+        trustStatus: targetStatus === 'Permit' ? 'permit' : 'manual_override',
+        manualAdjustment: manualAdjustmentData,
         dailyRate: targetStatus === 'Absent' ? 0 : (targetStatus === 'Half-day' ? Math.round(userDailyRate / 2) : userDailyRate),
         hourlyRate: userHourlyRate,
         overtimeHours: targetStatus === 'Absent' ? 0 : otHours,
@@ -1564,9 +2071,9 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
         paymentStatus: 'Unpaid',
         projectId: (projectId && mongoose.Types.ObjectId.isValid(projectId)) ? projectId : undefined,
         overtimeProjectId: (overtimeProjectId && mongoose.Types.ObjectId.isValid(overtimeProjectId)) ? overtimeProjectId : undefined,
-        notes: notes || undefined,
+        notes: effectiveNotes || undefined,
         permit: targetStatus === 'Permit' ? {
-          reason: notes || 'Izin / Sakit via Rekapitulasi',
+          reason: cleanReason || 'Izin / Sakit via Rekapitulasi',
           status: 'Approved',
         } : undefined,
         checkIn: ['Present', 'Late', 'Half-day'].includes(targetStatus) && checkInDate ? {
@@ -1577,6 +2084,26 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
         } : undefined,
       });
       await record.save();
+    }
+
+    try {
+      await AuditLog.create({
+        action: 'MANUAL_RECAP_ATTENDANCE_ADJUST',
+        module: 'attendance',
+        method: 'PUT',
+        endpoint: '/api/attendance/recap-table/adjust',
+        actorId: req.user._id,
+        actorName: req.user.fullName,
+        actorUsername: req.user.username,
+        actorRole: req.user.role,
+        entityType: 'Attendance',
+        entityId: record._id.toString(),
+        summary: `Manual Override Presensi (${stepUp.method.toUpperCase()}): ${req.user.fullName} mengubah status ${targetUser?.fullName || userId} pada ${date} (${previousStatus} -> ${targetStatus}). Alasan: ${cleanReason}`,
+        statusCode: 200,
+        success: true,
+      });
+    } catch (auditErr) {
+      console.error('AuditLog manual recap adjust error:', auditErr.message);
     }
 
     const populatedRecord = await Attendance.findById(record._id)
@@ -1599,29 +2126,29 @@ router.put('/recap-table/adjust', auth, authorize('owner', 'president_director',
 router.post('/', auth, uploadLimiter, upload.single('photo'), async (req, res) => {
   try {
     const { wageType, projectId, lat, lng } = req.body;
-    
+
     const todayRange = wibDayRange(nowWIB()) || wibDayRange();
     if (!todayRange) {
       return res.status(500).json({ msg: 'Gagal mendeteksi tanggal sistem' });
     }
     const today = todayRange.start;
-    
+
     let attendance = await Attendance.findOne({
       userId: req.user._id,
       date: { $gte: todayRange.start, $lte: todayRange.end },
     });
-    
+
     if (attendance && attendance.checkIn?.time) {
       return res.status(400).json({ msg: 'Already checked in today' });
     }
-    
+
     const wageMultipliers = {
       'daily': 1,
       'overtime_1.5': 1.5,
       'overtime_2': 2,
       'overtime': 1,
     };
-    
+
     if (!req.file) {
       return res.status(400).json({ msg: 'Foto selfie langsung wajib dilampirkan untuk check-in. Foto lama atau URL tidak diperbolehkan.' });
     }
@@ -1638,7 +2165,7 @@ router.post('/', auth, uploadLimiter, upload.single('photo'), async (req, res) =
       photoDHash: photoCheck.photoDHash,
       location: lat && lng ? { lat: Number(lat), lng: Number(lng) } : undefined,
     };
-    
+
     if (attendance) {
       attendance.checkIn = checkInData;
       attendance.wageType = wageType || 'daily';
@@ -1654,16 +2181,19 @@ router.post('/', auth, uploadLimiter, upload.single('photo'), async (req, res) =
         status: 'Present',
       });
     }
-    
+
     await attendance.save();
     await attendance.populate('userId', 'fullName');
-    
+
     res.status(201).json(attendance);
   } catch (error) {
     console.error('Check in error:', error);
     res.status(500).json({ msg: 'Server error' });
   }
 });
+
+router.runForgotCheckoutReminderJob = runForgotCheckoutReminderJob;
+router.sweepIncompletePastCheckouts = sweepIncompletePastCheckouts;
 
 module.exports = router;
 
