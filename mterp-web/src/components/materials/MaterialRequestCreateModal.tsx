@@ -258,7 +258,7 @@ export function MaterialRequestCreateModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
-      <div className="bg-bg-white border border-border-light rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl animate-dropdown-enter">
+      <div className="bg-bg-white border border-border-light rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl animate-modal-enter">
         <div className="flex items-center justify-between pb-4 border-b border-border-light">
           <div>
             <h2 className="text-lg font-black text-text-primary m-0">Pengajuan Purchase Request (PR) Baru</h2>

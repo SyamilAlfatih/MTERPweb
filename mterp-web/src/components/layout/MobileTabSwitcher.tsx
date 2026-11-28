@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -13,11 +13,92 @@ import { useTabs } from '../../contexts/TabsContext';
 import { useCommandPalette } from '../../contexts/CommandPaletteContext';
 import { getRouteMetadata } from '../../routes/appRoutes';
 
+/**
+ * Apple WWDC18 "Designing Fluid Interfaces" progressive rubber-band resistance
+ * for dragging past a natural boundary.
+ */
+function rubberband(overshoot: number, dimension: number, constant = 0.55): number {
+  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+}
+
+/**
+ * Apple WWDC18 exponential-decay momentum projection to predict where a flick is going.
+ */
+function project(initialVelocityPxPerSec: number, decelerationRate = 0.998): number {
+  return ((initialVelocityPxPerSec / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
 export default function MobileTabSwitcher() {
   const { tabs, activeTabId, switchTab, closeTab, closeOtherTabs } = useTabs();
   const { open: openCommandPalette } = useCommandPalette();
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{
+    pointerId: number;
+    startY: number;
+    engaged: boolean;
+    samples: Array<{ y: number; time: number }>;
+  } | null>(null);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!e.isPrimary || dragStateRef.current) return;
+    const now = performance.now();
+    dragStateRef.current = {
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      engaged: false,
+      samples: [{ y: e.clientY, time: now }],
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    const sheet = sheetRef.current;
+    if (!state || e.pointerId !== state.pointerId || !sheet) return;
+
+    const rawDelta = e.clientY - state.startY;
+    if (!state.engaged && Math.abs(rawDelta) < 6) return;
+    state.engaged = true;
+
+    const now = performance.now();
+    state.samples.push({ y: e.clientY, time: now });
+    if (state.samples.length > 5) state.samples.shift();
+
+    // 1:1 downward tracking; soft Apple rubber-banding if pulled upward past 0
+    const offset = rawDelta >= 0 ? rawDelta : -rubberband(Math.abs(rawDelta), 160, 0.35);
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translate3d(0, ${offset}px, 0)`;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    const sheet = sheetRef.current;
+    if (!state || e.pointerId !== state.pointerId) return;
+    dragStateRef.current = null;
+
+    if (!state.engaged || !sheet) return;
+
+    const rawDelta = Math.max(0, e.clientY - state.startY);
+    const firstSample = state.samples[0];
+    const lastSample = state.samples[state.samples.length - 1];
+    const dtMs = Math.max(1, lastSample.time - firstSample.time);
+    const velocityPxPerMs = (lastSample.y - firstSample.y) / dtMs;
+    const velocityPxPerSec = velocityPxPerMs * 1000;
+    const projectedY = rawDelta + project(Math.max(0, velocityPxPerSec), 0.995);
+    const sheetHeight = sheet.offsetHeight || 400;
+
+    if (velocityPxPerMs > 0.11 || rawDelta > 90 || projectedY > sheetHeight * 0.4) {
+      sheet.style.transition = 'transform 220ms var(--ease-drawer)';
+      sheet.style.transform = 'translate3d(0, 100%, 0)';
+      setTimeout(() => setIsOpen(false), 180);
+    } else {
+      sheet.style.transition = 'transform 250ms var(--ease-drawer)';
+      sheet.style.transform = 'translate3d(0, 0, 0)';
+    }
+  };
 
   // Prevent background scrolling when bottom sheet is open
   useEffect(() => {
@@ -47,7 +128,7 @@ export default function MobileTabSwitcher() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="flex md:hidden items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:text-primary transition-all cursor-pointer active:scale-95 relative shrink-0"
+        className="flex md:hidden items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:text-primary transition-[transform,color,border-color] duration-150 [transition-timing-function:var(--ease-out)] cursor-pointer active:scale-[0.97] relative shrink-0"
         title={t('tabs.switcherTitle', 'Daftar Tab Terbuka')}
         aria-label={t('tabs.switcherTitle', 'Daftar Tab Terbuka')}
       >
@@ -68,18 +149,25 @@ export default function MobileTabSwitcher() {
           >
             {/* Full-screen Backdrop */}
             <div
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-200"
+              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
               onClick={() => setIsOpen(false)}
               aria-hidden="true"
             />
 
             {/* Slide-up Drawer Sheet */}
             <div
-              className="relative w-full max-h-[85dvh] bg-bg-white rounded-t-3xl shadow-[0_-12px_40px_rgba(0,0,0,0.25)] border-t border-border-light flex flex-col z-10 transition-transform duration-250 overflow-hidden"
+              ref={sheetRef}
+              className="relative w-full max-h-[85dvh] bg-bg-white rounded-t-3xl shadow-[0_-12px_40px_rgba(0,0,0,0.25)] border-t border-border-light flex flex-col z-10 animate-sheet-enter overflow-hidden"
               style={{ paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
             >
-              {/* Drag Handle */}
-              <div className="flex justify-center pt-3 pb-1 shrink-0">
+              {/* Drag Handle (1:1 pointer swipe-to-dismiss surface with rubber-banding & momentum projection) */}
+              <div
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                className="flex justify-center pt-3 pb-2 shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
+              >
                 <div className="w-12 h-1.5 bg-border-light rounded-full" />
               </div>
 
@@ -122,7 +210,7 @@ export default function MobileTabSwitcher() {
                         switchTab(tab.id);
                         setIsOpen(false);
                       }}
-                      className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all duration-150 cursor-pointer active:scale-98 ${
+                      className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-[transform,background-color,border-color,color] duration-150 [transition-timing-function:var(--ease-out)] cursor-pointer active:scale-98 ${
                         isActive
                           ? 'bg-primary/[0.08] border-primary shadow-xs ring-1 ring-primary/30'
                           : 'bg-bg-white hover:bg-bg-secondary/60 border-border-light'

@@ -220,7 +220,7 @@ export default function AppLayout() {
 
               {/* Dropdown Panel */}
               {showDropdown && (
-                <div className="absolute right-0 top-[calc(100%+8px)] w-[340px] sm:w-[380px] max-h-[420px] bg-bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.05)] border border-border-light overflow-hidden z-50 animate-dropdown-enter">
+                <div className="absolute right-0 top-[calc(100%+8px)] w-[340px] sm:w-[380px] max-h-[420px] bg-bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.05)] border border-border-light overflow-hidden z-50 origin-top-right animate-dropdown-enter">
                   {/* Dropdown Header */}
                   <div className="flex items-center justify-between px-4 py-3 border-b border-border-light bg-bg-secondary/40">
                     <div className="flex items-center gap-2">

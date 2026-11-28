@@ -83,9 +83,9 @@ export default function CommandPalette() {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const timer = setTimeout(() => {
+    const rafId = requestAnimationFrame(() => {
       inputRef.current?.focus();
-    }, 40);
+    });
 
     // Fetch projects once
     if (projects.length === 0) {
@@ -122,13 +122,13 @@ export default function CommandPalette() {
       return () => {
         isMounted = false;
         document.body.style.overflow = originalOverflow;
-        clearTimeout(timer);
+        cancelAnimationFrame(rafId);
       };
     }
 
     return () => {
       document.body.style.overflow = originalOverflow;
-      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
     };
   }, [isOpen, projects.length]);
 
@@ -397,7 +397,7 @@ export default function CommandPalette() {
     if (itemRefs.current[selectedIndex]) {
       itemRefs.current[selectedIndex]?.scrollIntoView({
         block: 'nearest',
-        behavior: 'smooth',
+        behavior: 'instant',
       });
     }
   }, [selectedIndex]);
@@ -442,19 +442,19 @@ export default function CommandPalette() {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
         onClick={handleClose}
         aria-hidden="true"
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col z-10 animate-in zoom-in-95 fade-in duration-150 my-auto sm:my-0 sm:mt-12">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col z-10 my-auto sm:my-0 sm:mt-12">
         {/* Header Search Input */}
         <div className="relative flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           {isLoadingProjects ? (
             <Loader2 size={18} className="text-primary shrink-0 mr-3 animate-spin" />
           ) : (
-            <Search size={18} className="text-primary shrink-0 mr-3 animate-pulse" />
+            <Search size={18} className="text-primary shrink-0 mr-3" />
           )}
           <input
             ref={inputRef}
@@ -550,7 +550,7 @@ export default function CommandPalette() {
                     type="button"
                     onClick={() => executeItem(item)}
                     onMouseEnter={() => setSelectedIndex(index)}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-150 cursor-pointer border ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left cursor-pointer border ${
                       isSelected
                         ? 'bg-primary text-white border-primary shadow-sm'
                         : 'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200 border-transparent'
@@ -558,7 +558,7 @@ export default function CommandPalette() {
                   >
                     {/* Item Icon */}
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
                           ? 'bg-white/20 text-white'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'

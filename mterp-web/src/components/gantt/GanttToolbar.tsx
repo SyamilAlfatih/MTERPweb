@@ -452,7 +452,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               </button>
 
               {showColumnsMenu && (
-                <div className="absolute top-full left-0 mt-1.5 w-52 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl shadow-xl p-2.5 z-40 space-y-1 animate-dropdown-enter">
+                <div className="absolute top-full left-0 mt-1.5 w-52 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl shadow-xl p-2.5 z-40 space-y-1 origin-top-left animate-dropdown-enter">
                   <div className="text-[10px] font-bold uppercase text-slate-400 px-1 mb-1 tracking-wider">
                     Toggle Table Columns
                   </div>

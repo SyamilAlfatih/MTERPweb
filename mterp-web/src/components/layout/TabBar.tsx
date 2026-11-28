@@ -209,7 +209,7 @@ export default function TabBar() {
               onClick={() => switchTab(tab.id)}
               onContextMenu={(e) => handleContextMenu(e, tab)}
               onMouseDown={(e) => handleMiddleClick(e, tab.id, tab.pinned)}
-              className={`group relative flex items-center gap-2 h-[32px] px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all duration-150 border shrink-0 max-w-[200px] select-none ${
+              className={`group relative flex items-center gap-2 h-[32px] px-3 rounded-lg text-xs font-semibold cursor-pointer transition-colors duration-150 border shrink-0 max-w-[200px] select-none ${
                 isActive
                   ? 'bg-white dark:bg-slate-800 text-primary dark:text-blue-400 border-border-light/80 dark:border-slate-700 shadow-xs'
                   : 'bg-transparent text-text-muted hover:text-text-primary hover:bg-white/60 dark:hover:bg-slate-800/60 border-transparent'
@@ -251,7 +251,7 @@ export default function TabBar() {
                     e.stopPropagation();
                     closeTab(tab.id);
                   }}
-                  className={`w-4 h-4 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  className={`w-4 h-4 rounded-full flex items-center justify-center transition-[opacity,background-color,color] duration-150 cursor-pointer ${
                     isActive
                       ? 'text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40'
                       : 'text-slate-400 opacity-0 group-hover:opacity-100 hover:text-red-500 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -282,7 +282,7 @@ export default function TabBar() {
       <button
         type="button"
         onClick={openCommandPalette}
-        className="flex items-center justify-center w-7 h-7 rounded-lg text-text-muted hover:text-primary hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-border-light transition-all ml-1.5 cursor-pointer shadow-2xs group shrink-0"
+        className="flex items-center justify-center w-7 h-7 rounded-lg text-text-muted hover:text-primary hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-border-light transition-colors ml-1.5 cursor-pointer shadow-2xs group shrink-0"
         title={t('tabs.newTabTooltip', 'Buka tab baru (Ctrl+Alt+T atau Ctrl+K)')}
         aria-label={t('tabs.newTab', 'Buka Tab Baru')}
       >
@@ -293,7 +293,7 @@ export default function TabBar() {
       {contextMenu.visible && contextMenu.tab && (
         <div
           role="menu"
-          className="fixed z-[200] w-52 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 text-xs animate-in fade-in zoom-in-95 duration-100"
+          className="fixed z-[200] w-52 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 text-xs origin-top-left animate-in fade-in zoom-in-95 duration-100"
           style={{
             top: Math.min(contextMenu.y, window.innerHeight - 200),
             left: Math.min(contextMenu.x, window.innerWidth - 220),

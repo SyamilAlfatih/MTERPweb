@@ -43,7 +43,7 @@ export function PaymentEvidenceViewerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
-      <div className="bg-bg-white border border-border-light rounded-2xl w-full max-w-4xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto animate-dropdown-enter">
+      <div className="bg-bg-white border border-border-light rounded-2xl w-full max-w-4xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto animate-modal-enter">
         {/* Header */}
         <div className="flex items-start justify-between pb-3 border-b border-border-light">
           <div className="flex items-center gap-3">

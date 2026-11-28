@@ -54,8 +54,11 @@
   --font-size-label: 14px;
   
   --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-normal: 250ms var(--ease-out);
 
   /* Extra tokens */
   --border-medium: #94a3b8;
@@ -102,14 +105,16 @@ body {
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
-  border: 2px solid var(--border-light); 
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  border: 2px solid var(--border-light);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--ease-out);
 }
 
-.card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 15px var(--shadow-primary);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--shadow-primary);
+    transform: translateY(-2px);
+  }
 }
 
 .btn {
@@ -120,12 +125,20 @@ body {
   padding: 0.5rem 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform 160ms var(--ease-out), box-shadow 150ms ease, opacity 150ms ease, background-color 150ms ease;
 }
 
-.btn:hover {
-  box-shadow: 0 0 10px var(--shadow-primary);
-  opacity: 0.95;
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    box-shadow: 0 0 10px var(--shadow-primary);
+    opacity: 0.95;
+  }
+}
+
+.btn:active,
+.active\:scale-98:active {
+  transform: scale(0.97);
+  transition: transform 100ms var(--ease-out);
 }  
 /* Loading Spinner */
 .spinner {
@@ -193,7 +206,7 @@ body {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   padding: 1rem;
-  animation: overlay-fade-in 200ms ease-out;
+  animation: overlay-fade-in 200ms var(--ease-out);
 }
 
 @keyframes overlay-fade-in {
@@ -204,7 +217,7 @@ body {
 /* ── Interactive & Layout Animations ───────────────────────── */
 @keyframes slide-indicator {
   from {
-    transform: scaleY(0);
+    transform: scaleY(0.6);
     opacity: 0;
   }
   to {
@@ -213,13 +226,13 @@ body {
   }
 }
 .animate-slide-indicator {
-  animation: slide-indicator 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slide-indicator 180ms var(--ease-out) forwards;
 }
 
 @keyframes dropdown-enter {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.98);
+    transform: translateY(-6px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -227,7 +240,75 @@ body {
   }
 }
 .animate-dropdown-enter {
-  animation: dropdown-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: dropdown-enter 180ms var(--ease-out) forwards;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-modal-enter {
+  animation: modal-enter 220ms var(--ease-out) forwards;
+  transform-origin: center;
+}
+
+@keyframes sheet-enter {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-sheet-enter {
+  animation: sheet-enter 280ms var(--ease-drawer) forwards;
+}
+
+/* Compositional animate-in utilities used across 27 component/page files */
+@keyframes mterp-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+.animate-in {
+  animation-name: mterp-enter;
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+  --tw-enter-opacity: 1;
+  --tw-enter-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+}
+.animate-in.duration-100 { animation-duration: 125ms; }
+.animate-in.duration-150 { animation-duration: 160ms; }
+.animate-in.duration-200 { animation-duration: 200ms; }
+.animate-in.duration-300 { animation-duration: 260ms; }
+.fade-in { --tw-enter-opacity: 0; }
+.zoom-in-95 { --tw-enter-scale: 0.96; }
+.slide-in-from-top-1 { --tw-enter-translate-y: -0.25rem; }
+.slide-in-from-top-2 { --tw-enter-translate-y: -0.5rem; }
+.slide-in-from-bottom-5 { --tw-enter-translate-y: 0.75rem; }
+.slide-in-from-bottom { --tw-enter-translate-y: 100%; animation-timing-function: var(--ease-drawer); animation-duration: 280ms; }
+@media (min-width: 640px) {
+  .sm\:zoom-in-95 {
+    --tw-enter-translate-y: 0;
+    --tw-enter-scale: 0.96;
+    animation-timing-function: var(--ease-out);
+    animation-duration: 200ms;
+  }
 }
 
 @keyframes badge-ping {
@@ -255,7 +336,40 @@ body {
   }
 }
 .animate-card-enter {
-  animation: card-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: card-enter 240ms var(--ease-out) both;
+}
+
+@keyframes fade-reduced {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-dropdown-enter,
+  .animate-modal-enter,
+  .animate-sheet-enter,
+  .animate-card-enter,
+  .animate-slide-indicator {
+    animation: fade-reduced 200ms ease both !important;
+  }
+  .animate-badge-ping,
+  .animate-bounce,
+  .today-pulse-badge {
+    animation: none !important;
+  }
+  .card,
+  .btn {
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .modal-overlay {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* ── Date Picker Indicator Polish ───────────────────────────── */

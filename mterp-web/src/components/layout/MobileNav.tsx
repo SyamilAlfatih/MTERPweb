@@ -37,16 +37,16 @@ export default function MobileNav() {
     <>
       {/* Overlay */}
       <div
-        className={`fixed inset-0 bg-black/50 backdrop-blur-xs transition-all duration-300 z-[998] lg:hidden ${
-          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+        className={`fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200 [transition-timing-function:var(--ease-out)] z-[998] lg:hidden ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setIsOpen(false)}
       />
 
       {/* Menu Drawer / Floating Panel */}
       <div
-        className={`fixed bottom-24 right-4 sm:right-6 transition-all duration-300 z-[999] lg:hidden ${
-          isOpen ? 'opacity-100 visible translate-y-0 scale-100' : 'opacity-0 invisible translate-y-5 scale-95'
+        className={`fixed bottom-24 right-4 sm:right-6 origin-bottom-right transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] z-[999] lg:hidden ${
+          isOpen ? 'opacity-100 pointer-events-auto translate-y-0 scale-100' : 'opacity-0 pointer-events-none translate-y-3 scale-95'
         }`}
       >
         <div className="flex flex-col gap-3 p-3 bg-bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.16)] border border-border-light max-h-[75vh] overflow-y-auto w-72 sm:w-80">
@@ -80,7 +80,7 @@ export default function MobileNav() {
                       <button
                         key={item.id}
                         type="button"
-                        className={`flex items-center gap-3 py-2.5 px-3 rounded-xl transition-all duration-150 text-left cursor-pointer border-none ${
+                        className={`flex items-center gap-3 py-2.5 px-3 rounded-xl transition-colors duration-150 text-left cursor-pointer border-none ${
                           isActive
                             ? 'bg-primary/10 text-primary font-bold shadow-xs'
                             : 'bg-transparent text-text-primary hover:bg-bg-secondary'
@@ -121,23 +121,23 @@ export default function MobileNav() {
       {/* FAB Button */}
       <button
         type="button"
-        className={`fixed bottom-6 right-6 w-14 h-14 flex items-center justify-center z-[1000] cursor-pointer transition-all duration-300 lg:hidden shadow-[0_4px_20px_rgba(30,64,175,0.4),0_8px_32px_rgba(30,64,175,0.2)] active:scale-95 hover:scale-105 ${
+        className={`fixed bottom-6 right-6 w-14 h-14 rounded-2xl flex items-center justify-center z-[1000] cursor-pointer transition-[transform,background-color,color] duration-160 [transition-timing-function:var(--ease-out)] lg:hidden shadow-[0_4px_20px_rgba(30,64,175,0.4),0_8px_32px_rgba(30,64,175,0.2)] active:scale-[0.97] ${
           isOpen
-            ? 'rounded-full bg-bg-primary text-text-primary !shadow-[0_0_0_4px_rgba(30,64,175,0.15),0_4px_20px_rgba(0,0,0,0.1)]'
-            : 'rounded-2xl bg-gradient-to-br from-primary to-primary-light text-white'
+            ? 'bg-bg-primary text-text-primary ring-4 ring-primary/15'
+            : 'bg-gradient-to-br from-primary to-primary-light text-white'
         }`}
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Navigation menu"
       >
         <Menu
-          className={`absolute transition-all duration-300 ${
-            isOpen ? 'opacity-0 rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'
+          className={`absolute transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] ${
+            isOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
           }`}
           size={24}
         />
         <X
-          className={`absolute transition-all duration-300 text-text-primary ${
-            isOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'
+          className={`absolute transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] text-text-primary ${
+            isOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
           }`}
           size={24}
         />

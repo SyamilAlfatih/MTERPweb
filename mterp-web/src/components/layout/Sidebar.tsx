@@ -210,10 +210,10 @@ export default function Sidebar() {
                             openTab(item.route);
                           }
                         }}
-                        className={`flex items-center rounded-xl font-medium text-sm transition-all duration-150 relative group ${
+                        className={`flex items-center rounded-xl font-medium text-sm transition-colors duration-150 relative group ${
                           isCollapsed
                             ? 'justify-center py-2.5 px-0'
-                            : 'gap-3 py-2 px-3 hover:translate-x-0.5'
+                            : 'gap-3 py-2 px-3'
                         } ${
                           isActive
                             ? 'bg-white/20 text-white font-bold shadow-sm'
@@ -259,7 +259,7 @@ export default function Sidebar() {
             e.preventDefault();
             openTab('/profile');
           }}
-          className={`flex items-center rounded-xl transition-all relative ${
+          className={`flex items-center rounded-xl transition-colors relative ${
             isCollapsed
               ? 'justify-center py-2 px-0'
               : 'gap-3 p-2 bg-white/10 backdrop-blur-sm hover:bg-white/15'
@@ -300,7 +300,7 @@ export default function Sidebar() {
           type="button"
           onClick={toggleLanguage}
           title={isCollapsed ? (i18n.language === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia') : undefined}
-          className={`flex items-center rounded-xl bg-white/10 border border-white/10 text-white/80 text-xs font-medium transition-all hover:bg-white/20 hover:text-white cursor-pointer ${
+          className={`flex items-center rounded-xl bg-white/10 border border-white/10 text-white/80 text-xs font-medium transition-colors hover:bg-white/20 hover:text-white cursor-pointer ${
             isCollapsed
               ? 'justify-center py-2 px-0'
               : 'gap-2.5 py-2 px-3'

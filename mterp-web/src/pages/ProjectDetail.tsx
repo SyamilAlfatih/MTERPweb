@@ -208,24 +208,30 @@ export default function ProjectDetail() {
 
   const animateEntrance = () => {
     try {
+      if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       if (statsRef.current) {
         const cards = statsRef.current.querySelectorAll('.card-component');
         if (cards.length > 0) {
-          tl.fromTo(cards,
-            { y: 30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, clearProps: 'all' },
+          tl.fromTo(
+            cards,
+            { y: 8, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.22, stagger: 0.04, clearProps: 'all' },
             0
           );
         }
       }
 
       if (chartRef.current) {
-        tl.fromTo(chartRef.current,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, clearProps: 'all' },
-          0.2
+        tl.fromTo(
+          chartRef.current,
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.25, clearProps: 'all' },
+          0.06
         );
 
         setTimeout(() => {
@@ -238,8 +244,8 @@ export default function ProjectDetail() {
                   gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
                   gsap.to(path, {
                     strokeDashoffset: 0,
-                    duration: 1.5,
-                    ease: 'power2.inOut',
+                    duration: 0.6,
+                    ease: 'power2.out',
                   });
                 }
               });
@@ -247,16 +253,17 @@ export default function ProjectDetail() {
           } catch (e) {
             console.warn('S-curve path animation failed', e);
           }
-        }, 300);
+        }, 120);
       }
 
       if (tableRef.current) {
-        const rows = tableRef.current.querySelectorAll('.table-row, .detail-table-card');
+        const rows = Array.from(tableRef.current.querySelectorAll('.table-row, .detail-table-card')).slice(0, 8);
         if (rows.length > 0) {
-          tl.fromTo(rows,
-            { x: -20, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.4, stagger: 0.05, clearProps: 'all' },
-            0.4
+          tl.fromTo(
+            rows,
+            { y: 6, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.2, stagger: 0.03, clearProps: 'all' },
+            0.08
           );
         }
       }
