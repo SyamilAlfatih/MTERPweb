@@ -20,13 +20,18 @@ async function resolveAuthenticatedUser(decoded) {
     return cached.user;
   }
 
-  const dbUser = await User.findById(userId).select('role isVerified').lean();
+  const dbUser = await User.findById(userId).select('role isVerified fullName username').lean();
   if (!dbUser) {
     userAuthCache.set(userId, { user: null, cachedAt: Date.now() });
     return null;
   }
 
-  const user = { _id: decoded.userId, role: dbUser.role };
+  const user = {
+    _id: decoded.userId,
+    role: dbUser.role,
+    fullName: dbUser.fullName,
+    username: dbUser.username,
+  };
   userAuthCache.set(userId, { user, cachedAt: Date.now() });
   return user;
 }

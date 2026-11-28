@@ -2,10 +2,19 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const crypto = require('crypto');
-const { User } = require('../models');
+const { User, AuditLog } = require('../models');
 const { auth } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { uploadLimiter } = require('../middleware/rateLimiter');
+const {
+  generateTotpSecret,
+  encryptTotpSecret,
+  decryptTotpSecret,
+  verifyTotpToken,
+  buildOtpAuthUrl,
+  generateBackupCodes,
+  verifyStepUpAuth,
+} = require('../utils/totp');
 
 const router = express.Router();
 
@@ -308,6 +317,145 @@ router.delete('/profile/photo', auth, async (req, res) => {
     res.json(user);
   } catch (error) {
     console.error('Delete photo error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// GET /api/auth/2fa/status - Check current user's 2FA Authenticator status
+router.get('/2fa/status', auth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select('+twoFactorBackupCodes');
+    if (!user) return res.status(404).json({ msg: 'User not found' });
+    res.json({
+      twoFactorEnabled: Boolean(user.twoFactorEnabled),
+      backupCodesRemaining: Array.isArray(user.twoFactorBackupCodes) ? user.twoFactorBackupCodes.length : 0,
+    });
+  } catch (error) {
+    console.error('2FA status error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/auth/2fa/setup - Generate encrypted pending TOTP secret & otpauth URL
+router.post('/2fa/setup', auth, async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (!password || typeof password !== 'string') {
+      return res.status(400).json({ msg: 'Password akun wajib diisi untuk memulai konfigurasi 2FA.' });
+    }
+
+    const user = await User.findById(req.user._id).select('+password +twoFactorPendingSecretEnc');
+    if (!user) return res.status(404).json({ msg: 'User not found' });
+
+    const isMatch = await user.comparePassword(password);
+    if (!isMatch) {
+      return res.status(401).json({ msg: 'Password akun salah.' });
+    }
+
+    const secret = generateTotpSecret(20);
+    user.twoFactorPendingSecretEnc = encryptTotpSecret(secret);
+    await user.save();
+
+    const accountName = user.email || user.username;
+    const otpauthUrl = buildOtpAuthUrl({ secret, accountName, issuer: 'MTERP' });
+
+    res.json({
+      secret,
+      otpauthUrl,
+      issuer: 'MTERP',
+      accountName,
+    });
+  } catch (error) {
+    console.error('2FA setup error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/auth/2fa/verify-enable - Verify first 6-digit TOTP code & enable 2FA with backup codes
+router.post('/2fa/verify-enable', auth, async (req, res) => {
+  try {
+    const { totpCode } = req.body;
+    if (!totpCode || typeof totpCode !== 'string') {
+      return res.status(400).json({ msg: 'Kode 6-digit dari aplikasi Authenticator wajib diisi.' });
+    }
+
+    const user = await User.findById(req.user._id).select(
+      '+twoFactorPendingSecretEnc +twoFactorSecretEnc +twoFactorBackupCodes'
+    );
+    if (!user || !user.twoFactorPendingSecretEnc) {
+      return res.status(400).json({ msg: 'Sesi setup 2FA belum dimulai. Klik Setup 2FA terlebih dahulu.' });
+    }
+
+    const plainSecret = decryptTotpSecret(user.twoFactorPendingSecretEnc);
+    const isValid = verifyTotpToken(plainSecret, totpCode, { window: 1 });
+    if (!isValid) {
+      return res.status(400).json({ msg: 'Kode 6-digit tidak cocok. Pastikan waktu perangkat Anda sinkron.' });
+    }
+
+    const { plainCodes, hashedCodes } = generateBackupCodes(8);
+    user.twoFactorSecretEnc = user.twoFactorPendingSecretEnc;
+    user.twoFactorPendingSecretEnc = null;
+    user.twoFactorEnabled = true;
+    user.twoFactorBackupCodes = hashedCodes;
+    await user.save();
+
+    try {
+      await AuditLog.create({
+        action: 'ENABLE_2FA_TOTP',
+        module: 'auth',
+        method: 'POST',
+        endpoint: '/api/auth/2fa/verify-enable',
+        actorId: user._id,
+        actorName: user.fullName,
+        actorUsername: user.username,
+        actorRole: user.role,
+        entityType: 'User',
+        entityId: user._id.toString(),
+        summary: `${user.fullName} mengaktifkan autentikasi dua faktor (TOTP 2FA Authenticator)`,
+        statusCode: 200,
+        success: true,
+      });
+    } catch (auditErr) {
+      console.error('Failed to log 2FA enable audit:', auditErr.message);
+    }
+
+    res.json({
+      msg: '2FA Authenticator berhasil diaktifkan.',
+      twoFactorEnabled: true,
+      backupCodes: plainCodes,
+    });
+  } catch (error) {
+    console.error('2FA verify-enable error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/auth/2fa/disable - Disable 2FA (requires Step-Up verification)
+router.post('/2fa/disable', auth, async (req, res) => {
+  try {
+    const { password, totpCode } = req.body;
+    const user = await User.findById(req.user._id).select(
+      '+password +twoFactorSecretEnc +twoFactorBackupCodes +stepUpFailedAttempts +stepUpLockedUntil'
+    );
+    if (!user) return res.status(404).json({ msg: 'User not found' });
+
+    const stepUp = await verifyStepUpAuth(user, { passphrase: password, totpCode });
+    if (!stepUp.verified) {
+      return res.status(stepUp.status || 401).json({ msg: stepUp.msg });
+    }
+
+    user.twoFactorEnabled = false;
+    user.twoFactorSecretEnc = null;
+    user.twoFactorPendingSecretEnc = null;
+    user.twoFactorBackupCodes = [];
+    await user.save();
+
+    res.json({
+      msg: '2FA Authenticator berhasil dinonaktifkan.',
+      twoFactorEnabled: false,
+    });
+  } catch (error) {
+    console.error('2FA disable error:', error);
     res.status(500).json({ msg: 'Server error' });
   }
 });

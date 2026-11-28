@@ -131,6 +131,35 @@ const userSchema = new mongoose.Schema({
       uploadedAt: { type: Date, default: Date.now },
     },
   ],
+  twoFactorEnabled: {
+    type: Boolean,
+    default: false,
+  },
+  twoFactorSecretEnc: {
+    type: String,
+    select: false,
+    default: null,
+  },
+  twoFactorPendingSecretEnc: {
+    type: String,
+    select: false,
+    default: null,
+  },
+  twoFactorBackupCodes: {
+    type: [String],
+    select: false,
+    default: [],
+  },
+  stepUpFailedAttempts: {
+    type: Number,
+    select: false,
+    default: 0,
+  },
+  stepUpLockedUntil: {
+    type: Date,
+    select: false,
+    default: null,
+  },
   createdAt: {
     type: Date,
     default: Date.now,
@@ -154,6 +183,11 @@ userSchema.methods.toJSON = function () {
   const user = this.toObject();
   delete user.password;
   delete user.otp;
+  delete user.twoFactorSecretEnc;
+  delete user.twoFactorPendingSecretEnc;
+  delete user.twoFactorBackupCodes;
+  delete user.stepUpFailedAttempts;
+  delete user.stepUpLockedUntil;
   return user;
 };
 

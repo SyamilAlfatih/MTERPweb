@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -10,12 +10,17 @@ import {
   ChevronRight,
   LogOut,
   Shield,
+  ShieldCheck,
+  KeyRound,
   Bell,
   HelpCircle,
   Info,
   Wallet,
   CreditCard,
+  Copy,
+  Check,
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
 import { Alert } from '../components/shared';
@@ -59,6 +64,114 @@ export default function Profile() {
     title: '',
     message: '',
   });
+
+  // 2FA Authenticator (TOTP) State
+  const [twoFactorEnabled, setTwoFactorEnabled] = useState<boolean>(Boolean(user?.twoFactorEnabled));
+  const [backupCodesRemaining, setBackupCodesRemaining] = useState<number>(0);
+  const [twoFactorStep, setTwoFactorStep] = useState<'idle' | 'password' | 'verify_qr' | 'backup_codes' | 'disable'>('idle');
+  const [twoFactorPassword, setTwoFactorPassword] = useState('');
+  const [twoFactorSecret, setTwoFactorSecret] = useState('');
+  const [twoFactorQrDataUrl, setTwoFactorQrDataUrl] = useState('');
+  const [twoFactorCode, setTwoFactorCode] = useState('');
+  const [generatedBackupCodes, setGeneratedBackupCodes] = useState<string[]>([]);
+  const [twoFactorLoading, setTwoFactorLoading] = useState(false);
+  const [copiedBackup, setCopiedBackup] = useState(false);
+
+  useEffect(() => {
+    api
+      .get('/auth/2fa/status')
+      .then((res) => {
+        setTwoFactorEnabled(Boolean(res.data?.twoFactorEnabled));
+        setBackupCodesRemaining(Number(res.data?.backupCodesRemaining || 0));
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleStart2faSetup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!twoFactorPassword) return;
+    setTwoFactorLoading(true);
+    try {
+      const res = await api.post('/auth/2fa/setup', { password: twoFactorPassword });
+      const { secret, otpauthUrl } = res.data;
+      setTwoFactorSecret(secret);
+      const qrUrl = await QRCode.toDataURL(otpauthUrl, { width: 220, margin: 1 });
+      setTwoFactorQrDataUrl(qrUrl);
+      setTwoFactorPassword('');
+      setTwoFactorCode('');
+      setTwoFactorStep('verify_qr');
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Gagal Memulai Setup 2FA',
+        message: err.response?.data?.msg || 'Password salah atau terjadi kesalahan.',
+      });
+    } finally {
+      setTwoFactorLoading(false);
+    }
+  };
+
+  const handleVerifyEnable2fa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!twoFactorCode) return;
+    setTwoFactorLoading(true);
+    try {
+      const res = await api.post('/auth/2fa/verify-enable', { totpCode: twoFactorCode });
+      setTwoFactorEnabled(true);
+      updateUser({ twoFactorEnabled: true });
+      setGeneratedBackupCodes(res.data?.backupCodes || []);
+      setBackupCodesRemaining((res.data?.backupCodes || []).length);
+      setTwoFactorCode('');
+      setTwoFactorStep('backup_codes');
+      setAlertData({
+        visible: true,
+        type: 'success',
+        title: '2FA Authenticator Aktif',
+        message: 'Autentikasi dua faktor berhasil diaktifkan. Simpan kode cadangan (Backup Codes) Anda.',
+      });
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Kode 2FA Tidak Valid',
+        message: err.response?.data?.msg || 'Pastikan 6-digit kode dari aplikasi Authenticator benar.',
+      });
+    } finally {
+      setTwoFactorLoading(false);
+    }
+  };
+
+  const handleDisable2fa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setTwoFactorLoading(true);
+    try {
+      await api.post('/auth/2fa/disable', {
+        password: twoFactorPassword || undefined,
+        totpCode: twoFactorCode || undefined,
+      });
+      setTwoFactorEnabled(false);
+      updateUser({ twoFactorEnabled: false });
+      setTwoFactorPassword('');
+      setTwoFactorCode('');
+      setTwoFactorStep('idle');
+      setAlertData({
+        visible: true,
+        type: 'success',
+        title: '2FA Dinonaktifkan',
+        message: 'Autentikasi dua faktor telah dinonaktifkan pada akun Anda.',
+      });
+    } catch (err: any) {
+      setAlertData({
+        visible: true,
+        type: 'error',
+        title: 'Gagal Menonaktifkan 2FA',
+        message: err.response?.data?.msg || 'Verifikasi gagal.',
+      });
+    } finally {
+      setTwoFactorLoading(false);
+    }
+  };
 
   const handlePhotoClick = () => {
     fileInputRef.current?.click();
@@ -410,6 +523,252 @@ export default function Profile() {
       <div className="mb-6">
         <h2 className="text-xs font-semibold text-text-muted tracking-[1px] ml-4 mb-3">NOTIFIKASI PERANGKAT</h2>
         <PushNotificationSettings />
+      </div>
+
+      {/* 2FA Authenticator & Step-Up Security Section */}
+      <div className="mb-6">
+        <h2 className="text-xs font-semibold text-text-muted tracking-[1px] ml-4 mb-3">
+          KEAMANAN & AUTENTIKASI DUA FAKTOR (2FA AUTHENTICATOR)
+        </h2>
+        <div className="bg-bg-white rounded-xl p-4 shadow-sm border border-border-light space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  twoFactorEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-600'
+                }`}
+              >
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm font-bold text-text-primary">Authenticator App (TOTP 6-Digit)</span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                      twoFactorEnabled
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                    }`}
+                  >
+                    {twoFactorEnabled ? 'AKTIF' : 'BELUM AKTIF'}
+                  </span>
+                </div>
+                <p className="text-xs text-text-muted m-0 mt-1 leading-relaxed">
+                  Gunakan Google Authenticator, Authy, atau 1Password untuk verifikasi Step-Up saat melakukan
+                  <strong> Penyesuaian Rekap Presensi Manual</strong> atau menyetujui <strong>Klaim Lupa Check-Out</strong>.
+                </p>
+                {twoFactorEnabled && (
+                  <p className="text-[11px] font-semibold text-emerald-700 m-0 mt-1">
+                    Sisa Backup Codes sekali pakai: <strong>{backupCodesRemaining}</strong> kode
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {twoFactorStep === 'idle' && (
+              <div>
+                {twoFactorEnabled ? (
+                  <button
+                    type="button"
+                    onClick={() => setTwoFactorStep('disable')}
+                    className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer shrink-0"
+                  >
+                    Nonaktifkan 2FA
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setTwoFactorStep('password')}
+                    className="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-light text-white text-xs font-bold cursor-pointer shrink-0"
+                  >
+                    Aktifkan 2FA
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {twoFactorStep === 'password' && (
+            <form onSubmit={handleStart2faSetup} className="p-3.5 rounded-xl bg-bg-secondary/60 border border-border-light space-y-3">
+              <div className="text-xs font-bold text-text-primary flex items-center gap-1.5">
+                <KeyRound size={14} className="text-primary" />
+                <span>Konfirmasi Password Akun untuk Membuat Kunci 2FA</span>
+              </div>
+              <input
+                type="password"
+                required
+                value={twoFactorPassword}
+                onChange={(e) => setTwoFactorPassword(e.target.value)}
+                placeholder="Masukkan password akun Anda..."
+                className="w-full px-3 py-2 rounded-lg border border-border-medium bg-white text-xs text-text-primary outline-none focus:border-primary"
+              />
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTwoFactorStep('idle');
+                    setTwoFactorPassword('');
+                  }}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={twoFactorLoading}
+                  className="px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {twoFactorLoading ? 'Memproses...' : 'Lanjut Buat QR Code'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {twoFactorStep === 'verify_qr' && (
+            <form onSubmit={handleVerifyEnable2fa} className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-3">
+              <p className="text-xs font-bold text-indigo-950 m-0">
+                1. Pindai QR Code ini dengan aplikasi Google Authenticator / Authy:
+              </p>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                {twoFactorQrDataUrl && (
+                  <img
+                    src={twoFactorQrDataUrl}
+                    alt="2FA QR Code"
+                    className="w-40 h-40 rounded-xl border border-indigo-200 bg-white p-2 shadow-xs"
+                  />
+                )}
+                <div className="space-y-2 text-xs flex-1">
+                  <span className="text-text-muted block">Atau masukkan kode kunci manual (Base32):</span>
+                  <code className="block p-2 rounded-lg bg-white border border-indigo-200 font-mono font-bold text-indigo-900 break-all">
+                    {twoFactorSecret}
+                  </code>
+                  <label className="block font-bold text-indigo-950 pt-1">
+                    2. Masukkan 6-Digit Kode dari Aplikasi Authenticator:
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    required
+                    value={twoFactorCode}
+                    onChange={(e) => setTwoFactorCode(e.target.value)}
+                    placeholder="Contoh: 123456"
+                    className="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white font-mono text-sm font-bold tracking-widest text-text-primary"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setTwoFactorStep('idle')}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={twoFactorLoading}
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {twoFactorLoading ? 'Memverifikasi...' : 'Verifikasi & Aktifkan 2FA'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {twoFactorStep === 'backup_codes' && generatedBackupCodes.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black text-amber-950 uppercase">
+                  Kode Cadangan Darurat (Backup Codes Sekali Pakai)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(generatedBackupCodes.join('\n'));
+                    setCopiedBackup(true);
+                    setTimeout(() => setCopiedBackup(false), 2000);
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-[11px] font-bold cursor-pointer"
+                >
+                  {copiedBackup ? <Check size={12} /> : <Copy size={12} />}
+                  <span>{copiedBackup ? 'Disalin' : 'Salin Semua'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-amber-800 m-0">
+                Simpan kode ini di tempat aman. Setiap kode hanya dapat digunakan 1 kali jika Anda kehilangan akses ke perangkat Authenticator.
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {generatedBackupCodes.map((c) => (
+                  <div
+                    key={c}
+                    className="p-2 rounded-lg bg-white border border-amber-200 font-mono text-xs font-bold text-center text-amber-950"
+                  >
+                    {c}
+                  </div>
+                ))}
+              </div>
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGeneratedBackupCodes([]);
+                    setTwoFactorStep('idle');
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold cursor-pointer"
+                >
+                  Saya Sudah Menyimpan Kode Ini
+                </button>
+              </div>
+            </div>
+          )}
+
+          {twoFactorStep === 'disable' && (
+            <form onSubmit={handleDisable2fa} className="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-3">
+              <span className="text-xs font-bold text-rose-900 block">
+                Masukkan Kode 6-Digit Authenticator atau Password Akun untuk menonaktifkan 2FA:
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={9}
+                  value={twoFactorCode}
+                  onChange={(e) => setTwoFactorCode(e.target.value)}
+                  placeholder="Kode 6-digit 2FA / Backup Code"
+                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-white font-mono text-xs font-bold text-text-primary"
+                />
+                <input
+                  type="password"
+                  value={twoFactorPassword}
+                  onChange={(e) => setTwoFactorPassword(e.target.value)}
+                  placeholder="Atau Password Akun"
+                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-white text-xs text-text-primary"
+                />
+              </div>
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTwoFactorStep('idle');
+                    setTwoFactorCode('');
+                    setTwoFactorPassword('');
+                  }}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={twoFactorLoading}
+                  className="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {twoFactorLoading ? 'Memproses...' : 'Konfirmasi Nonaktifkan'}
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
 
       {/* Settings Section */}
