@@ -157,7 +157,7 @@ export default function CostInput({
           disabled={disabled}
         />
       </div>
-      {error && <span className="text-[11px] text-red-500 font-medium">{error}</span>}
+      {error && <span className="text-xs text-red-600 font-medium">{error}</span>}
     </div>
   );
 }

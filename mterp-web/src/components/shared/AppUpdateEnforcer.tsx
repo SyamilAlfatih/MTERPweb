@@ -211,7 +211,7 @@ export const AppUpdateEnforcer: React.FC = () => {
             <RefreshCw className={`h-5 w-5 ${isApplying ? 'animate-spin' : ''}`} />
           </div>
           <div>
-            <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-700 uppercase tracking-wide">
+            <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700 uppercase tracking-wide">
               Pembaruan Wajib
             </span>
             <h2 id="app-update-title" className="text-lg font-bold text-slate-900 mt-0.5">
@@ -244,12 +244,12 @@ export const AppUpdateEnforcer: React.FC = () => {
 
           <div className="pt-2.5 border-t border-slate-200 space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700">
                 <Sparkles className="h-3 w-3" />
                 Apa yang Baru
               </span>
               {pendingUpdate.apiVersion?.latestRelease?.moduleLabel && (
-                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600 border border-slate-200">
+                <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200">
                   {pendingUpdate.apiVersion.latestRelease.moduleLabel}
                 </span>
               )}
@@ -266,8 +266,8 @@ export const AppUpdateEnforcer: React.FC = () => {
               pendingUpdate.apiVersion.latestRelease.highlights.length > 0 && (
                 <ul className="space-y-1 pt-1">
                   {pendingUpdate.apiVersion.latestRelease.highlights.slice(0, 3).map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-1.5 text-[11px] text-slate-600">
-                      <Check className="h-3 w-3 text-emerald-600 shrink-0 mt-0.5" />
+                    <li key={idx} className="flex items-start gap-1.5 text-xs text-slate-600">
+                      <Check className="h-3 w-3 text-emerald-700 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -83,7 +83,7 @@ export class ErrorBoundary extends Component<Props, State> {
               {isChunkError ? (
                 <Sparkles className="w-8 h-8 animate-pulse text-primary" />
               ) : (
-                <AlertTriangle className="w-8 h-8 text-amber-500" />
+                <AlertTriangle className="w-8 h-8 text-amber-700" />
               )}
             </div>
 
@@ -124,8 +124,8 @@ export class ErrorBoundary extends Component<Props, State> {
             {/* Collapsible Error Debug Info (for devs) */}
             {process.env.NODE_ENV !== 'production' && this.state.error && (
               <div className="mt-6 text-left border-t border-slate-100 dark:border-slate-800 pt-4">
-                <span className="text-[11px] font-mono text-slate-400 block mb-1">Detail Kesalahan:</span>
-                <p className="text-xs font-mono text-rose-500 break-words bg-rose-50 dark:bg-rose-950/30 p-2.5 rounded-lg">
+                <span className="text-xs font-mono text-slate-400 block mb-1">Detail Kesalahan:</span>
+                <p className="text-xs font-mono text-rose-600 break-words bg-rose-50 dark:bg-rose-950/30 p-2.5 rounded-lg">
                   {this.state.error.message}
                 </p>
               </div>

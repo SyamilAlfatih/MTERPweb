@@ -3,6 +3,8 @@ import { LucideIcon } from 'lucide-react';
 
 interface IconButtonProps {
   icon: LucideIcon;
+  /** Required: icon-only controls need a text label for screen readers */
+  label: string;
   onClick: () => void;
   size?: number;
   color?: string;
@@ -15,6 +17,7 @@ interface IconButtonProps {
 
 export default function IconButton({
   icon: Icon,
+  label,
   onClick,
   size = 20,
   color = 'var(--text-primary)',
@@ -24,17 +27,19 @@ export default function IconButton({
   style,
   className = '',
 }: IconButtonProps) {
-  const hoverClass = variant === 'ghost' ? 'hover:bg-bg-secondary' : 'hover:opacity-80 hover:scale-105';
-  
+  const hoverClass = variant === 'ghost' ? 'hover:bg-bg-secondary' : 'hover:opacity-80';
+
   return (
     <button
       type="button"
-      className={`flex items-center justify-center w-10 h-10 rounded-md cursor-pointer transition-all duration-200 ${disabled ? 'opacity-50 cursor-not-allowed' : hoverClass} ${className}`}
+      aria-label={label}
+      title={label}
+      className={`flex items-center justify-center min-w-11 min-h-11 w-11 h-11 rounded-xl cursor-pointer transition-[background-color,opacity,transform] duration-150 active:scale-95 ${disabled ? 'opacity-50 cursor-not-allowed' : hoverClass} ${className}`}
       onClick={onClick}
       disabled={disabled}
       style={{ backgroundColor: variant === 'ghost' ? 'transparent' : backgroundColor, ...style }}
     >
-      <Icon size={size} color={color} />
+      <Icon size={size} color={color} aria-hidden="true" />
     </button>
   );
 }

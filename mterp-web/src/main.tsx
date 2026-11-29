@@ -5,7 +5,7 @@ import 'react-photo-view/dist/react-photo-view.css';
 import { PhotoProvider } from 'react-photo-view';
 import App from './App.tsx';
 import './i18n'; // Import i18n for initialization
-import { ErrorBoundary } from './components/shared';
+import { ErrorBoundary, FeedbackHost } from './components/shared';
 
 // ─── Global Vite Dynamic Import Error Recovery ────────────────────────────────
 // When a new production version is deployed, previous chunk hashes are removed from the server.
@@ -45,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
           speed={() => 300}
         >
           <App />
+          <FeedbackHost />
         </PhotoProvider>
       </Suspense>
     </ErrorBoundary>

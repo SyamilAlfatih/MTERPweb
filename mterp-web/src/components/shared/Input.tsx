@@ -85,10 +85,11 @@ export default function Input({
         {type === 'password' && (
           <button
             type="button"
-            className="flex items-center justify-center p-1 text-text-muted cursor-pointer transition-colors duration-200 hover:text-text-secondary"
+            aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+            className="flex items-center justify-center min-w-11 min-h-11 -mr-2 text-text-muted cursor-pointer transition-colors duration-150 hover:text-text-secondary"
             onClick={() => setShowPassword(!showPassword)}
           >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            {showPassword ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
           </button>
         )}
       </div>

@@ -194,10 +194,10 @@ export default function SignaturePad({
         <label className="font-bold text-slate-800 flex items-center gap-1.5">
           <PenTool size={14} className="text-teal-600" />
           <span>{label}</span>
-          {required && <span className="text-rose-500 font-bold">*</span>}
+          {required && <span className="text-rose-600 font-bold">*</span>}
         </label>
         {hasSignature && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
             <CheckCircle2 size={12} />
             <span>Tanda tangan terekam</span>
           </span>
@@ -221,11 +221,11 @@ export default function SignaturePad({
 
         {/* Subtle Baseline for Signing */}
         <div className="absolute left-6 right-6 bottom-7 pointer-events-none border-b border-dashed border-slate-200 flex items-end justify-between pb-0.5">
-          <span className="text-[10px] text-slate-400 select-none">
+          <span className="text-xs text-slate-400 select-none">
             {signerName ? `Tanda tangan di sini: ${signerName}` : 'Tanda tangan di atas garis ini'}
           </span>
           {signerRole && (
-            <span className="text-[9px] uppercase tracking-wider text-slate-300 font-medium select-none">
+            <span className="text-xs uppercase tracking-wider text-slate-300 font-medium select-none">
               {signerRole}
             </span>
           )}
