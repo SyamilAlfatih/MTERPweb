@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { LogOut, Bell, CheckCheck, ArrowUpRight, Search } from 'lucide-react';
+import { LogOut, Bell, CheckCheck, ArrowUpRight, Search, Sun, Moon } from 'lucide-react';
 import {
   ClipboardList,
   CheckCircle2,
@@ -25,6 +25,7 @@ import { useNotifications } from '../../contexts/NotificationContext';
 import { useSidebar } from '../../contexts/SidebarContext';
 import { useCommandPalette } from '../../contexts/CommandPaletteContext';
 import { useTabs } from '../../contexts/TabsContext';
+import { useTheme } from '../../hooks/useTheme';
 import type { AppNotification, NotificationType } from '../../types';
 import { timeAgo } from '../../utils/date';
 
@@ -55,6 +56,8 @@ export default function AppLayout() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [prevPathname, setPrevPathname] = useState(location.pathname);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const { isDark, toggleTheme } = useTheme();
 
   // Close dropdown on route change (adjusting state during render)
   if (location.pathname !== prevPathname) {
@@ -140,16 +143,14 @@ export default function AppLayout() {
         isCollapsed ? 'lg:ml-[72px]' : 'lg:ml-[260px]'
       }`}>
         {/* Top Header */}
-        <header className="sticky top-0 z-40 flex items-center justify-between px-4 lg:px-6 bg-bg-white/95 backdrop-blur-md border-b border-border-light shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.03)]"
-          style={{ height: '64px' }}
-        >
+        <header className="sticky top-0 z-40 flex items-center justify-between px-4 lg:px-6 min-h-16 safe-pt bg-bg-white/95 backdrop-blur-md border-b border-border-light shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.03)]">
           {/* Left: page title / breadcrumbs / greeting */}
           <div className="flex items-center min-w-0 flex-1 mr-2 sm:mr-4">
             {isHome ? (
               <div className="flex flex-col justify-center min-w-0">
                 <span className="text-xs font-medium text-text-muted leading-tight">{t(getGreetingKey())}</span>
                 <span className="text-base font-black text-text-primary leading-tight truncate max-w-[200px] sm:max-w-none">
-                  {user?.fullName?.split(' ')[0] || 'User'} 👋
+                  {user?.fullName?.split(' ')[0] || 'User'}
                 </span>
               </div>
             ) : (
@@ -171,7 +172,7 @@ export default function AppLayout() {
               <span className="font-medium text-text-muted group-hover:text-text-secondary select-none">
                 {t('header.search', 'Cari proyek, menu, aksi...')}
               </span>
-              <kbd className="ml-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-semibold text-text-muted bg-bg-white border border-border-light rounded shadow-2xs select-none">
+              <kbd className="ml-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-semibold text-text-muted bg-bg-white border border-border-light rounded shadow-2xs select-none">
                 <span>{isMac ? '⌘' : 'Ctrl'}</span> K
               </kbd>
             </button>
@@ -191,8 +192,19 @@ export default function AppLayout() {
             <MobileTabSwitcher />
           </div>
 
-          {/* Right: notification bell + user chip + logout */}
+          {/* Right: theme toggle + notification bell + user chip + logout */}
           <div className="flex items-center gap-2 shrink-0 ml-1 sm:ml-2">
+
+            {/* Dark / Light Mode Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+              title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+              className="flex items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all duration-150 active:scale-95 cursor-pointer"
+            >
+              {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </button>
 
             {/* Notification Bell */}
             <div className="relative" ref={dropdownRef}>
@@ -211,7 +223,7 @@ export default function AppLayout() {
                 {unreadCount > 0 && (
                   <div className="absolute -top-1 -right-1 flex items-center justify-center pointer-events-none">
                     <span className="absolute inset-0 rounded-full bg-red-400 animate-badge-ping" />
-                    <span className="relative min-w-[18px] h-[18px] flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-[10px] font-black leading-none shadow-sm">
+                    <span className="relative min-w-[18px] h-[18px] flex items-center justify-center px-1 rounded-full bg-red-500 text-white text-xs font-black leading-none shadow-sm">
                       {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                   </div>
@@ -228,7 +240,7 @@ export default function AppLayout() {
                         {t('common.notifications', 'Notifikasi')}
                       </span>
                       {unreadCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-black">
+                        <span className="px-2 py-0.5 rounded-full bg-primary text-white text-xs font-black">
                           {unreadCount} baru
                         </span>
                       )}
@@ -278,14 +290,14 @@ export default function AppLayout() {
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-[10px] font-black text-text-muted uppercase tracking-wider">
+                                    <span className="text-xs font-black text-text-muted uppercase tracking-wider">
                                       {n.title}
                                     </span>
                                     {!n.isRead && (
                                       <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
                                     )}
                                   </div>
-                                  <span className="text-[10px] font-medium text-text-muted shrink-0">{timeAgo(n.createdAt)}</span>
+                                  <span className="text-xs font-medium text-text-muted shrink-0">{timeAgo(n.createdAt)}</span>
                                 </div>
                                 <p className="text-[13px] font-medium text-text-primary m-0 mt-0.5 leading-snug line-clamp-2">
                                   {n.message}
@@ -314,11 +326,11 @@ export default function AppLayout() {
 
             {/* Role badge — polished pill */}
             <span className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-bg-secondary/80 border border-border-light shadow-2xs">
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-[10px] font-black shrink-0">
+              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-xs font-black shrink-0">
                 {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
               </span>
               <span className="text-xs font-semibold text-text-secondary max-w-[100px] truncate">{user?.fullName?.split(' ')[0]}</span>
-              <span className="text-[10px] font-bold text-primary uppercase bg-primary/10 px-1.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-primary uppercase bg-primary/10 px-1.5 py-0.5 rounded-full">
                 {user?.role?.replace('_', ' ') || 'Staff'}
               </span>
             </span>
@@ -340,7 +352,7 @@ export default function AppLayout() {
         <TabBar />
 
         {/* Page Content: Multi-Tab Isolated Container */}
-        <main className="flex-1 overflow-y-auto flex flex-col min-w-0 pb-20 lg:pb-6">
+        <main className="flex-1 overflow-y-auto flex flex-col min-w-0 pb-24 lg:pb-6">
           <TabbedOutlet />
         </main>
       </div>

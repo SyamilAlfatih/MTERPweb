@@ -1,21 +1,47 @@
 import { useState, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, LogOut, ChevronRight } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import {
+  Home,
+  Clock,
+  Building2,
+  ClipboardList,
+  Truck,
+  DollarSign,
+  MoreHorizontal,
+  LogOut,
+  ChevronRight,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTabs } from '../../contexts/TabsContext';
 import { NAV_GROUPS, NavItemConfig } from './navConfig';
+import { Sheet } from '../shared';
 
+const OFFICE_ROLES = [
+  'owner',
+  'president_director',
+  'operational_director',
+  'director',
+  'admin_project',
+  'asset_admin',
+  'device_admin',
+];
+
+const WORKER_ROLES = ['worker', 'tukang', 'helper'];
+
+/**
+ * Apple-style bottom tab bar on mobile (<1024px) with <=5 tabs (tab-bars.md):
+ * Home, Absensi, Tugas, Material/Gaji (role-aware), and Lainnya (opens a Sheet).
+ * Respects safe-area-inset-bottom and 44x44 touch targets.
+ */
 export default function MobileNav() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { user, logout } = useAuth();
   const { openTab } = useTabs();
-  const [isOpen, setIsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const userRole = user?.role?.toLowerCase() || 'worker';
 
-  // Filter groups and items according to the current user's role
   const visibleGroups = useMemo(() => {
     return NAV_GROUPS.map((group) => ({
       ...group,
@@ -23,79 +49,134 @@ export default function MobileNav() {
     })).filter((group) => group.items.length > 0);
   }, [userRole]);
 
+  const primaryTabs = useMemo(() => {
+    const attendanceTab = OFFICE_ROLES.includes(userRole)
+      ? { id: 'office-attendance', label: 'Absensi', icon: Building2, route: '/office-attendance' }
+      : WORKER_ROLES.includes(userRole)
+        ? { id: 'attendance', label: 'Absensi', icon: Clock, route: '/attendance' }
+        : { id: 'group-attendance', label: 'Absensi', icon: Clock, route: '/group-attendance' };
+
+    const fourthTab = WORKER_ROLES.includes(userRole) || userRole === 'foreman'
+      ? { id: 'my-payments', label: 'Gaji', icon: DollarSign, route: '/my-payments' }
+      : { id: 'materials', label: 'Material', icon: Truck, route: '/materials' };
+
+    return [
+      { id: 'home', label: 'Beranda', icon: Home, route: '/home' },
+      attendanceTab,
+      { id: 'tasks', label: 'Tugas', icon: ClipboardList, route: '/tasks' },
+      fourthTab,
+    ];
+  }, [userRole]);
+
+  const isRouteActive = (route: string) =>
+    location.pathname === route ||
+    (route !== '/home' && location.pathname.startsWith(route + '/'));
+
+  const isMoreActive = !primaryTabs.some((tab) => isRouteActive(tab.route));
+
   const handleNavigation = (route: string) => {
     openTab(route);
-    setIsOpen(false);
+    setMoreOpen(false);
   };
 
   const handleLogout = () => {
     logout();
-    setIsOpen(false);
+    setMoreOpen(false);
   };
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className={`fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200 [transition-timing-function:var(--ease-out)] z-[998] lg:hidden ${
-          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={() => setIsOpen(false)}
-      />
-
-      {/* Menu Drawer / Floating Panel */}
-      <div
-        className={`fixed bottom-24 right-4 sm:right-6 origin-bottom-right transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] z-[999] lg:hidden ${
-          isOpen ? 'opacity-100 pointer-events-auto translate-y-0 scale-100' : 'opacity-0 pointer-events-none translate-y-3 scale-95'
-        }`}
+      {/* Bottom Tab Bar (Mobile / Tablet) */}
+      <nav
+        aria-label="Navigasi utama"
+        className="fixed bottom-0 inset-x-0 z-[990] lg:hidden bg-bg-white/95 backdrop-blur-md border-t border-border-light safe-pb shadow-[0_-2px_12px_rgba(15,23,42,0.06)]"
       >
-        <div className="flex flex-col gap-3 p-3 bg-bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.16)] border border-border-light max-h-[75vh] overflow-y-auto w-72 sm:w-80">
-          {/* Header in drawer */}
-          <div className="flex items-center justify-between pb-2 border-b border-border-light px-1">
-            <span className="text-xs font-black uppercase tracking-wider text-text-muted">Menu Navigasi</span>
-            <span className="text-[10px] font-bold text-primary uppercase bg-primary/10 px-2 py-0.5 rounded-full">
+        <div className="grid grid-cols-5 h-16 max-w-lg mx-auto">
+          {primaryTabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = isRouteActive(tab.route);
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleNavigation(tab.route)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-11 px-1 bg-transparent border-none cursor-pointer transition-colors duration-150 ${
+                  active ? 'text-primary font-bold' : 'text-text-muted hover:text-text-primary font-medium'
+                }`}
+              >
+                <Icon size={21} strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
+                <span className="text-xs leading-tight truncate max-w-full">{tab.label}</span>
+              </button>
+            );
+          })}
+
+          {/* Lainnya (More) Tab */}
+          <button
+            type="button"
+            onClick={() => setMoreOpen(true)}
+            aria-expanded={moreOpen}
+            aria-haspopup="dialog"
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-11 px-1 bg-transparent border-none cursor-pointer transition-colors duration-150 ${
+              moreOpen || isMoreActive
+                ? 'text-primary font-bold'
+                : 'text-text-muted hover:text-text-primary font-medium'
+            }`}
+          >
+            <MoreHorizontal size={21} strokeWidth={moreOpen || isMoreActive ? 2.4 : 1.9} aria-hidden="true" />
+            <span className="text-xs leading-tight">Lainnya</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* More Sheet */}
+      <Sheet
+        open={moreOpen}
+        title="Menu Navigasi"
+        onClose={() => setMoreOpen(false)}
+        size="sm"
+      >
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-sm font-semibold text-text-primary truncate">{user?.fullName || 'Pengguna'}</span>
+            <span className="text-xs font-bold text-primary uppercase bg-primary/10 px-2.5 py-0.5 rounded-full">
               {user?.role?.replace(/_/g, ' ') || 'Staff'}
             </span>
           </div>
 
-          {/* Grouped Modules */}
           {visibleGroups.map((group) => {
             const groupTitle = group.titleKey ? t(group.titleKey, group.defaultTitle) : group.defaultTitle;
-
             return (
               <div key={group.id} className="flex flex-col gap-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-text-muted/70 px-2 pt-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-text-muted px-2">
                   {groupTitle}
                 </span>
-
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col bg-bg-primary rounded-2xl overflow-hidden border border-border-light divide-y divide-border-light">
                   {group.items.map((item: NavItemConfig) => {
                     const Icon = item.icon;
-                    const isActive =
-                      location.pathname === item.route ||
-                      (item.route !== '/home' && location.pathname.startsWith(item.route + '/'));
+                    const active = isRouteActive(item.route);
                     const labelText = item.label.includes('sidebar.') ? t(item.label) : item.label;
-
                     return (
                       <button
                         key={item.id}
                         type="button"
-                        className={`flex items-center gap-3 py-2.5 px-3 rounded-xl transition-colors duration-150 text-left cursor-pointer border-none ${
-                          isActive
-                            ? 'bg-primary/10 text-primary font-bold shadow-xs'
-                            : 'bg-transparent text-text-primary hover:bg-bg-secondary'
-                        }`}
                         onClick={() => handleNavigation(item.route)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`flex items-center gap-3 min-h-12 px-3.5 py-2.5 text-left cursor-pointer border-none transition-colors ${
+                          active
+                            ? 'bg-primary/10 text-primary font-bold'
+                            : 'bg-bg-white text-text-primary hover:bg-bg-secondary'
+                        }`}
                       >
                         <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                            isActive ? 'bg-primary text-white shadow-xs' : 'bg-bg-secondary text-text-secondary'
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                            active ? 'bg-primary text-white' : 'bg-bg-secondary text-text-secondary'
                           }`}
                         >
-                          <Icon size={16} />
+                          <Icon size={17} aria-hidden="true" />
                         </div>
-                        <span className="text-xs sm:text-[13px] font-medium truncate flex-1">{labelText}</span>
-                        {isActive && <ChevronRight size={14} className="text-primary shrink-0" />}
+                        <span className="text-sm font-medium truncate flex-1">{labelText}</span>
+                        <ChevronRight size={16} className="text-text-muted shrink-0" aria-hidden="true" />
                       </button>
                     );
                   })}
@@ -104,44 +185,18 @@ export default function MobileNav() {
             );
           })}
 
-          {/* Logout Button */}
           <button
             type="button"
-            className="flex items-center gap-3 py-2.5 px-3 bg-red-50 hover:bg-red-100 rounded-xl transition-colors cursor-pointer border border-red-100 mt-2 text-left"
             onClick={handleLogout}
+            className="flex items-center gap-3 min-h-12 px-3.5 py-2.5 bg-semantic-danger-bg rounded-2xl border border-semantic-danger/30 text-left cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-red-500 text-white shadow-xs">
-              <LogOut size={16} />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-red-700 text-white">
+              <LogOut size={17} aria-hidden="true" />
             </div>
-            <span className="text-xs sm:text-[13px] font-bold text-red-600 truncate">{t('sidebar.logout', 'Keluar')}</span>
+            <span className="text-sm font-bold text-semantic-danger">{t('sidebar.logout', 'Keluar')}</span>
           </button>
         </div>
-      </div>
-
-      {/* FAB Button */}
-      <button
-        type="button"
-        className={`fixed bottom-6 right-6 w-14 h-14 rounded-2xl flex items-center justify-center z-[1000] cursor-pointer transition-[transform,background-color,color] duration-160 [transition-timing-function:var(--ease-out)] lg:hidden shadow-[0_4px_20px_rgba(30,64,175,0.4),0_8px_32px_rgba(30,64,175,0.2)] active:scale-[0.97] ${
-          isOpen
-            ? 'bg-bg-primary text-text-primary ring-4 ring-primary/15'
-            : 'bg-gradient-to-br from-primary to-primary-light text-white'
-        }`}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Navigation menu"
-      >
-        <Menu
-          className={`absolute transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] ${
-            isOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
-          }`}
-          size={24}
-        />
-        <X
-          className={`absolute transition-[transform,opacity] duration-200 [transition-timing-function:var(--ease-out)] text-text-primary ${
-            isOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
-          }`}
-          size={24}
-        />
-      </button>
+      </Sheet>
     </>
   );
 }

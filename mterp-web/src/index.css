@@ -22,7 +22,7 @@
   /* Text Colors - ENHANCED CONTRAST */
   --text-primary: #1e293b; /* Darker for better outdoor readability */
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #526078; /* 5.0:1 on --bg-secondary, 6.0:1 on white */
 
   /* Semantic Colors - FIELD VIBRANT */
   --success: #166534; 
@@ -60,8 +60,94 @@
   --transition-fast: 150ms var(--ease-out);
   --transition-normal: 250ms var(--ease-out);
 
+  /* Type scale (Dynamic Type style names). Floor for any text is 11px. */
+  --text-caption: 0.75rem;
+  --text-footnote: 0.8125rem;
+  --text-body: 1rem;
+  --text-headline: 1.0625rem;
+  --text-title: 1.375rem;
+
+  /* Contrast-safe accent colors for TEXT (>= 4.5:1 on white) */
+  --accent-text: #1d4ed8;
+  --success-solid: #047857;
+  --warning-text: #92400e;
+  --danger-solid: #b91c1c;
+
+  /* Safe areas (notch / home indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
   /* Extra tokens */
   --border-medium: #94a3b8;
+}
+
+/* Dark Mode tokens: activated by manual .dark class or OS preference when not forced .light */
+:root.dark {
+  --primary: #3b82f6;
+  --primary-light: #93c5fd;
+  --primary-bg: rgba(59, 130, 246, 0.18);
+
+  --bg-primary: #0b1120;
+  --bg-secondary: #1e293b;
+  --bg-white: #0f172a;
+
+  --border: #3b82f6;
+  --border-light: #334155;
+  --border-medium: #475569;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8; /* 6.8:1 on #0f172a */
+
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.18);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.18);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.18);
+  --info: #38bdf8;
+  --info-bg: rgba(56, 189, 248, 0.18);
+
+  --accent-text: #93c5fd;
+  --success-solid: #10b981;
+  --warning-text: #fbbf24;
+  --danger-solid: #ef4444;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --primary: #3b82f6;
+    --primary-light: #93c5fd;
+    --primary-bg: rgba(59, 130, 246, 0.18);
+
+    --bg-primary: #0b1120;
+    --bg-secondary: #1e293b;
+    --bg-white: #0f172a;
+
+    --border: #3b82f6;
+    --border-light: #334155;
+    --border-medium: #475569;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8; /* 6.8:1 on #0f172a */
+
+    --success: #34d399;
+    --success-bg: rgba(16, 185, 129, 0.18);
+    --warning: #fbbf24;
+    --warning-bg: rgba(245, 158, 11, 0.18);
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.18);
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.18);
+
+    --accent-text: #93c5fd;
+    --success-solid: #10b981;
+    --warning-text: #fbbf24;
+    --danger-solid: #ef4444;
+    color-scheme: dark;
+  }
 }
 
 /* ── Gradient Utilities ─────────────────────────────────── */
@@ -387,3 +473,44 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   transform: scale(1.08);
 }
 
+
+
+/* ── Apple HIG foundations ──────────────────────────────────────────────── */
+
+/* Visible keyboard focus everywhere (accessibility.md) */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Touch devices: icon-only buttons get a 44x44 hit region (buttons.md) */
+@media (pointer: coarse) {
+  button:has(> svg:only-child),
+  [role="button"]:has(> svg:only-child) {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em); /* prevents iOS zoom on focus */
+  }
+}
+
+/* Respect the safe area for installed PWAs */
+.safe-pt { padding-top: var(--safe-top); }
+.safe-pb { padding-bottom: calc(var(--safe-bottom)); }
+
+/* Toast + sheet motion (short, cancellable) */
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+.animate-toast-in { animation: toast-in 180ms var(--ease-out) both; }
+.animate-sheet-up { animation: sheet-up 260ms var(--ease-drawer) both; }
+.animate-sheet-fade { animation: sheet-fade 200ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in, .animate-sheet-up, .animate-sheet-fade { animation: none !important; }
+}
