@@ -286,13 +286,13 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
                   <div className="font-semibold text-slate-700 text-xs flex items-center justify-between">
                     <span>Kuantitas Volume & Tarif Satuan RAB</span>
-                    <span className="text-[11px] font-mono text-primary font-bold">
+                    <span className="text-xs font-mono text-primary font-bold">
                       Plafon: Rp {(Number(quantity || 0) * Number(unitRate || 0)).toLocaleString('id-ID')}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] text-slate-600 mb-1">Kuantitas / Volume:</label>
+                      <label className="block text-xs text-slate-600 mb-1">Kuantitas / Volume:</label>
                       <input
                         type="number"
                         step="any"
@@ -307,7 +307,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-600 mb-1">Satuan Ukur:</label>
+                      <label className="block text-xs text-slate-600 mb-1">Satuan Ukur:</label>
                       <input
                         type="text"
                         placeholder="m2, m3, zak, pcs"
@@ -317,7 +317,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-600 mb-1">Tarif Satuan (Rp):</label>
+                      <label className="block text-xs text-slate-600 mb-1">Tarif Satuan (Rp):</label>
                       <CostInput
                         compact
                         prefix="Rp"
@@ -431,7 +431,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       <button
                         type="button"
                         onClick={() => setBarColor('')}
-                        className="text-[11px] text-slate-500 hover:text-red-500"
+                        className="text-xs text-slate-500 hover:text-red-500"
                       >
                         Reset default
                       </button>
@@ -688,7 +688,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                     />
                     <span>Effort-driven scheduling</span>
                   </label>
-                  <p className="text-[11px] text-slate-500 mt-0.5 ml-6">
+                  <p className="text-xs text-slate-500 mt-0.5 ml-6">
                     Assigning more resources decreases duration proportionally.
                   </p>
                 </div>

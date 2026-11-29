@@ -210,7 +210,7 @@ export default function ToolsMapView({
           <MapPin size={16} className="text-cyan-500 shrink-0" />
           <span className="truncate">Pemetaan Geografis Alat (GPS & Geofence)</span>
         </div>
-        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar text-slate-500 dark:text-slate-400 text-[11px] pb-0.5">
+        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar text-slate-500 dark:text-slate-400 text-xs pb-0.5">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
             <span>Head Office</span>

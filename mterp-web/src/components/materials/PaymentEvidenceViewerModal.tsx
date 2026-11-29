@@ -56,7 +56,7 @@ export function PaymentEvidenceViewerModal({
                   Bukti Pembayaran & Rekonsiliasi Kas
                 </h3>
                 {isPaylater && (
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-300">
+                  <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-2 py-0.5 rounded-full border border-emerald-300">
                     Skema Paylater (0% Bunga)
                   </span>
                 )}
@@ -78,31 +78,31 @@ export function PaymentEvidenceViewerModal({
         {/* Top Summary Info Card */}
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Total Terbayar</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Total Terbayar</span>
             <span className="text-sm font-black font-mono text-emerald-700 block">
               {formatRupiah(pc.amountPaid || 0)}
             </span>
-            <span className="text-[10px] text-slate-500">{pc.paymentType}</span>
+            <span className="text-xs text-slate-500">{pc.paymentType}</span>
           </div>
 
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Metode & Akun</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Metode & Akun</span>
             <span className="font-bold text-slate-900 block truncate">{pc.paymentMethod}</span>
-            <span className="text-[10px] text-slate-500 block truncate">{pc.sourceAccount || '-'}</span>
+            <span className="text-xs text-slate-500 block truncate">{pc.sourceAccount || '-'}</span>
           </div>
 
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Tanggal Pelunasan</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Tanggal Pelunasan</span>
             <span className="font-bold text-slate-900 block">
               {formatDate(pc.paymentDate || pc.confirmedAt || '')}
             </span>
-            <span className="text-[10px] text-slate-500 block">Ref: {pc.referenceNumber || '-'}</span>
+            <span className="text-xs text-slate-500 block">Ref: {pc.referenceNumber || '-'}</span>
           </div>
 
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Dikonfirmasi Oleh</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Dikonfirmasi Oleh</span>
             <span className="font-bold text-slate-900 block truncate">{confirmerName}</span>
-            <span className="inline-flex items-center gap-1 text-[10px] text-teal-700 font-semibold">
+            <span className="inline-flex items-center gap-1 text-xs text-teal-700 font-semibold">
               <CheckCircle2 size={10} />
               <span>Terverifikasi Sah</span>
             </span>
@@ -136,7 +136,7 @@ export function PaymentEvidenceViewerModal({
               onClick={() => setActiveTab('transfer')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'transfer'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >

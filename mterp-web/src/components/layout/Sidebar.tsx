@@ -124,7 +124,7 @@ export default function Sidebar() {
             <span className="text-xl font-black text-white tracking-tight leading-none truncate">
               mterp<span className="text-blue-400">.</span>
             </span>
-            <span className="text-[11px] text-white/60 font-medium tracking-wide leading-tight truncate mt-1">
+            <span className="text-xs text-white/60 font-medium tracking-wide leading-tight truncate mt-1">
               Construction ERP
             </span>
           </div>
@@ -146,7 +146,7 @@ export default function Sidebar() {
             <span className="text-xs font-medium text-white/70 group-hover:text-white flex-1 text-left truncate">
               {t('commandPalette.sidebarSearch', 'Cari...')}
             </span>
-            <kbd className="px-1.5 py-0.5 text-[9px] font-bold text-white/60 bg-white/10 rounded border border-white/15 shadow-2xs">
+            <kbd className="px-1.5 py-0.5 text-xs font-bold text-white/60 bg-white/10 rounded border border-white/15 shadow-2xs">
               {isMac ? '⌘K' : 'Ctrl+K'}
             </kbd>
           </>
@@ -172,7 +172,7 @@ export default function Sidebar() {
                   type="button"
                   onClick={() => toggleGroup(group.id)}
                   aria-expanded={!isGroupCollapsed}
-                  className="w-full flex items-center justify-between px-2.5 pt-3 pb-1.5 text-[10px] font-black uppercase tracking-wider text-white/45 hover:text-white/80 transition-colors select-none group cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 pt-3 pb-1.5 text-xs font-black uppercase tracking-wider text-white/45 hover:text-white/80 transition-colors select-none group cursor-pointer"
                 >
                   <span className="truncate">{groupTitle}</span>
                   <ChevronDown
@@ -288,7 +288,7 @@ export default function Sidebar() {
               <span className="text-xs font-bold text-white truncate leading-tight">
                 {user?.fullName || 'User'}
               </span>
-              <span className="text-[10px] text-white/60 capitalize truncate leading-tight mt-0.5">
+              <span className="text-xs text-white/60 capitalize truncate leading-tight mt-0.5">
                 {user?.role?.replace(/_/g, ' ') || 'Worker'}
               </span>
             </div>

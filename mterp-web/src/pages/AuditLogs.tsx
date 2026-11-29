@@ -253,24 +253,24 @@ export default function AuditLogs() {
         </Card>
 
         <Card className="p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <Clock size={20} />
           </div>
           <div className="min-w-0">
             <div className="text-xs text-text-muted font-medium">Aktivitas Hari Ini</div>
-            <div className="text-xl font-bold text-emerald-600">
+            <div className="text-xl font-bold text-emerald-700">
               {(stats?.todayLogs ?? 0).toLocaleString('id-ID')}
             </div>
           </div>
         </Card>
 
         <Card className="p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
             <XCircle size={20} />
           </div>
           <div className="min-w-0">
             <div className="text-xs text-text-muted font-medium">Event Gagal / Ditolak</div>
-            <div className="text-xl font-bold text-amber-600">
+            <div className="text-xl font-bold text-amber-700">
               {(stats?.failedEvents ?? 0).toLocaleString('id-ID')}
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function AuditLogs() {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-bg-secondary/60 text-[11px] uppercase tracking-wider text-text-muted">
+                <tr className="border-b border-border bg-bg-secondary/60 text-xs uppercase tracking-wider text-text-muted">
                   <th className="py-3 px-4 font-semibold">Waktu (WIB)</th>
                   <th className="py-3 px-4 font-semibold">Aktor</th>
                   <th className="py-3 px-4 font-semibold">Aksi</th>
@@ -433,7 +433,7 @@ export default function AuditLogs() {
                         <div className="font-semibold text-text-primary leading-tight">
                           {log.actorName || '-'}
                         </div>
-                        <div className="text-[11px] text-text-muted">
+                        <div className="text-xs text-text-muted">
                           {log.actorUsername ? `@${log.actorUsername} · ` : ''}
                           {log.actorRole}
                         </div>
@@ -451,7 +451,7 @@ export default function AuditLogs() {
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
                         {log.success ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
                             <CheckCircle2 size={14} /> {log.statusCode}
                           </span>
                         ) : (
@@ -462,7 +462,7 @@ export default function AuditLogs() {
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap text-xs text-text-muted font-mono">
                         <div>{log.ipAddress || '-'}</div>
-                        <div className="text-[10px]">{log.durationMs ?? 0} ms</div>
+                        <div className="text-xs">{log.durationMs ?? 0} ms</div>
                       </td>
                     </tr>
                   );
@@ -488,12 +488,12 @@ export default function AuditLogs() {
                         {log.module}
                       </span>
                     </div>
-                    <span className={`text-xs font-semibold ${log.success ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    <span className={`text-xs font-semibold ${log.success ? 'text-emerald-700' : 'text-rose-600'}`}>
                       HTTP {log.statusCode}
                     </span>
                   </div>
                   <div className="text-xs font-medium text-text-primary">{log.summary}</div>
-                  <div className="flex items-center justify-between text-[11px] text-text-muted">
+                  <div className="flex items-center justify-between text-xs text-text-muted">
                     <span>
                       {log.actorName} ({log.actorRole})
                     </span>
@@ -547,7 +547,7 @@ export default function AuditLogs() {
                 <ScrollText size={18} className="text-primary" />
                 <div>
                   <h2 className="text-base font-bold text-text-primary m-0">Detail Audit Event</h2>
-                  <p className="text-[11px] font-mono text-text-muted m-0">ID: {selectedLog._id}</p>
+                  <p className="text-xs font-mono text-text-muted m-0">ID: {selectedLog._id}</p>
                 </div>
               </div>
               <button
@@ -576,7 +576,7 @@ export default function AuditLogs() {
               </div>
 
               <div className="p-3.5 rounded-lg bg-bg-secondary/60 border border-border">
-                <div className="text-[11px] uppercase tracking-wider text-text-muted font-semibold mb-1">
+                <div className="text-xs uppercase tracking-wider text-text-muted font-semibold mb-1">
                   Ringkasan Aktivitas
                 </div>
                 <div className="text-sm font-medium text-text-primary">{selectedLog.summary}</div>
@@ -615,7 +615,7 @@ export default function AuditLogs() {
                   )}
                   <div className="text-text-muted">IP: {selectedLog.ipAddress || '-'}</div>
                   {selectedLog.userAgent && (
-                    <div className="text-[11px] text-text-muted break-all">
+                    <div className="text-xs text-text-muted break-all">
                       UA: {selectedLog.userAgent}
                     </div>
                   )}
@@ -627,7 +627,7 @@ export default function AuditLogs() {
                   <span className="text-xs font-semibold text-text-secondary">
                     Payload / Perubahan Data (Sanitized)
                   </span>
-                  <span className="text-[10px] text-text-muted">
+                  <span className="text-xs text-text-muted">
                     Data sensitif otomatis di-mask ([REDACTED])
                   </span>
                 </div>

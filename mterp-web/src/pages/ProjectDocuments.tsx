@@ -12,6 +12,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Card, Button, Input, EmptyState, LoadingOverlay } from '../components/shared';
 import { ProjectData, ProjectDocument } from '../types';
 import { formatDate as formatWIBDate } from '../utils/date';
+import {notify, confirmDialog } from '../utils/feedback';
 
 // Category config
 const CATEGORIES = [
@@ -113,7 +114,7 @@ export default function ProjectDocuments() {
       setUploadCategory('other');
     } catch (err: any) {
       console.error('Upload failed', err);
-      alert(err.response?.data?.msg || 'Upload failed');
+      notify(err.response?.data?.msg || 'Upload failed');
     } finally {
       setUploading(false);
     }
@@ -121,13 +122,13 @@ export default function ProjectDocuments() {
 
   const handleDelete = async (docId: string, docName: string) => {
     if (!projectId) return;
-    if (!confirm(`Delete "${docName}"? This cannot be undone.`)) return;
+    if (!await confirmDialog(`Delete "${docName}"? This cannot be undone.`)) return;
     try {
       await deleteProjectDocument(projectId, docId);
       setDocuments(prev => prev.filter(d => d._id !== docId));
     } catch (err: any) {
       console.error('Delete failed', err);
-      alert(err.response?.data?.msg || 'Delete failed');
+      notify(err.response?.data?.msg || 'Delete failed');
     }
   };
 
@@ -252,7 +253,7 @@ export default function ProjectDocuments() {
               >
                 {cat.label}
                 <span
-                  className={`text-[10px] font-extrabold py-0.5 px-1.5 rounded-full ${
+                  className={`text-xs font-extrabold py-0.5 px-1.5 rounded-full ${
                     isActive ? 'bg-white/25 text-white' : 'bg-bg-secondary text-text-muted'
                   }`}
                 >
@@ -319,7 +320,7 @@ export default function ProjectDocuments() {
                         {doc.name}
                       </h3>
                       <div
-                        className="text-[10px] font-bold py-1 px-2.5 rounded-full border box-border whitespace-nowrap"
+                        className="text-xs font-bold py-1 px-2.5 rounded-full border box-border whitespace-nowrap"
                         style={{
                           backgroundColor: catConfig.bg,
                           color: catConfig.color,
@@ -367,7 +368,7 @@ export default function ProjectDocuments() {
                     )}
                     {canManage && (
                       <button
-                        className="w-9 h-9 rounded-md flex items-center justify-center cursor-pointer transition-colors border-none bg-bg-secondary text-rose-500 hover:bg-rose-50 hover:text-rose-600"
+                        className="w-9 h-9 rounded-md flex items-center justify-center cursor-pointer transition-colors border-none bg-bg-secondary text-rose-600 hover:bg-rose-50 hover:text-rose-600"
                         onClick={() => handleDelete(doc._id, doc.name)}
                         title="Delete"
                       >

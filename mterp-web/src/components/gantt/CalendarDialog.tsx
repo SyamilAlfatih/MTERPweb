@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ProjectCalendar, CalendarException } from '../../types';
 import { X, Calendar, Plus, Trash2, Clock, Check, AlertCircle } from 'lucide-react';
+import { notify } from '../../utils/feedback';
 
 interface CalendarDialogProps {
   isOpen: boolean;
@@ -64,7 +65,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
 
   const handleAddException = () => {
     if (!newExName.trim() || !newExStart) {
-      alert('Please enter exception name and start date.');
+      notify('Please enter exception name and start date.');
       return;
     }
 
@@ -99,7 +100,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
       });
       onClose();
     } catch (err: any) {
-      alert(err.message || 'Failed to save calendar');
+      notify(err.message || 'Failed to save calendar');
     } finally {
       setSaving(false);
     }
@@ -172,13 +173,13 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                         : 'bg-slate-100 border-slate-200 text-slate-400'
                     }`}
                   >
-                    <div className="text-[11px] truncate">{day.name.slice(0, 3)}</div>
-                    <div className="text-[10px] mt-0.5">{isWork ? 'Work' : 'Off'}</div>
+                    <div className="text-xs truncate">{day.name.slice(0, 3)}</div>
+                    <div className="text-xs mt-0.5">{isWork ? 'Work' : 'Off'}</div>
                   </button>
                 );
               })}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
+            <p className="text-xs text-slate-500 mt-1.5">
               Selected working days: {workingDays.length} days/week. (Indonesian construction default is Mon–Sat).
             </p>
           </div>
@@ -186,7 +187,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
           {/* Holiday / Site Exceptions */}
           <div className="pt-2 border-t border-slate-200">
             <h3 className="font-semibold text-slate-800 mb-2 flex items-center gap-1.5">
-              <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+              <AlertCircle className="w-3.5 h-3.5 text-amber-700" />
               Holiday & Non-Working Exceptions:
             </h3>
 
@@ -217,7 +218,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                         <td className="p-2 font-mono text-slate-600">{ex.finishDate}</td>
                         <td className="p-2 text-center">
                           <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                               ex.isWorkingDay ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                             }`}
                           >
@@ -243,7 +244,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
 
             {/* Add Exception Sub-form */}
             <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-2">
-              <div className="text-[11px] font-semibold text-slate-700">Add New Exception:</div>
+              <div className="text-xs font-semibold text-slate-700">Add New Exception:</div>
               <div className="grid grid-cols-4 gap-2">
                 <div className="col-span-2">
                   <input

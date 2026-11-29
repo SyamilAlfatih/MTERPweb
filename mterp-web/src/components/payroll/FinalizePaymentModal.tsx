@@ -199,13 +199,13 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Net Pay Card */}
                         <div className="p-3.5 rounded-xl bg-gradient-to-br from-emerald-50/80 to-teal-50/40 border border-emerald-200/80">
-                            <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
+                            <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-1">
                                 Jumlah Transfer (Gaji Bersih)
                             </span>
                             <div className="text-xl font-black text-emerald-900 font-mono tabular-nums">
                                 {formatRp(slip.earnings.netPay)}
                             </div>
-                            <span className="text-[11px] text-emerald-700 block mt-0.5">
+                            <span className="text-xs text-emerald-700 block mt-0.5">
                                 {slip.attendanceSummary.presentDays} hari kerja
                                 {(slip.attendanceSummary.totalOvertimeHours || 0) > 0 && ` + ${slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h OT`}
                             </span>
@@ -214,19 +214,19 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                         {/* Worker Role & Project */}
                         <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
                             <div>
-                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
                                     Penerima
                                 </span>
                                 <div className="text-sm font-bold text-text-primary truncate">
                                     {slip.workerId?.fullName}
                                 </div>
                                 <div className="flex items-center gap-1.5 mt-1">
-                                    <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
+                                    <span className={`text-xs font-semibold px-1.5 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
                                         {rBadge.label}
                                     </span>
                                 </div>
                             </div>
-                            <div className="text-[11px] text-text-muted truncate mt-1">
+                            <div className="text-xs text-text-muted truncate mt-1">
                                 🏗️ {slip.projectName || slip.projectId?.nama || 'Kantor / Non-Proyek'}
                             </div>
                         </div>
@@ -235,7 +235,7 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                     {/* Target Bank Account Card */}
                     <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs">
                         <div className="flex items-center justify-between mb-1.5">
-                            <div className="flex items-center gap-1.5 text-blue-900 font-bold uppercase tracking-wider text-[10px]">
+                            <div className="flex items-center gap-1.5 text-blue-900 font-bold uppercase tracking-wider text-xs">
                                 <CreditCard size={13} className="text-blue-700" />
                                 <span>Rekening Tujuan Transfer</span>
                             </div>
@@ -243,13 +243,13 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={handleCopyAccount}
-                                    className="flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 cursor-pointer transition-colors"
+                                    className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 cursor-pointer transition-colors"
                                     title="Salin Nomor Rekening"
                                 >
                                     {copiedAccount ? (
                                         <>
-                                            <Check size={12} className="text-emerald-600" />
-                                            <span className="text-emerald-600">Disalin!</span>
+                                            <Check size={12} className="text-emerald-700" />
+                                            <span className="text-emerald-700">Disalin!</span>
                                         </>
                                     ) : (
                                         <>
@@ -281,7 +281,7 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                     {/* Dropzone Upload Bukti Transfer */}
                     <div>
                         <label className="block text-xs font-bold text-text-primary uppercase tracking-wider mb-1.5">
-                            Bukti Transfer Bank (Screenshot / Foto) <span className="text-red-500">*</span>
+                            Bukti Transfer Bank (Screenshot / Foto) <span className="text-red-600">*</span>
                         </label>
                         <div
                             onDragOver={handleDragOver}
@@ -323,21 +323,21 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                                 </div>
                             ) : selectedFile ? (
                                 <div className="flex flex-col items-center gap-1.5 py-2">
-                                    <FileText size={36} className="text-emerald-600" />
+                                    <FileText size={36} className="text-emerald-700" />
                                     <span className="font-semibold text-xs text-text-primary">{selectedFile.name}</span>
-                                    <span className="text-[11px] text-text-muted">({(selectedFile.size / 1024).toFixed(0)} KB)</span>
-                                    <span className="text-[11px] text-emerald-600 font-semibold mt-1">Klik untuk mengganti</span>
+                                    <span className="text-xs text-text-muted">({(selectedFile.size / 1024).toFixed(0)} KB)</span>
+                                    <span className="text-xs text-emerald-700 font-semibold mt-1">Klik untuk mengganti</span>
                                 </div>
                             ) : (
                                 <>
-                                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
                                         <UploadCloud size={24} />
                                     </div>
                                     <div>
                                         <p className="text-xs font-bold text-text-primary m-0">
                                             {t('slipGaji.modals.finalize.uploadPrompt', 'Pilih atau seret screenshot bukti transfer bank')}
                                         </p>
-                                        <p className="text-[11px] text-text-muted m-0 mt-0.5">
+                                        <p className="text-xs text-text-muted m-0 mt-0.5">
                                             {t('slipGaji.modals.finalize.uploadHint', 'Format file: JPG, PNG, WEBP, atau PDF (maks. 10MB)')}
                                         </p>
                                     </div>
@@ -363,7 +363,7 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                     {/* SSOT Guarantee Banner */}
                     <div className="p-3 rounded-xl bg-slate-900 text-white flex items-start gap-2.5">
                         <ShieldCheck size={18} className="text-emerald-400 shrink-0 mt-0.5" />
-                        <div className="text-[11px] leading-relaxed">
+                        <div className="text-xs leading-relaxed">
                             <strong className="text-emerald-300 block mb-0.5">Single Source of Truth (SSOT)</strong>
                             {t(
                                 'slipGaji.modals.finalize.ssotNotice',

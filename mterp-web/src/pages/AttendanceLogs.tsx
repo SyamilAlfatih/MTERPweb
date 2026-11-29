@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { PhotoView } from 'react-photo-view';
 import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
-import { Card, Button, EmptyState, CostInput } from '../components/shared';
+import { Card, Button, EmptyState, CostInput, TrustBadge } from '../components/shared';
 import {
   formatDate as formatWIBDate,
   formatTime as formatWIBTime,
@@ -30,6 +30,7 @@ import {
 import { getImageUrl } from '../utils/image';
 import { formatRupiah } from '../utils/currency';
 import { AttendanceRecord, ProjectOption, UserOption } from '../types';
+import {notify, confirmDialog } from '../utils/feedback';
 
 interface PhotoEvidenceItem {
   type: 'checkIn' | 'checkOut' | 'session' | 'permit';
@@ -598,7 +599,7 @@ export default function AttendanceLogs() {
       setSelectedRecord(null);
     } catch (err) {
       console.error('Failed to update wage', err);
-      alert('Gagal memperbarui upah pekerja.');
+      notify('Gagal memperbarui upah pekerja.');
     } finally {
       setSubmitting(false);
     }
@@ -655,12 +656,12 @@ export default function AttendanceLogs() {
 
   const handleSaveQuickOvertime = async () => {
     if (!quickOtWorkerId) {
-      alert('Pilih pekerja terlebih dahulu.');
+      notify('Pilih pekerja terlebih dahulu.');
       return;
     }
     const hrs = parseFloat(String(quickOtHours).replace(',', '.')) || 0;
     if (hrs <= 0) {
-      alert('Durasi jam lembur harus lebih dari 0.');
+      notify('Durasi jam lembur harus lebih dari 0.');
       return;
     }
     setQuickOtSaving(true);
@@ -680,7 +681,7 @@ export default function AttendanceLogs() {
       setQuickOtModal(false);
     } catch (err: any) {
       console.error('Failed to save quick overtime', err);
-      alert(err?.response?.data?.msg || 'Gagal mencatat lembur.');
+      notify(err?.response?.data?.msg || 'Gagal mencatat lembur.');
     } finally {
       setQuickOtSaving(false);
     }
@@ -690,17 +691,17 @@ export default function AttendanceLogs() {
     if (filteredRecords.length === 0) return;
     const unpaidIds = filteredRecords.filter(r => r.paymentStatus !== 'Paid').map(r => r._id);
     if (unpaidIds.length === 0) {
-      alert('Tidak ada tagihan upah yang belum dibayar.');
+      notify('Tidak ada tagihan upah yang belum dibayar.');
       return;
     }
-    if (!window.confirm(`Konfirmasi pembayaran untuk ${unpaidIds.length} catatan kehadiran?`)) return;
+    if (!await confirmDialog(`Konfirmasi pembayaran untuk ${unpaidIds.length} catatan kehadiran?`)) return;
     setPaying(true);
     try {
       await api.post('/attendance/pay', { attendanceIds: unpaidIds });
       await fetchRecords();
     } catch (err) {
       console.error('Payment failed', err);
-      alert('Gagal memproses status pembayaran.');
+      notify('Gagal memproses status pembayaran.');
     } finally {
       setPaying(false);
     }
@@ -725,7 +726,7 @@ export default function AttendanceLogs() {
       setInvalidateRecord(null);
       await fetchRecords();
     } catch (err: any) {
-      alert(err?.response?.data?.msg || 'Gagal mengoreksi kehadiran.');
+      notify(err?.response?.data?.msg || 'Gagal mengoreksi kehadiran.');
     } finally {
       setInvalidating(false);
     }
@@ -770,7 +771,7 @@ export default function AttendanceLogs() {
         >
           <div className="flex items-center gap-2">
             {toastMessage.type === 'success' ? (
-              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+              <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
             ) : (
               <AlertCircle size={16} className="text-rose-600 shrink-0" />
             )}
@@ -887,7 +888,7 @@ export default function AttendanceLogs() {
 
           {viewMode === 'attendance' && (
             <div className="flex items-center gap-1.5 bg-bg-secondary p-1 rounded-xl border border-border-light self-start sm:self-auto">
-              <span className="text-[11px] font-bold text-text-muted px-2 uppercase">Layout:</span>
+              <span className="text-xs font-bold text-text-muted px-2 uppercase">Layout:</span>
               <button
                 onClick={() => setLayoutMode('table')}
                 className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
@@ -923,20 +924,20 @@ export default function AttendanceLogs() {
               <Calendar size={22} />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider m-0">Total Catatan Log</p>
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Total Catatan Log</p>
               <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{summary.total} Log</h3>
-              <p className="text-[10px] text-text-muted font-medium m-0 mt-0.5">Dalam rentang aktif</p>
+              <p className="text-xs text-text-muted font-medium m-0 mt-0.5">Dalam rentang aktif</p>
             </div>
           </div>
 
           <div className="p-4 rounded-xl bg-bg-white border border-border-light shadow-sm flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100">
               <CheckCircle2 size={22} />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider m-0">Kehadiran Valid</p>
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Kehadiran Valid</p>
               <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{summary.present} Hadir</h3>
-              <p className="text-[10px] text-amber-600 font-semibold m-0 mt-0.5">{summary.late} terlambat</p>
+              <p className="text-xs text-amber-700 font-semibold m-0 mt-0.5">{summary.late} terlambat</p>
             </div>
           </div>
 
@@ -945,9 +946,9 @@ export default function AttendanceLogs() {
               <Clock size={22} />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider m-0">Total Jam Kerja</p>
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Total Jam Kerja</p>
               <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{summary.totalHours.toFixed(1)}j</h3>
-              <p className="text-[10px] text-orange-600 font-semibold m-0 mt-0.5">
+              <p className="text-xs text-orange-600 font-semibold m-0 mt-0.5">
                 {(summary.totalOvertimeHours || 0).toFixed(1)}j lembur
               </p>
             </div>
@@ -958,19 +959,19 @@ export default function AttendanceLogs() {
               <DollarSign size={22} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider m-0">Total Estimasi Upah</p>
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Total Estimasi Upah</p>
               <h3 className="text-base font-black text-primary m-0 mt-0.5 truncate">{formatRp(summary.totalPayment || 0)}</h3>
               {isSupervisor && paymentStatus === 'Unpaid' && (summary.totalPayment || 0) > 0 ? (
                 <button
                   onClick={handleMarkAsPaid}
                   disabled={paying}
-                  className="mt-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-0.5 rounded-md inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="mt-1 text-xs font-bold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 px-2 py-0.5 rounded-md inline-flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <Check size={10} />
                   <span>Bayar Semua Unpaid</span>
                 </button>
               ) : (
-                <p className="text-[10px] text-text-muted font-medium m-0 mt-0.5">Termasuk harian & lembur</p>
+                <p className="text-xs text-text-muted font-medium m-0 mt-0.5">Termasuk harian & lembur</p>
               )}
             </div>
           </div>
@@ -1098,10 +1099,10 @@ export default function AttendanceLogs() {
                 onChange={(e) => handleProjectChange(e.target.value)}
                 className="border-none bg-transparent text-xs font-semibold text-text-primary outline-none cursor-pointer pr-1 max-w-[220px]"
               >
-                <option value="">🏢 Semua Proyek ({projects.length})</option>
+                <option value="">Semua Proyek ({projects.length})</option>
                 {projects.map((p) => (
                   <option key={p._id} value={p._id}>
-                    🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
+                    {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
                   </option>
                 ))}
               </select>
@@ -1110,14 +1111,14 @@ export default function AttendanceLogs() {
             {/* Cut-Off Cycle Badge & Trigger */}
             {workforceCategory === 'office' || dateRange === 'month' ? (
               <div className="flex items-center gap-2 px-3 py-1.5 bg-indigo-50/90 border border-indigo-200 rounded-lg text-xs shadow-xs">
-                <span className="text-[11px] font-semibold text-indigo-900">
+                <span className="text-xs font-semibold text-indigo-900">
                   Cut-Off Manajemen: <strong className="text-indigo-950 font-bold">Tanggal {managementCutoffDay}</strong> ({formatWIBDate(startDate)} — {formatWIBDate(endDate)})
                 </span>
                 {isSupervisor && (
                   <button
                     type="button"
                     onClick={() => { setEditMgmtCutoffDay(managementCutoffDay); setMgmtCutoffModal(true); }}
-                    className="text-[11px] font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
+                    className="text-xs font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
                     title="Ubah tanggal cut-off bulanan untuk staf manajemen"
                   >
                     ⚙️ Atur Cut-Off Bulanan
@@ -1126,14 +1127,14 @@ export default function AttendanceLogs() {
               </div>
             ) : selectedProjectObj ? (
               <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50/90 border border-emerald-200 rounded-lg text-xs shadow-xs">
-                <span className="text-[11px] font-semibold text-emerald-800">
+                <span className="text-xs font-semibold text-emerald-800">
                   Siklus Proyek: <strong className="text-emerald-950 font-bold">{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
                 {isSupervisor && (
                   <button
                     type="button"
                     onClick={() => openCutoffConfig(selectedProjectObj)}
-                    className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
+                    className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
                     title="Ubah hari awal dan hari cut-off untuk proyek ini"
                   >
                     ⚙️ Atur Cut-Off
@@ -1142,7 +1143,7 @@ export default function AttendanceLogs() {
               </div>
             ) : (
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
-                <span className="text-[11px]">
+                <span className="text-xs">
                   Siklus Standar: <strong>{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
               </div>
@@ -1171,7 +1172,7 @@ export default function AttendanceLogs() {
 
         {/* Workforce Category Segmented Control */}
         <div className="space-y-2 pt-2 border-t border-border-light">
-          <label className="block text-[10px] font-bold text-text-muted uppercase tracking-wider">
+          <label className="block text-xs font-bold text-text-muted uppercase tracking-wider">
             Kategori Tenaga Kerja
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1195,7 +1196,7 @@ export default function AttendanceLogs() {
               }`}
             >
               <Building size={15} />
-              <span>🏢 Kantor & Manajemen (Bulanan)</span>
+              <span>Kantor & Manajemen (Bulanan)</span>
             </button>
             <button
               onClick={() => handleWorkforceCategoryChange('field')}
@@ -1206,14 +1207,14 @@ export default function AttendanceLogs() {
               }`}
             >
               <Layers size={15} />
-              <span>👷 Tim Lapangan & Proyek (Mingguan)</span>
+              <span>Tim Lapangan & Proyek (Mingguan)</span>
             </button>
           </div>
 
           {/* Sub-filters for Office: WFO / WFH / Dinas */}
           {workforceCategory === 'office' && (
             <div className="flex items-center gap-2 pt-1 flex-wrap">
-              <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
+              <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
                 Moda Kerja:
               </span>
               {(['all', 'WFO', 'WFH', 'Dinas'] as const).map(wt => (
@@ -1226,7 +1227,7 @@ export default function AttendanceLogs() {
                       : 'bg-bg-white text-text-muted border-border-light hover:text-text-primary'
                   }`}
                 >
-                  {wt === 'all' ? 'Semua Moda' : wt === 'WFO' ? '🏢 WFO (Kantor)' : wt === 'WFH' ? '🏠 WFH (Remote)' : '✈️ Dinas Luar'}
+                  {wt === 'all' ? 'Semua Moda' : wt === 'WFO' ? 'WFO (Kantor)' : wt === 'WFH' ? 'WFH (Remote)' : 'Dinas Luar'}
                 </button>
               ))}
 
@@ -1241,7 +1242,7 @@ export default function AttendanceLogs() {
                 }`}
                 title="Filter hanya presensi WFO yang terdeteksi di luar radius kantor"
               >
-                <AlertTriangle size={12} className={geofenceFilter === 'out_of_range' ? 'text-amber-600' : ''} />
+                <AlertTriangle size={12} className={geofenceFilter === 'out_of_range' ? 'text-amber-700' : ''} />
                 <span>Out-of-Range ({records.filter(r => r.checkIn?.geofenceStatus === 'out_of_range').length})</span>
               </button>
             </div>
@@ -1252,7 +1253,7 @@ export default function AttendanceLogs() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-border-light">
           {/* Live Search */}
           <div className="relative">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Cari Karyawan / Log</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1">Cari Karyawan / Log</label>
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
               <input
@@ -1274,7 +1275,7 @@ export default function AttendanceLogs() {
                     <X size={10} />
                   </button>
                 ) : (
-                  <kbd className="hidden sm:inline-flex items-center px-1 py-0.5 text-[9px] font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
+                  <kbd className="hidden sm:inline-flex items-center px-1 py-0.5 text-xs font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
                     /
                   </kbd>
                 )}
@@ -1284,7 +1285,7 @@ export default function AttendanceLogs() {
 
           {/* Worker */}
           <div>
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Pekerja</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1">Pekerja</label>
             <select
               value={selectedUser}
               onChange={(e) => setSelectedUser(e.target.value)}
@@ -1297,7 +1298,7 @@ export default function AttendanceLogs() {
 
           {/* Status */}
           <div>
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Status Kehadiran</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1">Status Kehadiran</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
@@ -1314,7 +1315,7 @@ export default function AttendanceLogs() {
 
           {/* Payment Status */}
           <div>
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Status Payroll</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1">Status Payroll</label>
             <select
               value={paymentStatus}
               onChange={(e) => setPaymentStatus(e.target.value as any)}
@@ -1338,7 +1339,7 @@ export default function AttendanceLogs() {
             >
               <Camera size={14} className={photoOnly ? 'text-purple-600' : ''} />
               <span>Hanya Foto Bukti</span>
-              {photoOnly && <span className="text-[10px] font-black">✓</span>}
+              {photoOnly && <span className="text-xs font-black">✓</span>}
             </button>
           </div>
         </div>
@@ -1396,7 +1397,7 @@ export default function AttendanceLogs() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[900px]">
                   <thead>
-                    <tr className="bg-bg-secondary/60 border-b border-border-light text-[10px] font-black text-text-muted uppercase tracking-wider">
+                    <tr className="bg-bg-secondary/60 border-b border-border-light text-xs font-black text-text-muted uppercase tracking-wider">
                       <th className="py-3 px-4">Pekerja</th>
                       <th className="py-3 px-4">Tanggal & Proyek</th>
                       <th className="py-3 px-4">Jam Kerja (WIB)</th>
@@ -1453,9 +1454,9 @@ export default function AttendanceLogs() {
                               <div className="min-w-0">
                                 <p className="font-bold text-text-primary m-0 truncate">{record.userId?.fullName || 'Deleted User'}</p>
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="text-[11px] text-text-muted m-0 capitalize truncate">{record.userId?.role || '-'}</span>
+                                  <span className="text-xs text-text-muted m-0 capitalize truncate">{record.userId?.role || '-'}</span>
                                   {workerPhoto?.isGroupSession && (
-                                    <span className="text-[9px] font-black text-primary bg-primary/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 leading-tight">
+                                    <span className="text-xs font-black text-primary bg-primary/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 leading-tight">
                                       <Users size={8} /> Sesi Grup
                                     </span>
                                   )}
@@ -1469,7 +1470,7 @@ export default function AttendanceLogs() {
                             <p className="font-bold text-text-primary m-0">{formatDateDisplay(record.date)}</p>
                             <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                               {record.workType && (
-                                <span className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider ${
+                                <span className={`px-1.5 py-0.2 rounded text-xs font-black uppercase tracking-wider ${
                                   record.workType === 'WFO'
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : record.workType === 'WFH'
@@ -1479,30 +1480,30 @@ export default function AttendanceLogs() {
                                   {record.workType}
                                 </span>
                               )}
-                              <span className="text-[11px] text-text-muted truncate max-w-[200px]">
-                                {record.officeLocation ? `🏢 ${record.officeLocation}` : record.projectId?.nama ? `📍 ${record.projectId.nama}` : '—'}
+                              <span className="text-xs text-text-muted truncate max-w-[200px]">
+                                {record.officeLocation ? `${record.officeLocation}` : record.projectId?.nama ? `${record.projectId.nama}` : '—'}
                               </span>
 
                               {/* Overtime Project Allocation Badge */}
                               {((record.overtimeHours || 0) > 0 || (record.overtimePay || 0) > 0) && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1" title="Alokasi Proyek Lembur">
-                                  <Clock size={9} className="text-amber-600" />
-                                  <span>OT {record.overtimeHours ? `${record.overtimeHours}h` : ''} @ 🏗️ {getOtProjName(record, projects) || record.projectId?.nama || 'Proyek'}</span>
+                                <span className="px-1.5 py-0.2 rounded text-xs font-black bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1" title="Alokasi Proyek Lembur">
+                                  <Clock size={9} className="text-amber-700" />
+                                  <span>OT {record.overtimeHours ? `${record.overtimeHours}h` : ''} @ {getOtProjName(record, projects) || record.projectId?.nama || 'Proyek'}</span>
                                 </span>
                               )}
 
                               {/* Geofence Status Badge */}
                               {record.checkIn?.geofenceStatus === 'in_radius' && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-0.5">
-                                  <span>🟢 In-Radius</span>
+                                <span className="px-1.5 py-0.2 rounded text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-0.5">
+                                  <span>In-Radius</span>
                                   {record.checkIn.distanceToOffice !== undefined && (
                                     <span>({record.checkIn.distanceToOffice}m)</span>
                                   )}
                                 </span>
                               )}
                               {record.checkIn?.geofenceStatus === 'out_of_range' && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-0.5" title="Di luar radius resmi kantor 150m">
-                                  <span>⚠️ Out-of-Range</span>
+                                <span className="px-1.5 py-0.2 rounded text-xs font-black bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-0.5" title="Di luar radius resmi kantor 150m">
+                                  <span>Out-of-Range</span>
                                   {record.checkIn.distanceToOffice !== undefined && (
                                     <span>(
                                       {record.checkIn.distanceToOffice > 1000
@@ -1514,13 +1515,13 @@ export default function AttendanceLogs() {
                               )}
                             </div>
                             {record.workSummary && (
-                              <p className="text-[10px] text-indigo-700 bg-indigo-50/70 p-1.5 rounded-md m-0 mt-1 max-w-[220px] truncate" title={record.workSummary}>
-                                📋 {record.workSummary}
+                              <p className="text-xs text-indigo-700 bg-indigo-50/70 p-1.5 rounded-md m-0 mt-1 max-w-[220px] truncate" title={record.workSummary}>
+                                {record.workSummary}
                               </p>
                             )}
                             {record.notes && !record.workSummary && (
-                              <p className="text-[10px] text-text-muted italic m-0 mt-0.5 max-w-[200px] truncate" title={record.notes}>
-                                📝 {record.notes}
+                              <p className="text-xs text-text-muted italic m-0 mt-0.5 max-w-[200px] truncate" title={record.notes}>
+                                {record.notes}
                               </p>
                             )}
                           </td>
@@ -1534,7 +1535,7 @@ export default function AttendanceLogs() {
                               <span>{record.checkOut?.time ? formatTimeDisplay(record.checkOut.time) : '--:--'}</span>
                             </div>
                             {record.invalidatedBy && (
-                              <span className="text-[10px] text-red-600 font-bold block mt-0.5">
+                              <span className="text-xs text-red-600 font-bold block mt-0.5">
                                 ⚠ Di-koreksi ({record.invalidatedBy.fullName})
                               </span>
                             )}
@@ -1544,43 +1545,33 @@ export default function AttendanceLogs() {
                           <td className="py-3.5 px-4">
                             <div className="flex flex-col items-start gap-1">
                               <span
-                                className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider inline-block"
+                                className="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider inline-block"
                                 style={{ backgroundColor: statusStyle.bg, color: statusStyle.color }}
                               >
                                 {statusStyle.label}
                               </span>
-                              {(record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override' ? (
-                                <span
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800 border border-purple-300"
-                                  title={`Manual Override oleh ${(record as any).manualAdjustment?.adjustedByName || 'Atasan'} (${((record as any).manualAdjustment?.authMethod || 'step-up').toUpperCase()}): ${(record as any).manualAdjustment?.reason || '-'}`}
-                                >
-                                  <ShieldCheck size={10} />
-                                  <span>Manual Override ({(record as any).manualAdjustment?.adjustedByName || 'Atasan'})</span>
-                                </span>
-                              ) : (record as any).trustStatus === 'incomplete_checkout' ? (
-                                <span
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300"
-                                  title="Check-In tanpa Check-Out setelah tengah malam WIB (Skor 0.5x)"
-                                >
-                                  <AlertTriangle size={10} />
-                                  <span>Incomplete (Lupa CO • 0.5x)</span>
-                                </span>
-                              ) : (record as any).entrySource === 'overtime_only' || (record as any).trustStatus === 'overtime_only' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                  <Clock size={10} />
-                                  <span>Hanya Lembur (Skor Reguler 0)</span>
-                                </span>
-                              ) : record.sessionId || (record as any).trustStatus === 'verified_session' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                                  <Users size={10} />
-                                  <span>Verified Group Session</span>
-                                </span>
-                              ) : record.checkIn?.photo ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                  <ShieldCheck size={10} />
-                                  <span>Verified Camera + GPS</span>
-                                </span>
-                              ) : null}
+                              <TrustBadge
+                                tier={
+                                  (record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override'
+                                    ? 'manual_override'
+                                    : (record as any).trustStatus === 'incomplete_checkout'
+                                      ? 'incomplete_checkout'
+                                      : (record as any).entrySource === 'overtime_only' || (record as any).trustStatus === 'overtime_only'
+                                        ? 'overtime_only'
+                                        : record.sessionId || (record as any).trustStatus === 'verified_session'
+                                          ? 'verified_session'
+                                          : record.checkIn?.photo
+                                            ? 'verified_camera'
+                                            : null
+                                }
+                                actor={(record as any).manualAdjustment?.adjustedByName}
+                                detail={
+                                  (record as any).manualAdjustment?.reason
+                                    ? `Koreksi Manual oleh ${(record as any).manualAdjustment?.adjustedByName || 'Atasan'}: ${(record as any).manualAdjustment?.reason}`
+                                    : undefined
+                                }
+                                compact
+                              />
                             </div>
                           </td>
 
@@ -1622,7 +1613,7 @@ export default function AttendanceLogs() {
                                 {photos.some(p => p.isGroupSession) ? (
                                   <PhotoView src={photos.find(p => p.isGroupSession)!.url}>
                                     <button
-                                      className="text-[9px] font-extrabold text-primary bg-primary/10 hover:bg-primary/20 transition-colors px-2 py-0.5 rounded-full inline-flex items-center gap-1 leading-tight cursor-pointer border border-primary/20"
+                                      className="text-xs font-extrabold text-primary bg-primary/10 hover:bg-primary/20 transition-colors px-2 py-0.5 rounded-full inline-flex items-center gap-1 leading-tight cursor-pointer border border-primary/20"
                                       title="Klik untuk Quick Preview Foto Grup"
                                     >
                                       <Users size={9} />
@@ -1630,7 +1621,7 @@ export default function AttendanceLogs() {
                                     </button>
                                   </PhotoView>
                                 ) : (
-                                  <span className="text-[9px] font-bold text-text-muted">
+                                  <span className="text-xs font-bold text-text-muted">
                                     {photos.length} foto bukti
                                   </span>
                                 )}
@@ -1644,7 +1635,7 @@ export default function AttendanceLogs() {
                           <td className="py-3.5 px-4 text-right">
                             <p className="font-extrabold text-text-primary m-0">{formatRp(totalPay)}</p>
                             <div className="flex items-center justify-end gap-1.5 mt-0.5">
-                              <span className={`px-2 py-0.2 rounded-full text-[9px] font-black uppercase ${
+                              <span className={`px-2 py-0.2 rounded-full text-xs font-black uppercase ${
                                 record.paymentStatus === 'Paid'
                                   ? 'bg-emerald-100 text-emerald-800'
                                   : 'bg-amber-100 text-amber-800'
@@ -1652,7 +1643,7 @@ export default function AttendanceLogs() {
                                 {record.paymentStatus === 'Paid' ? 'PAID' : 'UNPAID'}
                               </span>
                               {(record.overtimePay ?? 0) > 0 && (
-                                <span className="text-[10px] text-orange-600 font-bold">
+                                <span className="text-xs text-orange-600 font-bold">
                                   +{formatRp(record.overtimePay!)}
                                 </span>
                               )}
@@ -1750,43 +1741,37 @@ export default function AttendanceLogs() {
                               <h4 className="text-sm font-extrabold text-text-primary m-0 flex items-center gap-1.5 flex-wrap">
                                 <span>{record.userId?.fullName || 'Deleted User'}</span>
                                 {workerPhoto?.isGroupSession && (
-                                  <span className="text-[9px] font-black text-primary bg-primary/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 leading-tight">
+                                  <span className="text-xs font-black text-primary bg-primary/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 leading-tight">
                                     <Users size={8} /> Sesi Grup
                                   </span>
                                 )}
                               </h4>
-                              <p className="text-[11px] text-text-muted m-0 capitalize">{record.userId?.role || '-'}</p>
+                              <p className="text-xs text-text-muted m-0 capitalize">{record.userId?.role || '-'}</p>
                             </div>
                           </div>
                           <div className="text-right flex flex-col items-end gap-1">
                             <span
-                              className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider block"
+                              className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider block"
                               style={{ backgroundColor: statusStyle.bg, color: statusStyle.color }}
                             >
                               {statusStyle.label}
                             </span>
-                            {(record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override' ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800 border border-purple-300">
-                                <ShieldCheck size={10} />
-                                <span>Manual Override ({(record as any).manualAdjustment?.adjustedByName || 'Atasan'})</span>
-                              </span>
-                            ) : (record as any).trustStatus === 'incomplete_checkout' ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                                <AlertTriangle size={10} />
-                                <span>Incomplete (Lupa CO • 0.5x)</span>
-                              </span>
-                            ) : record.sessionId || (record as any).trustStatus === 'verified_session' ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                                <Users size={10} />
-                                <span>Verified Group Session</span>
-                              </span>
-                            ) : record.checkIn?.photo ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <ShieldCheck size={10} />
-                                <span>Verified Camera + GPS</span>
-                              </span>
-                            ) : null}
-                            <span className="text-[11px] font-bold text-text-muted">{formatDateDisplay(record.date)}</span>
+                            <TrustBadge
+                              tier={
+                                (record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override'
+                                  ? 'manual_override'
+                                  : (record as any).trustStatus === 'incomplete_checkout'
+                                    ? 'incomplete_checkout'
+                                    : record.sessionId || (record as any).trustStatus === 'verified_session'
+                                      ? 'verified_session'
+                                      : record.checkIn?.photo
+                                        ? 'verified_camera'
+                                        : null
+                              }
+                              actor={(record as any).manualAdjustment?.adjustedByName}
+                              compact
+                            />
+                            <span className="text-xs font-bold text-text-muted">{formatDateDisplay(record.date)}</span>
                           </div>
                         </div>
                       );
@@ -1802,7 +1787,7 @@ export default function AttendanceLogs() {
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         {record.workType && (
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-black uppercase ${
                             record.workType === 'WFO'
                               ? 'bg-emerald-100 text-emerald-800'
                               : record.workType === 'WFH'
@@ -1814,17 +1799,17 @@ export default function AttendanceLogs() {
                         )}
                         {(record.officeLocation || record.projectId?.nama) && (
                           <span className="text-xs text-text-muted font-semibold truncate max-w-[140px]" title={record.officeLocation || record.projectId?.nama}>
-                            {record.officeLocation ? `🏢 ${record.officeLocation}` : `📍 ${record.projectId?.nama}`}
+                            {record.officeLocation ? `${record.officeLocation}` : `${record.projectId?.nama}`}
                           </span>
                         )}
                         {record.checkIn?.geofenceStatus === 'in_radius' && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            🟢 In-Radius ({record.checkIn.distanceToOffice}m)
+                          <span className="px-1.5 py-0.5 rounded text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            In-Radius ({record.checkIn.distanceToOffice}m)
                           </span>
                         )}
                         {record.checkIn?.geofenceStatus === 'out_of_range' && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-50 text-amber-700 border border-amber-200">
-                            ⚠️ Out-of-Range ({record.checkIn.distanceToOffice !== undefined && (record.checkIn.distanceToOffice > 1000 ? `${(record.checkIn.distanceToOffice/1000).toFixed(1)}km` : `${record.checkIn.distanceToOffice}m`)})
+                          <span className="px-1.5 py-0.5 rounded text-xs font-black bg-amber-50 text-amber-700 border border-amber-200">
+                            Out-of-Range ({record.checkIn.distanceToOffice !== undefined && (record.checkIn.distanceToOffice > 1000 ? `${(record.checkIn.distanceToOffice/1000).toFixed(1)}km` : `${record.checkIn.distanceToOffice}m`)})
                           </span>
                         )}
                       </div>
@@ -1834,8 +1819,8 @@ export default function AttendanceLogs() {
                     {((record.overtimeHours || 0) > 0 || (record.overtimePay || 0) > 0) && (
                       <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 flex items-center justify-between text-xs text-amber-900 mb-3">
                         <span className="flex items-center gap-1.5 font-bold">
-                          <Clock size={13} className="text-amber-600" />
-                          <span>Lembur {record.overtimeHours ? `${record.overtimeHours} jam` : ''} di 🏗️ {getOtProjName(record, projects) || record.projectId?.nama || 'Proyek'}</span>
+                          <Clock size={13} className="text-amber-700" />
+                          <span>Lembur {record.overtimeHours ? `${record.overtimeHours} jam` : ''} di {getOtProjName(record, projects) || record.projectId?.nama || 'Proyek'}</span>
                         </span>
                         <span className="font-extrabold text-amber-700">+{formatRp(record.overtimePay || 0)}</span>
                       </div>
@@ -1843,14 +1828,14 @@ export default function AttendanceLogs() {
 
                     {record.workSummary && (
                       <div className="px-3 py-2 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900 mb-3 leading-relaxed">
-                        <strong className="block text-[10px] uppercase font-black text-indigo-600 mb-0.5">Catatan Capaian Kerja:</strong>
+                        <strong className="block text-xs uppercase font-black text-indigo-600 mb-0.5">Catatan Capaian Kerja:</strong>
                         <p className="m-0 whitespace-pre-wrap">{record.workSummary}</p>
                       </div>
                     )}
 
                     {record.notes && !record.workSummary && (
                       <div className="px-3 py-1.5 rounded-lg bg-bg-secondary/70 border border-border-light text-xs text-text-muted italic mb-3">
-                        📝 {record.notes}
+                        {record.notes}
                       </div>
                     )}
 
@@ -1862,7 +1847,7 @@ export default function AttendanceLogs() {
                           : 'bg-purple-50/60 border-purple-100'
                       }`}>
                         <div className="flex items-center gap-2">
-                          <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
+                          <span className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1 ${
                             photos.some(p => p.isGroupSession) ? 'text-primary font-black' : 'text-purple-900'
                           }`}>
                             {photos.some(p => p.isGroupSession) ? <Users size={12} /> : <Camera size={12} />}
@@ -1890,7 +1875,7 @@ export default function AttendanceLogs() {
                         </div>
                         <button
                           onClick={() => openQuickPhotoInspector(record)}
-                          className={`text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                          className={`text-xs font-bold flex items-center gap-1 cursor-pointer ${
                             photos.some(p => p.isGroupSession) ? 'text-primary hover:text-primary-hover' : 'text-purple-700 hover:text-purple-900'
                           }`}
                         >
@@ -1903,11 +1888,11 @@ export default function AttendanceLogs() {
                     {/* Wage Panel */}
                     <div className="p-3 rounded-xl bg-primary-bg/70 border border-primary/20 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-bold text-primary uppercase block">Total Upah</span>
+                        <span className="text-xs font-bold text-primary uppercase block">Total Upah</span>
                         <span className="text-base font-black text-primary">{formatRp(totalPay)}</span>
                       </div>
                       <div className="text-right">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-black uppercase ${
                           record.paymentStatus === 'Paid'
                             ? 'bg-emerald-100 text-emerald-800'
                             : 'bg-amber-100 text-amber-800'
@@ -1982,13 +1967,13 @@ export default function AttendanceLogs() {
                         </div>
                         <div>
                           <h4 className="text-sm font-extrabold text-text-primary m-0">{record.userId?.fullName || 'Deleted User'}</h4>
-                          <p className="text-[11px] text-text-muted m-0 capitalize">{record.userId?.role || '-'}</p>
+                          <p className="text-xs text-text-muted m-0 capitalize">{record.userId?.role || '-'}</p>
                         </div>
                       </div>
 
                       <div className="text-right">
                         <span
-                          className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase block mb-1"
+                          className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase block mb-1"
                           style={{
                             backgroundColor: record.permit?.status === 'Approved' ? '#D1FAE5' : record.permit?.status === 'Rejected' ? '#FEE2E2' : '#FEF3C7',
                             color: record.permit?.status === 'Approved' ? '#059669' : record.permit?.status === 'Rejected' ? '#DC2626' : '#D97706',
@@ -1996,7 +1981,7 @@ export default function AttendanceLogs() {
                         >
                           {record.permit?.status || 'Pending'}
                         </span>
-                        <span className="text-[11px] font-bold text-text-muted">{formatDateDisplay(record.date)}</span>
+                        <span className="text-xs font-bold text-text-muted">{formatDateDisplay(record.date)}</span>
                       </div>
                     </div>
 
@@ -2052,7 +2037,7 @@ export default function AttendanceLogs() {
                   {photoInspector.workerName} • {photoInspector.dateStr} • {photoInspector.projectName}
                 </p>
                 {photoInspector.sessionNotes && (
-                  <p className="text-[11px] text-primary bg-primary-bg/70 px-2.5 py-1 rounded-lg mt-2 inline-block font-semibold border border-primary/20">
+                  <p className="text-xs text-primary bg-primary-bg/70 px-2.5 py-1 rounded-lg mt-2 inline-block font-semibold border border-primary/20">
                     💬 Catatan Sesi: "{photoInspector.sessionNotes}"
                   </p>
                 )}
@@ -2073,7 +2058,7 @@ export default function AttendanceLogs() {
                 </div>
                 <div>
                   <span className="font-extrabold text-primary block">Bukti Kehadiran Sesi Foto Grup</span>
-                  <span className="text-[11px] text-text-muted">Pekerja diverifikasi dan terdata melalui foto bersama dalam sesi absensi supervisi lapangan.</span>
+                  <span className="text-xs text-text-muted">Pekerja diverifikasi dan terdata melalui foto bersama dalam sesi absensi supervisi lapangan.</span>
                 </div>
               </div>
             )}
@@ -2089,18 +2074,18 @@ export default function AttendanceLogs() {
                     <div className="p-2.5 bg-bg-white border-b border-border-light flex items-center justify-between">
                       <div className="flex items-center gap-1.5 min-w-0">
                         {item.isGroupSession ? (
-                          <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-extrabold shrink-0 flex items-center gap-1">
+                          <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-xs font-extrabold shrink-0 flex items-center gap-1">
                             <Users size={10} />
                             <span>Grup</span>
                           </span>
                         ) : (
-                          <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 text-[10px] font-extrabold shrink-0">
+                          <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-extrabold shrink-0">
                             Selfie
                           </span>
                         )}
-                        <span className="text-[11px] font-bold text-text-primary truncate">{item.label}</span>
+                        <span className="text-xs font-bold text-text-primary truncate">{item.label}</span>
                       </div>
-                      <span className="text-[10px] text-text-muted font-medium shrink-0">Klik zoom</span>
+                      <span className="text-xs text-text-muted font-medium shrink-0">Klik zoom</span>
                     </div>
                     <PhotoView src={item.url}>
                       <div className="cursor-pointer relative overflow-hidden group flex-1 min-h-[180px] bg-black/5">
@@ -2159,7 +2144,7 @@ export default function AttendanceLogs() {
             <div className="p-6 max-h-[70vh] overflow-y-auto space-y-4">
               {/* Wage Type */}
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">Tipe Upah</label>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">Tipe Upah</label>
                 <div className="grid grid-cols-2 gap-2">
                   {WAGE_OPTIONS.map(opt => (
                     <button
@@ -2189,7 +2174,7 @@ export default function AttendanceLogs() {
 
               {/* Project Assignment */}
               <div>
-                <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Alokasi Proyek Harian</label>
+                <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Alokasi Proyek Harian</label>
                 <select
                   value={newProjectId}
                   onChange={(e) => {
@@ -2208,7 +2193,7 @@ export default function AttendanceLogs() {
               {newWageType === 'overtime' && (
                 <div className="p-4 bg-orange-50/70 rounded-xl border border-orange-200 space-y-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-orange-900 uppercase mb-1">Total Jam Lembur</label>
+                    <label className="block text-xs font-bold text-orange-900 uppercase mb-1">Total Jam Lembur</label>
                     <input
                       type="text"
                       value={newOvertimeHours}
@@ -2218,7 +2203,7 @@ export default function AttendanceLogs() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-orange-900 uppercase mb-1">Alokasi Proyek Lembur</label>
+                    <label className="block text-xs font-bold text-orange-900 uppercase mb-1">Alokasi Proyek Lembur</label>
                     <select
                       value={newOvertimeProjectId}
                       onChange={(e) => setNewOvertimeProjectId(e.target.value)}
@@ -2229,7 +2214,7 @@ export default function AttendanceLogs() {
                         <option key={p._id} value={p._id}>{p.nama} {p.lokasi ? `(${p.lokasi})` : ''}</option>
                       ))}
                     </select>
-                    <p className="text-[10px] text-orange-700 mt-1">Pilih jika lembur dikerjakan di proyek berbeda dari jam kerja reguler.</p>
+                    <p className="text-xs text-orange-700 mt-1">Pilih jika lembur dikerjakan di proyek berbeda dari jam kerja reguler.</p>
                   </div>
                   <div className="flex items-center justify-between text-xs font-bold text-orange-900 pt-1">
                     <span>Estimasi Uang Lembur:</span>
@@ -2268,10 +2253,10 @@ export default function AttendanceLogs() {
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-extrabold text-red-700 m-0">Koreksi Kehadiran / Invalidate</h3>
-                <p className="text-xs text-red-500 m-0">Koreksi check-in yang tidak sah atau tidak berada di lokasi</p>
+                <p className="text-xs text-red-600 m-0">Koreksi check-in yang tidak sah atau tidak berada di lokasi</p>
               </div>
               <button
-                className="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center hover:bg-red-200 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-200 transition-colors cursor-pointer"
                 onClick={() => setInvalidateModal(false)}
               >
                 <X size={16} />
@@ -2282,10 +2267,10 @@ export default function AttendanceLogs() {
               <div className="p-3.5 bg-bg-secondary rounded-xl border border-border-light flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-text-primary m-0">{invalidateRecord.userId?.fullName}</p>
-                  <p className="text-[11px] text-text-muted m-0">{formatDateDisplay(invalidateRecord.date)}</p>
+                  <p className="text-xs text-text-muted m-0">{formatDateDisplay(invalidateRecord.date)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] text-text-muted uppercase m-0">Waktu Check-In</p>
+                  <p className="text-xs text-text-muted uppercase m-0">Waktu Check-In</p>
                   <p className="font-bold text-text-primary m-0">
                     {invalidateRecord.checkIn?.time ? formatTimeDisplay(invalidateRecord.checkIn.time) : '--:--'}
                   </p>
@@ -2293,7 +2278,7 @@ export default function AttendanceLogs() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">Ubah Status Menjadi:</label>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">Ubah Status Menjadi:</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-all ${
@@ -2321,7 +2306,7 @@ export default function AttendanceLogs() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5">Alasan Koreksi</label>
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5">Alasan Koreksi</label>
                 <textarea
                   className="w-full p-3 border border-border-light rounded-xl text-xs text-text-primary bg-bg-white outline-none focus:border-red-400 resize-none h-20 placeholder:text-text-muted/60"
                   value={invalidateReason}
@@ -2331,7 +2316,7 @@ export default function AttendanceLogs() {
               </div>
 
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-start gap-2">
-                <AlertCircle size={15} className="shrink-0 mt-0.5 text-amber-600" />
+                <AlertCircle size={15} className="shrink-0 mt-0.5 text-amber-700" />
                 <span>Tindakan ini akan membatalkan jam check-in & check-out pekerja untuk tanggal tersebut dan tercatat di riwayat audit.</span>
               </div>
             </div>
@@ -2379,12 +2364,12 @@ export default function AttendanceLogs() {
               {/* SPKL System Link Banner */}
               <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-blue-900 block">Butuh Bukti Penugasan & Rincian Tugas?</span>
+                  <span className="text-xs uppercase font-bold text-blue-900 block">Butuh Bukti Penugasan & Rincian Tugas?</span>
                   <span className="text-xs font-semibold text-blue-800">Isi Form Resmi SPKL (1:1 Sesuai Standar ISO/SMK3)</span>
                 </div>
                 <a
                   href="/spkl"
-                  className="px-2.5 py-1.5 text-[10px] font-extrabold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shrink-0"
+                  className="px-2.5 py-1.5 text-xs font-extrabold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shrink-0"
                 >
                   Buka SPKL →
                 </a>
@@ -2393,7 +2378,7 @@ export default function AttendanceLogs() {
               {/* Worker & Date Picker */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Pekerja</label>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Pekerja</label>
                   {quickOtRecord ? (
                     <div className="p-2.5 bg-bg-secondary border border-border-light rounded-xl text-xs font-bold text-text-primary">
                       {quickOtWorkerName}
@@ -2413,7 +2398,7 @@ export default function AttendanceLogs() {
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Tanggal</label>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Tanggal</label>
                   <input
                     type="date"
                     value={quickOtDate}
@@ -2427,34 +2412,34 @@ export default function AttendanceLogs() {
               {/* Baseline Info Box */}
               <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-amber-800 block">Baseline Upah Harian:</span>
+                  <span className="text-xs uppercase font-bold text-amber-800 block">Baseline Upah Harian:</span>
                   <span className="font-extrabold text-amber-950 text-sm">{formatRp(quickOtDailyRate)}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-amber-800 block">Tarif Lembur per Jam:</span>
+                  <span className="text-xs uppercase font-bold text-amber-800 block">Tarif Lembur per Jam:</span>
                   <span className="font-extrabold text-amber-950 text-sm">{formatRp(Math.round(quickOtDailyRate / 8))} / jam</span>
-                  <span className="text-[9px] text-amber-700 block">(Baseline ÷ 8 jam)</span>
+                  <span className="text-xs text-amber-700 block">(Baseline ÷ 8 jam)</span>
                 </div>
               </div>
 
               {/* Overtime Project */}
               <div>
-                <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
-                  Proyek Tempat Lembur <span className="text-amber-600">*</span>
+                <label className="block text-xs font-bold text-text-secondary uppercase mb-1">
+                  Proyek Tempat Lembur <span className="text-amber-700">*</span>
                 </label>
                 <select
                   value={quickOtProjectId}
                   onChange={(e) => setQuickOtProjectId(e.target.value)}
                   className="w-full p-2.5 border border-amber-300 rounded-xl text-xs font-bold text-text-primary bg-bg-white focus:border-amber-600 outline-none"
                 >
-                  <option value="">🏢 Kantor / Non-Proyek (Umum)</option>
+                  <option value="">Kantor / Non-Proyek (Umum)</option>
                   {projects.map((p: any) => (
                     <option key={p._id} value={p._id}>
-                      🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
+                      {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
                     </option>
                   ))}
                 </select>
-                <p className="text-[10px] text-text-muted mt-1 m-0">
+                <p className="text-xs text-text-muted mt-1 m-0">
                   Upah lembur ini akan terikat secara khusus ke proyek yang dipilih dan dicetak pada slip proyek tersebut.
                 </p>
               </div>
@@ -2462,7 +2447,7 @@ export default function AttendanceLogs() {
               {/* Hours & Multiplier */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Durasi Lembur (Jam)</label>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Durasi Lembur (Jam)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -2478,7 +2463,7 @@ export default function AttendanceLogs() {
                         key={h}
                         type="button"
                         onClick={() => setQuickOtHours(h)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold border cursor-pointer transition-colors ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold border cursor-pointer transition-colors ${
                           Number(quickOtHours) === h
                             ? 'bg-amber-500 text-white border-amber-600'
                             : 'bg-bg-secondary text-text-secondary border-border-light hover:bg-amber-50'
@@ -2491,7 +2476,7 @@ export default function AttendanceLogs() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Skema Multiplier</label>
+                  <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Skema Multiplier</label>
                   <select
                     value={quickOtMultiplier}
                     onChange={(e) => setQuickOtMultiplier(Number(e.target.value))}
@@ -2515,16 +2500,16 @@ export default function AttendanceLogs() {
                   <div className="p-3.5 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300 rounded-xl space-y-2">
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] uppercase font-bold text-amber-800 block">Total Upah Lembur Dihasilkan:</span>
+                        <span className="text-xs uppercase font-bold text-amber-800 block">Total Upah Lembur Dihasilkan:</span>
                         <span className="text-lg font-black text-amber-900">{formatRp(displayPay)}</span>
                       </div>
-                      <span className="text-[11px] text-amber-700 font-semibold bg-amber-100 px-2 py-1 rounded-md">
+                      <span className="text-xs text-amber-700 font-semibold bg-amber-100 px-2 py-1 rounded-md">
                         {hrs}h × {formatRp(hourly)} {quickOtMultiplier > 1 ? `× ${quickOtMultiplier}x` : ''}
                       </span>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-amber-900 uppercase">Override Manual (Opsional):</label>
+                      <label className="block text-xs font-bold text-amber-900 uppercase">Override Manual (Opsional):</label>
                       <input
                         type="number"
                         placeholder={`Otomatis (${formatRp(autoPay)})`}
@@ -2539,7 +2524,7 @@ export default function AttendanceLogs() {
 
               {/* Notes */}
               <div>
-                <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">Catatan Lembur (Opsional)</label>
+                <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Catatan Lembur (Opsional)</label>
                 <input
                   type="text"
                   placeholder="Contoh: Pengecoran lantai 2, perbaikan bekisting..."
@@ -2648,7 +2633,7 @@ export default function AttendanceLogs() {
                 </button>
                 <button
                   type="button"
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer shadow-md hover:bg-emerald-700 transition-colors disabled:opacity-60"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-700 text-white rounded-xl text-xs font-bold cursor-pointer shadow-md hover:bg-emerald-800 transition-colors disabled:opacity-60"
                   disabled={configSaving}
                   onClick={handleSaveCutoffConfig}
                 >
@@ -2718,7 +2703,7 @@ export default function AttendanceLogs() {
                       }`}
                     >
                       <div className="text-xs">{preset.label}</div>
-                      <div className="text-[10px] text-text-muted">{preset.sub}</div>
+                      <div className="text-xs text-text-muted">{preset.sub}</div>
                     </button>
                   ))}
                 </div>
@@ -2742,7 +2727,7 @@ export default function AttendanceLogs() {
                   onChange={(e) => setEditMgmtCutoffDay(Number(e.target.value))}
                   className="w-full accent-indigo-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-text-muted mt-1">
+                <div className="flex justify-between text-xs text-text-muted mt-1">
                   <span>Tgl 1 (Kalender)</span>
                   <span>Tgl 15</span>
                   <span>Tgl 25 (Payroll)</span>
@@ -2758,10 +2743,10 @@ export default function AttendanceLogs() {
                     <div className="font-semibold text-indigo-900">
                       Pratinjau Periode Berjalan:
                     </div>
-                    <div className="font-mono text-[11px] text-indigo-800">
+                    <div className="font-mono text-xs text-indigo-800">
                       {formatWIBDate(previewRange.startDate)} — {formatWIBDate(previewRange.endDate)}
                     </div>
-                    <div className="text-[10px] text-indigo-700">
+                    <div className="text-xs text-indigo-700">
                       {previewRange.label}
                     </div>
                   </div>

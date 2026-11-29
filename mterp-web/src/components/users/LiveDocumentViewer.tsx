@@ -294,7 +294,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
               <h2 className="text-base font-black text-white m-0 tracking-tight flex items-center gap-2">
                 <span>{currentDoc.title}</span>
                 {expiryBadge && (
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${expiryBadge.bg}`}>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${expiryBadge.bg}`}>
                     {expiryBadge.label}
                   </span>
                 )}
@@ -359,7 +359,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
       {/* Multi-Document Navigation Tabs (If user has multiple certificates / education proof) */}
       {documents.length > 1 && (
         <div className="flex items-center gap-2 px-6 py-2 bg-slate-900/60 border-b border-slate-800/80 overflow-x-auto shrink-0 scrollbar-thin">
-          <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+          <span className="text-xs font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
             Daftar Dokumen ({documents.length}):
           </span>
           {documents.map((doc, idx) => {
@@ -629,7 +629,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
           )}
         </div>
 
-        <div className="text-[11px] text-slate-500 font-medium">
+        <div className="text-xs text-slate-500 font-medium">
           Gunakan <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">Esc</kbd> untuk menutup, <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">←</kbd> <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">→</kbd> pindah dokumen
         </div>
       </div>

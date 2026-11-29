@@ -43,6 +43,7 @@ import { syncPendingPurchases } from '../services/syncEngine';
 import LocalPurchaseForm from '../components/swakelola/LocalPurchaseForm';
 import { RABItem, LocalPurchase, ProjectData } from '../types';
 import api, { createProjectRABItem, createBatchLocalPurchase } from '../api/api';
+import { notify } from '../utils/feedback';
 
 // Curated construction material classification rules
 const PREDEFINED_FAMILIES = [
@@ -273,7 +274,7 @@ export default function ProjectSwakelola() {
     try {
       await verifyPurchase(purchaseId, 'VERIFIED');
     } catch (err: any) {
-      alert(err.response?.data?.msg || err.message || 'Gagal memverifikasi pembelian');
+      notify(err.response?.data?.msg || err.message || 'Gagal memverifikasi pembelian');
     }
   };
 
@@ -284,7 +285,7 @@ export default function ProjectSwakelola() {
       setRejectingPurchaseId(null);
       setRejectionReason('');
     } catch (err: any) {
-      alert(err.response?.data?.msg || err.message || 'Gagal menolak pembelian');
+      notify(err.response?.data?.msg || err.message || 'Gagal menolak pembelian');
     }
   };
 
@@ -692,7 +693,7 @@ export default function ProjectSwakelola() {
       )}
 
       {syncMessage && (
-        <div className="bg-emerald-600 text-white px-4 py-2.5 rounded-lg flex items-center justify-between text-sm shadow-sm">
+        <div className="bg-emerald-700 text-white px-4 py-2.5 rounded-lg flex items-center justify-between text-sm shadow-sm">
           <div className="flex items-center gap-2 font-medium">
             <CheckCircle2 size={18} />
             <span>{syncMessage}</span>
@@ -734,11 +735,11 @@ export default function ProjectSwakelola() {
               <h1 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight flex items-center gap-2">
                 <span>Supply Chain Swakelola (RAB Hard-Cap & UMK)</span>
                 {isOnline ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700">
                     <Wifi size={12} /> Online
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700">
                     <WifiOff size={12} /> Offline
                   </span>
                 )}
@@ -809,9 +810,9 @@ export default function ProjectSwakelola() {
         <div className="bg-bg-white border border-border-light rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-text-muted mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Realisasi Pengeluaran</span>
-            <TrendingUp size={18} className="text-emerald-600" />
+            <TrendingUp size={18} className="text-emerald-700" />
           </div>
-          <div className="text-lg sm:text-2xl font-mono font-bold text-emerald-600 tabular-nums">
+          <div className="text-lg sm:text-2xl font-mono font-bold text-emerald-700 tabular-nums">
             Rp {(rabSummary?.totalRealized || 0).toLocaleString('id-ID')}
           </div>
           <div className="text-xs text-text-muted mt-1 flex items-center justify-between">
@@ -840,19 +841,19 @@ export default function ProjectSwakelola() {
         <div className="bg-bg-white border border-border-light rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-text-muted mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Audit & Sinkronisasi</span>
-            <Clock size={18} className="text-amber-500" />
+            <Clock size={18} className="text-amber-700" />
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-base sm:text-lg font-bold text-amber-600">
+              <span className="text-base sm:text-lg font-bold text-amber-700">
                 {purchaseSummary?.totalPendingVerification || 0 > 0
                   ? `Rp ${(purchaseSummary?.totalPendingVerification || 0).toLocaleString('id-ID')}`
                   : '0 Pending'}
               </span>
-              <p className="text-[11px] text-text-muted mt-0.5">Menunggu Verifikasi PM</p>
+              <p className="text-xs text-text-muted mt-0.5">Menunggu Verifikasi PM</p>
             </div>
             {pendingOfflineCount > 0 && (
-              <span className="px-2 py-1 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">
+              <span className="px-2 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">
                 {pendingOfflineCount} Offline
               </span>
             )}
@@ -898,7 +899,7 @@ export default function ProjectSwakelola() {
             <WifiOff size={16} />
             <span>Antrean Offline ({offlineRecords.length})</span>
             {pendingOfflineCount > 0 && (
-              <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] flex items-center justify-center font-bold">
+              <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center font-bold">
                 {pendingOfflineCount}
               </span>
             )}
@@ -968,7 +969,7 @@ export default function ProjectSwakelola() {
               {selectedMaterialFamily && (
                 <button
                   onClick={() => setSelectedMaterialFamily(null)}
-                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <X size={12} />
                   <span>Reset Filter Grup ({selectedMaterialFamily})</span>
@@ -1002,7 +1003,7 @@ export default function ProjectSwakelola() {
                   >
                     <span>{key}</span>
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                      className={`px-1.5 py-0.2 rounded-full text-xs font-bold ${
                         isSelected ? 'bg-white/20 text-white' : 'bg-bg-secondary text-text-muted'
                       }`}
                     >
@@ -1076,20 +1077,20 @@ export default function ProjectSwakelola() {
                             <span className="font-mono font-semibold text-primary">
                               {rabObj?.wbsCode || '-'}
                             </span>
-                            <p className="text-[11px] text-text-muted truncate max-w-[150px]">
+                            <p className="text-xs text-text-muted truncate max-w-[150px]">
                               {rabObj?.description || '-'}
                             </p>
                           </td>
                           <td className="py-3 px-3.5 font-medium text-text-primary">
                             <div>{purchase.supplierName}</div>
-                            <div className="text-[11px] text-text-muted">Oleh: {purchase.purchaserName}</div>
+                            <div className="text-xs text-text-muted">Oleh: {purchase.purchaserName}</div>
                           </td>
                           <td className="py-3 px-3.5 max-w-[200px]">
                             <p className="text-text-primary font-medium truncate" title={purchase.itemDescription}>
                               {purchase.itemDescription}
                             </p>
                             {purchase.notes && (
-                              <p className="text-[11px] text-text-muted italic truncate" title={purchase.notes}>
+                              <p className="text-xs text-text-muted italic truncate" title={purchase.notes}>
                                 Ket: {purchase.notes}
                               </p>
                             )}
@@ -1109,14 +1110,14 @@ export default function ProjectSwakelola() {
                                 href={`https://www.google.com/maps?q=${purchase.geotagLocation.lat},${purchase.geotagLocation.lng}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 hover:underline bg-emerald-50 px-2 py-0.5 rounded"
+                                className="inline-flex items-center gap-1 text-xs font-mono text-emerald-700 hover:underline bg-emerald-50 px-2 py-0.5 rounded"
                                 title="Lihat Lokasi GPS Toko"
                               >
                                 <MapPin size={12} />
                                 <span>Peta</span>
                               </a>
                             ) : (
-                              <span className="text-[11px] text-text-muted">-</span>
+                              <span className="text-xs text-text-muted">-</span>
                             )}
                           </td>
                           <td className="py-3 px-3.5 text-center whitespace-nowrap">
@@ -1129,30 +1130,30 @@ export default function ProjectSwakelola() {
                                 <Camera size={16} />
                               </button>
                             ) : (
-                              <span className="text-text-muted text-[11px]">-</span>
+                              <span className="text-text-muted text-xs">-</span>
                             )}
                           </td>
                           <td className="py-3 px-3.5 text-center whitespace-nowrap">
                             {purchase.status === 'VERIFIED' && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700">
                                 <CheckCircle2 size={12} /> Terverifikasi
                               </span>
                             )}
                             {purchase.status === 'SUBMITTED' && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-600">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700">
                                 <Clock size={12} /> Menunggu Verifikasi
                               </span>
                             )}
                             {purchase.status === 'REJECTED' && (
                               <span
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-600"
+                                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600"
                                 title={purchase.rejectionReason}
                               >
                                 <XCircle size={12} /> Ditolak
                               </span>
                             )}
                             {purchase.status === 'DRAFT' && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gray-500/10 text-gray-600">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-500/10 text-gray-600">
                                 Draft Offline
                               </span>
                             )}
@@ -1163,7 +1164,7 @@ export default function ProjectSwakelola() {
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleVerify(purchase._id)}
-                                    className="p-1.5 rounded bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors"
+                                    className="p-1.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"
                                     title="Setujui Bukti Belanja"
                                   >
                                     <CheckCircle2 size={16} />
@@ -1177,7 +1178,7 @@ export default function ProjectSwakelola() {
                                   </button>
                                 </div>
                               ) : (
-                                <span className="text-[11px] text-text-muted">Selesai</span>
+                                <span className="text-xs text-text-muted">Selesai</span>
                               )}
                             </td>
                           )}
@@ -1239,7 +1240,7 @@ export default function ProjectSwakelola() {
               {selectedMaterialFamily && (
                 <button
                   onClick={() => setSelectedMaterialFamily(null)}
-                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <X size={12} />
                   <span>Reset Filter Grup ({selectedMaterialFamily})</span>
@@ -1273,7 +1274,7 @@ export default function ProjectSwakelola() {
                   >
                     <span>{key}</span>
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                      className={`px-1.5 py-0.2 rounded-full text-xs font-bold ${
                         isSelected ? 'bg-white/20 text-white' : 'bg-bg-secondary text-text-muted'
                       }`}
                     >
@@ -1302,7 +1303,7 @@ export default function ProjectSwakelola() {
                   {calculationMetrics.isSelectionActive && (
                     <button
                       onClick={() => setSelectedRABItemIds([])}
-                      className="text-[11px] text-text-muted hover:text-rose-600 underline cursor-pointer"
+                      className="text-xs text-text-muted hover:text-rose-600 underline cursor-pointer"
                     >
                       Batalkan Pilihan
                     </button>
@@ -1323,7 +1324,7 @@ export default function ProjectSwakelola() {
                       )}
                     </>
                   ) : (
-                    <span className="text-emerald-600 font-medium">
+                    <span className="text-emerald-700 font-medium">
                       Semua kuota dalam grup filter ini telah terpenuhi/terealisasi
                     </span>
                   )}
@@ -1333,25 +1334,25 @@ export default function ProjectSwakelola() {
               {/* Center KPI Breakdown */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-bg-secondary/40 p-2.5 rounded-lg border border-border-light text-xs">
                 <div>
-                  <span className="text-text-muted text-[11px] block">Plafon Anggaran</span>
+                  <span className="text-text-muted text-xs block">Plafon Anggaran</span>
                   <span className="font-mono font-bold text-text-primary">
                     Rp {calculationMetrics.totalBudget.toLocaleString('id-ID')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-text-muted text-[11px] block">Realisasi Belanja</span>
-                  <span className="font-mono font-bold text-emerald-600">
+                  <span className="text-text-muted text-xs block">Realisasi Belanja</span>
+                  <span className="font-mono font-bold text-emerald-700">
                     Rp {calculationMetrics.totalRealized.toLocaleString('id-ID')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-text-muted text-[11px] block">Sisa Pagu Bebas</span>
+                  <span className="text-text-muted text-xs block">Sisa Pagu Bebas</span>
                   <span className="font-mono font-bold text-blue-600">
                     Rp {calculationMetrics.remainingBudget.toLocaleString('id-ID')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-text-muted text-[11px] block">Est. Sisa Belanja</span>
+                  <span className="text-text-muted text-xs block">Est. Sisa Belanja</span>
                   <span className="font-mono font-bold text-primary">
                     Rp {calculationMetrics.remainingEstShoppingCost.toLocaleString('id-ID')}
                   </span>
@@ -1381,7 +1382,7 @@ export default function ProjectSwakelola() {
 
             {/* Progress Bar Serapan */}
             <div className="mt-3 pt-2.5 border-t border-border-light/60 flex items-center gap-3">
-              <span className="text-[11px] text-text-muted font-medium shrink-0">
+              <span className="text-xs text-text-muted font-medium shrink-0">
                 Serapan Anggaran Grup:{' '}
                 <strong className="font-mono text-text-primary">{calculationMetrics.realizationPercent}%</strong>
               </span>
@@ -1486,13 +1487,13 @@ export default function ProjectSwakelola() {
                           <td className="py-3 px-3.5 font-medium text-text-primary max-w-[220px]">
                             <div className="flex items-center gap-1.5">
                               <span>{item.description}</span>
-                              <span className="text-[10px] text-text-muted bg-bg-secondary px-1.5 py-0.5 rounded font-mono">
+                              <span className="text-xs text-text-muted bg-bg-secondary px-1.5 py-0.5 rounded font-mono">
                                 {extractMaterialFamily(item.description)}
                               </span>
                             </div>
                           </td>
                           <td className="py-3 px-3.5 whitespace-nowrap">
-                            <span className="capitalize px-2 py-0.5 rounded text-[11px] font-semibold bg-bg-secondary text-text-secondary border border-border-light">
+                            <span className="capitalize px-2 py-0.5 rounded text-xs font-semibold bg-bg-secondary text-text-secondary border border-border-light">
                               {item.category}
                             </span>
                           </td>
@@ -1508,10 +1509,10 @@ export default function ProjectSwakelola() {
                           <td className="py-3 px-3.5 text-right font-mono font-bold text-text-primary whitespace-nowrap tabular-nums">
                             Rp {(item.totalBudget || 0).toLocaleString('id-ID')}
                           </td>
-                          <td className="py-3 px-3.5 text-right font-mono font-bold text-emerald-600 whitespace-nowrap tabular-nums">
+                          <td className="py-3 px-3.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap tabular-nums">
                             {realizedQty.toLocaleString('id-ID')}
                           </td>
-                          <td className="py-3 px-3.5 text-right font-mono font-bold text-emerald-600 whitespace-nowrap tabular-nums">
+                          <td className="py-3 px-3.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap tabular-nums">
                             Rp {(item.realizedAmount || 0).toLocaleString('id-ID')}
                           </td>
                           <td
@@ -1531,7 +1532,7 @@ export default function ProjectSwakelola() {
                                   style={{ width: `${Math.min(100, percent)}%` }}
                                 />
                               </div>
-                              <span className="text-[11px] font-mono font-bold text-text-muted w-8 text-right">
+                              <span className="text-xs font-mono font-bold text-text-muted w-8 text-right">
                                 {percent}%
                               </span>
                             </div>
@@ -1553,7 +1554,7 @@ export default function ProjectSwakelola() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-bg-white p-4 rounded-xl border border-border-light">
             <div>
               <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
-                <WifiOff size={18} className="text-amber-500" />
+                <WifiOff size={18} className="text-amber-700" />
                 <span>Penyimpanan Offline Lapangan (IndexedDB)</span>
               </h3>
               <p className="text-xs text-text-muted mt-0.5">
@@ -1617,17 +1618,17 @@ export default function ProjectSwakelola() {
                         </td>
                         <td className="py-3 px-3.5 text-center whitespace-nowrap">
                           {rec.syncStatus === 'PENDING' && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/10 text-amber-600">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/10 text-amber-700">
                               PENDING
                             </span>
                           )}
                           {rec.syncStatus === 'SYNCED' && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-600">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-700">
                               SYNCED
                             </span>
                           )}
                           {rec.syncStatus === 'ERROR' && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/10 text-rose-600">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/10 text-rose-600">
                               ERROR
                             </span>
                           )}
@@ -1889,7 +1890,7 @@ export default function ProjectSwakelola() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       No. Kuitansi / Voucher <span className="text-semantic-danger">*</span>
                     </label>
                     <input
@@ -1903,7 +1904,7 @@ export default function ProjectSwakelola() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       Nama Toko / Supplier <span className="text-semantic-danger">*</span>
                     </label>
                     <input
@@ -1917,7 +1918,7 @@ export default function ProjectSwakelola() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       Kontak / Telepon Toko
                     </label>
                     <input
@@ -1930,7 +1931,7 @@ export default function ProjectSwakelola() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       Nama Pelaksana / Pembeli <span className="text-semantic-danger">*</span>
                     </label>
                     <input
@@ -1944,7 +1945,7 @@ export default function ProjectSwakelola() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       Tanggal Belanja
                     </label>
                     <input
@@ -1956,7 +1957,7 @@ export default function ProjectSwakelola() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-muted uppercase mb-1">
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">
                       Catatan Nota / Keperluan
                     </label>
                     <input
@@ -1974,8 +1975,8 @@ export default function ProjectSwakelola() {
                   {/* GPS Toko */}
                   <div className="bg-bg-white border border-border-light rounded-lg p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-text-muted uppercase flex items-center gap-1">
-                        <MapPin size={13} className="text-emerald-600" />
+                      <span className="text-xs font-bold text-text-muted uppercase flex items-center gap-1">
+                        <MapPin size={13} className="text-emerald-700" />
                         <span>Lokasi GPS Toko (Geotag)</span>
                       </span>
                       <button
@@ -2001,24 +2002,24 @@ export default function ProjectSwakelola() {
                     {batchLocation.lat && batchLocation.lng ? (
                       <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded border border-emerald-200">
                         <CheckCircle2 size={14} className="shrink-0" />
-                        <span className="font-mono text-[11px]">
+                        <span className="font-mono text-xs">
                           Lat: {batchLocation.lat}, Lng: {batchLocation.lng}
                         </span>
                       </div>
                     ) : (
-                      <p className="text-[11px] text-text-muted">
+                      <p className="text-xs text-text-muted">
                         Koordinat GPS toko opsional untuk verifikasi audit lapangan.
                       </p>
                     )}
                     {batchLocationError && (
-                      <p className="text-[11px] text-semantic-danger font-medium">{batchLocationError}</p>
+                      <p className="text-xs text-semantic-danger font-medium">{batchLocationError}</p>
                     )}
                   </div>
 
                   {/* Foto Nota Belanja */}
                   <div className="bg-bg-white border border-border-light rounded-lg p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-text-muted uppercase flex items-center gap-1">
+                      <span className="text-xs font-bold text-text-muted uppercase flex items-center gap-1">
                         <Camera size={13} className="text-primary" />
                         <span>Foto Nota Kuitansi Belanja</span>
                       </span>
@@ -2029,7 +2030,7 @@ export default function ProjectSwakelola() {
                             setBatchReceiptFile(null);
                             setBatchReceiptPreview(null);
                           }}
-                          className="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
+                          className="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
                         >
                           Hapus Foto
                         </button>
@@ -2047,7 +2048,7 @@ export default function ProjectSwakelola() {
                           <span className="font-semibold text-text-primary block truncate max-w-[180px]">
                             {batchReceiptFile?.name || 'Foto Nota'}
                           </span>
-                          <span className="text-[10px] text-text-muted">
+                          <span className="text-xs text-text-muted">
                             {batchReceiptFile ? `${(batchReceiptFile.size / 1024).toFixed(1)} KB` : 'Siap diunggah'}
                           </span>
                         </div>
@@ -2162,10 +2163,10 @@ export default function ProjectSwakelola() {
                                     }}
                                     className="w-24 text-right font-mono text-xs bg-bg-white border border-border-light rounded px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-primary disabled:bg-bg-secondary"
                                   />
-                                  <span className="text-text-muted text-[11px]">{item.unitOfMeasure}</span>
+                                  <span className="text-text-muted text-xs">{item.unitOfMeasure}</span>
                                 </div>
                                 {isExceeding && (
-                                  <span className="text-[10px] text-amber-600 block mt-0.5">
+                                  <span className="text-xs text-amber-700 block mt-0.5">
                                     ⚠️ Lebih dari sisa kuota ({item.remainingQty})
                                   </span>
                                 )}

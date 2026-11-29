@@ -218,7 +218,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
           {visibleColumns.map(col => (
             <div
               key={col.id}
-              className={`relative flex items-center px-2 border-r border-slate-200 uppercase tracking-wider text-[11px] font-bold text-slate-700 truncate ${
+              className={`relative flex items-center px-2 border-r border-slate-200 uppercase tracking-wider text-xs font-bold text-slate-700 truncate ${
                 col.align === 'right' ? 'justify-end text-right' : col.align === 'center' ? 'justify-center text-center' : 'justify-start text-left'
               }`}
               style={{ width: col.width, minWidth: col.width }}
@@ -328,12 +328,12 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                 <div className="flex items-center gap-1 justify-center w-full">
                                   {task.isMilestone && (
                                     <span title="Milestone">
-                                      <Diamond className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                                      <Diamond className="w-3.5 h-3.5 text-amber-700 fill-amber-500" />
                                     </span>
                                   )}
                                   {task.isCritical && (
                                     <span title="Critical Path Task">
-                                      <Flame className="w-3.5 h-3.5 text-rose-500" />
+                                      <Flame className="w-3.5 h-3.5 text-rose-600" />
                                     </span>
                                   )}
                                   {task.isDeadlineMissed && (
@@ -343,7 +343,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                   )}
                                   {!task.isDeadlineMissed && task.deadlineDate && (
                                     <span title={`Deadline: ${task.deadlineDate.slice(0, 10)}`}>
-                                      <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                                      <AlertCircle className="w-3.5 h-3.5 text-amber-700" />
                                     </span>
                                   )}
                                   {task.constraintType && task.constraintType !== 'ASAP' && (
@@ -353,7 +353,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                   )}
                                   {task.isOverallocated && (
                                     <span title="Resource Overallocated!">
-                                      <UserX className="w-3.5 h-3.5 text-rose-500" />
+                                      <UserX className="w-3.5 h-3.5 text-rose-600" />
                                     </span>
                                   )}
                                   {task.notes && (
@@ -371,7 +371,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'wbsCode':
                               return (
-                                <span className="font-mono text-[10px] bg-slate-100/90 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200/70 font-medium">
+                                <span className="font-mono text-xs bg-slate-100/90 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200/70 font-medium">
                                   {task.wbsCode}
                                 </span>
                               );
@@ -393,17 +393,17 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                   )}
                                   {!task.isSummary && <span className="w-4 inline-block" />}
                                   {task.itemType === 'work' && (
-                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-[9px] font-bold rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70" title="Item Pekerjaan / Jasa">
+                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-xs font-bold rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70" title="Item Pekerjaan / Jasa">
                                       Pekerjaan
                                     </span>
                                   )}
                                   {task.itemType === 'supply' && (
-                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-[9px] font-bold rounded bg-amber-50 text-amber-700 border border-amber-200/70" title="Item Pengadaan / Material">
+                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-xs font-bold rounded bg-amber-50 text-amber-700 border border-amber-200/70" title="Item Pengadaan / Material">
                                       Supply
                                     </span>
                                   )}
                                   {task.isSummary && (
-                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-[9px] font-bold rounded bg-purple-50 text-purple-700 border border-purple-200/70" title="Paket Pekerjaan (Summary)">
+                                    <span className="shrink-0 mr-1.5 px-1.5 py-0.2 text-xs font-bold rounded bg-purple-50 text-purple-700 border border-purple-200/70" title="Paket Pekerjaan (Summary)">
                                       WBS
                                     </span>
                                   )}
@@ -420,14 +420,14 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'startDate':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.startDate ? task.startDate.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'finishDate':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.finishDate ? task.finishDate.slice(0, 10) : '-'}
                                 </span>
                               );
@@ -435,7 +435,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                             case 'percentComplete':
                               return (
                                 <div className="flex items-center gap-2 w-full justify-end font-mono">
-                                  <span className="text-[11px]">{task.percentComplete || 0}%</span>
+                                  <span className="text-xs">{task.percentComplete || 0}%</span>
                                   <div className="w-10 h-2 bg-slate-200 rounded-full overflow-hidden shadow-inner">
                                     <div
                                       className={`h-full rounded-full transition-all ${task.percentComplete === 100 ? 'bg-emerald-500' : 'bg-blue-600'}`}
@@ -454,7 +454,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                 })
                                 .filter(Boolean)
                                 .join(', ');
-                              return <span className="font-mono text-[11px] text-slate-600 truncate">{predsStr || '-'}</span>;
+                              return <span className="font-mono text-xs text-slate-600 truncate">{predsStr || '-'}</span>;
                             }
 
                             case 'resources': {
@@ -469,93 +469,93 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'plannedCost':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.plannedCost ? `Rp ${task.plannedCost.toLocaleString('id-ID')}` : 'Rp 0'}
                                 </span>
                               );
 
                             case 'plannedWork':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.plannedWork !== undefined ? `${task.plannedWork} hrs` : '-'}
                                 </span>
                               );
 
                             case 'totalFloat':
                               return (
-                                <span className={`font-mono text-[11px] ${task.isCritical ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
+                                <span className={`font-mono text-xs ${task.isCritical ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
                                   {task.totalFloat !== undefined ? `${task.totalFloat}d` : '-'}
                                 </span>
                               );
 
                             case 'freeFloat':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.freeFloat !== undefined ? `${task.freeFloat}d` : '-'}
                                 </span>
                               );
 
                             case 'deadlineDate':
                               return (
-                                <span className={`font-mono text-[11px] ${task.isDeadlineMissed ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
+                                <span className={`font-mono text-xs ${task.isDeadlineMissed ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
                                   {task.deadlineDate ? task.deadlineDate.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'constraintType':
                               return task.constraintType && task.constraintType !== 'ASAP' ? (
-                                <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono font-bold">
+                                <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-mono font-bold">
                                   {task.constraintType}
                                 </span>
                               ) : (
-                                <span className="text-[10px] text-slate-400">ASAP</span>
+                                <span className="text-xs text-slate-400">ASAP</span>
                               );
 
                             case 'constraintDate':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.constraintDate ? task.constraintDate.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'taskType':
                               return (
-                                <span className="text-[11px] text-slate-600 truncate">
+                                <span className="text-xs text-slate-600 truncate">
                                   {task.taskType === 'FixedDuration' ? 'Fixed Duration' : task.taskType === 'FixedWork' ? 'Fixed Work' : 'Fixed Units'}
                                 </span>
                               );
 
                             case 'baselineStart':
                               return (
-                                <span className="font-mono text-[11px] text-slate-500">
+                                <span className="font-mono text-xs text-slate-500">
                                   {task.baselineStart ? task.baselineStart.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'baselineFinish':
                               return (
-                                <span className="font-mono text-[11px] text-slate-500">
+                                <span className="font-mono text-xs text-slate-500">
                                   {task.baselineFinish ? task.baselineFinish.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'actualCost':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.actualCost ? `Rp ${task.actualCost.toLocaleString('id-ID')}` : 'Rp 0'}
                                 </span>
                               );
 
                             case 'actualWork':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.actualWork !== undefined ? `${task.actualWork} hrs` : '-'}
                                 </span>
                               );
 
                             case 'remainingWork':
                               return (
-                                <span className="font-mono text-[11px] text-slate-600">
+                                <span className="font-mono text-xs text-slate-600">
                                   {task.remainingWork !== undefined ? `${task.remainingWork} hrs` : '-'}
                                 </span>
                               );
@@ -571,18 +571,18 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                 else if (now <= s) val = 0;
                                 else val = Math.round(bac * Math.min(1, Math.max(0, (now - s) / Math.max(1, f - s))));
                               }
-                              return <span className="font-mono text-[11px] text-blue-600">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
+                              return <span className="font-mono text-xs text-blue-600">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
                             }
 
                             case 'bcwp': {
                               const bac = task.baselineCost != null ? task.baselineCost : (task.plannedCost || 0);
                               const val = Math.round(bac * ((task.percentComplete || 0) / 100));
-                              return <span className="font-mono text-[11px] text-emerald-600">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
+                              return <span className="font-mono text-xs text-emerald-700">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
                             }
 
                             case 'acwp': {
                               const val = task.actualCost || 0;
-                              return <span className="font-mono text-[11px] text-purple-600">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
+                              return <span className="font-mono text-xs text-purple-600">{`Rp ${val.toLocaleString('id-ID')}`}</span>;
                             }
 
                             case 'sv': {
@@ -599,7 +599,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const bcwp = Math.round(bac * ((task.percentComplete || 0) / 100));
                               const sv = bcwp - bcws;
                               return (
-                                <span className={`font-mono text-[11px] font-semibold ${sv >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                <span className={`font-mono text-xs font-semibold ${sv >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
                                   {sv >= 0 ? '+' : ''}Rp {sv.toLocaleString('id-ID')}
                                 </span>
                               );
@@ -610,7 +610,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const bcwp = Math.round(bac * ((task.percentComplete || 0) / 100));
                               const cv = bcwp - (task.actualCost || 0);
                               return (
-                                <span className={`font-mono text-[11px] font-semibold ${cv >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                <span className={`font-mono text-xs font-semibold ${cv >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
                                   {cv >= 0 ? '+' : ''}Rp {cv.toLocaleString('id-ID')}
                                 </span>
                               );
@@ -630,7 +630,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const bcwp = Math.round(bac * ((task.percentComplete || 0) / 100));
                               const spi = bcws > 0 ? Number((bcwp / bcws).toFixed(2)) : (bcwp === 0 ? 1.0 : 0.0);
                               return (
-                                <span className={`font-mono text-[11px] font-bold ${spi >= 1 ? 'text-emerald-600' : spi >= 0.9 ? 'text-amber-600' : 'text-rose-600'}`}>
+                                <span className={`font-mono text-xs font-bold ${spi >= 1 ? 'text-emerald-700' : spi >= 0.9 ? 'text-amber-700' : 'text-rose-600'}`}>
                                   {spi.toFixed(2)}
                                 </span>
                               );
@@ -642,7 +642,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const acwp = task.actualCost || 0;
                               const cpi = acwp > 0 ? Number((bcwp / acwp).toFixed(2)) : (bcwp === 0 ? 1.0 : 1.0);
                               return (
-                                <span className={`font-mono text-[11px] font-bold ${cpi >= 1 ? 'text-emerald-600' : cpi >= 0.9 ? 'text-amber-600' : 'text-rose-600'}`}>
+                                <span className={`font-mono text-xs font-bold ${cpi >= 1 ? 'text-emerald-700' : cpi >= 0.9 ? 'text-amber-700' : 'text-rose-600'}`}>
                                   {cpi.toFixed(2)}
                                 </span>
                               );
@@ -654,12 +654,12 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const acwp = task.actualCost || 0;
                               const cpi = acwp > 0 ? bcwp / acwp : (bcwp === 0 ? 1.0 : 1.0);
                               const eac = cpi > 0 ? Math.round(bac / cpi) : bac;
-                              return <span className="font-mono text-[11px] text-slate-700">{`Rp ${eac.toLocaleString('id-ID')}`}</span>;
+                              return <span className="font-mono text-xs text-slate-700">{`Rp ${eac.toLocaleString('id-ID')}`}</span>;
                             }
 
                             case 'itemType':
                               return (
-                                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                                   task.itemType === 'supply'
                                     ? 'bg-amber-100 text-amber-800'
                                     : task.itemType === 'summary' || task.isSummary
@@ -674,21 +674,21 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'quantity':
                               return (
-                                <span className="font-mono text-[11px] text-slate-700">
+                                <span className="font-mono text-xs text-slate-700">
                                   {task.quantity !== undefined ? task.quantity.toLocaleString('id-ID') : '-'}
                                 </span>
                               );
 
                             case 'unit':
                               return (
-                                <span className="text-[11px] text-slate-600 font-medium">
+                                <span className="text-xs text-slate-600 font-medium">
                                   {task.unit || '-'}
                                 </span>
                               );
 
                             case 'unitRate':
                               return (
-                                <span className="font-mono text-[11px] text-slate-700">
+                                <span className="font-mono text-xs text-slate-700">
                                   {task.unitRate ? `Rp ${task.unitRate.toLocaleString('id-ID')}` : '-'}
                                 </span>
                               );

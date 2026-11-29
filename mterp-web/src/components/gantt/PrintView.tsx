@@ -99,7 +99,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
           <div className="border-b-2 border-slate-900 pb-4 mb-4">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
                   MTERP Construction ERP System
                 </div>
                 <h1 className="text-xl font-black text-slate-900 uppercase tracking-tight mt-0.5">
@@ -121,19 +121,19 @@ export const PrintView: React.FC<PrintViewProps> = ({
             {summary && (
               <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-4 gap-2 text-xs bg-slate-50 p-2.5 rounded border">
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Total Durasi</span>
+                  <span className="text-slate-500 block text-xs uppercase font-bold">Total Durasi</span>
                   <span className="font-bold text-slate-800">{summary.totalDurationDays} Hari Kerja</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Kemajuan Fisik</span>
+                  <span className="text-slate-500 block text-xs uppercase font-bold">Kemajuan Fisik</span>
                   <span className="font-bold text-blue-700">{summary.overallPercentComplete}%</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Total Pekerjaan</span>
+                  <span className="text-slate-500 block text-xs uppercase font-bold">Total Pekerjaan</span>
                   <span className="font-bold text-slate-800">{summary.totalTasks} Items</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Lintasan Kritis</span>
+                  <span className="text-slate-500 block text-xs uppercase font-bold">Lintasan Kritis</span>
                   <span className="font-bold text-rose-600">{summary.criticalTasksCount} Tasks (CPM)</span>
                 </div>
               </div>
@@ -142,9 +142,9 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
           {/* Schedule Table */}
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-[11px] border-collapse border border-slate-300">
+            <table className="w-full text-left text-xs border-collapse border border-slate-300">
               <thead>
-                <tr className="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                <tr className="bg-slate-900 text-white font-bold uppercase text-xs">
                   <th className="p-1.5 border border-slate-800 text-center w-8">#</th>
                   <th className="p-1.5 border border-slate-800 w-16">WBS</th>
                   <th className="p-1.5 border border-slate-800">Nama Pekerjaan (Task Name)</th>
@@ -173,31 +173,31 @@ export const PrintView: React.FC<PrintViewProps> = ({
                           : 'hover:bg-slate-50'
                       }
                     >
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-[10px] text-slate-500">
+                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="p-1.5 border border-slate-300 font-mono text-[10px] text-slate-600">
+                      <td className="p-1.5 border border-slate-300 font-mono text-xs text-slate-600">
                         {task.wbsCode || '-'}
                       </td>
                       <td className="p-1.5 border border-slate-300">
                         <div style={{ paddingLeft: `${Math.max(0, (task.outlineLevel || 1) - 1) * 16}px` }}>
-                          {task.isMilestone && <span className="font-bold text-amber-600 mr-1">◆</span>}
+                          {task.isMilestone && <span className="font-bold text-amber-700 mr-1">◆</span>}
                           <span>{task.name}</span>
                         </div>
                       </td>
                       <td className="p-1.5 border border-slate-300 text-center font-mono">
                         {task.isMilestone ? '0d' : `${task.duration}d`}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-[10px]">
+                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs">
                         {sDate}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-[10px]">
+                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs">
                         {fDate}
                       </td>
                       <td className="p-1.5 border border-slate-300 text-center font-mono">
                         {task.percentComplete || 0}%
                       </td>
-                      <td className="p-1.5 border border-slate-300 font-mono text-[10px] text-slate-600">
+                      <td className="p-1.5 border border-slate-300 font-mono text-xs text-slate-600">
                         {(task.predecessors || [])
                           .map(p => {
                             const pt = tasks.find(t => t._id === (typeof p.taskId === 'string' ? p.taskId : p.taskId?._id));
@@ -206,14 +206,14 @@ export const PrintView: React.FC<PrintViewProps> = ({
                           .filter(Boolean)
                           .join(', ') || '-'}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-right font-mono text-[10px]">
+                      <td className="p-1.5 border border-slate-300 text-right font-mono text-xs">
                         {task.plannedCost ? `Rp ${task.plannedCost.toLocaleString('id-ID')}` : '-'}
                       </td>
                       <td className="p-1.5 border border-slate-300 text-center">
                         {task.isCritical ? (
-                          <span className="font-bold text-rose-600 text-[10px]">CRITICAL</span>
+                          <span className="font-bold text-rose-600 text-xs">CRITICAL</span>
                         ) : (
-                          <span className="text-slate-400 text-[10px]">-</span>
+                          <span className="text-slate-400 text-xs">-</span>
                         )}
                       </td>
                     </tr>
@@ -226,7 +226,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
           {/* Legend and Signature Blocks */}
           <div className="mt-8 pt-4 border-t-2 border-slate-900 break-inside-avoid">
             {/* Legend */}
-            <div className="flex items-center gap-6 text-[10px] text-slate-600 mb-6">
+            <div className="flex items-center gap-6 text-xs text-slate-600 mb-6">
               <span className="font-bold uppercase text-slate-900">Keterangan:</span>
               <div className="flex items-center gap-1.5">
                 <div className="w-3 h-3 bg-blue-600 rounded-xs" />
@@ -237,7 +237,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
                 <span>Lintasan Kritis (Critical Path)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-amber-600 font-bold">◆</span>
+                <span className="text-amber-700 font-bold">◆</span>
                 <span>Milestone (Tonggak Pencapaian)</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -250,23 +250,23 @@ export const PrintView: React.FC<PrintViewProps> = ({
             <div className="grid grid-cols-3 gap-8 text-center text-xs">
               <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
                 <div className="font-bold text-slate-700">Dipersiapkan Oleh:</div>
-                <div className="text-[10px] text-slate-500 mb-16">Site Engineer / Scheduler</div>
+                <div className="text-xs text-slate-500 mb-16">Site Engineer / Scheduler</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-[11px] font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
               </div>
 
               <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
                 <div className="font-bold text-slate-700">Diperiksa Oleh:</div>
-                <div className="text-[10px] text-slate-500 mb-16">Project Manager / Site Manager</div>
+                <div className="text-xs text-slate-500 mb-16">Project Manager / Site Manager</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-[11px] font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
               </div>
 
               <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
                 <div className="font-bold text-slate-700">Disetujui Oleh:</div>
-                <div className="text-[10px] text-slate-500 mb-16">Direksi / Konsultan Pengawas</div>
+                <div className="text-xs text-slate-500 mb-16">Direksi / Konsultan Pengawas</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-[11px] font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
               </div>
             </div>
           </div>

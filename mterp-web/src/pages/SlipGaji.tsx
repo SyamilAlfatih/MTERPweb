@@ -850,11 +850,11 @@ export default function SlipGaji() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <Card className="!p-3 border border-border-light bg-bg-white shadow-2xs rounded-xl flex items-center justify-between hover:border-primary/40 transition-colors">
                     <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block">Total Beban Gaji</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">Total Beban Gaji</span>
                         <div className="text-xl font-bold font-mono tabular-nums text-text-primary mt-0.5">
                             {formatRp(payrollSummaryMetrics.totalNetPay)}
                         </div>
-                        <span className="text-[11px] text-text-secondary mt-0.5 block">
+                        <span className="text-xs text-text-secondary mt-0.5 block">
                             {basePeriodSlips.length} slip pada periode ini
                         </span>
                     </div>
@@ -865,41 +865,41 @@ export default function SlipGaji() {
 
                 <Card className="!p-4 border border-border-light bg-bg-white shadow-xs rounded-xl flex items-center justify-between hover:border-emerald-300 transition-colors">
                     <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block">Realisasi Pembayaran (Lunas)</span>
-                        <div className="text-xl font-bold font-mono tabular-nums text-emerald-600 mt-0.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">Realisasi Pembayaran (Lunas)</span>
+                        <div className="text-xl font-bold font-mono tabular-nums text-emerald-700 mt-0.5">
                             {formatRp(payrollSummaryMetrics.totalPaidRealization)}
                         </div>
-                        <span className="text-[11px] text-emerald-700/80 mt-0.5 block">
+                        <span className="text-xs text-emerald-700/80 mt-0.5 block">
                             {payrollSummaryMetrics.paidCount} slip lunas ({payrollSummaryMetrics.realizationPercent}%){payrollSummaryMetrics.issuedCount > 0 ? ` • ${payrollSummaryMetrics.issuedCount} siap bayar` : ''}
                         </span>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/60 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
                         <CheckCircle2 size={20} />
                     </div>
                 </Card>
 
                 <Card className="!p-4 border border-border-light bg-bg-white shadow-xs rounded-xl flex items-center justify-between hover:border-amber-300 transition-colors">
                     <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block">Menunggu Otorisasi / Pembayaran</span>
-                        <div className="text-xl font-bold font-mono tabular-nums text-amber-600 mt-0.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">Menunggu Otorisasi / Pembayaran</span>
+                        <div className="text-xl font-bold font-mono tabular-nums text-amber-700 mt-0.5">
                             {payrollSummaryMetrics.draftCount} <span className="text-xs font-semibold text-text-muted">Draft</span>
                         </div>
-                        <span className="text-[11px] text-text-secondary mt-0.5 block">
+                        <span className="text-xs text-text-secondary mt-0.5 block">
                             {payrollSummaryMetrics.authorizedCount} diotorisasi • {payrollSummaryMetrics.issuedCount} diterbitkan
                         </span>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">
                         <Shield size={20} />
                     </div>
                 </Card>
 
                 <Card className="!p-4 border border-border-light bg-bg-white shadow-xs rounded-xl flex items-center justify-between hover:border-indigo-300 transition-colors">
                     <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block">Total Jam Lembur</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">Total Jam Lembur</span>
                         <div className="text-xl font-bold font-mono tabular-nums text-indigo-600 mt-0.5">
                             {payrollSummaryMetrics.totalOvertimeHours.toFixed(1)} <span className="text-xs font-semibold text-text-muted">Jam</span>
                         </div>
-                        <span className="text-[11px] text-text-secondary mt-0.5 block">
+                        <span className="text-xs text-text-secondary mt-0.5 block">
                             Akumulasi lembur kerja
                         </span>
                     </div>
@@ -1005,9 +1005,9 @@ export default function SlipGaji() {
                             className="border-none bg-transparent text-[0.8em] font-semibold text-text-primary outline-none cursor-pointer pr-1 max-w-[200px]"
                         >
                             <option value="all">Semua Proyek ({projects.length})</option>
-                            <option value="unassigned">🏢 Kantor / Non-Proyek</option>
+                            <option value="unassigned">Kantor / Non-Proyek</option>
                             {projects.map((p: any) => (
-                                <option key={p._id} value={p._id}>🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}</option>
+                                <option key={p._id} value={p._id}>{p.nama} {p.lokasi ? `(${p.lokasi})` : ''}</option>
                             ))}
                         </select>
                     </div>
@@ -1034,7 +1034,7 @@ export default function SlipGaji() {
                                     : 'text-text-muted hover:text-text-primary'
                             }`}
                         >
-                            👷 Lapangan
+                            Lapangan
                         </button>
                         <button
                             type="button"
@@ -1045,7 +1045,7 @@ export default function SlipGaji() {
                                     : 'text-text-muted hover:text-text-primary'
                             }`}
                         >
-                            🏢 Manajemen
+                            Manajemen
                         </button>
                     </div>
 
@@ -1058,7 +1058,7 @@ export default function SlipGaji() {
                             <button
                                 type="button"
                                 onClick={openMgmtCutoffConfig}
-                                className="text-[11px] font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
+                                className="text-xs font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
                                 title="Konfigurasi tanggal cut-off bulanan untuk staf manajemen"
                             >
                                 ⚙️ Atur Cut-Off
@@ -1072,7 +1072,7 @@ export default function SlipGaji() {
                             <button
                                 type="button"
                                 onClick={() => openCutoffConfig(filterProjectObj._id, filterProjectObj.payrollConfig)}
-                                className="text-[11px] font-bold text-emerald-700 hover:text-emerald-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
+                                className="text-xs font-bold text-emerald-700 hover:text-emerald-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
                                 title="Ubah hari cut-off mingguan proyek ini"
                             >
                                 ⚙️ Atur Cut-Off
@@ -1120,7 +1120,7 @@ export default function SlipGaji() {
                                     <X size={12} />
                                 </button>
                             ) : (
-                                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
+                                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
                                     /
                                 </kbd>
                             )}
@@ -1192,7 +1192,7 @@ export default function SlipGaji() {
                                     }`}
                             >
                                 <span>{tab.label}</span>
-                                <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${statusFilter === tab.id ? 'bg-white/20 text-white' : 'bg-bg-secondary text-text-muted'
+                                <span className={`text-xs font-bold px-1.5 py-0.2 rounded-full ${statusFilter === tab.id ? 'bg-white/20 text-white' : 'bg-bg-secondary text-text-muted'
                                     }`}>
                                     {tab.count}
                                 </span>
@@ -1269,12 +1269,12 @@ export default function SlipGaji() {
                                         <div className="flex items-center gap-2">
                                             <span className="block text-sm font-semibold text-text-primary truncate">{slip.workerId?.fullName || t('slipGaji.card.worker')}</span>
                                             {slip.workerId?.role && (
-                                                <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
+                                                <span className={`text-xs font-semibold px-1.5 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
                                                     {rBadge.label}
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="text-[10px] text-text-muted font-mono flex items-center gap-1.5 mt-0.5">
+                                        <div className="text-xs text-text-muted font-mono flex items-center gap-1.5 mt-0.5">
                                             <span>{slip.slipNumber}</span>
                                             {slip.workerId?.position && (
                                                 <>
@@ -1285,14 +1285,14 @@ export default function SlipGaji() {
                                         </div>
                                     </div>
                                 </div>
-                                <span className="text-[9px] font-bold px-2.5 py-[3px] rounded-full uppercase tracking-[0.3px] whitespace-nowrap" style={{ color: badge.color, background: badge.bg }}>
+                                <span className="text-xs font-bold px-2.5 py-[3px] rounded-full uppercase tracking-[0.3px] whitespace-nowrap" style={{ color: badge.color, background: badge.bg }}>
                                     {t(`slipGaji.status.${badge.labelKey}`)}
                                 </span>
                             </div>
 
                             {/* Project Badge */}
-                            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md w-fit mb-1.5">
-                                <span>🏗️</span>
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md w-fit mb-1.5">
+                                <span></span>
                                 <span className="truncate max-w-[220px]">{slip.projectName || slip.projectId?.nama || 'Kantor / Non-Proyek'}</span>
                             </div>
 
@@ -1305,10 +1305,10 @@ export default function SlipGaji() {
                             {slip.status === 'paid' && (
                                 <div className="my-2 p-2 rounded-lg bg-emerald-50/90 border border-emerald-200 flex items-center justify-between text-xs">
                                     <div className="flex items-center gap-1.5 text-emerald-800 font-bold truncate">
-                                        <FileCheck2 size={13} className="text-emerald-600 shrink-0" />
+                                        <FileCheck2 size={13} className="text-emerald-700 shrink-0" />
                                         <span className="truncate">LUNAS (Bukti Terlampir)</span>
                                     </div>
-                                    <span className="text-[10px] text-emerald-700 font-semibold font-mono shrink-0">
+                                    <span className="text-xs text-emerald-700 font-semibold font-mono shrink-0">
                                         {slip.paidAt ? formatWIBDate(slip.paidAt, { day: 'numeric', month: 'short' }) : 'SSOT'}
                                     </span>
                                 </div>
@@ -1320,7 +1320,7 @@ export default function SlipGaji() {
                                     <span>{slip.attendanceSummary.presentDays} {t('slipGaji.card.days')}</span>
                                 </div>
                                 {(slip.attendanceSummary.totalOvertimeHours || 0) > 0 && (
-                                    <div className="flex items-center gap-1 text-xs text-amber-600 font-semibold">
+                                    <div className="flex items-center gap-1 text-xs text-amber-700 font-semibold">
                                         <Clock size={12} />
                                         <span>{slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h OT</span>
                                     </div>
@@ -1337,11 +1337,11 @@ export default function SlipGaji() {
 
                             <div className="flex items-center justify-between">
                                 <div className="flex gap-3">
-                                    <div className={`flex items-center gap-1 text-[10px] text-text-muted ${slip.authorization.directorPassphrase ? 'text-[#059669] [&_svg]:text-[#059669]' : ''}`}>
+                                    <div className={`flex items-center gap-1 text-xs text-text-muted ${slip.authorization.directorPassphrase ? 'text-[#059669] [&_svg]:text-[#059669]' : ''}`}>
                                         <Shield size={10} />
                                         <span>{t('slipGaji.modals.detail.digitalAuth.director')}</span>
                                     </div>
-                                    <div className={`flex items-center gap-1 text-[10px] text-text-muted ${slip.authorization.ownerPassphrase ? 'text-[#059669] [&_svg]:text-[#059669]' : ''}`}>
+                                    <div className={`flex items-center gap-1 text-xs text-text-muted ${slip.authorization.ownerPassphrase ? 'text-[#059669] [&_svg]:text-[#059669]' : ''}`}>
                                         <Shield size={10} />
                                         <span>{t('slipGaji.modals.detail.digitalAuth.owner')}</span>
                                     </div>
@@ -1472,12 +1472,12 @@ export default function SlipGaji() {
                                                                     <div className="flex items-center gap-1.5">
                                                                         <span className="font-semibold text-text-primary truncate">{slip.workerId?.fullName || t('slipGaji.card.worker')}</span>
                                                                         {slip.workerId?.role && (
-                                                                            <span className={`text-[8px] font-semibold px-1 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
+                                                                            <span className={`text-xs font-semibold px-1 py-0.2 rounded border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
                                                                                 {rBadge.label}
                                                                             </span>
                                                                         )}
                                                                     </div>
-                                                                    <div className="text-[10px] text-text-muted font-mono flex items-center gap-1.5">
+                                                                    <div className="text-xs text-text-muted font-mono flex items-center gap-1.5">
                                                                         <span>{slip.slipNumber}</span>
                                                                         {slip.workerId?.position && (
                                                                             <>
@@ -1486,8 +1486,8 @@ export default function SlipGaji() {
                                                                             </>
                                                                         )}
                                                                     </div>
-                                                                    <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1 mt-0.5">
-                                                                        <span>🏗️</span>
+                                                                    <div className="text-xs text-emerald-700 font-semibold flex items-center gap-1 mt-0.5">
+                                                                        <span></span>
                                                                         <span className="truncate max-w-[160px]">{slip.projectName || slip.projectId?.nama || 'Kantor / Non-Proyek'}</span>
                                                                     </div>
                                                                 </div>
@@ -1496,7 +1496,7 @@ export default function SlipGaji() {
 
                                                         {/* Status Badge */}
                                                         <td {...getCellProps(index, 3)} className={`${DENSITY_CONFIG[tableDensity].td} focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset`}>
-                                                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-[0.3px] whitespace-nowrap" style={{ color: badge.color, background: badge.bg }}>
+                                                            <span className="text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-[0.3px] whitespace-nowrap" style={{ color: badge.color, background: badge.bg }}>
                                                                 {t(`slipGaji.status.${badge.labelKey}`)}
                                                             </span>
                                                         </td>
@@ -1505,7 +1505,7 @@ export default function SlipGaji() {
                                                         <td {...getCellProps(index, 4)} className={`${DENSITY_CONFIG[tableDensity].td} text-xs text-text-secondary whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset`}>
                                                             <span>{slip.attendanceSummary.presentDays} hr</span>
                                                             {(slip.attendanceSummary.totalOvertimeHours || 0) > 0 && (
-                                                                <span className="ml-1 text-amber-600 font-semibold">({slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h OT)</span>
+                                                                <span className="ml-1 text-amber-700 font-semibold">({slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h OT)</span>
                                                             )}
                                                         </td>
 
@@ -1532,11 +1532,11 @@ export default function SlipGaji() {
                                                         {/* Otorisasi */}
                                                         <td {...getCellProps(index, 9)} className={`${DENSITY_CONFIG[tableDensity].td} focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset`}>
                                                             <div className="flex items-center gap-2">
-                                                                <div className={`flex items-center gap-0.5 text-[10px] ${slip.authorization.directorPassphrase ? 'text-[#059669]' : 'text-text-muted'}`} title="Direktur">
+                                                                <div className={`flex items-center gap-0.5 text-xs ${slip.authorization.directorPassphrase ? 'text-[#059669]' : 'text-text-muted'}`} title="Direktur">
                                                                     <Shield size={11} />
                                                                     <span>D</span>
                                                                 </div>
-                                                                <div className={`flex items-center gap-0.5 text-[10px] ${slip.authorization.ownerPassphrase ? 'text-[#059669]' : 'text-text-muted'}`} title="Owner">
+                                                                <div className={`flex items-center gap-0.5 text-xs ${slip.authorization.ownerPassphrase ? 'text-[#059669]' : 'text-text-muted'}`} title="Owner">
                                                                     <Shield size={11} />
                                                                     <span>O</span>
                                                                 </div>
@@ -1562,7 +1562,7 @@ export default function SlipGaji() {
                                                                 {canFinalize(slip) && (
                                                                     <button
                                                                         onClick={() => openFinalize(slip)}
-                                                                        className="p-1 rounded text-emerald-600 hover:bg-emerald-50 transition-colors"
+                                                                        className="p-1 rounded text-emerald-700 hover:bg-emerald-50 transition-colors"
                                                                         title="Finalisasi Pembayaran (Upload Bukti)"
                                                                     >
                                                                         <FileCheck2 size={14} />
@@ -1634,7 +1634,7 @@ export default function SlipGaji() {
                                 <span className="text-xs font-bold text-[#D97706] uppercase tracking-[0.4px]">
                                     {t('slipGaji.columns.draft', 'Draft')}
                                 </span>
-                                <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706]">
+                                <span className="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706]">
                                     {draftSlips.length}
                                 </span>
                             </div>
@@ -1659,7 +1659,7 @@ export default function SlipGaji() {
                                 <span className="text-xs font-bold text-[#0D9488] uppercase tracking-[0.4px]">
                                     {t('slipGaji.columns.approved', 'Approved (Signed)')}
                                 </span>
-                                <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#CCFBF1] text-[#0D9488]">
+                                <span className="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-[#CCFBF1] text-[#0D9488]">
                                     {approvedSlips.length}
                                 </span>
                             </div>
@@ -1684,7 +1684,7 @@ export default function SlipGaji() {
                                 <span className="text-xs font-bold text-[#059669] uppercase tracking-[0.4px]">
                                     {t('slipGaji.columns.paid', 'Lunas (Terbayar)')}
                                 </span>
-                                <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D1FAE5] text-[#059669]">
+                                <span className="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-[#D1FAE5] text-[#059669]">
                                     {paidSlips.length}
                                 </span>
                             </div>
@@ -1730,7 +1730,7 @@ export default function SlipGaji() {
                                         <button
                                             type="button"
                                             onClick={() => openCutoffConfig(selectedProjectObj._id, selectedProjectObj.payrollConfig)}
-                                            className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 hover:underline flex items-center gap-1 cursor-pointer"
+                                            className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 hover:underline flex items-center gap-1 cursor-pointer"
                                         >
                                             ⚙️ Atur Siklus Cut-off
                                         </button>
@@ -1741,22 +1741,22 @@ export default function SlipGaji() {
                                     onChange={(e) => handleGenProjectChange(e.target.value)}
                                     className="w-full px-3 py-2 border border-emerald-300 rounded-lg text-sm font-semibold text-text-primary bg-bg-white outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
                                 >
-                                    <option value="">🏢 Kantor / Non-Proyek (Umum)</option>
+                                    <option value="">Kantor / Non-Proyek (Umum)</option>
                                     {projects.map((p: any) => (
                                         <option key={p._id} value={p._id}>
-                                            🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
+                                            {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
                                         </option>
                                     ))}
                                 </select>
                                 {selectedProjectObj ? (
-                                    <div className="flex items-center justify-between text-[11px] text-emerald-800 mt-2">
+                                    <div className="flex items-center justify-between text-xs text-emerald-800 mt-2">
                                         <span>
                                             Siklus Proyek: <strong>{DAY_NAMES[selectedProjectObj.payrollConfig?.cutoffStartDay ?? 1]} — {DAY_NAMES[selectedProjectObj.payrollConfig?.cutoffEndDay ?? 6]}</strong>
                                         </span>
-                                        <span className="text-[10px] text-emerald-600">(Tanggal otomatis disesuaikan)</span>
+                                        <span className="text-xs text-emerald-700">(Tanggal otomatis disesuaikan)</span>
                                     </div>
                                 ) : (
-                                    <p className="text-[11px] text-text-muted mt-1.5 m-0">
+                                    <p className="text-xs text-text-muted mt-1.5 m-0">
                                         Pilih proyek untuk membatasi slip hanya pada upah & lembur proyek tersebut.
                                     </p>
                                 )}
@@ -1765,7 +1765,7 @@ export default function SlipGaji() {
                             {/* Detected Projects for this Worker in Period */}
                             {workerProjects.length > 0 && (
                                 <div className="mb-4 p-3 bg-amber-50/70 border border-amber-200 rounded-xl">
-                                    <span className="block text-[11px] font-bold text-amber-900 uppercase tracking-wide mb-1.5">
+                                    <span className="block text-xs font-bold text-amber-900 uppercase tracking-wide mb-1.5">
                                         Proyek yang Dikerjakan Pekerja Ini pada Periode:
                                     </span>
                                     <div className="flex flex-wrap gap-1.5">
@@ -1780,9 +1780,9 @@ export default function SlipGaji() {
                                                         : 'bg-white text-amber-900 border border-amber-300 hover:bg-amber-100'
                                                 }`}
                                             >
-                                                <span>{wp.projectId ? '🏗️' : '🏢'}</span>
+                                                <span>{wp.projectId ? '' : ''}</span>
                                                 <span>{wp.projectName}</span>
-                                                <span className="opacity-80 text-[10px]">
+                                                <span className="opacity-80 text-xs">
                                                     ({wp.daysCount > 0 ? `${wp.daysCount} hari` : ''}{wp.overtimeHours > 0 ? `${wp.daysCount > 0 ? ', ' : ''}${wp.overtimeHours}h OT` : ''}: {formatRp(wp.totalPay)})
                                                 </span>
                                             </button>
@@ -1795,7 +1795,7 @@ export default function SlipGaji() {
                             <div className="mb-4" ref={userDropdownRef}>
                                 <label className="flex items-center justify-between text-xs font-semibold text-text-secondary mb-1.5 uppercase tracking-[0.3px]">
                                     <span className="flex items-center gap-1.5"><UserCheck size={14} /> Karyawan / Pegawai / Pekerja</span>
-                                    <span className="text-[11px] font-normal text-text-muted lowercase">({workers.length} terdaftar)</span>
+                                    <span className="text-xs font-normal text-text-muted lowercase">({workers.length} terdaftar)</span>
                                 </label>
 
                                 {selectedWorkerObj && !isUserDropdownOpen ? (
@@ -1812,7 +1812,7 @@ export default function SlipGaji() {
                                                     {(() => {
                                                         const badge = getRoleBadge(selectedWorkerObj.role);
                                                         return (
-                                                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badge.bg} ${badge.text} ${badge.border}`}>
+                                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${badge.bg} ${badge.text} ${badge.border}`}>
                                                                 {badge.label}
                                                             </span>
                                                         );
@@ -1822,7 +1822,7 @@ export default function SlipGaji() {
                                                     {selectedWorkerObj.position ? selectedWorkerObj.position : (selectedWorkerObj.phone || selectedWorkerObj.email || 'Tanpa spesifikasi jabatan')}
                                                 </div>
                                                 {selectedWorkerObj.paymentInfo?.bankAccount && (
-                                                    <div className="text-[11px] text-text-muted mt-0.5 flex items-center gap-1 font-mono">
+                                                    <div className="text-xs text-text-muted mt-0.5 flex items-center gap-1 font-mono">
                                                         <CreditCard size={11} className="text-indigo-500" />
                                                         <span>{selectedWorkerObj.paymentInfo.bankPlatform || 'Bank'} {selectedWorkerObj.paymentInfo.bankAccount}</span>
                                                         {selectedWorkerObj.paymentInfo.accountName && <span className="truncate">({selectedWorkerObj.paymentInfo.accountName})</span>}
@@ -1868,7 +1868,7 @@ export default function SlipGaji() {
                                         </div>
 
                                         {/* Category Filter Pills inside picker */}
-                                        <div className="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1 scrollbar-none text-[11px]">
+                                        <div className="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1 scrollbar-none text-xs">
                                             {[
                                                 { id: 'all', label: `Semua (${workers.length})` },
                                                 { id: 'field', label: `Lapangan & Tukang (${fieldWorkersCount})` },
@@ -1899,7 +1899,7 @@ export default function SlipGaji() {
                                                     <div className="py-6 px-4 text-center text-xs text-text-muted">
                                                         <UserCheck size={24} className="mx-auto text-text-muted/60 mb-1.5" />
                                                         <p className="font-semibold text-text-secondary m-0">Tidak ada pengguna ditemukan</p>
-                                                        <p className="m-0 mt-0.5 text-[11px]">Coba cari dengan kata kunci lain atau pilih tab &lsquo;Semua&rsquo;</p>
+                                                        <p className="m-0 mt-0.5 text-xs">Coba cari dengan kata kunci lain atau pilih tab &lsquo;Semua&rsquo;</p>
                                                     </div>
                                                 ) : (
                                                     filteredWorkers.map(w => {
@@ -1934,15 +1934,15 @@ export default function SlipGaji() {
                                                                     <div className="min-w-0">
                                                                         <div className="flex items-center gap-2">
                                                                             <span className="text-xs font-bold text-text-primary truncate">{w.fullName}</span>
-                                                                            <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
+                                                                            <span className={`text-xs font-semibold px-1.5 py-0.2 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
                                                                                 {badge.label}
                                                                             </span>
                                                                         </div>
-                                                                        <div className="text-[11px] text-text-muted truncate mt-0.5">
+                                                                        <div className="text-xs text-text-muted truncate mt-0.5">
                                                                             {w.position ? w.position : (w.phone || w.email || 'Tanpa spesifikasi jabatan')}
                                                                         </div>
                                                                         {w.paymentInfo?.bankAccount && (
-                                                                            <div className="text-[10px] text-text-secondary font-mono mt-0.5">
+                                                                            <div className="text-xs text-text-secondary font-mono mt-0.5">
                                                                                 {w.paymentInfo.bankPlatform || 'Bank'}: {w.paymentInfo.bankAccount}
                                                                             </div>
                                                                         )}
@@ -1976,12 +1976,12 @@ export default function SlipGaji() {
                                             </>
                                         ) : (
                                             <>
-                                                <Briefcase size={15} className="text-emerald-600 shrink-0" />
+                                                <Briefcase size={15} className="text-emerald-700 shrink-0" />
                                                 <span>Siklus Mingguan Proyek: <strong>{DAY_NAMES[selectedProjectObj?.payrollConfig?.cutoffStartDay ?? 1]} — {DAY_NAMES[selectedProjectObj?.payrollConfig?.cutoffEndDay ?? 6]}</strong></span>
                                             </>
                                         )}
                                     </div>
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                                         isManagementRole(selectedWorkerObj.role)
                                             ? 'bg-indigo-200/60 text-indigo-800'
                                             : 'bg-emerald-200/60 text-emerald-800'
@@ -2035,7 +2035,7 @@ export default function SlipGaji() {
                                                 ].map(stat => (
                                                     <div key={stat.label} className="text-center py-2 px-1 bg-bg-white rounded-lg border border-border-light">
                                                         <span className="block text-base font-extrabold font-mono tabular-nums" style={{ color: stat.color }}>{stat.value}</span>
-                                                        <span className="block text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px] mt-0.5">{stat.label}</span>
+                                                        <span className="block text-xs font-semibold text-text-muted uppercase tracking-[0.3px] mt-0.5">{stat.label}</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -2089,7 +2089,7 @@ export default function SlipGaji() {
                                             {kasbonPreview.length > 0 && (
                                                 <div className="rounded-lg border-2 border-amber-300 bg-amber-50 overflow-hidden">
                                                     <div className="flex items-center gap-2 px-3 py-2 bg-amber-100/60">
-                                                        <AlertTriangle size={13} className="text-amber-600" />
+                                                        <AlertTriangle size={13} className="text-amber-700" />
                                                         <span className="text-xs font-bold uppercase tracking-[0.3px] text-amber-700">Kasbon Aktif</span>
                                                     </div>
                                                     <div className="px-3 pb-2 pt-1">
@@ -2097,7 +2097,7 @@ export default function SlipGaji() {
                                                             <div key={k._id} className="flex items-center justify-between py-1 border-b border-amber-200/50 last:border-0">
                                                                 <div className="flex flex-col">
                                                                     <span className="text-xs font-semibold text-amber-800">{k.reason || 'Kasbon'}</span>
-                                                                    <span className="text-[10px] text-amber-600">{formatWIBDate(k.createdAt, { day: 'numeric', month: 'short' })}</span>
+                                                                    <span className="text-xs text-amber-700">{formatWIBDate(k.createdAt, { day: 'numeric', month: 'short' })}</span>
                                                                 </div>
                                                                 <span className="text-sm font-bold font-mono tabular-nums text-right text-red-600">-{formatRp(k.amount)}</span>
                                                             </div>
@@ -2293,7 +2293,7 @@ export default function SlipGaji() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-600 text-white rounded-lg text-sm font-semibold cursor-pointer shadow-md hover:bg-emerald-700 disabled:opacity-60"
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-700 text-white rounded-lg text-sm font-semibold cursor-pointer shadow-md hover:bg-emerald-800 disabled:opacity-60"
                                     disabled={configSaving}
                                     onClick={handleSaveProjectCutoff}
                                 >
@@ -2362,7 +2362,7 @@ export default function SlipGaji() {
                                             }`}
                                         >
                                             <div className="text-xs">{preset.label}</div>
-                                            <div className="text-[10px] text-text-muted">{preset.sub}</div>
+                                            <div className="text-xs text-text-muted">{preset.sub}</div>
                                         </button>
                                     ))}
                                 </div>
@@ -2386,7 +2386,7 @@ export default function SlipGaji() {
                                     onChange={(e) => setEditMgmtCutoffDay(Number(e.target.value))}
                                     className="w-full accent-indigo-600 cursor-pointer"
                                 />
-                                <div className="flex justify-between text-[10px] text-text-muted mt-1">
+                                <div className="flex justify-between text-xs text-text-muted mt-1">
                                     <span>Tgl 1 (Kalender)</span>
                                     <span>Tgl 15</span>
                                     <span>Tgl 25 (Payroll)</span>
@@ -2402,10 +2402,10 @@ export default function SlipGaji() {
                                         <div className="font-semibold text-indigo-900">
                                             Pratinjau Periode Berjalan:
                                         </div>
-                                        <div className="font-mono text-[11px] text-indigo-800">
+                                        <div className="font-mono text-xs text-indigo-800">
                                             {formatDateShort(previewRange.startDate)} — {formatDateShort(previewRange.endDate)}
                                         </div>
-                                        <div className="text-[10px] text-indigo-700">
+                                        <div className="text-xs text-indigo-700">
                                             {previewRange.label}
                                         </div>
                                     </div>

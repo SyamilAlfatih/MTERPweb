@@ -15,6 +15,7 @@ import {
   downloadImportTemplate, 
   importUsers 
 } from '../../api/api';
+import { notify } from '../../utils/feedback';
 
 export const EXPORTABLE_COLUMNS = [
   { key: 'no', label: 'Nomor (No)' },
@@ -80,7 +81,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
       setIsExportModalOpen(false);
     } catch (error) {
       console.error('Export error:', error);
-      alert('Failed to export data');
+      notify('Failed to export data');
     } finally {
       setIsExporting(false);
     }
@@ -114,7 +115,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
           failedCount: error.response?.data?.errors?.length || 1,
         });
       } else {
-        alert('Unexpected import error');
+        notify('Unexpected import error');
       }
     } finally {
       setIsImporting(false);
@@ -179,7 +180,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
               <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-text-primary uppercase block">Sertakan Judul Kolom (Headers)</span>
-                  <span className="text-[11px] text-text-muted block">
+                  <span className="text-xs text-text-muted block">
                     {includeHeaders 
                       ? 'Baris pertama berisikan nama kolom' 
                       : 'Baris judul disembunyikan (langsung baris data)'}
@@ -201,14 +202,14 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
               {/* Column selection tools */}
               <div>
                 <div className="flex justify-between items-center mb-2.5">
-                  <label className="text-[10px] font-black text-text-muted uppercase tracking-wider">
+                  <label className="text-xs font-black text-text-muted uppercase tracking-wider">
                     Pilih Kolom ({selectedColumns.length} dipilih)
                   </label>
                   <div className="flex gap-2">
                     <button 
                       type="button" 
                       onClick={() => setSelectedColumns(EXPORTABLE_COLUMNS.map(c => c.key))}
-                      className="text-[10px] font-black text-primary hover:underline uppercase cursor-pointer"
+                      className="text-xs font-black text-primary hover:underline uppercase cursor-pointer"
                     >
                       Pilih Semua
                     </button>
@@ -216,7 +217,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                     <button 
                       type="button" 
                       onClick={() => setSelectedColumns(['no', 'fullName', 'phone', 'role', 'emergencyContactName', 'emergencyContactPhone'])}
-                      className="text-[10px] font-black text-primary hover:underline uppercase cursor-pointer"
+                      className="text-xs font-black text-primary hover:underline uppercase cursor-pointer"
                     >
                       Ringkas & Kontak
                     </button>
@@ -305,7 +306,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
               <div className="p-4 bg-sky-50 border-2 border-sky-200 rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-sky-900 uppercase block">1. Unduh Template Resmi</span>
-                  <span className="text-[11px] text-sky-700 block mt-0.5">
+                  <span className="text-xs text-sky-700 block mt-0.5">
                     Gunakan template standar agar nama kolom dan format kontak darurat cocok otomatis.
                   </span>
                 </div>
@@ -321,7 +322,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
               {/* Step 2: File Picker */}
               <div>
-                <label className="block text-[10px] font-black text-text-muted uppercase tracking-wider mb-2">
+                <label className="block text-xs font-black text-text-muted uppercase tracking-wider mb-2">
                   2. Pilih File Excel / CSV
                 </label>
                 <div className="border-2 border-dashed border-border-light hover:border-primary rounded-2xl p-6 text-center bg-slate-50/50 transition-colors">

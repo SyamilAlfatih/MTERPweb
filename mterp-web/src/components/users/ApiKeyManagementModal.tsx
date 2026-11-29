@@ -16,6 +16,7 @@ import {
   deleteApiKey 
 } from '../../api/api';
 import { ApiKey } from '../../types';
+import {notify, confirmDialog } from '../../utils/feedback';
 
 export interface ApiKeyManagementModalProps {
   isOpen: boolean;
@@ -67,9 +68,9 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
       fetchApiKeys();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to create API key');
+        notify(error.response?.data?.msg || 'Failed to create API key');
       } else {
-        alert('An unexpected error occurred');
+        notify('An unexpected error occurred');
       }
     }
   };
@@ -80,18 +81,18 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
       fetchApiKeys();
     } catch (error) {
       console.error('Toggle key error:', error);
-      alert('Failed to update API key');
+      notify('Failed to update API key');
     }
   };
 
   const handleDeleteApiKey = async (id: string) => {
-    if (window.confirm('Delete this API Key? External applications using it will lose access immediately.')) {
+    if (await confirmDialog('Delete this API Key? External applications using it will lose access immediately.')) {
       try {
         await deleteApiKey(id);
         fetchApiKeys();
       } catch (error) {
         console.error('Delete key error:', error);
-        alert('Failed to delete API key');
+        notify('Failed to delete API key');
       }
     }
   };
@@ -124,7 +125,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                 <h3 className="text-base font-black uppercase tracking-tight m-0">
                   Manajemen API Key (Akses Aplikasi Eksternal)
                 </h3>
-                <span className="bg-amber-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full uppercase">
+                <span className="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-full uppercase">
                   External Access
                 </span>
               </div>
@@ -193,14 +194,14 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                 <div key={key._id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-slate-50 transition-colors">
                   <div className="flex items-start gap-3">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                      key.isActive ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-400'
+                      key.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-400'
                     }`}>
                       <Key size={18} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-black text-sm text-text-primary">{key.name}</span>
-                        <span className={`text-[10px] font-black uppercase px-2 py-0.2 rounded-full border ${
+                        <span className={`text-xs font-black uppercase px-2 py-0.2 rounded-full border ${
                           key.isActive 
                             ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30' 
                             : 'bg-red-500/10 text-red-700 border-red-500/30'
@@ -208,7 +209,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                           {key.isActive ? 'Aktif' : 'Non-aktif'}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-text-muted font-bold mt-0.5">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted font-bold mt-0.5">
                         <span>Prefix: <code className="font-mono text-slate-800 font-black">{key.keyPrefix}••••••••</code></span>
                         <span>•</span>
                         <span>Dibuat: {new Date(key.createdAt).toLocaleDateString('id-ID')}</span>
@@ -268,7 +269,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
 
               <form onSubmit={handleCreateApiKey} className="p-6 space-y-4">
                 <div>
-                  <label className="block text-[10px] font-black text-text-muted uppercase mb-1.5">
+                  <label className="block text-xs font-black text-text-muted uppercase mb-1.5">
                     Nama Identitas Kunci (Label) *
                   </label>
                   <input 
@@ -324,7 +325,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-text-muted uppercase mb-1.5">
+                <label className="block text-xs font-black text-text-muted uppercase mb-1.5">
                   Kunci API (Header: X-API-Key)
                 </label>
                 <div className="flex items-center gap-2">

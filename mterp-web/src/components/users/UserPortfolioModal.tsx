@@ -27,6 +27,7 @@ import {
   deleteCompetencyCertificate 
 } from '../../api/api';
 import { ViewerDocument } from './LiveDocumentViewer';
+import { confirmDialog } from '../../utils/feedback';
 
 interface UserPortfolioModalProps {
   isOpen: boolean;
@@ -204,7 +205,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
   // Delete Education Proof
   const handleDeleteEducationProof = async () => {
-    if (!window.confirm('Hapus dokumen bukti ijazah ini?')) return;
+    if (!await confirmDialog('Hapus dokumen bukti ijazah ini?')) return;
     setIsSubmitting(true);
     try {
       const updated = await deleteEducationProof(user._id!);
@@ -294,7 +295,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
   // Delete Competency Certificate
   const handleDeleteCert = async (certId: string, certName: string) => {
-    if (!window.confirm(`Hapus sertifikat "${certName}"?`)) return;
+    if (!await confirmDialog(`Hapus sertifikat "${certName}"?`)) return;
     setIsSubmitting(true);
     try {
       const updated = await deleteCompetencyCertificate(user._id!, certId);
@@ -311,7 +312,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
   const getExpiryPill = (expiryDate?: string) => {
     if (!expiryDate) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
           <Clock size={11} /> Seumur Hidup
         </span>
       );
@@ -323,20 +324,20 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
     if (diffDays < 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-700 border border-red-500/20">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-700 border border-red-500/20">
           <AlertTriangle size={11} /> Kedaluwarsa
         </span>
       );
     }
     if (diffDays <= 60) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
           <Clock size={11} /> Exp dlm {diffDays} hari
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+      <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
         <CheckCircle2 size={11} /> Berlaku s/d {expiry.toLocaleDateString('id-ID')}
       </span>
     );
@@ -371,11 +372,11 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-lg font-black text-white m-0 tracking-tight">{user.fullName}</h3>
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-slate-300 border border-white/10">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-slate-300 border border-white/10">
                   {user.role}
                 </span>
                 {user.position && (
-                  <span className="text-[11px] font-bold text-primary-light">
+                  <span className="text-xs font-bold text-primary">
                     • {user.position}
                   </span>
                 )}
@@ -410,7 +411,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
             <GraduationCap size={16} />
             <span>Pendidikan Terakhir</span>
             {user.education?.level && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-primary/10 text-primary font-bold">
+              <span className="text-xs px-1.5 py-0.2 rounded-md bg-primary/10 text-primary font-bold">
                 {user.education.level}
               </span>
             )}
@@ -432,7 +433,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
           >
             <Award size={16} />
             <span>Kompetensi & Sertifikasi</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary text-white font-bold">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-primary text-white font-bold">
               {user.competencies?.length || 0}
             </span>
           </button>
@@ -445,7 +446,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
               ? 'bg-emerald-500/10 text-emerald-800 border border-emerald-500/30' 
               : 'bg-red-500/10 text-red-800 border border-red-500/30'
           }`}>
-            {feedbackMsg.type === 'success' ? <CheckCircle2 size={16} className="text-emerald-600 shrink-0" /> : <AlertCircle size={16} className="text-red-600 shrink-0" />}
+            {feedbackMsg.type === 'success' ? <CheckCircle2 size={16} className="text-emerald-700 shrink-0" /> : <AlertCircle size={16} className="text-red-600 shrink-0" />}
             <span>{feedbackMsg.text}</span>
           </div>
         )}
@@ -459,7 +460,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
             <form onSubmit={handleSaveEducation} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1.5">
                     Jenjang Pendidikan
                   </label>
                   <select
@@ -475,7 +476,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1.5">
                     Tahun Kelulusan
                   </label>
                   <input
@@ -490,7 +491,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1.5">
                     Nama Institusi / Sekolah / Universitas
                   </label>
                   <input
@@ -503,7 +504,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1.5">
                     Jurusan / Program Studi
                   </label>
                   <input
@@ -518,7 +519,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
               {/* Bukti Ijazah / Dokumen Section */}
               <div className="pt-2">
-                <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-2">
+                <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-2">
                   Berkas Bukti Ijazah / SKL (PDF atau Gambar)
                 </label>
 
@@ -533,12 +534,12 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                         <div className="font-bold text-xs text-text-primary flex items-center gap-2">
                           <span className="truncate max-w-[240px]">{user.education.documentName || 'Dokumen Ijazah'}</span>
                           {user.education.documentSize ? (
-                            <span className="text-[10px] text-text-muted font-normal">
+                            <span className="text-xs text-text-muted font-normal">
                               ({formatFileSize(user.education.documentSize)})
                             </span>
                           ) : null}
                         </div>
-                        <div className="text-[11px] text-text-muted mt-0.5">
+                        <div className="text-xs text-text-muted mt-0.5">
                           Tersimpan • Klik untuk melihat dokumen di Live Viewer
                         </div>
                       </div>
@@ -601,7 +602,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                   {educationFile ? (
                     <div className="flex items-center justify-center gap-3 text-emerald-700 font-bold text-xs">
-                      <CheckCircle2 size={20} className="text-emerald-600" />
+                      <CheckCircle2 size={20} className="text-emerald-700" />
                       <span>Berkas dipilih: <strong className="font-black text-text-primary">{educationFile.name}</strong> ({formatFileSize(educationFile.size)})</span>
                       <button
                         type="button"
@@ -620,7 +621,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                       <div className="text-xs font-bold text-text-primary">
                         {user.education?.documentUrl ? 'Ganti berkas ijazah dengan yang baru' : 'Unggah berkas bukti ijazah (Ijazah / SKL / Transkrip)'}
                       </div>
-                      <div className="text-[11px] text-text-muted">
+                      <div className="text-xs text-text-muted">
                         Format PDF, JPG, PNG, atau WEBP (Maksimal 10MB). Seret dan lepas berkas ke sini.
                       </div>
                     </div>
@@ -688,7 +689,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1">
                         Nama Sertifikat / Kompetensi *
                       </label>
                       <input
@@ -702,7 +703,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1">
                         Lembaga Penerbit
                       </label>
                       <input
@@ -717,7 +718,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1">
                         Nomor Registrasi / Sertifikat
                       </label>
                       <input
@@ -730,7 +731,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1">
                         Tanggal Terbit
                       </label>
                       <input
@@ -743,10 +744,10 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted">
+                        <label className="block text-xs font-black uppercase tracking-wider text-text-muted">
                           Kedaluwarsa
                         </label>
-                        <label className="flex items-center gap-1 text-[10px] text-text-muted cursor-pointer">
+                        <label className="flex items-center gap-1 text-xs text-text-muted cursor-pointer">
                           <input
                             type="checkbox"
                             checked={certForm.isLifetime}
@@ -768,7 +769,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                   {/* Certificate Document Upload Box */}
                   <div>
-                    <label className="block text-[10px] font-black uppercase tracking-wider text-text-muted mb-1.5">
+                    <label className="block text-xs font-black uppercase tracking-wider text-text-muted mb-1.5">
                       Lampirkan Dokumen Sertifikat (PDF atau Gambar)
                     </label>
                     <div
@@ -840,7 +841,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                 <div className="py-12 text-center border-2 border-dashed border-border-light rounded-2xl p-6 bg-bg-secondary/20">
                   <Award size={36} className="mx-auto text-text-muted/40 mb-2" />
                   <div className="text-xs font-bold text-text-primary">Belum ada sertifikat tercatat</div>
-                  <div className="text-[11px] text-text-muted mt-0.5 mb-4">
+                  <div className="text-xs text-text-muted mt-0.5 mb-4">
                     Pekerja ini belum memiliki data sertifikat kompetensi atau lisensi keahlian.
                   </div>
                   <button
@@ -872,13 +873,13 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                             </span>
                           )}
                           {cert.certificateNumber && (
-                            <span className="flex items-center gap-1 font-mono text-[11px]">
+                            <span className="flex items-center gap-1 font-mono text-xs">
                               <FileCheck size={13} className="text-text-muted" />
                               <span>No: {cert.certificateNumber}</span>
                             </span>
                           )}
                           {cert.issueDate && (
-                            <span className="flex items-center gap-1 text-[11px]">
+                            <span className="flex items-center gap-1 text-xs">
                               <Calendar size={13} className="text-text-muted" />
                               <span>Terbit: {new Date(cert.issueDate).toLocaleDateString('id-ID')}</span>
                             </span>
@@ -899,7 +900,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                             <span>Lihat Sertifikat</span>
                           </button>
                         ) : (
-                          <span className="text-[11px] text-text-muted italic px-2">Tanpa dokumen</span>
+                          <span className="text-xs text-text-muted italic px-2">Tanpa dokumen</span>
                         )}
 
                         <button

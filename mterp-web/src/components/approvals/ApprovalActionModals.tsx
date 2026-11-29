@@ -97,7 +97,7 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
               {items.map((it) => (
                 <div key={it.uid} className="flex items-center justify-between text-xs text-slate-700">
                   <span className="truncate font-medium pr-2">{it.title}</span>
-                  <span className="shrink-0 text-[11px] text-slate-500">{it.stageLabel}</span>
+                  <span className="shrink-0 text-xs text-slate-500">{it.stageLabel}</span>
                 </div>
               ))}
             </div>
@@ -274,7 +274,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
                   key={chip}
                   type="button"
                   onClick={() => setReason(chip)}
-                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     reason === chip
                       ? 'border-red-300 bg-red-50 text-red-800'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'

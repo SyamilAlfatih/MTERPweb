@@ -11,6 +11,7 @@ import {
   Edit3,
   X,
 } from 'lucide-react';
+import { notify } from '../../utils/feedback';
 
 interface ResourceSheetViewProps {
   resources: ProjectResource[];
@@ -102,7 +103,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
   );
 
   const handleCreate = async () => {
-    if (!newName.trim()) { alert('Resource name is required.'); return; }
+    if (!newName.trim()) { notify('Resource name is required.'); return; }
     await onAddResource({
       name: newName.trim(),
       type: newType,
@@ -243,7 +244,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
           <span className="text-slate-500">
             Total: <strong>{resources.length}</strong>
           </span>
-          <span className="text-[10px] text-slate-400 italic">
+          <span className="text-xs text-slate-400 italic">
             Double-click any cell to edit
           </span>
         </div>
@@ -277,7 +278,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
       {isAdding && (
         <div className="p-3 bg-blue-50/60 border-b border-blue-200 text-xs flex items-start gap-3 flex-wrap">
           <div className="flex-1 min-w-[180px]">
-            <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Resource Name *</label>
+            <label className="block text-xs font-bold text-slate-600 uppercase mb-0.5">Resource Name *</label>
             <input
               type="text"
               autoFocus
@@ -290,7 +291,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
           </div>
 
           <div className="w-28">
-            <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Type</label>
+            <label className="block text-xs font-bold text-slate-600 uppercase mb-0.5">Type</label>
             <select
               value={newType}
               onChange={e => setNewType(e.target.value as ResourceType)}
@@ -302,7 +303,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
 
           {newType === 'Material' && (
             <div className="w-24">
-              <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Unit / Label</label>
+              <label className="block text-xs font-bold text-slate-600 uppercase mb-0.5">Unit / Label</label>
               <input
                 type="text"
                 placeholder="sak, m3, kg…"
@@ -314,7 +315,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
           )}
 
           <div className="w-32">
-            <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Group / Trade</label>
+            <label className="block text-xs font-bold text-slate-600 uppercase mb-0.5">Group / Trade</label>
             <input
               type="text"
               placeholder="e.g. Struktur"
@@ -325,7 +326,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
           </div>
 
           <div className="w-24">
-            <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Max Units (%)</label>
+            <label className="block text-xs font-bold text-slate-600 uppercase mb-0.5">Max Units (%)</label>
             <input
               type="number"
               min="0"
@@ -350,7 +351,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
             <button
               type="button"
               onClick={handleCreate}
-              className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold text-xs shadow-xs"
+              className="px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded font-bold text-xs shadow-xs"
             >
               Save
             </button>
@@ -370,18 +371,18 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
         <table className="w-full text-left text-xs border-collapse">
           <thead className="bg-slate-100 text-slate-700 border-b border-slate-300 sticky top-0 z-10 select-none">
             <tr>
-              <th className="p-2 w-10 text-center font-bold text-[11px] border-r border-slate-200">#</th>
-              <th className="p-2 font-bold text-[11px] border-r border-slate-200">Resource Name</th>
-              <th className="p-2 w-24 font-bold text-[11px] border-r border-slate-200">Type</th>
-              <th className="p-2 w-20 font-bold text-[11px] border-r border-slate-200">Initials</th>
-              <th className="p-2 w-24 font-bold text-[11px] border-r border-slate-200">Mat. Label</th>
-              <th className="p-2 w-32 font-bold text-[11px] border-r border-slate-200">Group</th>
-              <th className="p-2 w-24 font-bold text-[11px] border-r border-slate-200 text-right">Max Units</th>
-              <th className="p-2 w-36 font-bold text-[11px] border-r border-slate-200 text-right">Std. Rate</th>
-              <th className="p-2 w-36 font-bold text-[11px] border-r border-slate-200 text-right">Ovt. Rate</th>
-              <th className="p-2 w-24 font-bold text-[11px] border-r border-slate-200 text-center">Accrue At</th>
-              <th className="p-2 w-28 font-bold text-[11px] border-r border-slate-200">Calendar</th>
-              <th className="p-2 w-14 text-center font-bold text-[11px]">Action</th>
+              <th className="p-2 w-10 text-center font-bold text-xs border-r border-slate-200">#</th>
+              <th className="p-2 font-bold text-xs border-r border-slate-200">Resource Name</th>
+              <th className="p-2 w-24 font-bold text-xs border-r border-slate-200">Type</th>
+              <th className="p-2 w-20 font-bold text-xs border-r border-slate-200">Initials</th>
+              <th className="p-2 w-24 font-bold text-xs border-r border-slate-200">Mat. Label</th>
+              <th className="p-2 w-32 font-bold text-xs border-r border-slate-200">Group</th>
+              <th className="p-2 w-24 font-bold text-xs border-r border-slate-200 text-right">Max Units</th>
+              <th className="p-2 w-36 font-bold text-xs border-r border-slate-200 text-right">Std. Rate</th>
+              <th className="p-2 w-36 font-bold text-xs border-r border-slate-200 text-right">Ovt. Rate</th>
+              <th className="p-2 w-24 font-bold text-xs border-r border-slate-200 text-center">Accrue At</th>
+              <th className="p-2 w-28 font-bold text-xs border-r border-slate-200">Calendar</th>
+              <th className="p-2 w-14 text-center font-bold text-xs">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
@@ -408,7 +409,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
                       {isSaving ? (
                         <span className="inline-block w-3.5 h-3.5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                       ) : hasError ? (
-                        <AlertTriangle className="w-3.5 h-3.5 text-rose-500 mx-auto" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-rose-600 mx-auto" />
                       ) : (
                         idx + 1
                       )}
@@ -418,7 +419,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
                     <td className="p-2 font-medium text-slate-800 border-r border-slate-200">
                       <div className="flex items-center gap-1.5">
                         {res.isOverallocated && (
-                          <span title="Overallocated" className="shrink-0 px-1 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[9px]">
+                          <span title="Overallocated" className="shrink-0 px-1 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-xs">
                             ⚠ Over
                           </span>
                         )}
@@ -444,7 +445,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
                         </select>
                       ) : (
                         <span
-                          className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer transition-opacity hover:opacity-80 ${
+                          className={`inline-block px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-opacity hover:opacity-80 ${
                             res.type === 'Work'
                               ? 'bg-blue-50 text-blue-700'
                               : res.type === 'Material'
@@ -523,7 +524,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
       </div>
 
       {/* ── Legend ── */}
-      <div className="px-4 py-1.5 border-t border-slate-200 bg-slate-50 flex items-center gap-4 text-[10px] text-slate-400">
+      <div className="px-4 py-1.5 border-t border-slate-200 bg-slate-50 flex items-center gap-4 text-xs text-slate-400">
         <span className="flex items-center gap-1"><Edit3 className="w-3 h-3" /> Double-click any cell to edit inline</span>
         <span className="flex items-center gap-1"><CheckCircle2 className="w-3 h-3 text-emerald-500" /> Enter or click away to save</span>
         <span className="flex items-center gap-1"><X className="w-3 h-3 text-slate-400" /> Escape to cancel</span>

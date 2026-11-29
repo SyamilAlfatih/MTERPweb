@@ -12,6 +12,7 @@ import { Card, Button, Input, EmptyState, LoadingOverlay } from '../components/s
 import { ProjectData, ProjectSupply as Supply } from '../types';
 import { formatDate as formatWIBDate } from '../utils/date';
 import { formatRupiah } from '../utils/currency';
+import {notify, confirmDialog } from '../utils/feedback';
 
 const EMPTY_FORM = {
   item: '',
@@ -83,7 +84,7 @@ export default function ProjectMaterials() {
 
   const handleSave = async () => {
     if (!formData.item.trim() || !formData.qty) {
-      alert(t('projectMaterials.messages.validationRequired'));
+      notify(t('projectMaterials.messages.validationRequired'));
       return;
     }
 
@@ -105,7 +106,7 @@ export default function ProjectMaterials() {
       await fetchData();
     } catch (err: any) {
       console.error('Failed to save material', err);
-      alert(err.response?.data?.msg || t('projectMaterials.messages.saveFailed'));
+      notify(err.response?.data?.msg || t('projectMaterials.messages.saveFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -113,14 +114,14 @@ export default function ProjectMaterials() {
 
   const handleDelete = async (supplyId: string, itemName: string) => {
     if (!projectId) return;
-    if (!confirm(t('projectMaterials.messages.deleteConfirm', { name: itemName }))) return;
+    if (!await confirmDialog(t('projectMaterials.messages.deleteConfirm', { name: itemName }))) return;
 
     try {
       await deleteProjectSupply(projectId, supplyId);
       await fetchData();
     } catch (err: any) {
       console.error('Failed to delete material', err);
-      alert(t('projectMaterials.messages.deleteFailed'));
+      notify(t('projectMaterials.messages.deleteFailed'));
     }
   };
 
@@ -131,7 +132,7 @@ export default function ProjectMaterials() {
       await fetchData();
     } catch (err) {
       console.error('Failed to update status', err);
-      alert(t('projectMaterials.messages.updateFailed'));
+      notify(t('projectMaterials.messages.updateFailed'));
     }
   };
 
@@ -321,7 +322,7 @@ export default function ProjectMaterials() {
                         )}
                         {supply.status === 'Ordered' && (
                           <button
-                            className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded text-xs font-bold border border-transparent cursor-pointer transition-colors max-sm:w-full bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:border-emerald-200 mr-2 max-sm:mr-0"
+                            className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded text-xs font-bold border border-transparent cursor-pointer transition-colors max-sm:w-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-200 mr-2 max-sm:mr-0"
                             onClick={() => handleStatusUpdate(supply._id, 'Delivered')}
                             title={t('projectMaterials.actions.markDelivered')}
                           >
@@ -333,7 +334,7 @@ export default function ProjectMaterials() {
                           <button className="w-8 h-8 rounded-md flex items-center justify-center cursor-pointer transition-colors border-none bg-bg-secondary text-text-secondary hover:bg-primary/10 hover:text-primary z-10" onClick={() => openEditModal(supply)}>
                             <Edit3 size={16} />
                           </button>
-                          <button className="w-8 h-8 rounded-md flex items-center justify-center cursor-pointer transition-colors border-none bg-bg-secondary text-rose-500 hover:bg-rose-50 hover:text-rose-600 z-10" onClick={() => handleDelete(supply._id, supply.item)}>
+                          <button className="w-8 h-8 rounded-md flex items-center justify-center cursor-pointer transition-colors border-none bg-bg-secondary text-rose-600 hover:bg-rose-50 hover:text-rose-600 z-10" onClick={() => handleDelete(supply._id, supply.item)}>
                             <Trash2 size={16} />
                           </button>
                       </div>

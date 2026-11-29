@@ -319,7 +319,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
                 }`}
               >
                 {statusDeviation.diff >= 0 ? (
-                  <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+                  <ArrowUpRight className="w-4 h-4 text-emerald-700" />
                 ) : (
                   <ArrowDownRight className="w-4 h-4 text-rose-600" />
                 )}
@@ -362,7 +362,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
             <span className="text-sm font-medium">Menghitung dan memetakan Kurva S...</span>
           </div>
         ) : error ? (
-          <div className="h-96 flex flex-col items-center justify-center text-rose-500">
+          <div className="h-96 flex flex-col items-center justify-center text-rose-600">
             <AlertCircle className="w-8 h-8 mb-2" />
             <span className="text-sm font-semibold">{error}</span>
             <button
@@ -388,7 +388,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
             {showTable ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             {showTable ? 'Sembunyikan Tabel Data Kurva S' : 'Tampilkan Tabel Data Kurva S (Detail Nilai)'}
           </button>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             {scurveData?.dataPoints?.length || 0} titik data waktu
           </span>
         </div>
@@ -425,7 +425,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
                           ? `${pt.plannedCumulative.toFixed(2)}%`
                           : `Rp ${Math.round(pt.plannedCumulative).toLocaleString('id-ID')}`}
                       </td>
-                      <td className="p-2 text-emerald-600 font-semibold">
+                      <td className="p-2 text-emerald-700 font-semibold">
                         {pt.earnedCumulative !== null
                           ? mode === 'progress'
                             ? `${pt.earnedCumulative.toFixed(2)}%`
@@ -437,7 +437,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
                           dev === null
                             ? 'text-slate-400'
                             : dev >= 0
-                            ? 'text-emerald-600'
+                            ? 'text-emerald-700'
                             : 'text-rose-600'
                         }`}
                       >

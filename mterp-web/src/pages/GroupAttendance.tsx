@@ -1848,7 +1848,7 @@ export default function GroupAttendance() {
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-0.5">
                 <span className={`w-2 h-2 rounded-full ${isWorkingHours ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
-                <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
                   {isWorkingHours ? 'Jam Kerja Aktif (08:00 - 16:00)' : 'Luar Jam Kerja'}
                 </span>
               </div>
@@ -1924,13 +1924,13 @@ export default function GroupAttendance() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1 */}
         <div className="p-4 rounded-xl bg-bg-white border border-border-light shadow-sm flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100">
             <PlayCircle size={24} />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider m-0">Sesi Hari Ini</p>
+            <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Sesi Hari Ini</p>
             <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{todaySessions.length} Sesi</h3>
-            <p className="text-[10px] text-emerald-600 font-semibold m-0 mt-0.5">
+            <p className="text-xs text-emerald-700 font-semibold m-0 mt-0.5">
               {activeSessionsCount} Aktif • {closedSessionsCount} Ditutup
             </p>
           </div>
@@ -1942,9 +1942,9 @@ export default function GroupAttendance() {
             <Users size={24} />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider m-0">Pekerja Hadir</p>
+            <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Pekerja Hadir</p>
             <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{totalWorkersToday} Pekerja</h3>
-            <p className="text-[10px] text-amber-600 font-semibold m-0 mt-0.5">
+            <p className="text-xs text-amber-700 font-semibold m-0 mt-0.5">
               {totalLateToday > 0 ? `${totalLateToday} terlambat hadir` : 'Semua hadir tepat waktu'}
             </p>
           </div>
@@ -1952,13 +1952,13 @@ export default function GroupAttendance() {
 
         {/* KPI 3 */}
         <div className="p-4 rounded-xl bg-bg-white border border-border-light shadow-sm flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
+          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-100">
             <ShieldCheck size={24} />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider m-0">Sesi Anda</p>
+            <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Sesi Anda</p>
             <h3 className="text-xl font-extrabold text-text-primary m-0 mt-0.5">{mySessionsCount} Sesi</h3>
-            <p className="text-[10px] text-text-muted font-medium m-0 mt-0.5">Dikelola oleh akun Anda</p>
+            <p className="text-xs text-text-muted font-medium m-0 mt-0.5">Dikelola oleh akun Anda</p>
           </div>
         </div>
 
@@ -1968,7 +1968,7 @@ export default function GroupAttendance() {
             <UserCheck size={24} />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider m-0">Absensi Anda</p>
+            <p className="text-xs font-bold text-text-muted uppercase tracking-wider m-0">Absensi Anda</p>
             <h3 className="text-base font-extrabold text-text-primary m-0 mt-0.5 truncate flex items-center gap-1.5">
               <span>
                 {selfRecord?.checkIn?.time
@@ -1976,10 +1976,10 @@ export default function GroupAttendance() {
                   : (selfRecord?.status === 'Permit' ? 'Status Izin' : 'Belum Check-In')}
               </span>
               {(selfRecord?.isOffline || selfRecord?._id?.startsWith('offline_')) && (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">Offline</span>
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">Offline</span>
               )}
             </h3>
-            <p className="text-[10px] text-purple-600 font-semibold m-0 mt-0.5">
+            <p className="text-xs text-purple-600 font-semibold m-0 mt-0.5">
               {getSelfDuration() ? `Durasi: ${getSelfDuration()}` : 'Mandiri Supervisor'}
             </p>
           </div>
@@ -2011,7 +2011,7 @@ export default function GroupAttendance() {
                 <div>
                   <h4 className="text-sm font-bold text-amber-950 m-0 flex items-center gap-2">
                     <span>{unclosedSessions.length} Sesi Lampau Belum Ditutup</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500 text-white">
                       Perlu Tindakan
                     </span>
                   </h4>
@@ -2124,10 +2124,10 @@ export default function GroupAttendance() {
                         : 'text-emerald-800/80 hover:text-emerald-950'
                   }`}
                 >
-                  <AlertTriangle size={13} className={sessionDateMode === 'unclosed' ? 'text-white' : 'text-amber-600'} />
+                  <AlertTriangle size={13} className={sessionDateMode === 'unclosed' ? 'text-white' : 'text-amber-700'} />
                   <span>Belum Clock-Out</span>
                   {unclosedSessions.length > 0 && (
-                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                    <span className={`px-1.5 py-0.2 rounded-full text-xs font-black ${
                       sessionDateMode === 'unclosed' ? 'bg-white text-amber-900' : 'bg-amber-500 text-white'
                     }`}>
                       {unclosedSessions.length}
@@ -2210,7 +2210,7 @@ export default function GroupAttendance() {
                     onClick={() => setSessionStatusFilter('active')}
                     className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       sessionStatusFilter === 'active'
-                        ? 'bg-emerald-600 text-white shadow-sm'
+                        ? 'bg-emerald-700 text-white shadow-sm'
                         : 'text-emerald-700 hover:text-emerald-900'
                     }`}
                   >
@@ -2242,7 +2242,7 @@ export default function GroupAttendance() {
                           ? 'Tidak Ada Sesi Grup Kemarin'
                           : 'Tidak Ada Sesi pada Tanggal Ini'}
                   </p>
-                  <p className="m-0 text-[11px]">
+                  <p className="m-0 text-xs">
                     {sessionDateMode === 'unclosed'
                       ? 'Seluruh sesi absensi grup dari hari-hari sebelumnya telah selesai dan ditutup rapi.'
                       : sessionStatusFilter === 'active'
@@ -2301,7 +2301,7 @@ export default function GroupAttendance() {
                                 ? 'bg-slate-200 text-slate-600'
                                 : isPastDate
                                   ? 'bg-amber-100 text-amber-700'
-                                  : 'bg-emerald-100 text-emerald-600'
+                                  : 'bg-emerald-100 text-emerald-700'
                             }`}>
                               <Camera size={22} />
                             </div>
@@ -2316,7 +2316,7 @@ export default function GroupAttendance() {
 
                               {/* Date Pill */}
                               {sessDateObj && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-bg-secondary text-text-primary border border-border-light flex items-center gap-1">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-bg-secondary text-text-primary border border-border-light flex items-center gap-1">
                                   <Calendar size={10} className="text-text-muted" />
                                   {formatWIBDate(sessDateObj)}
                                 </span>
@@ -2324,33 +2324,33 @@ export default function GroupAttendance() {
 
                               {/* Status Badge */}
                               {(session.isOffline || session._id?.startsWith('offline_')) && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-700 border border-amber-500/30 flex items-center gap-1">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-700 border border-amber-500/30 flex items-center gap-1">
                                   Offline
                                 </span>
                               )}
                               {isClosed ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200/80 text-slate-700 border border-slate-300 flex items-center gap-1">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-slate-200/80 text-slate-700 border border-slate-300 flex items-center gap-1">
                                   <CheckCircle2 size={11} className="text-slate-600" />
                                   Selesai (Clock-out Semua)
                                 </span>
                               ) : isPastDate ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white flex items-center gap-1 shadow-xs">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500 text-white flex items-center gap-1 shadow-xs">
                                   <AlertTriangle size={11} />
                                   Belum Clock-Out (Sesi Lampau)
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                   Sesi Aktif
                                 </span>
                               )}
 
                               {isMine ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
                                   ✓ Sesi Anda
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-bg-secondary text-text-muted">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-bg-secondary text-text-muted">
                                   Oleh: {supervisorName}
                                 </span>
                               )}
@@ -2370,7 +2370,7 @@ export default function GroupAttendance() {
                                 </span>
                               ) : (
                                 <span className={`flex items-center gap-1 font-bold ${isPastDate ? 'text-amber-800' : 'text-emerald-800'}`}>
-                                  <Users size={13} className={isPastDate ? 'text-amber-600' : 'text-emerald-600'} />
+                                  <Users size={13} className={isPastDate ? 'text-amber-700' : 'text-emerald-700'} />
                                   {remainingWorkers} dari {totalWorkers} belum clock-out {leftWorkers > 0 && `(${leftWorkers} pulang)`}
                                 </span>
                               )}
@@ -2384,7 +2384,7 @@ export default function GroupAttendance() {
                               {isClosed && session.closedAt && (
                                 <>
                                   <span className="w-1 h-1 rounded-full bg-border" />
-                                  <span className="text-[11px] text-slate-500 font-medium">
+                                  <span className="text-xs text-slate-500 font-medium">
                                     Ditutup: {formatWIBTime(new Date(session.closedAt))} WIB
                                   </span>
                                 </>
@@ -2392,7 +2392,7 @@ export default function GroupAttendance() {
                             </div>
 
                             {session.notes && (
-                              <p className="text-[11px] text-text-muted/80 italic m-0 mt-1 truncate">
+                              <p className="text-xs text-text-muted/80 italic m-0 mt-1 truncate">
                                 "{session.notes}"
                               </p>
                             )}
@@ -2486,28 +2486,28 @@ export default function GroupAttendance() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-0.5">
                       {(currentActiveSession?.isOffline || currentActiveSession?._id?.startsWith('offline_')) && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-700 border border-amber-500/30 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-700 border border-amber-500/30 flex items-center gap-1">
                           Offline
                         </span>
                       )}
-                      <p className={`text-[10px] font-black uppercase tracking-wider m-0 px-2 py-0.5 rounded-full ${
+                      <p className={`text-xs font-black uppercase tracking-wider m-0 px-2 py-0.5 rounded-full ${
                         isCurrentSessionClosed ? 'bg-slate-100 text-slate-800 border border-slate-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                       }`}>
                         {isCurrentSessionClosed ? '⚪ Sesi Telah Ditutup (Selesai)' : '🟢 Sesi Sedang Dibuka (Aktif)'}
                       </p>
                       {currentActiveSession?.date && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-bg-secondary text-text-primary border border-border-light flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-bg-secondary text-text-primary border border-border-light flex items-center gap-1">
                           <Calendar size={11} className="text-text-muted" />
                           {formatWIBDate(new Date(currentActiveSession.date))}
                         </span>
                       )}
                       {!isCurrentSessionClosed && isCurrentSessionPast && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white flex items-center gap-1 animate-pulse">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500 text-white flex items-center gap-1 animate-pulse">
                           <AlertTriangle size={11} /> Sesi Lampau Belum Ditutup
                         </span>
                       )}
                       {isCurrentSessionClosed && currentActiveSession?.closedAt && (
-                        <span className="text-[11px] text-text-muted font-medium">
+                        <span className="text-xs text-text-muted font-medium">
                           Ditutup: {formatWIBTime(new Date(currentActiveSession.closedAt))} WIB
                         </span>
                       )}
@@ -2588,7 +2588,7 @@ export default function GroupAttendance() {
                   </div>
                   <h3 className="text-xl font-extrabold text-text-primary m-0 mb-1">Sesi Absensi Berjalan (Aktif)</h3>
                   <p className="text-sm text-text-muted m-0">
-                    <span className="font-black text-emerald-600 text-lg">{workersStillPresent.length}</span> pekerja masih berada di lokasi • <span className="font-bold text-text-muted">{workersAlreadyLeft.length}</span> telah tercatat pulang
+                    <span className="font-black text-emerald-700 text-lg">{workersStillPresent.length}</span> pekerja masih berada di lokasi • <span className="font-bold text-text-muted">{workersAlreadyLeft.length}</span> telah tercatat pulang
                   </p>
 
                   {result.conflicts && result.conflicts.length > 0 && (
@@ -2626,7 +2626,7 @@ export default function GroupAttendance() {
                   {/* Rekap Table */}
                   <div className="overflow-x-auto rounded-xl border border-border-light">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-bg-secondary text-text-muted uppercase text-[10px] font-bold border-b border-border-light">
+                      <thead className="bg-bg-secondary text-text-muted uppercase text-xs font-bold border-b border-border-light">
                         <tr>
                           <th className="py-3 px-3.5 w-12 text-center">No</th>
                           <th className="py-3 px-3.5">Nama Pekerja</th>
@@ -2648,11 +2648,11 @@ export default function GroupAttendance() {
                             </td>
                             <td className="py-3 px-3.5 text-center">
                               {worker.isLate ? (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                                   Menyusul
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                                   Hadir Awal
                                 </span>
                               )}
@@ -2700,7 +2700,7 @@ export default function GroupAttendance() {
                   {/* Notice for Past Session Clock-out */}
                   {!isCurrentSessionClosed && isCurrentSessionPast && (
                     <div className="p-4 rounded-xl bg-amber-500/15 border-2 border-amber-400 text-amber-950 flex items-start gap-3">
-                      <AlertTriangle size={20} className="text-amber-600 shrink-0 mt-0.5" />
+                      <AlertTriangle size={20} className="text-amber-700 shrink-0 mt-0.5" />
                       <div className="text-xs">
                         <p className="font-bold m-0 mb-0.5">Sesi Absensi Tanggal Lampau ({currentActiveSession?.date ? formatWIBDate(new Date(currentActiveSession.date)) : ''})</p>
                         <p className="m-0 text-amber-900/90">
@@ -2718,14 +2718,14 @@ export default function GroupAttendance() {
                   }`}>
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-sm ${
-                        isCurrentSessionPast ? 'bg-amber-600' : 'bg-emerald-600'
+                        isCurrentSessionPast ? 'bg-amber-600' : 'bg-emerald-700'
                       }`}>
                         <LogOut size={20} />
                       </div>
                       <div>
                         <h4 className="text-sm font-extrabold text-text-primary m-0 flex items-center gap-2">
                           <span>Clock-Out Seluruh Pekerja & Tutup Sesi</span>
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                             isCurrentSessionPast ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'
                           }`}>
                             1-Klik
@@ -2937,7 +2937,7 @@ export default function GroupAttendance() {
                                 </div>
                                 <span className="text-sm font-medium text-text-primary">{w.fullName}</span>
                                 {w.isLate && (
-                                  <span className="ml-auto text-[10px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full">
+                                  <span className="ml-auto text-xs font-bold px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full">
                                     Menyusul
                                   </span>
                                 )}
@@ -2991,7 +2991,7 @@ export default function GroupAttendance() {
                     <Card className="p-6">
                       <div className="flex items-center justify-between mb-3.5">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 size={18} className="text-emerald-600" />
+                          <CheckCircle2 size={18} className="text-emerald-700" />
                           <h4 className="text-sm font-bold text-text-primary m-0">
                             Pekerja yang Sudah Clock-Out ({workersAlreadyLeft.length})
                           </h4>
@@ -3194,10 +3194,10 @@ export default function GroupAttendance() {
                                   className="flex items-center justify-between p-2 rounded-lg bg-bg-white border border-border-light text-xs"
                                 >
                                   <div className="flex items-center gap-2 min-w-0">
-                                    <span className="text-text-muted text-[11px] w-5 text-right font-mono">{idx + 1}.</span>
+                                    <span className="text-text-muted text-xs w-5 text-right font-mono">{idx + 1}.</span>
                                     <span className="font-semibold text-text-primary truncate">{w.fullName}</span>
                                   </div>
-                                  <span className="text-[10px] px-2 py-0.5 rounded bg-bg-secondary text-text-muted font-medium capitalize shrink-0">
+                                  <span className="text-xs px-2 py-0.5 rounded bg-bg-secondary text-text-muted font-medium capitalize shrink-0">
                                     {w.position || w.role}
                                   </span>
                                 </div>
@@ -3225,7 +3225,7 @@ export default function GroupAttendance() {
                         <X size={16} />
                       </button>
                       {photo && (
-                        <div className="absolute bottom-3 left-3 px-2.5 py-1 bg-black/70 text-white text-[11px] font-semibold rounded-lg">
+                        <div className="absolute bottom-3 left-3 px-2.5 py-1 bg-black/70 text-white text-xs font-semibold rounded-lg">
                           Ukuran: {(photo.size / 1024).toFixed(0)} KB (Telah Dikompres)
                         </div>
                       )}
@@ -3312,7 +3312,7 @@ export default function GroupAttendance() {
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
                         <h3 className="text-base font-bold text-text-primary m-0">2. Pilih Pekerja yang Hadir</h3>
                         {!navigator.onLine && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/30">
                             Offline Sync
                           </span>
                         )}
@@ -3414,14 +3414,14 @@ export default function GroupAttendance() {
                           >
                             <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-all ${
                               isSelected
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-emerald-700 text-white shadow-xs'
                                 : 'border-2 border-slate-300 bg-bg-white'
                             }`}>
                               {isSelected && <Check size={14} strokeWidth={2.5} />}
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-xs font-bold text-text-primary m-0 truncate">{w.fullName}</p>
-                              <p className="text-[11px] text-text-muted m-0 capitalize truncate">{w.position || w.role}</p>
+                              <p className="text-xs text-text-muted m-0 capitalize truncate">{w.position || w.role}</p>
                             </div>
                           </button>
                         );
@@ -3472,22 +3472,22 @@ export default function GroupAttendance() {
                   {/* Summary */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                     <div className="p-3 rounded-xl bg-bg-secondary border border-border-light">
-                      <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider m-0">Lokasi Proyek</p>
+                      <p className="text-xs text-text-muted font-bold uppercase tracking-wider m-0">Lokasi Proyek</p>
                       <p className="text-xs font-bold text-text-primary m-0 mt-0.5 truncate">{selectedProject?.nama}</p>
                       {selectedProject?.lokasi && (
-                        <p className="text-[11px] text-text-muted m-0 truncate">📍 {selectedProject.lokasi}</p>
+                        <p className="text-xs text-text-muted m-0 truncate">📍 {selectedProject.lokasi}</p>
                       )}
                     </div>
 
                     <div className="p-3 rounded-xl bg-bg-secondary border border-border-light">
-                      <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider m-0">Total Pekerja Hadir</p>
-                      <p className="text-xs font-bold text-emerald-600 m-0 mt-0.5">
+                      <p className="text-xs text-text-muted font-bold uppercase tracking-wider m-0">Total Pekerja Hadir</p>
+                      <p className="text-xs font-bold text-emerald-700 m-0 mt-0.5">
                         {selectedWorkerIds.size} dari {workers.length} pekerja
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-bg-secondary border border-border-light">
-                      <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider m-0">Waktu Submit</p>
+                      <p className="text-xs text-text-muted font-bold uppercase tracking-wider m-0">Waktu Submit</p>
                       <p className="text-xs font-bold text-text-primary m-0 mt-0.5">{formatWIBTime(new Date())} WIB</p>
                     </div>
                   </div>
@@ -3559,18 +3559,18 @@ export default function GroupAttendance() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-text-primary m-0">Absensi Mandiri Supervisor</h3>
-                  <p className="text-[11px] text-text-muted m-0">Kehadiran personal Anda hari ini</p>
+                  <p className="text-xs text-text-muted m-0">Kehadiran personal Anda hari ini</p>
                 </div>
               </div>
               {selfRecord?.status && (
                 <div className="flex items-center gap-1.5">
                   {(selfRecord.isOffline || selfRecord._id?.startsWith('offline_')) && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-700 border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-700 border border-amber-500/30">
                       Offline
                     </span>
                   )}
                   <span
-                    className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider"
+                    className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider"
                     style={{
                       backgroundColor: STATUS_STYLES[selfRecord.status]?.bg || '#D1FAE5',
                       color: STATUS_STYLES[selfRecord.status]?.color || '#059669',
@@ -3612,7 +3612,7 @@ export default function GroupAttendance() {
                 {/* Self Check-In Form (if not checked in) */}
                 {!selfRecord?.checkIn?.time && selfRecord?.status !== 'Permit' && (
                   <div className="space-y-2.5">
-                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-text-muted uppercase tracking-wider block">
                       Lokasi Proyek Tugas Anda:
                     </label>
                     <select
@@ -3626,7 +3626,7 @@ export default function GroupAttendance() {
                     </select>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider block">
+                      <label className="text-xs font-bold text-text-muted uppercase tracking-wider block">
                         Foto Selfie Kehadiran (Wajib):
                       </label>
                       {selfPhotoPreview ? (
@@ -3642,7 +3642,7 @@ export default function GroupAttendance() {
                         </div>
                       ) : (
                         <label className="flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-border-light hover:border-emerald-500 hover:bg-emerald-50/50 cursor-pointer transition-colors">
-                          <Camera size={16} className="text-emerald-600" />
+                          <Camera size={16} className="text-emerald-700" />
                           <span className="text-xs font-medium text-text-muted">
                             {selfVerifyingFace ? 'Memverifikasi wajah...' : 'Ambil / Unggah Foto Selfie'}
                           </span>
@@ -3666,7 +3666,7 @@ export default function GroupAttendance() {
                     <button
                       onClick={handleSelfCheckIn}
                       disabled={selfSubmitting || !selfProjectId || !selfPhoto}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
                     >
                       {selfSubmitting ? (
                         <Loader size={14} className="animate-spin" />
@@ -3679,7 +3679,7 @@ export default function GroupAttendance() {
                     </button>
 
                     {!selfPhoto && (
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium text-center flex items-center justify-center gap-1 mt-1">
+                      <p className="text-xs text-amber-700 dark:text-amber-400 font-medium text-center flex items-center justify-center gap-1 mt-1">
                         <AlertCircle size={12} className="shrink-0" />
                         <span>Foto selfie kehadiran wajib diambil atau diunggah sebelum check-in.</span>
                       </p>
@@ -3690,7 +3690,7 @@ export default function GroupAttendance() {
                 {/* Self Check-Out Form (if checked in but not checked out) */}
                 {selfRecord?.checkIn?.time && !selfRecord?.checkOut?.time && (
                   <div className="space-y-2.5">
-                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-text-muted uppercase tracking-wider block">
                       Selfie Check-Out (Wajib):
                     </label>
 
@@ -3727,8 +3727,8 @@ export default function GroupAttendance() {
                     )}
 
                     {myActiveSessionsCount > 0 && (
-                      <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium flex items-start gap-1.5">
-                        <Info size={14} className="shrink-0 text-amber-600 mt-0.5" />
+                      <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium flex items-start gap-1.5">
+                        <Info size={14} className="shrink-0 text-amber-700 mt-0.5" />
                         <span>
                           Info: Anda memiliki <strong>{myActiveSessionsCount} sesi grup aktif</strong>. Sesi yang seluruh pekerjanya telah clock-out akan otomatis ditutup saat Anda check-out.
                         </span>
@@ -3765,7 +3765,7 @@ export default function GroupAttendance() {
           {/* ── Widget 2: Aksi Finansial & Operasional Lapangan ── */}
           <div className="p-5 rounded-2xl bg-bg-white border border-border-light shadow-sm space-y-2.5">
             <h3 className="text-sm font-bold text-text-primary m-0 mb-3 flex items-center gap-2">
-              <DollarSign size={16} className="text-amber-500" />
+              <DollarSign size={16} className="text-amber-700" />
               <span>Aksi Finansial & Administrasi</span>
             </h3>
 
@@ -3778,7 +3778,7 @@ export default function GroupAttendance() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-text-primary m-0 group-hover:text-amber-800">Ajukan Kasbon Lapangan</p>
-                <p className="text-[11px] text-text-muted m-0 truncate">Maks. limit Rp 200.000 per permohonan</p>
+                <p className="text-xs text-text-muted m-0 truncate">Maks. limit Rp 200.000 per permohonan</p>
               </div>
               <ChevronRight size={14} className="text-text-muted" />
             </button>
@@ -3792,7 +3792,7 @@ export default function GroupAttendance() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-text-primary m-0 group-hover:text-purple-800">Permohonan Izin / Sakit</p>
-                <p className="text-[11px] text-text-muted m-0 truncate">Lampirkan foto bukti atau surat izin</p>
+                <p className="text-xs text-text-muted m-0 truncate">Lampirkan foto bukti atau surat izin</p>
               </div>
               <ChevronRight size={14} className="text-text-muted" />
             </button>
@@ -3806,7 +3806,7 @@ export default function GroupAttendance() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-text-primary m-0 group-hover:text-indigo-800">Log Kehadiran & Validasi</p>
-                <p className="text-[11px] text-text-muted m-0 truncate">Lihat data kehadiran harian seluruh pekerja</p>
+                <p className="text-xs text-text-muted m-0 truncate">Lihat data kehadiran harian seluruh pekerja</p>
               </div>
               <ChevronRight size={14} className="text-text-muted" />
             </button>
@@ -3821,7 +3821,7 @@ export default function GroupAttendance() {
               </h3>
               <button
                 onClick={fetchRecentHistory}
-                className="text-[11px] font-bold text-primary hover:underline cursor-pointer"
+                className="text-xs font-bold text-primary hover:underline cursor-pointer"
               >
                 Refresh
               </button>
@@ -3849,14 +3849,14 @@ export default function GroupAttendance() {
                         <p className="font-bold text-text-primary m-0">
                           {formatWIBDate(r.date, { weekday: 'short', day: 'numeric', month: 'short' })}
                         </p>
-                        <p className="text-[11px] text-text-muted m-0 tabular-nums">
+                        <p className="text-xs text-text-muted m-0 tabular-nums">
                           {r.checkIn?.time ? formatWIBTime(r.checkIn.time) : '--:--'}
                           {' → '}
                           {r.checkOut?.time ? formatWIBTime(r.checkOut.time) : '--:--'}
                         </p>
                       </div>
                       <span
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+                        className="px-2 py-0.5 rounded-full text-xs font-bold shrink-0"
                         style={{ backgroundColor: style.bg, color: style.color }}
                       >
                         {style.label}
@@ -3895,7 +3895,7 @@ export default function GroupAttendance() {
             </div>
 
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl my-4 text-xs text-amber-900 flex items-start gap-2">
-              <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+              <AlertCircle size={16} className="text-amber-700 shrink-0 mt-0.5" />
               <span>Maksimum limit per pengajuan kasbon adalah Rp 200.000. Memerlukan persetujuan admin.</span>
             </div>
 
@@ -4048,7 +4048,7 @@ export default function GroupAttendance() {
             {isCurrentSessionPast ? (
               <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 mb-4 space-y-1">
                 <p className="m-0 font-bold flex items-center gap-1.5 text-amber-900">
-                  <AlertTriangle size={14} className="text-amber-600" />
+                  <AlertTriangle size={14} className="text-amber-700" />
                   Clock-Out Susulan Sesi Lampau ({currentActiveSession?.date ? formatWIBDate(new Date(currentActiveSession.date)) : ''}):
                 </p>
                 <p className="m-0 text-amber-800">
@@ -4075,7 +4075,7 @@ export default function GroupAttendance() {
                   onChange={(e) => setCloseLeaveHour(e.target.value)}
                   className="w-full p-3 rounded-xl border border-border-light bg-bg-white text-sm font-semibold text-text-primary focus:outline-none focus:border-primary"
                 />
-                <span className="text-[11px] text-text-muted mt-1 block">
+                <span className="text-xs text-text-muted mt-1 block">
                   {isCurrentSessionPast
                     ? `Default: 17:00 WIB (jam shift normal sesi lampau)`
                     : `Default: jam saat ini (${formatWIBTime(new Date())} WIB)`}
@@ -4135,7 +4135,7 @@ export default function GroupAttendance() {
 
             <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 mb-5 space-y-1.5">
               <div className="flex items-center gap-1.5 font-bold text-amber-950">
-                <AlertTriangle size={15} className="text-amber-600 shrink-0" />
+                <AlertTriangle size={15} className="text-amber-700 shrink-0" />
                 <span>Perhatian & Konsekuensi:</span>
               </div>
               <ul className="list-disc pl-4 space-y-1 text-amber-800">
@@ -4198,7 +4198,7 @@ export default function GroupAttendance() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-text-primary m-0">Tambah Pekerja Lapangan</h3>
-                  <p className="text-[11px] text-text-muted m-0">Tersimpan di perangkat & otomatis masuk presensi</p>
+                  <p className="text-xs text-text-muted m-0">Tersimpan di perangkat & otomatis masuk presensi</p>
                 </div>
               </div>
               <button

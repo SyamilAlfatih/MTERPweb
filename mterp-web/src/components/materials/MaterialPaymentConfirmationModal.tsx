@@ -197,11 +197,11 @@ export function MaterialPaymentConfirmationModal({
             <div className="space-y-0.5">
               <div className="font-black text-emerald-900 flex items-center gap-2">
                 <span>SKEMA PAYLATER (AMBIL DULU BAYAR NANTI)</span>
-                <span className="bg-emerald-200 text-emerald-900 text-[10px] font-black px-2 py-0.5 rounded-full">
+                <span className="bg-emerald-200 text-emerald-900 text-xs font-black px-2 py-0.5 rounded-full">
                   0% Bunga
                 </span>
               </div>
-              <p className="text-emerald-800 leading-relaxed m-0 text-[11px]">
+              <p className="text-emerald-800 leading-relaxed m-0 text-xs">
                 Material telah diverifikasi di lapangan via GRN. Transaksi ini diselesaikan secara penuh sebesar nilai pokok tanpa dikenakan biaya bunga atau beban denda tempo (Bunga: Rp 0).
               </p>
             </div>
@@ -211,26 +211,26 @@ export function MaterialPaymentConfirmationModal({
         {/* Order & GRN Recap */}
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Supplier / Toko</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Supplier / Toko</span>
             <span className="font-black text-slate-900 text-xs truncate block">{supplierName}</span>
-            <span className="text-[10px] text-slate-500">{order.selectedSupplier?.location || 'Lokal'}</span>
+            <span className="text-xs text-slate-500">{order.selectedSupplier?.location || 'Lokal'}</span>
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Status Penerimaan (GRN)</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Status Penerimaan (GRN)</span>
             <span className="inline-flex items-center gap-1 font-bold text-teal-800">
               <FileCheck size={12} />
               <span>Diterima di Proyek</span>
             </span>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-xs text-slate-500 block">
               {order.deliveryProof?.receivedAt ? formatDate(order.deliveryProof.receivedAt) : 'Terverifikasi'}
             </span>
           </div>
           <div className="sm:text-right">
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Total Nilai Tagihan PO</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Total Nilai Tagihan PO</span>
             <span className="text-sm font-black font-mono text-emerald-700 block">
               {formatRupiah(totalPoAmount)}
             </span>
-            <span className="text-[10px] text-slate-500">
+            <span className="text-xs text-slate-500">
               {isPaylater ? 'Pokok murni (Bunga 0%)' : order.selectedSupplier?.paymentTerms || 'Tempo'}
             </span>
           </div>
@@ -241,7 +241,7 @@ export function MaterialPaymentConfirmationModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-bold text-text-primary block mb-1">
-                Tanggal Pembayaran <span className="text-rose-500">*</span>
+                Tanggal Pembayaran <span className="text-rose-600">*</span>
               </label>
               <div className="relative">
                 <input
@@ -256,7 +256,7 @@ export function MaterialPaymentConfirmationModal({
 
             <div>
               <label className="text-xs font-bold text-text-primary block mb-1">
-                Tipe Pembayaran <span className="text-rose-500">*</span>
+                Tipe Pembayaran <span className="text-rose-600">*</span>
               </label>
               <select
                 value={paymentType}
@@ -278,12 +278,12 @@ export function MaterialPaymentConfirmationModal({
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-bold text-text-primary block">
-                  Nominal Dibayarkan (Rp) <span className="text-rose-500">*</span>
+                  Nominal Dibayarkan (Rp) <span className="text-rose-600">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => setAmountPaid(totalPoAmount)}
-                  className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                  className="text-xs font-bold text-primary hover:underline cursor-pointer"
                 >
                   Bayar Penuh Sesuai PO
                 </button>
@@ -297,14 +297,14 @@ export function MaterialPaymentConfirmationModal({
                 placeholder="0"
                 className="w-full p-2.5 text-xs rounded-xl border border-border-light bg-bg-white font-mono font-bold text-emerald-800 text-right"
               />
-              <span className="text-[10px] font-mono text-text-muted mt-0.5 block text-right">
+              <span className="text-xs font-mono text-text-muted mt-0.5 block text-right">
                 {formatRupiah(amountPaid || 0)}
               </span>
             </div>
 
             <div>
               <label className="text-xs font-bold text-text-primary block mb-1">
-                Metode Pembayaran <span className="text-rose-500">*</span>
+                Metode Pembayaran <span className="text-rose-600">*</span>
               </label>
               <select
                 value={paymentMethod}
@@ -373,11 +373,11 @@ export function MaterialPaymentConfirmationModal({
                       <Receipt size={14} className="text-primary" />
                       <span>Bon Pembayaran / Kuitansi</span>
                     </span>
-                    <span className="text-[10px] font-black bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-black bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded">
                       Wajib
                     </span>
                   </div>
-                  <p className="text-[11px] text-text-muted mb-2">
+                  <p className="text-xs text-text-muted mb-2">
                     Foto fisik nota / bon pembelian dari toko atau supplier asli.
                   </p>
                 </div>
@@ -395,7 +395,7 @@ export function MaterialPaymentConfirmationModal({
                     </div>
                   )}
                   {bonFile && !bonPreview && (
-                    <div className="mt-1 text-[11px] font-semibold text-slate-700 truncate">
+                    <div className="mt-1 text-xs font-semibold text-slate-700 truncate">
                       📄 {bonFile.name}
                     </div>
                   )}
@@ -407,14 +407,14 @@ export function MaterialPaymentConfirmationModal({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <CreditCard size={14} className="text-emerald-600" />
+                      <CreditCard size={14} className="text-emerald-700" />
                       <span>Bukti Transfer Bank / EDC</span>
                     </span>
-                    <span className="text-[10px] font-black bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-black bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">
                       Transfer
                     </span>
                   </div>
-                  <p className="text-[11px] text-text-muted mb-2">
+                  <p className="text-xs text-text-muted mb-2">
                     Tangkapan layar m-banking / bukti slip transfer / mutasi rekening.
                   </p>
                 </div>
@@ -432,7 +432,7 @@ export function MaterialPaymentConfirmationModal({
                     </div>
                   )}
                   {transferFile && !transferPreview && (
-                    <div className="mt-1 text-[11px] font-semibold text-slate-700 truncate">
+                    <div className="mt-1 text-xs font-semibold text-slate-700 truncate">
                       💳 {transferFile.name}
                     </div>
                   )}
@@ -447,16 +447,16 @@ export function MaterialPaymentConfirmationModal({
                   <FileText size={13} className="text-slate-500" />
                   <span>Faktur Pajak / Invoice Supplier (Opsional)</span>
                 </span>
-                <span className="text-[10px] text-slate-400 font-medium">Opsional</span>
+                <span className="text-xs text-slate-400 font-medium">Opsional</span>
               </div>
               <input
                 type="file"
                 accept="image/*,application/pdf"
                 onChange={(e) => handleFileChange(e, setInvoiceFile, setInvoicePreview)}
-                className="w-full text-xs text-text-muted file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-slate-200 file:text-slate-800 hover:file:bg-slate-300 file:cursor-pointer"
+                className="w-full text-xs text-text-muted file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-slate-800 hover:file:bg-slate-300 file:cursor-pointer"
               />
               {invoiceFile && (
-                <div className="mt-1 text-[11px] text-slate-600 font-mono truncate">
+                <div className="mt-1 text-xs text-slate-600 font-mono truncate">
                   📑 {invoiceFile.name}
                 </div>
               )}
@@ -501,7 +501,7 @@ export function MaterialPaymentConfirmationModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 transition-all cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-800 transition-all cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-2"
             >
               {submitting ? (
                 <span>Menyimpan Konfirmasi...</span>

@@ -222,7 +222,7 @@ export default function TabBar() {
 
               {/* Pin or Route Icon */}
               {tab.pinned ? (
-                <Pin size={12} className="text-amber-500 fill-amber-500 shrink-0" />
+                <Pin size={12} className="text-amber-700 fill-amber-500 shrink-0" />
               ) : (
                 <RouteIcon
                   size={14}
@@ -358,12 +358,12 @@ export default function TabBar() {
           >
             {contextMenu.tab.pinned ? (
               <>
-                <PinOff size={14} className="text-amber-500" />
+                <PinOff size={14} className="text-amber-700" />
                 <span>{t('tabs.contextUnpin', 'Lepas Sematan (Unpin)')}</span>
               </>
             ) : (
               <>
-                <Pin size={14} className="text-amber-500" />
+                <Pin size={14} className="text-amber-700" />
                 <span>{t('tabs.contextPin', 'Sematkan Tab (Pin)')}</span>
               </>
             )}

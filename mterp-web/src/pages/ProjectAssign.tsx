@@ -9,6 +9,7 @@ import { Card, LoadingOverlay } from '../components/shared';
 import { useAuth } from '../contexts/AuthContext';
 import { PhotoView } from 'react-photo-view';
 import { getImageUrl } from '../utils/image';
+import { notify } from '../utils/feedback';
 
 interface Worker {
   _id: string;
@@ -166,7 +167,7 @@ export default function ProjectAssign() {
       // Refresh project list to reflect new counts
       fetchProjects();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to save assignments');
+      notify(err.response?.data?.msg || 'Failed to save assignments');
     } finally {
       setSaving(false);
     }
@@ -253,12 +254,12 @@ export default function ProjectAssign() {
                         </div>
                         <div className="flex items-center gap-2">
                           <span
-                            className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                            className="text-xs font-bold px-2 py-0.5 rounded-full"
                             style={{ backgroundColor: s.bg, color: s.text }}
                           >
                             {s.label}
                           </span>
-                          <span className="text-[10px] text-text-muted font-medium">
+                          <span className="text-xs text-text-muted font-medium">
                             {(p.assignedTo?.length ?? 0)} assigned
                           </span>
                         </div>
@@ -400,7 +401,7 @@ export default function ProjectAssign() {
                           <div className="text-sm font-bold text-text-primary truncate">{w.fullName}</div>
                           <div className="text-xs text-text-muted truncate">@{w.username}</div>
                           <span
-                            className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 capitalize"
+                            className="inline-block text-xs font-bold px-2 py-0.5 rounded-full mt-1 capitalize"
                             style={{ backgroundColor: rc.bg, color: rc.text }}
                           >
                             {w.role.replace(/_/g, ' ')}

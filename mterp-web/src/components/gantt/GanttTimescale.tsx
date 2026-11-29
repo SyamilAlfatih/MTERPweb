@@ -136,7 +136,7 @@ export const GanttTimescale: React.FC<GanttTimescaleProps> = ({
       style={{ width: totalWidth, minWidth: '100%', height: 50 }}
     >
       {/* Major Tier (Month / Year) */}
-      <div className="relative h-6 border-b border-slate-300 text-[11px] font-bold text-slate-700 overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="relative h-6 border-b border-slate-300 text-xs font-bold text-slate-700 overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100">
         {majorSegments.map((seg, idx) => (
           <div
             key={idx}
@@ -149,7 +149,7 @@ export const GanttTimescale: React.FC<GanttTimescaleProps> = ({
       </div>
 
       {/* Minor Tier (Days / Weeks) */}
-      <div className="relative h-6 flex overflow-hidden text-[11px] text-slate-600 font-medium bg-white">
+      <div className="relative h-6 flex overflow-hidden text-xs text-slate-600 font-medium bg-white">
         {minorUnits.map(u => (
           <div
             key={u.key}
@@ -163,7 +163,7 @@ export const GanttTimescale: React.FC<GanttTimescaleProps> = ({
             style={{ left: u.left, width: u.width }}
           >
             <span className="leading-tight">{u.label}</span>
-            {u.subLabel && <span className="text-[9px] leading-none opacity-70 font-normal">{u.subLabel}</span>}
+            {u.subLabel && <span className="text-xs leading-none opacity-70 font-normal">{u.subLabel}</span>}
           </div>
         ))}
       </div>

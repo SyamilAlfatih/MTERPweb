@@ -544,7 +544,7 @@ export default function Profile() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-sm font-bold text-text-primary">Authenticator App (TOTP 6-Digit)</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-black uppercase ${
                       twoFactorEnabled
                         ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                         : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -558,7 +558,7 @@ export default function Profile() {
                   <strong> Penyesuaian Rekap Presensi Manual</strong> atau menyetujui <strong>Klaim Lupa Check-Out</strong>.
                 </p>
                 {twoFactorEnabled && (
-                  <p className="text-[11px] font-semibold text-emerald-700 m-0 mt-1">
+                  <p className="text-xs font-semibold text-emerald-700 m-0 mt-1">
                     Sisa Backup Codes sekali pakai: <strong>{backupCodesRemaining}</strong> kode
                   </p>
                 )}
@@ -668,7 +668,7 @@ export default function Profile() {
                 <button
                   type="submit"
                   disabled={twoFactorLoading}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
                   {twoFactorLoading ? 'Memverifikasi...' : 'Verifikasi & Aktifkan 2FA'}
                 </button>
@@ -689,13 +689,13 @@ export default function Profile() {
                     setCopiedBackup(true);
                     setTimeout(() => setCopiedBackup(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-[11px] font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold cursor-pointer"
                 >
                   {copiedBackup ? <Check size={12} /> : <Copy size={12} />}
                   <span>{copiedBackup ? 'Disalin' : 'Salin Semua'}</span>
                 </button>
               </div>
-              <p className="text-[11px] text-amber-800 m-0">
+              <p className="text-xs text-amber-800 m-0">
                 Simpan kode ini di tempat aman. Setiap kode hanya dapat digunakan 1 kali jika Anda kehilangan akses ke perangkat Authenticator.
               </p>
               <div className="grid grid-cols-2 gap-2">

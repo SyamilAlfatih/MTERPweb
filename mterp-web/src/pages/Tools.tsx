@@ -35,6 +35,7 @@ import ToolMovementsDrawer from '../components/tools/ToolMovementsDrawer';
 import WarehouseManagementModal from '../components/tools/WarehouseManagementModal';
 import ToolsMapView from '../components/tools/ToolsMapView';
 import CaptureWatermarkModal from '../components/tools/CaptureWatermarkModal';
+import {notify, confirmDialog } from '../utils/feedback';
 
 const COLORS = ['#10B981', '#3B82F6', '#F59E0B', '#EF4444'];
 
@@ -580,11 +581,11 @@ export default function Tools() {
 
   const handleSave = async () => {
     if (!formData.nama.trim()) {
-      alert(t('tools.messages.nameRequired', 'Nama alat / mesin wajib diisi'));
+      notify(t('tools.messages.nameRequired', 'Nama alat / mesin wajib diisi'));
       return;
     }
     if (!editingTool && !photo) {
-      alert(t('tools.messages.photoRequired', 'Bukti foto fisik alat wajib dilampirkan'));
+      notify(t('tools.messages.photoRequired', 'Bukti foto fisik alat wajib dilampirkan'));
       return;
     }
     
@@ -626,19 +627,19 @@ export default function Tools() {
       setIsAddToolCameraOpen(false);
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || t('tools.messages.saveFailed', 'Gagal menyimpan alat'));
+      notify(err.response?.data?.msg || t('tools.messages.saveFailed', 'Gagal menyimpan alat'));
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleDelete = async (tool: Tool) => {
-    if (!confirm(t('tools.messages.deleteConfirm', { name: tool.nama }))) return;
+    if (!await confirmDialog(t('tools.messages.deleteConfirm', { name: tool.nama }))) return;
     try {
       await deleteTool(tool._id);
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || t('tools.messages.deleteFailed'));
+      notify(err.response?.data?.msg || t('tools.messages.deleteFailed'));
     }
   };
 
@@ -656,7 +657,7 @@ export default function Tools() {
       setSelectedToolIds([]);
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal mengubah kondisi alat massal');
+      notify(err.response?.data?.msg || 'Gagal mengubah kondisi alat massal');
     } finally {
       setBulkSubmitting(false);
     }
@@ -685,7 +686,7 @@ export default function Tools() {
       setSelectedToolIds([]);
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal merelokasi alat massal');
+      notify(err.response?.data?.msg || 'Gagal merelokasi alat massal');
     } finally {
       setBulkSubmitting(false);
     }
@@ -704,7 +705,7 @@ export default function Tools() {
       setSelectedToolIds([]);
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menghapus alat massal');
+      notify(err.response?.data?.msg || 'Gagal menghapus alat massal');
     } finally {
       setBulkSubmitting(false);
     }
@@ -724,7 +725,7 @@ export default function Tools() {
         text: `${selectedToolIds.length} alat terpilih berhasil diekspor ke Excel`,
       });
     } catch (err: any) {
-      alert('Gagal mengekspor alat terpilih');
+      notify('Gagal mengekspor alat terpilih');
     } finally {
       setIsExporting(false);
     }
@@ -747,7 +748,7 @@ export default function Tools() {
       {toastMessage && (
         <div className="p-3 rounded-xl border flex items-center justify-between gap-3 text-xs font-semibold shadow-xs bg-emerald-50 text-emerald-900 border-emerald-200 animate-in fade-in slide-in-from-top-1 duration-150">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+            <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
             <span>{toastMessage.text}</span>
           </div>
           <button
@@ -802,7 +803,7 @@ export default function Tools() {
               setShowExportModal(true);
             }}
             disabled={tools.length === 0 || isExporting}
-            className="flex items-center gap-1.5 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+            className="flex items-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
             title={t('tools.actions.exportExcel')}
           >
             {isExporting ? (
@@ -840,7 +841,7 @@ export default function Tools() {
           <Package size={15} />
           <span>Semua Inventaris</span>
           <span
-            className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+            className={`px-1.5 py-0.5 rounded-full text-xs font-mono font-bold ${
               activeTab === 'inventory' ? 'bg-white/25 text-white' : 'bg-slate-200 dark:bg-slate-700 text-text-primary'
             }`}
           >
@@ -860,11 +861,11 @@ export default function Tools() {
           <User size={15} />
           <span>Alat Saya (Peminjaman)</span>
           <span
-            className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+            className={`px-1.5 py-0.5 rounded-full text-xs font-mono font-bold ${
               myTools.length > 0
                 ? activeTab === 'my_tools'
                   ? 'bg-emerald-400 text-slate-900'
-                  : 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                  : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
                 : activeTab === 'my_tools'
                 ? 'bg-white/25 text-white'
                 : 'bg-slate-200 dark:bg-slate-700 text-text-primary'
@@ -886,7 +887,7 @@ export default function Tools() {
           <Compass size={15} />
           <span>Peta Lokasi & Geofence</span>
           <span
-            className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+            className={`px-1.5 py-0.5 rounded-full text-xs font-mono font-bold ${
               activeTab === 'map' ? 'bg-white/25 text-white' : 'bg-slate-200 dark:bg-slate-700 text-text-primary'
             }`}
           >
@@ -949,8 +950,8 @@ export default function Tools() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">{tool.kategori || 'Alat'}</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider">{tool.kategori || 'Alat'}</span>
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                           {tool.kondisi || 'Baik'}
                         </span>
                       </div>
@@ -959,7 +960,7 @@ export default function Tools() {
                         Stok: <span className="font-bold text-text-primary">{tool.stok} {tool.satuan}</span>
                       </p>
                       {tool.binRef && (
-                        <p className="text-[11px] text-cyan-600 dark:text-cyan-400 font-semibold mt-0.5 truncate">
+                        <p className="text-xs text-cyan-600 dark:text-cyan-400 font-semibold mt-0.5 truncate">
                           Rak Asal: {tool.binRef}
                         </p>
                       )}
@@ -971,7 +972,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => openMovementModal(tool, 'return')}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
                     >
                       <Camera size={14} />
                       <span>Kembalikan (Return)</span>
@@ -1151,7 +1152,7 @@ export default function Tools() {
                 >
                   <Icon size={13} />
                   <span>{filterLabelMapping[f.label]}</span>
-                  <span className={`py-[0.5px] px-1.5 rounded-full text-[10px] font-mono font-bold ${filter === f.key ? 'bg-white/25 text-white' : 'bg-slate-200 dark:bg-slate-700 text-text-primary'}`}>{filterCounts[f.key]}</span>
+                  <span className={`py-[0.5px] px-1.5 rounded-full text-xs font-mono font-bold ${filter === f.key ? 'bg-white/25 text-white' : 'bg-slate-200 dark:bg-slate-700 text-text-primary'}`}>{filterCounts[f.key]}</span>
                 </button>
               );
             })}
@@ -1229,7 +1230,7 @@ export default function Tools() {
                   >
                     <Columns3 size={14} />
                     <span>Kolom</span>
-                    <span className="font-mono tabular-nums text-[10px] bg-primary/20 text-primary px-1.5 py-0.2 rounded font-black">
+                    <span className="font-mono tabular-nums text-xs bg-primary/20 text-primary px-1.5 py-0.2 rounded font-black">
                       {Object.values(visibleColumns).filter(Boolean).length}/{TOOL_TABLE_COLUMNS.length}
                     </span>
                     <ChevronDown size={12} className={`transition-transform duration-200 ${isColumnDropdownOpen ? 'rotate-180' : ''}`} />
@@ -1243,15 +1244,15 @@ export default function Tools() {
                           <button
                             type="button"
                             onClick={handleSelectAllColumns}
-                            className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                            className="text-xs font-bold text-primary hover:underline cursor-pointer"
                           >
                             Semua
                           </button>
-                          <span className="text-text-muted text-[10px]">•</span>
+                          <span className="text-text-muted text-xs">•</span>
                           <button
                             type="button"
                             onClick={handleResetColumns}
-                            className="text-[10px] font-bold text-text-muted hover:text-text-primary cursor-pointer"
+                            className="text-xs font-bold text-text-muted hover:text-text-primary cursor-pointer"
                           >
                             Reset
                           </button>
@@ -1296,12 +1297,12 @@ export default function Tools() {
               <div className="flex items-center gap-2">
                 <PieChartIcon size={16} className="text-primary" />
                 <span>Statistik & Ringkasan Kondisi</span>
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-primary/10 text-primary font-mono font-bold">
+                <span className="px-1.5 py-0.5 rounded-full text-xs bg-primary/10 text-primary font-mono font-bold">
                   {stats.total || 0} Unit
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-text-muted">
-                <span className="text-[11px] font-medium">{showChartOnMobile ? 'Tutup' : 'Lihat Grafik'}</span>
+                <span className="text-xs font-medium">{showChartOnMobile ? 'Tutup' : 'Lihat Grafik'}</span>
                 {showChartOnMobile ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </div>
             </button>
@@ -1383,7 +1384,7 @@ export default function Tools() {
                       <span>Pilih Semua ({filteredTools.length})</span>
                     </label>
                     {selectedToolIds.length > 0 && (
-                      <span className="text-[11px] font-black text-blue-900 px-2 py-0.5 rounded-full bg-blue-100 border border-blue-200">
+                      <span className="text-xs font-black text-blue-900 px-2 py-0.5 rounded-full bg-blue-100 border border-blue-200">
                         {selectedToolIds.length} terpilih
                       </span>
                     )}
@@ -1405,11 +1406,11 @@ export default function Tools() {
                                 {isCollapsed ? <ChevronRight size={13} /> : <ChevronDown size={13} />}
                               </span>
                               <span className="font-black text-xs text-slate-900 truncate">{group.label}</span>
-                              <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-200 font-black text-[10px] shrink-0">
+                              <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-200 font-black text-xs shrink-0">
                                 {group.tools.length} Alat
                               </span>
                             </div>
-                            <span className="text-[10px] text-slate-600 font-mono shrink-0">
+                            <span className="text-xs text-slate-600 font-mono shrink-0">
                               Stok: <strong className="text-slate-900 font-black">{group.totalStock}</strong>
                             </span>
                           </div>
@@ -1441,7 +1442,7 @@ export default function Tools() {
                                         checked={selectedToolIds.includes(tool._id)}
                                         onChange={(e) => handleToggleSelectTool(tool._id, e)}
                                       />
-                                      <span className="text-[10px] font-mono text-slate-500 font-bold w-3.5 text-center">
+                                      <span className="text-xs font-mono text-slate-500 font-bold w-3.5 text-center">
                                         {index + 1}
                                       </span>
                                     </div>
@@ -1458,11 +1459,11 @@ export default function Tools() {
                                       <div className="font-bold text-xs text-slate-900 truncate">{tool.nama}</div>
                                       <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                                         {tool.kategori && (
-                                          <span className="text-[10px] text-slate-600 font-semibold">{tool.kategori}</span>
+                                          <span className="text-xs text-slate-600 font-semibold">{tool.kategori}</span>
                                         )}
-                                        {tool.kategori && <span className="text-[10px] text-slate-400">•</span>}
+                                        {tool.kategori && <span className="text-xs text-slate-400">•</span>}
                                         <span
-                                          className="text-[9px] font-black py-0.5 px-2 rounded-full inline-flex items-center gap-1 border"
+                                          className="text-xs font-black py-0.5 px-2 rounded-full inline-flex items-center gap-1 border"
                                           style={{ backgroundColor: condStyle.bg, color: condStyle.color, borderColor: `${condStyle.color}40` }}
                                         >
                                           <CondIcon size={9} />
@@ -1474,7 +1475,7 @@ export default function Tools() {
 
                                   <div className="shrink-0 text-right">
                                     <span className="text-xs font-mono font-black text-slate-900 bg-slate-100 border border-slate-200 py-0.5 px-1.5 rounded">
-                                      {tool.stok} <span className="font-sans text-[10px] font-semibold text-slate-500">{tool.satuan}</span>
+                                      {tool.stok} <span className="font-sans text-xs font-semibold text-slate-500">{tool.satuan}</span>
                                     </span>
                                   </div>
                                 </div>
@@ -1483,21 +1484,21 @@ export default function Tools() {
                                 <div className="flex items-center justify-between gap-2 text-xs pl-6 text-slate-700 flex-wrap">
                                   <div className="flex items-center gap-1 truncate max-w-[200px]">
                                     {tool.warehouseId && typeof tool.warehouseId === 'object' ? (
-                                      <span className="inline-flex items-center gap-1 font-bold text-cyan-800 truncate text-[11px]">
+                                      <span className="inline-flex items-center gap-1 font-bold text-cyan-800 truncate text-xs">
                                         <WarehouseIcon size={12} className="shrink-0" />
                                         {tool.warehouseId.name} {tool.binRef ? `(${tool.binRef})` : ''}
                                       </span>
                                     ) : tool.lokasi ? (
-                                      <span className="inline-flex items-center gap-1 text-slate-700 font-medium truncate text-[11px]">
+                                      <span className="inline-flex items-center gap-1 text-slate-700 font-medium truncate text-xs">
                                         <MapPin size={12} className="shrink-0 text-slate-500" />
                                         {tool.lokasi} {tool.binRef ? `(${tool.binRef})` : ''}
                                       </span>
                                     ) : (
-                                      <span className="text-slate-400 italic text-[11px]">Lokasi belum disetel</span>
+                                      <span className="text-slate-400 italic text-xs">Lokasi belum disetel</span>
                                     )}
                                   </div>
 
-                                  <div className="text-[11px]">
+                                  <div className="text-xs">
                                     {tool.assignedTo ? (
                                       <span className="inline-flex items-center gap-1 text-blue-900 font-bold">
                                         <User size={11} />
@@ -1516,7 +1517,7 @@ export default function Tools() {
 
                                 {/* Row Bottom: Last Checked Date + Compact Touch Action Buttons */}
                                 <div className="flex items-center justify-between gap-2 pl-6 pt-1.5 border-t border-slate-200">
-                                  <span className="text-[10px] text-slate-500 font-medium">
+                                  <span className="text-xs text-slate-500 font-medium">
                                     {tool.lastChecked ? `Cek: ${formatDateDisplay(tool.lastChecked)}` : '-'}
                                   </span>
 
@@ -1524,7 +1525,7 @@ export default function Tools() {
                                     <button
                                       type="button"
                                       onClick={() => openMovementModal(tool)}
-                                      className="py-1 px-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white text-[11px] font-bold flex items-center gap-1 min-h-[30px] active:scale-95 cursor-pointer shadow-2xs"
+                                      className="py-1 px-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white text-xs font-bold flex items-center gap-1 min-h-[30px] active:scale-95 cursor-pointer shadow-2xs"
                                       title="Gerakkan / Pindahkan Alat"
                                     >
                                       <Camera size={12} />
@@ -1570,7 +1571,7 @@ export default function Tools() {
                 <div className="hidden sm:block overflow-x-auto w-full">
                   <table role="grid" aria-rowcount={filteredTools.length} className="w-full border-collapse text-left">
                     <thead>
-                      <tr role="row" className="bg-slate-900 text-white border-b-2 border-slate-950 text-[11px] font-black uppercase tracking-wider select-none">
+                      <tr role="row" className="bg-slate-900 text-white border-b-2 border-slate-950 text-xs font-black uppercase tracking-wider select-none">
                         <th role="columnheader" className={`${DENSITY_CONFIG[tableDensity].th} sm:sticky sm:left-0 z-30 bg-slate-900 text-white w-11 text-center border-r border-slate-800`}>
                           <div className="flex items-center justify-center">
                             <input
@@ -1648,14 +1649,14 @@ export default function Tools() {
                                       <span className="font-black text-xs text-slate-900 tracking-tight">
                                         {group.label}
                                       </span>
-                                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-black text-[10px]">
+                                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-black text-xs">
                                         {group.tools.length} Alat
                                       </span>
-                                      <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-900 border border-slate-300 font-mono font-black text-[10px]">
+                                      <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-900 border border-slate-300 font-mono font-black text-xs">
                                         Total Stok: {group.totalStock}
                                       </span>
                                     </div>
-                                    <div className="flex items-center gap-1.5 text-[10px]">
+                                    <div className="flex items-center gap-1.5 text-xs">
                                       {group.kondisiCount.baik > 0 && (
                                         <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 font-black">
                                           {group.kondisiCount.baik} Baik
@@ -1727,7 +1728,7 @@ export default function Tools() {
                                           <div className="min-w-0">
                                             <div className="font-bold text-slate-900 truncate text-xs sm:text-sm">{tool.nama}</div>
                                             {!visibleColumns.kategori && tool.kategori && (
-                                              <span className="text-[11px] text-slate-600 font-medium">{tool.kategori}</span>
+                                              <span className="text-xs text-slate-600 font-medium">{tool.kategori}</span>
                                             )}
                                           </div>
                                         </div>
@@ -1779,7 +1780,7 @@ export default function Tools() {
                                               {tool.warehouseId.name}
                                             </span>
                                             {tool.binRef && (
-                                              <span className="text-[10px] font-mono text-slate-600 font-semibold truncate">
+                                              <span className="text-xs font-mono text-slate-600 font-semibold truncate">
                                                 {tool.binRef}
                                               </span>
                                             )}
@@ -1791,7 +1792,7 @@ export default function Tools() {
                                               {tool.lokasi}
                                             </span>
                                             {tool.binRef && (
-                                              <span className="text-[10px] font-mono text-slate-600 font-semibold truncate">
+                                              <span className="text-xs font-mono text-slate-600 font-semibold truncate">
                                                 {tool.binRef}
                                               </span>
                                             )}
@@ -1927,14 +1928,14 @@ export default function Tools() {
                               {isCollapsed ? <ChevronRight size={13} /> : <ChevronDown size={13} />}
                             </span>
                             <span className="font-black text-xs text-slate-900 tracking-tight">{group.label}</span>
-                            <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-[10px] border border-blue-200">
+                            <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-xs border border-blue-200">
                               {group.tools.length} Alat
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-900 font-mono font-bold text-[10px] border border-slate-300">
+                            <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-900 font-mono font-bold text-xs border border-slate-300">
                               Total Stok: {group.totalStock}
                             </span>
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px]">
+                          <div className="flex items-center gap-1.5 text-xs">
                             {group.kondisiCount.baik > 0 && <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">{group.kondisiCount.baik} Baik</span>}
                             {group.kondisiCount.maintenance > 0 && <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold">{group.kondisiCount.maintenance} Servis</span>}
                             {group.kondisiCount.rusak > 0 && <span className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">{group.kondisiCount.rusak} Rusak</span>}
@@ -1993,10 +1994,10 @@ export default function Tools() {
                                       </div>
                                       <div className="flex items-center gap-1.5 flex-wrap mb-2">
                                         {tool.kategori && (
-                                          <span className="text-[10px] font-semibold text-text-secondary bg-bg-secondary py-[1px] px-2 rounded-full">{tool.kategori}</span>
+                                          <span className="text-xs font-semibold text-text-secondary bg-bg-secondary py-[1px] px-2 rounded-full">{tool.kategori}</span>
                                         )}
                                         <span
-                                          className="text-[10px] font-bold py-[1px] px-2 rounded-full flex items-center gap-1"
+                                          className="text-xs font-bold py-[1px] px-2 rounded-full flex items-center gap-1"
                                           style={{ backgroundColor: condStyle.bg, color: condStyle.color }}
                                         >
                                           <CondIcon size={11} />
@@ -2143,7 +2144,7 @@ export default function Tools() {
               {/* Photo Evidence Section (Mandatory Watermark Camera) */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                  Bukti Foto Fisik & Watermark GPS {!editingTool && <span className="text-rose-500">* (Wajib)</span>}
+                  Bukti Foto Fisik & Watermark GPS {!editingTool && <span className="text-rose-600">* (Wajib)</span>}
                 </label>
 
                 {photoPreview ? (
@@ -2157,11 +2158,11 @@ export default function Tools() {
                         />
                       </PhotoView>
                       <div className="text-xs">
-                        <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+                        <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
                           <ShieldCheck size={14} />
                           <span>Foto & Watermark Siap</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                           {capturedGpsInfo?.lat != null
                             ? `GPS: ${capturedGpsInfo.lat.toFixed(5)}, ${capturedGpsInfo.lng?.toFixed(5)}`
                             : photo
@@ -2200,8 +2201,8 @@ export default function Tools() {
                       <Camera size={18} />
                       <span>Nyalakan Kamera & Ambil Foto Bukti Watermark</span>
                     </button>
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-1">
-                      <span className="text-rose-500 font-semibold">* Registrasi alat baru mewajibkan bukti fisik foto</span>
+                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                      <span className="text-rose-600 font-semibold">* Registrasi alat baru mewajibkan bukti fisik foto</span>
                       <button
                         type="button"
                         onClick={() => document.getElementById('tool-photo-input')?.click()}
@@ -2225,7 +2226,7 @@ export default function Tools() {
               {/* Tool Name */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                  {t('tools.modal.name', 'Nama Alat / Mesin')} <span className="text-rose-500">*</span>
+                  {t('tools.modal.name', 'Nama Alat / Mesin')} <span className="text-rose-600">*</span>
                 </label>
                 <input
                   className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
@@ -2299,7 +2300,7 @@ export default function Tools() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    {t('tools.modal.stock', 'Stok')} <span className="text-rose-500">*</span>
+                    {t('tools.modal.stock', 'Stok')} <span className="text-rose-600">*</span>
                   </label>
                   <input
                     className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
@@ -2378,7 +2379,7 @@ export default function Tools() {
                   <span className="font-bold text-slate-800 dark:text-white">
                     Kebijakan Audit Fisik Terverifikasi (Verifiable Physical Evidence):
                   </span>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Watermark otomatis membubuhkan koordinat GPS, timestamp WIB, dan identitas petugas langsung pada canvas gambar untuk validitas audit aset konstruksi.
                   </p>
                 </div>
@@ -2498,11 +2499,11 @@ export default function Tools() {
                     >
                       <div className="flex items-center justify-between font-bold text-text-primary">
                         <span>Hanya Terpilih</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
                           {selectedToolIds.length}
                         </span>
                       </div>
-                      <span className="text-[11px] text-text-muted mt-1 leading-snug">
+                      <span className="text-xs text-text-muted mt-1 leading-snug">
                         Item yang dicentang di tabel/kartu
                       </span>
                     </button>
@@ -2519,11 +2520,11 @@ export default function Tools() {
                   >
                     <div className="flex items-center justify-between font-bold text-text-primary">
                       <span>{t('tools.export.scopeCurrent')}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
                         {filteredTools.length}
                       </span>
                     </div>
-                    <span className="text-[11px] text-text-muted mt-1 leading-snug">
+                    <span className="text-xs text-text-muted mt-1 leading-snug">
                       {search || filter !== 'all'
                         ? `${filter !== 'all' ? `Filter: ${filter}` : ''} ${search ? `| "${search}"` : ''}`
                         : 'Menampilkan data yang difilter'}
@@ -2541,11 +2542,11 @@ export default function Tools() {
                   >
                     <div className="flex items-center justify-between font-bold text-text-primary">
                       <span>{t('tools.export.scopeAll')}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[11px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold">
                         {tools.length}
                       </span>
                     </div>
-                    <span className="text-[11px] text-text-muted mt-1 leading-snug">
+                    <span className="text-xs text-text-muted mt-1 leading-snug">
                       Seluruh item di database tanpa filter
                     </span>
                   </button>
@@ -2562,7 +2563,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => setSelectedExportColumns(EXPORTABLE_TOOL_COLUMNS.map(c => c.key))}
-                      className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline cursor-pointer"
                     >
                       {t('tools.export.selectAll')}
                     </button>
@@ -2570,7 +2571,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => setSelectedExportColumns(DEFAULT_EXPORT_COLUMNS)}
-                      className="text-[11px] font-bold text-primary hover:text-primary-light hover:underline cursor-pointer"
+                      className="text-xs font-bold text-primary hover:text-primary-light hover:underline cursor-pointer"
                     >
                       {t('tools.export.presetDefault')}
                     </button>
@@ -2578,7 +2579,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => setSelectedExportColumns(COMPACT_EXPORT_COLUMNS)}
-                      className="text-[11px] font-bold text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
+                      className="text-xs font-bold text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
                     >
                       {t('tools.export.presetCompact')}
                     </button>
@@ -2609,7 +2610,7 @@ export default function Tools() {
                               setSelectedExportColumns([...selectedExportColumns, col.key]);
                             }
                           }}
-                          className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                          className="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                         />
                         <span className="truncate">{col.label}</span>
                       </label>
@@ -2625,11 +2626,11 @@ export default function Tools() {
                     type="checkbox"
                     checked={includeExportHeaders}
                     onChange={e => setIncludeExportHeaders(e.target.checked)}
-                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                    className="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                   />
                   <span>{t('tools.export.includeHeaders')}</span>
                 </label>
-                <span className="text-[11px] text-text-muted font-mono">Format: .xlsx</span>
+                <span className="text-xs text-text-muted font-mono">Format: .xlsx</span>
               </div>
             </div>
 
@@ -2646,7 +2647,7 @@ export default function Tools() {
                 type="button"
                 onClick={async () => {
                   if (selectedExportColumns.length === 0) {
-                    alert(t('tools.export.selectAtLeastOneColumn'));
+                    notify(t('tools.export.selectAtLeastOneColumn'));
                     return;
                   }
 
@@ -2676,13 +2677,13 @@ export default function Tools() {
                     setTimeout(() => setExportSuccess(false), 4000);
                   } catch (err: any) {
                     console.error('Failed to export tools to Excel:', err);
-                    alert(err.response?.data?.msg || t('tools.export.failedMsg'));
+                    notify(err.response?.data?.msg || t('tools.export.failedMsg'));
                   } finally {
                     setIsExporting(false);
                   }
                 }}
                 disabled={isExporting || selectedExportColumns.length === 0}
-                className="flex items-center gap-2 py-2.5 px-5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-emerald-700/20 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+                className="flex items-center gap-2 py-2.5 px-5 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-emerald-700/20 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
               >
                 {isExporting ? (
                   <>
@@ -2785,7 +2786,7 @@ export default function Tools() {
             </div>
             <div className="hidden sm:block">
               <span className="text-xs font-black text-white">Dipilih</span>
-              <span className="text-[10px] text-slate-400 block font-medium">Bulk Action</span>
+              <span className="text-xs text-slate-400 block font-medium">Bulk Action</span>
             </div>
           </div>
 
@@ -2861,7 +2862,7 @@ export default function Tools() {
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                   bulkActionModal.type === 'condition'
-                    ? 'bg-amber-500/15 text-amber-600 border-amber-300'
+                    ? 'bg-amber-500/15 text-amber-700 border-amber-300'
                     : bulkActionModal.type === 'relocate'
                     ? 'bg-cyan-500/15 text-cyan-600 border-cyan-300'
                     : 'bg-rose-500/15 text-rose-600 border-rose-300'
@@ -3008,7 +3009,7 @@ export default function Tools() {
                       </p>
                     </div>
                   </div>
-                  <p className="text-text-muted text-[11px] m-0">
+                  <p className="text-text-muted text-xs m-0">
                     Klik tombol konfirmasi di bawah untuk memproses penghapusan massal.
                   </p>
                 </div>

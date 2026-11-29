@@ -67,6 +67,7 @@ import {
   ApiKeyManagementModal, 
   UserImportExportBar 
 } from '../components/users';
+import {notify, confirmDialog } from '../utils/feedback';
 
 const ROLE_OPTIONS = [
   { value: 'worker', label: 'Worker' },
@@ -129,13 +130,13 @@ const DENSITY_CONFIG = {
     th: 'py-2 px-3 text-xs',
     td: 'py-2 px-3 text-xs',
     avatar: 'w-7 h-7 text-xs',
-    subText: 'text-[10px]',
+    subText: 'text-xs',
   },
   normal: {
     th: 'py-3 px-3.5 text-xs',
     td: 'py-2.5 px-3.5 text-xs',
     avatar: 'w-8 h-8 text-xs',
-    subText: 'text-[11px]',
+    subText: 'text-xs',
   },
   comfortable: {
     th: 'py-3.5 px-4 text-xs',
@@ -309,7 +310,7 @@ export default function Users() {
       setUsers(data);
     } catch (error) {
       console.error('Failed to load users', error);
-      alert('Failed to load users');
+      notify('Failed to load users');
     } finally {
       setIsLoading(false);
     }
@@ -596,9 +597,9 @@ export default function Users() {
       fetchUsers();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to create user');
+        notify(error.response?.data?.msg || 'Failed to create user');
       } else {
-        alert('An unexpected error occurred');
+        notify('An unexpected error occurred');
       }
     }
   };
@@ -640,38 +641,38 @@ export default function Users() {
       fetchUsers();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to update user profile');
+        notify(error.response?.data?.msg || 'Failed to update user profile');
       } else {
-        alert('An unexpected error occurred');
+        notify('An unexpected error occurred');
       }
     }
   };
 
   const handleDeleteUser = async (id: string) => {
-    if (window.confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+    if (await confirmDialog('Are you sure you want to delete this user? This action cannot be undone.')) {
       try {
         await deleteUser(id);
         fetchUsers();
       } catch (error: unknown) {
         if (error instanceof AxiosError) {
-          alert(error.response?.data?.msg || 'Failed to delete user');
+          notify(error.response?.data?.msg || 'Failed to delete user');
         } else {
-          alert('An unexpected error occurred');
+          notify('An unexpected error occurred');
         }
       }
     }
   };
 
   const handleVerifyUser = async (id: string) => {
-    if (window.confirm('Bypass email verification for this user?')) {
+    if (await confirmDialog('Bypass email verification for this user?')) {
       try {
         await verifyUserManually(id);
         fetchUsers();
       } catch (error: unknown) {
         if (error instanceof AxiosError) {
-          alert(error.response?.data?.msg || 'Failed to verify user');
+          notify(error.response?.data?.msg || 'Failed to verify user');
         } else {
-          alert('An unexpected error occurred');
+          notify('An unexpected error occurred');
         }
       }
     }
@@ -691,9 +692,9 @@ export default function Users() {
       fetchUsers();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to update role');
+        notify(error.response?.data?.msg || 'Failed to update role');
       } else {
-        alert('An unexpected error occurred');
+        notify('An unexpected error occurred');
       }
     }
   };
@@ -719,7 +720,7 @@ export default function Users() {
     if (!resetTargetUser?._id) return;
     const pwd = providedPassword !== undefined ? providedPassword : customPassword;
     if (pwd && pwd.trim().length < 6) {
-      alert('Password minimal 6 karakter');
+      notify('Password minimal 6 karakter');
       return;
     }
 
@@ -734,9 +735,9 @@ export default function Users() {
       fetchUsers();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Gagal mereset kata sandi');
+        notify(error.response?.data?.msg || 'Gagal mereset kata sandi');
       } else {
-        alert('Terjadi kesalahan yang tidak terduga');
+        notify('Terjadi kesalahan yang tidak terduga');
       }
     } finally {
       setIsResettingPassword(false);
@@ -853,9 +854,9 @@ export default function Users() {
       }
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to submit bulk users');
+        notify(error.response?.data?.msg || 'Failed to submit bulk users');
       } else {
-        alert('An unexpected error occurred during bulk create');
+        notify('An unexpected error occurred during bulk create');
       }
     } finally {
       setIsBulkSubmitting(false);
@@ -884,7 +885,7 @@ export default function Users() {
               <h1 className="text-xl font-bold text-text-primary m-0 tracking-tight">
                 Database Pekerja & Pengguna
               </h1>
-              <span className="bg-primary/10 text-primary border border-primary/20 text-[11px] font-bold px-2 py-0.5 rounded-full font-mono tabular-nums">
+              <span className="bg-primary/10 text-primary border border-primary/20 text-xs font-bold px-2 py-0.5 rounded-full font-mono tabular-nums">
                 {users.length} Total
               </span>
             </div>
@@ -898,7 +899,7 @@ export default function Users() {
         <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
           {/* Quick Add (Bulk) */}
           <button 
-            className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-3.5 rounded-lg text-xs font-bold cursor-pointer transition-all shadow-xs hover:-translate-y-0.5 active:scale-95 flex-1 sm:flex-initial"
+            className="flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white py-2 px-3.5 rounded-lg text-xs font-bold cursor-pointer transition-all shadow-xs hover:-translate-y-0.5 active:scale-95 flex-1 sm:flex-initial"
             onClick={() => {
               setBulkResult(null);
               setIsQuickAddModalOpen(true);
@@ -934,7 +935,7 @@ export default function Users() {
             <Key size={14} strokeWidth={2} />
             <span>API Keys</span>
             {apiKeyCount !== null && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 text-current font-bold font-mono">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/15 text-current font-bold font-mono">
                 {apiKeyCount}
               </span>
             )}
@@ -946,9 +947,9 @@ export default function Users() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <Card className="!p-4 border border-border-light flex items-center justify-between shadow-xs bg-bg-white hover:border-primary/40 transition-all rounded-xl">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Total Tenaga Kerja</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted">Total Tenaga Kerja</div>
             <div className="text-2xl font-bold font-mono tabular-nums text-text-primary mt-0.5 tracking-tight">{stats.total}</div>
-            <div className="text-[11px] font-medium text-text-secondary mt-0.5 flex items-center gap-1.5 flex-wrap">
+            <div className="text-xs font-medium text-text-secondary mt-0.5 flex items-center gap-1.5 flex-wrap">
               <span className="text-emerald-700 font-semibold">{users.filter(u => (u.employmentType || 'tetap') === 'tetap').length} Tetap</span>
               <span>•</span>
               <span className="text-blue-700 font-semibold">{users.filter(u => u.employmentType === 'kontrak').length} Kontrak</span>
@@ -963,22 +964,22 @@ export default function Users() {
 
         <Card className="!p-4 border border-border-light flex items-center justify-between shadow-xs bg-bg-white hover:border-emerald-300 transition-all rounded-xl">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Status Terverifikasi</div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-emerald-600 mt-0.5 tracking-tight">{stats.verified}</div>
-            <div className="text-[11px] text-text-muted mt-0.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted">Status Terverifikasi</div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-emerald-700 mt-0.5 tracking-tight">{stats.verified}</div>
+            <div className="text-xs text-text-muted mt-0.5">
               {stats.total > 0 ? Math.round((stats.verified / stats.total) * 100) : 0}% Akun Terverifikasi
             </div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200/60 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/60 shrink-0">
             <CheckCircle size={20} />
           </div>
         </Card>
 
         <Card className="!p-4 border border-border-light flex items-center justify-between shadow-xs bg-bg-white hover:border-primary/40 transition-all rounded-xl">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Tersertifikasi (Kompetensi)</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted">Tersertifikasi (Kompetensi)</div>
             <div className="text-2xl font-bold font-mono tabular-nums text-primary mt-0.5 tracking-tight">{stats.certified}</div>
-            <div className="text-[11px] text-primary/80 mt-0.5 flex items-center gap-1 font-medium">
+            <div className="text-xs text-primary/80 mt-0.5 flex items-center gap-1 font-medium">
               <Award size={12} />
               <span>{stats.total > 0 ? Math.round((stats.certified / stats.total) * 100) : 0}% Memiliki Lisensi</span>
             </div>
@@ -990,9 +991,9 @@ export default function Users() {
 
         <Card className="!p-4 border border-border-light flex items-center justify-between shadow-xs bg-bg-white hover:border-indigo-300 transition-all rounded-xl">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Bukti Ijazah Terunggah</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted">Bukti Ijazah Terunggah</div>
             <div className="text-2xl font-bold font-mono tabular-nums text-indigo-600 mt-0.5 tracking-tight">{stats.withProof}</div>
-            <div className="text-[11px] text-text-muted mt-0.5 flex items-center gap-1">
+            <div className="text-xs text-text-muted mt-0.5 flex items-center gap-1">
               <GraduationCap size={12} className="text-indigo-600" />
               <span>{stats.total > 0 ? Math.round((stats.withProof / stats.total) * 100) : 0}% Dokumen Lengkap</span>
             </div>
@@ -1007,7 +1008,7 @@ export default function Users() {
       <Card className="!p-4 border border-border-light rounded-xl bg-bg-white shadow-xs space-y-4">
         {/* Top Search Bar */}
         <div>
-          <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">
+          <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">
             Cari Pekerja (Nama, Username, Posisi, No HP, Jurusan, atau Sertifikasi)
           </label>
           <div className="relative">
@@ -1034,7 +1035,7 @@ export default function Users() {
         <div className="flex flex-wrap gap-3 items-end">
           {/* Filter by Employment Type */}
           <div className="w-full sm:w-[170px]">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Status Kerja</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Status Kerja</label>
             <div className="relative">
               <Briefcase size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
               <select 
@@ -1053,7 +1054,7 @@ export default function Users() {
 
           {/* Filter by Role */}
           <div className="w-full sm:w-[170px]">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Role / Peran</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Role / Peran</label>
             <div className="relative">
               <Filter size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
               <select 
@@ -1072,7 +1073,7 @@ export default function Users() {
 
           {/* Filter by Education */}
           <div className="w-full sm:w-[170px]">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Pendidikan</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Pendidikan</label>
             <div className="relative">
               <GraduationCap size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
               <select 
@@ -1091,7 +1092,7 @@ export default function Users() {
 
           {/* Filter by Competency */}
           <div className="w-full sm:w-[180px]">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Sertifikasi</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Sertifikasi</label>
             <div className="relative">
               <Award size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
               <select 
@@ -1110,7 +1111,7 @@ export default function Users() {
 
           {/* Sort By */}
           <div className="w-full sm:w-[160px]">
-            <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Urutan (Sort)</label>
+            <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Urutan (Sort)</label>
             <div className="relative">
               {sortBy === 'name-desc' ? (
                 <ArrowUpAZ size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -1236,7 +1237,7 @@ export default function Users() {
                         </span>
                         <span className="text-xs font-bold text-text-muted truncate">@{user.username}</span>
                         {user.position && (
-                          <span className="text-[11px] font-bold text-primary truncate mt-0.5">
+                          <span className="text-xs font-bold text-primary truncate mt-0.5">
                             {user.position}
                           </span>
                         )}
@@ -1247,7 +1248,7 @@ export default function Users() {
                   {/* Badges: Role & Employment Type */}
                   <div className="flex flex-wrap gap-1.5 mb-3.5">
                     {/* Role Badge */}
-                    <span className={`inline-block px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
+                    <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${
                       isDangerRole ? 'bg-danger-bg text-danger border border-danger/30' :
                       isWarningRole ? 'bg-warning-bg text-warning border border-warning/30' :
                       isInfoRole ? 'bg-info-bg text-info border border-info/30' :
@@ -1257,7 +1258,7 @@ export default function Users() {
                     </span>
 
                     {/* Employment Type Badge */}
-                    <span className={`inline-block px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border ${employmentConfig.bg} ${employmentConfig.text} ${employmentConfig.border}`}>
+                    <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border ${employmentConfig.bg} ${employmentConfig.text} ${employmentConfig.border}`}>
                       {employmentConfig.label.split(' ')[0]}
                     </span>
                   </div>
@@ -1275,19 +1276,19 @@ export default function Users() {
                         <span>{user.phone}</span>
                       </div>
                     ) : (
-                      <div className="text-text-muted/60 italic text-[11px]">No telepon belum ada</div>
+                      <div className="text-text-muted/60 italic text-xs">No telepon belum ada</div>
                     )}
                   </div>
 
                   {/* KONTAK DARURAT (Emergency Contact) Box */}
                   <div className="bg-red-500/5 p-3 rounded-xl border border-red-500/20 mb-4">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-red-700 flex items-center gap-1">
+                      <span className="text-xs font-black uppercase tracking-wider text-red-700 flex items-center gap-1">
                         <Phone size={12} className="text-red-600" />
                         Kontak Darurat
                       </span>
                       {user.emergencyContact?.relationship && (
-                        <span className="bg-red-500/10 text-red-800 text-[10px] font-bold px-1.5 py-0.2 rounded border border-red-500/20">
+                        <span className="bg-red-500/10 text-red-800 text-xs font-bold px-1.5 py-0.2 rounded border border-red-500/20">
                           {user.emergencyContact.relationship}
                         </span>
                       )}
@@ -1307,13 +1308,13 @@ export default function Users() {
                         )}
                       </div>
                     ) : (
-                      <span className="text-[11px] text-text-muted italic">Belum dicatat</span>
+                      <span className="text-xs text-text-muted italic">Belum dicatat</span>
                     )}
                   </div>
 
                   {/* Contract Period if available */}
                   {(user.contractStartDate || user.contractEndDate) && (
-                    <div className="flex items-center gap-1 text-[11px] font-bold text-text-secondary mb-3 bg-bg-secondary/60 px-2.5 py-1.5 rounded-lg">
+                    <div className="flex items-center gap-1 text-xs font-bold text-text-secondary mb-3 bg-bg-secondary/60 px-2.5 py-1.5 rounded-lg">
                       <Calendar size={13} className="text-text-muted" />
                       <span>
                         {user.contractStartDate ? new Date(user.contractStartDate).toLocaleDateString('id-ID') : '...'} s/d {user.contractEndDate ? new Date(user.contractEndDate).toLocaleDateString('id-ID') : 'Selesai'}
@@ -1325,20 +1326,20 @@ export default function Users() {
                   {(user.bpjsTk || user.bpjsKesehatan) && (
                     <div className="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 mb-3 text-xs">
                       <div>
-                        <span className="text-[9px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
-                          <ShieldCheck size={11} className="text-emerald-600" />
+                        <span className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
+                          <ShieldCheck size={11} className="text-emerald-700" />
                           BPJS TK
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-slate-800 truncate block select-all" title={user.bpjsTk}>
+                        <span className="font-mono text-xs font-bold text-slate-800 truncate block select-all" title={user.bpjsTk}>
                           {user.bpjsTk || '-'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[9px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
                           <HeartHandshake size={11} className="text-sky-600" />
                           BPJS Kes
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-slate-800 truncate block select-all" title={user.bpjsKesehatan}>
+                        <span className="font-mono text-xs font-bold text-slate-800 truncate block select-all" title={user.bpjsKesehatan}>
                           {user.bpjsKesehatan || '-'}
                         </span>
                       </div>
@@ -1348,13 +1349,13 @@ export default function Users() {
                   {/* Kualifikasi: Pendidikan & Sertifikasi */}
                   <div className="bg-bg-secondary/40 p-3 rounded-xl border border-border-light/80 mb-3 text-xs space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-text-muted flex items-center gap-1">
+                      <span className="text-xs font-black uppercase tracking-wider text-text-muted flex items-center gap-1">
                         <GraduationCap size={13} className="text-indigo-600" />
                         Pendidikan
                       </span>
                       {user.education?.level ? (
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-[11px] text-text-primary uppercase bg-indigo-500/10 text-indigo-700 px-1.5 py-0.2 rounded border border-indigo-500/20">
+                          <span className="font-bold text-xs text-text-primary uppercase bg-indigo-500/10 text-indigo-700 px-1.5 py-0.2 rounded border border-indigo-500/20">
                             {user.education.level}
                           </span>
                           {user.education.documentUrl && (
@@ -1372,7 +1373,7 @@ export default function Users() {
                         <button
                           type="button"
                           onClick={() => handleOpenPortfolio(user, 'education')}
-                          className="text-[10px] text-text-muted hover:text-primary italic cursor-pointer"
+                          className="text-xs text-text-muted hover:text-primary italic cursor-pointer"
                         >
                           + Catat
                         </button>
@@ -1380,7 +1381,7 @@ export default function Users() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1.5 border-t border-border-light/60">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-text-muted flex items-center gap-1">
+                      <span className="text-xs font-black uppercase tracking-wider text-text-muted flex items-center gap-1">
                         <Award size={13} className="text-primary" />
                         Sertifikasi
                       </span>
@@ -1388,7 +1389,7 @@ export default function Users() {
                         <button
                           type="button"
                           onClick={() => handleOpenPortfolio(user, 'competencies')}
-                          className="text-[11px] font-black text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-black text-primary hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>{user.competencies.length} Sertifikat</span>
                           <Eye size={12} />
@@ -1397,7 +1398,7 @@ export default function Users() {
                         <button
                           type="button"
                           onClick={() => handleOpenPortfolio(user, 'competencies')}
-                          className="text-[10px] text-text-muted hover:text-primary italic cursor-pointer"
+                          className="text-xs text-text-muted hover:text-primary italic cursor-pointer"
                         >
                           + Tambah
                         </button>
@@ -1413,12 +1414,12 @@ export default function Users() {
                       {user.isVerified ? (
                         <div className="flex items-center gap-1 text-success">
                           <CheckCircle size={15} strokeWidth={2.5} /> 
-                          <span className="text-[10px] font-black uppercase tracking-wider">Verified</span>
+                          <span className="text-xs font-black uppercase tracking-wider">Verified</span>
                         </div>
                       ) : (
                         <div className="flex items-center gap-1 text-warning">
                           <ShieldAlert size={15} strokeWidth={2.5} /> 
-                          <span className="text-[10px] font-black uppercase tracking-wider">Pending</span>
+                          <span className="text-xs font-black uppercase tracking-wider">Pending</span>
                         </div>
                       )}
                     </div>
@@ -1455,7 +1456,7 @@ export default function Users() {
                         <ShieldAlert size={16} />
                       </button>
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-amber-500/30 text-amber-600 cursor-pointer transition-all hover:bg-amber-500 hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-amber-500/30 text-amber-700 cursor-pointer transition-all hover:bg-amber-500 hover:text-white active:scale-95" 
                         onClick={() => handleOpenResetPassword(user)}
                         title="Reset Password Instan (Owner)"
                       >
@@ -1489,7 +1490,7 @@ export default function Users() {
               </span>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-text-muted font-bold text-[11px]">Baris:</span>
+                <span className="text-text-muted font-bold text-xs">Baris:</span>
                 <select
                   value={pageSize}
                   onChange={(e) => {
@@ -1584,7 +1585,7 @@ export default function Users() {
             <div className="flex items-center gap-2">
               {/* Density control */}
               <div className="flex items-center bg-white border border-border-light rounded-lg p-0.5 shadow-2xs">
-                <span className="text-[11px] font-bold text-text-muted px-2 select-none">Kerapatan:</span>
+                <span className="text-xs font-bold text-text-muted px-2 select-none">Kerapatan:</span>
                 <button
                   type="button"
                   onClick={() => setTableDensity('compact')}
@@ -1631,7 +1632,7 @@ export default function Users() {
                 >
                   <Columns3 size={14} />
                   <span>Kolom</span>
-                  <span className="font-mono tabular-nums text-[10px] bg-primary/20 text-primary px-1.5 py-0.2 rounded font-black">
+                  <span className="font-mono tabular-nums text-xs bg-primary/20 text-primary px-1.5 py-0.2 rounded font-black">
                     {Object.values(visibleColumns).filter(Boolean).length}/{DATA_TABLE_COLUMNS.length}
                   </span>
                   <ChevronDown size={12} className={`transition-transform duration-200 ${isColumnDropdownOpen ? 'rotate-180' : ''}`} />
@@ -1649,11 +1650,11 @@ export default function Users() {
                             DATA_TABLE_COLUMNS.forEach(c => allTrue[c.id] = true);
                             setVisibleColumns(allTrue);
                           }}
-                          className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                          className="text-xs font-bold text-primary hover:underline cursor-pointer"
                         >
                           Semua
                         </button>
-                        <span className="text-text-muted text-[10px]">•</span>
+                        <span className="text-text-muted text-xs">•</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -1661,7 +1662,7 @@ export default function Users() {
                             DATA_TABLE_COLUMNS.forEach(c => defaults[c.id] = true);
                             setVisibleColumns(defaults);
                           }}
-                          className="text-[10px] font-bold text-text-muted hover:text-text-primary cursor-pointer"
+                          className="text-xs font-bold text-text-muted hover:text-text-primary cursor-pointer"
                         >
                           Reset
                         </button>
@@ -1719,11 +1720,11 @@ export default function Users() {
                     <div className="flex items-center gap-1.5">
                       <span>Pekerja / Karyawan</span>
                       {sortBy === 'name-asc' ? (
-                        <span className="inline-flex items-center gap-0.5 text-[10px] text-primary font-black bg-primary/20 px-1.5 py-0.5 rounded">
+                        <span className="inline-flex items-center gap-0.5 text-xs text-primary font-black bg-primary/20 px-1.5 py-0.5 rounded">
                           <ArrowDownAZ size={12} /> A-Z
                         </span>
                       ) : sortBy === 'name-desc' ? (
-                        <span className="inline-flex items-center gap-0.5 text-primary font-black text-[10px] bg-primary/20 px-1.5 py-0.5 rounded">
+                        <span className="inline-flex items-center gap-0.5 text-primary font-black text-xs bg-primary/20 px-1.5 py-0.5 rounded">
                           <ArrowUpAZ size={12} /> Z-A
                         </span>
                       ) : (
@@ -1818,7 +1819,7 @@ export default function Users() {
                       {/* Status Kerja */}
                       {visibleColumns.employment && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
-                          <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border ${employmentConfig.bg} ${employmentConfig.text} ${employmentConfig.border}`}>
+                          <span className={`inline-block px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider border ${employmentConfig.bg} ${employmentConfig.text} ${employmentConfig.border}`}>
                             {employmentConfig.label}
                           </span>
                           {(user.contractStartDate || user.contractEndDate) && (
@@ -1833,12 +1834,12 @@ export default function Users() {
                       {visibleColumns.bpjsTk && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.bpjsTk ? (
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-emerald-500/10 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-500/20 text-[11px] w-fit">
-                              <ShieldCheck size={13} className="text-emerald-600 shrink-0" />
+                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-emerald-500/10 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-500/20 text-xs w-fit">
+                              <ShieldCheck size={13} className="text-emerald-700 shrink-0" />
                               <span className="tracking-tight select-all">{user.bpjsTk}</span>
                             </div>
                           ) : (
-                            <span className="text-text-muted/60 italic text-[11px]">Belum terdaftar</span>
+                            <span className="text-text-muted/60 italic text-xs">Belum terdaftar</span>
                           )}
                         </td>
                       )}
@@ -1847,12 +1848,12 @@ export default function Users() {
                       {visibleColumns.bpjsKes && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.bpjsKesehatan ? (
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-sky-500/10 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-500/20 text-[11px] w-fit">
+                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-sky-500/10 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-500/20 text-xs w-fit">
                               <HeartHandshake size={13} className="text-sky-600 shrink-0" />
                               <span className="tracking-tight select-all">{user.bpjsKesehatan}</span>
                             </div>
                           ) : (
-                            <span className="text-text-muted/60 italic text-[11px]">Belum terdaftar</span>
+                            <span className="text-text-muted/60 italic text-xs">Belum terdaftar</span>
                           )}
                         </td>
                       )}
@@ -1863,7 +1864,7 @@ export default function Users() {
                           {user.education?.level ? (
                             <div className="space-y-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="inline-block px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">
+                                <span className="inline-block px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">
                                   {user.education.level}
                                 </span>
                                 {user.education.graduationYear && (
@@ -1883,7 +1884,7 @@ export default function Users() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenViewerForEducation(user)}
-                                  className="inline-flex items-center gap-1 text-[10px] font-black text-primary hover:text-primary-dark hover:underline bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20 transition-all cursor-pointer"
+                                  className="inline-flex items-center gap-1 text-xs font-black text-primary hover:text-primary-dark hover:underline bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20 transition-all cursor-pointer"
                                   title="Buka bukti ijazah di Live Viewer"
                                 >
                                   <Eye size={11} />
@@ -1893,7 +1894,7 @@ export default function Users() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenPortfolio(user, 'education')}
-                                  className="inline-flex items-center gap-1 text-[10px] font-bold text-text-muted hover:text-primary hover:underline cursor-pointer"
+                                  className="inline-flex items-center gap-1 text-xs font-bold text-text-muted hover:text-primary hover:underline cursor-pointer"
                                   title="Unggah bukti kelulusan / ijazah"
                                 >
                                   <Plus size={11} />
@@ -1903,7 +1904,7 @@ export default function Users() {
                             </div>
                           ) : (
                             <div className="flex items-center gap-1.5">
-                              <span className="text-text-muted/60 italic text-[11px]">Belum dicatat</span>
+                              <span className="text-text-muted/60 italic text-xs">Belum dicatat</span>
                               <button
                                 type="button"
                                 onClick={() => handleOpenPortfolio(user, 'education')}
@@ -1923,7 +1924,7 @@ export default function Users() {
                           {user.competencies && user.competencies.length > 0 ? (
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between gap-1">
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-primary/10 text-primary px-2 py-0.5 rounded-full border border-primary/20">
+                                <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider bg-primary/10 text-primary px-2 py-0.5 rounded-full border border-primary/20">
                                   <Award size={11} />
                                   <span className="font-mono tabular-nums">{user.competencies.length}</span>
                                   <span>Sertifikat</span>
@@ -1932,7 +1933,7 @@ export default function Users() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenPortfolio(user, 'competencies')}
-                                  className="text-[10px] font-bold text-text-muted hover:text-primary cursor-pointer hover:underline"
+                                  className="text-xs font-bold text-text-muted hover:text-primary cursor-pointer hover:underline"
                                   title="Kelola sertifikat pekerja"
                                 >
                                   Kelola
@@ -1945,7 +1946,7 @@ export default function Users() {
                                   return (
                                     <div 
                                       key={cert._id || cert.name}
-                                      className={`flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors ${
+                                      className={`flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg text-xs font-bold border transition-colors ${
                                         isExpired
                                           ? 'bg-red-500/5 text-red-700 border-red-500/20'
                                           : 'bg-bg-secondary/60 text-text-primary border-border-light'
@@ -1969,7 +1970,7 @@ export default function Users() {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenPortfolio(user, 'competencies')}
-                                    className="text-[10px] font-bold text-text-muted hover:text-primary text-left pl-1 cursor-pointer"
+                                    className="text-xs font-bold text-text-muted hover:text-primary text-left pl-1 cursor-pointer"
                                   >
                                     +{user.competencies.length - 2} sertifikat lainnya...
                                   </button>
@@ -1978,11 +1979,11 @@ export default function Users() {
                             </div>
                           ) : (
                             <div className="flex items-center gap-1.5">
-                              <span className="text-text-muted/60 italic text-[11px]">Belum ada</span>
+                              <span className="text-text-muted/60 italic text-xs">Belum ada</span>
                               <button
                                 type="button"
                                 onClick={() => handleOpenPortfolio(user, 'competencies')}
-                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-bg-secondary hover:bg-border-light text-text-muted hover:text-primary transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-bg-secondary hover:bg-border-light text-text-muted hover:text-primary transition-colors cursor-pointer"
                                 title="Tambah Sertifikat Baru"
                               >
                                 <Plus size={11} />
@@ -2001,7 +2002,7 @@ export default function Users() {
                               <div className="font-black text-text-primary flex items-center gap-1.5">
                                 <span>{user.emergencyContact.name || '-'}</span>
                                 {user.emergencyContact.relationship && (
-                                  <span className="bg-red-500/10 text-red-700 text-[10px] font-black px-1.5 py-0.2 rounded border border-red-500/20">
+                                  <span className="bg-red-500/10 text-red-700 text-xs font-black px-1.5 py-0.2 rounded border border-red-500/20">
                                     {user.emergencyContact.relationship}
                                   </span>
                                 )}
@@ -2013,7 +2014,7 @@ export default function Users() {
                               )}
                             </div>
                           ) : (
-                            <span className="text-text-muted/60 italic text-[11px]">Belum dicatat</span>
+                            <span className="text-text-muted/60 italic text-xs">Belum dicatat</span>
                           )}
                         </td>
                       )}
@@ -2023,7 +2024,7 @@ export default function Users() {
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.phone && <div className="font-mono tabular-nums font-bold text-text-primary">{user.phone}</div>}
                           {user.email && <div className={`text-text-secondary truncate max-w-[160px] ${DENSITY_CONFIG[tableDensity].subText}`}>{user.email}</div>}
-                          {!user.phone && !user.email && <span className="text-text-muted/60 italic text-[11px]">-</span>}
+                          {!user.phone && !user.email && <span className="text-text-muted/60 italic text-xs">-</span>}
                         </td>
                       )}
 
@@ -2031,11 +2032,11 @@ export default function Users() {
                       {visibleColumns.verification && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.isVerified ? (
-                            <span className="inline-flex items-center gap-1 text-success font-black text-[10px] uppercase bg-success-bg px-2 py-0.5 rounded border border-success/30">
+                            <span className="inline-flex items-center gap-1 text-success font-black text-xs uppercase bg-success-bg px-2 py-0.5 rounded border border-success/30">
                               <CheckCircle size={13} strokeWidth={2.5} /> Terverifikasi
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-warning font-black text-[10px] uppercase bg-warning-bg px-2 py-0.5 rounded border border-warning/30">
+                            <span className="inline-flex items-center gap-1 text-warning font-black text-xs uppercase bg-warning-bg px-2 py-0.5 rounded border border-warning/30">
                               <ShieldAlert size={13} strokeWidth={2.5} /> Pending
                             </span>
                           )}
@@ -2069,7 +2070,7 @@ export default function Users() {
                             <Edit size={14} />
                           </button>
                           <button 
-                            className="w-7 h-7 rounded flex items-center justify-center bg-bg-white border border-amber-500/30 text-amber-600 hover:bg-amber-500 hover:text-white cursor-pointer transition-colors"
+                            className="w-7 h-7 rounded flex items-center justify-center bg-bg-white border border-amber-500/30 text-amber-700 hover:bg-amber-500 hover:text-white cursor-pointer transition-colors"
                             onClick={() => handleOpenResetPassword(user)}
                             title="Reset Password Instan (Owner)"
                           >
@@ -2103,7 +2104,7 @@ export default function Users() {
               </span>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-text-muted font-bold text-[11px]">Baris:</span>
+                <span className="text-text-muted font-bold text-xs">Baris:</span>
                 <select
                   value={pageSize}
                   onChange={(e) => {
@@ -2215,7 +2216,7 @@ export default function Users() {
             <form onSubmit={handleCreateUser} className="p-6 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Nama Lengkap *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Nama Lengkap *</label>
                   <input 
                     type="text" 
                     required 
@@ -2226,7 +2227,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Username *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Username *</label>
                   <input 
                     type="text" 
                     required 
@@ -2240,7 +2241,7 @@ export default function Users() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Email *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Email *</label>
                   <input 
                     type="email" 
                     required 
@@ -2251,7 +2252,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Password *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Password *</label>
                   <input 
                     type="password" 
                     required 
@@ -2265,7 +2266,7 @@ export default function Users() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Role / Peran *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Role / Peran *</label>
                   <select 
                     required
                     value={newUser.role}
@@ -2278,7 +2279,7 @@ export default function Users() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Status Kerja *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Status Kerja *</label>
                   <select 
                     value={newUser.employmentType}
                     onChange={(e) => setNewUser({...newUser, employmentType: e.target.value as EmploymentType})}
@@ -2293,7 +2294,7 @@ export default function Users() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Jabatan / Keahlian</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Jabatan / Keahlian</label>
                   <input 
                     type="text" 
                     value={newUser.position}
@@ -2303,7 +2304,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">No. Telepon / WhatsApp</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">No. Telepon / WhatsApp</label>
                   <input 
                     type="text" 
                     value={newUser.phone}
@@ -2317,12 +2318,12 @@ export default function Users() {
               {/* BPJS Sub-section */}
               <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl space-y-3">
                 <span className="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
-                  <ShieldCheck size={14} className="text-emerald-600" />
+                  <ShieldCheck size={14} className="text-emerald-700" />
                   Jaminan Sosial (BPJS)
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. BPJS Ketenagakerjaan (TK)</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. BPJS Ketenagakerjaan (TK)</label>
                     <input 
                       type="text" 
                       value={newUser.bpjsTk}
@@ -2332,7 +2333,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. BPJS Kesehatan</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. BPJS Kesehatan</label>
                     <input 
                       type="text" 
                       value={newUser.bpjsKesehatan}
@@ -2352,7 +2353,7 @@ export default function Users() {
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Nama Kontak</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">Nama Kontak</label>
                     <input 
                       type="text"
                       placeholder="e.g. Siti Aminah"
@@ -2365,7 +2366,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. HP Kontak</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. HP Kontak</label>
                     <input 
                       type="text"
                       placeholder="081298765432"
@@ -2378,7 +2379,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Hubungan</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">Hubungan</label>
                     <input 
                       type="text"
                       placeholder="Istri / Ayah / Saudara"
@@ -2437,7 +2438,7 @@ export default function Users() {
             <form onSubmit={handleSaveEditUser} className="p-6 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Nama Lengkap *</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Nama Lengkap *</label>
                   <input 
                     type="text" 
                     required 
@@ -2447,7 +2448,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Status Kerja</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Status Kerja</label>
                   <select 
                     value={editFormData.employmentType}
                     onChange={(e) => setEditFormData({...editFormData, employmentType: e.target.value as EmploymentType})}
@@ -2462,7 +2463,7 @@ export default function Users() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Jabatan / Spesialisasi</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Jabatan / Spesialisasi</label>
                   <input 
                     type="text" 
                     value={editFormData.position}
@@ -2471,7 +2472,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">No. HP</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">No. HP</label>
                   <input 
                     type="text" 
                     value={editFormData.phone}
@@ -2484,7 +2485,7 @@ export default function Users() {
               {/* Periode Kontrak (jika kontrak/magang) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Mulai Kontrak</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Mulai Kontrak</label>
                   <input 
                     type="date" 
                     value={editFormData.contractStartDate}
@@ -2493,7 +2494,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Selesai Kontrak</label>
+                  <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Selesai Kontrak</label>
                   <input 
                     type="date" 
                     value={editFormData.contractEndDate}
@@ -2504,7 +2505,7 @@ export default function Users() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-text-muted uppercase mb-1.5">Alamat Tempat Tinggal</label>
+                <label className="block text-xs font-bold text-text-muted uppercase mb-1.5">Alamat Tempat Tinggal</label>
                 <input 
                   type="text" 
                   value={editFormData.address}
@@ -2516,12 +2517,12 @@ export default function Users() {
               {/* BPJS Sub-section */}
               <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl space-y-3">
                 <span className="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
-                  <ShieldCheck size={14} className="text-emerald-600" />
+                  <ShieldCheck size={14} className="text-emerald-700" />
                   Jaminan Sosial (BPJS)
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. BPJS Ketenagakerjaan (TK)</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. BPJS Ketenagakerjaan (TK)</label>
                     <input 
                       type="text" 
                       value={editFormData.bpjsTk}
@@ -2531,7 +2532,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. BPJS Kesehatan</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. BPJS Kesehatan</label>
                     <input 
                       type="text" 
                       value={editFormData.bpjsKesehatan}
@@ -2551,7 +2552,7 @@ export default function Users() {
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Nama Kontak</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">Nama Kontak</label>
                     <input 
                       type="text"
                       placeholder="e.g. Siti Aminah"
@@ -2564,7 +2565,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">No. HP Kontak</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">No. HP Kontak</label>
                     <input 
                       type="text"
                       placeholder="081298765432"
@@ -2577,7 +2578,7 @@ export default function Users() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-text-muted uppercase mb-1">Hubungan</label>
+                    <label className="block text-xs font-bold text-text-muted uppercase mb-1">Hubungan</label>
                     <input 
                       type="text"
                       placeholder="Istri / Suami / Orang Tua"
@@ -2600,7 +2601,7 @@ export default function Users() {
                   </div>
                   <div>
                     <span className="text-xs font-black text-amber-950 uppercase block">Reset Password Pengguna</span>
-                    <span className="text-[11px] text-amber-800">Ubah kata sandi secara instan tanpa OTP</span>
+                    <span className="text-xs text-amber-800">Ubah kata sandi secara instan tanpa OTP</span>
                   </div>
                 </div>
                 <button
@@ -2842,7 +2843,7 @@ export default function Users() {
                           type="button"
                           disabled={bulkRows.length <= 1}
                           onClick={() => removeBulkRow(idx)}
-                          className="text-red-500 hover:text-red-700 disabled:opacity-20 cursor-pointer inline-flex items-center justify-end"
+                          className="text-red-600 hover:text-red-700 disabled:opacity-20 cursor-pointer inline-flex items-center justify-end"
                           title="Hapus Baris"
                         >
                           <Trash2 size={15} />
@@ -2858,7 +2859,7 @@ export default function Users() {
             {bulkResult && (
               <div className="p-4 bg-slate-50 border-t border-border-light flex flex-col gap-1 shrink-0">
                 <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-emerald-600" />
+                  <CheckCircle size={16} className="text-emerald-700" />
                   <span className="text-xs font-black text-text-primary">
                     Hasil: {bulkResult.createdCount} user berhasil dibuat, {bulkResult.failedCount} gagal
                   </span>
@@ -2915,13 +2916,13 @@ export default function Users() {
             
             <div className="p-6 space-y-4">
               <div className="bg-bg-secondary/50 p-4 rounded-xl border border-border-light/50 flex flex-col">
-                <span className="text-[10px] font-bold text-text-muted uppercase mb-1">Target User</span>
+                <span className="text-xs font-bold text-text-muted uppercase mb-1">Target User</span>
                 <span className="text-base font-black text-text-primary">{selectedUser.fullName}</span>
                 <span className="text-xs text-text-secondary">@{selectedUser.username}</span>
               </div>
               
               <div>
-                <label className="block text-[10px] font-bold text-text-muted uppercase mb-2">Role Baru</label>
+                <label className="block text-xs font-bold text-text-muted uppercase mb-2">Role Baru</label>
                 <div className="relative">
                   <select 
                     value={editRole}
@@ -2970,7 +2971,7 @@ export default function Users() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base font-black uppercase tracking-tight m-0">Reset Password Instan</h3>
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                    <span className="text-xs font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
                       Owner Only
                     </span>
                   </div>
@@ -3003,7 +3004,7 @@ export default function Users() {
                     </div>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-primary-bg text-primary shrink-0">
+                <span className="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-primary-bg text-primary shrink-0">
                   {resetTargetUser.role}
                 </span>
               </div>
@@ -3012,7 +3013,7 @@ export default function Users() {
               {resetSuccessData ? (
                 <div className="space-y-4 animate-in fade-in zoom-in-95 duration-200">
                   <div className="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-2xl flex items-start gap-3">
-                    <CheckCircle className="text-emerald-600 shrink-0 mt-0.5" size={20} />
+                    <CheckCircle className="text-emerald-700 shrink-0 mt-0.5" size={20} />
                     <div className="text-xs text-emerald-900">
                       <p className="font-black text-sm text-emerald-800 m-0">Kata Sandi Berhasil Diperbarui!</p>
                       <p className="mt-1 m-0 text-emerald-700">
@@ -3025,7 +3026,7 @@ export default function Users() {
                   <div className="p-4 bg-slate-900 text-white rounded-2xl space-y-3 shadow-inner">
                     <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase tracking-wider">
                       <span>Kredensial Baru</span>
-                      <span className="text-[10px] text-amber-400 font-mono">Simpan & Berikan ke Pengguna</span>
+                      <span className="text-xs text-amber-400 font-mono">Simpan & Berikan ke Pengguna</span>
                     </div>
                     
                     <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700 space-y-2">
@@ -3084,7 +3085,7 @@ export default function Users() {
                   {/* Quick Reset Option */}
                   <div className="p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl flex flex-col gap-2.5">
                     <div className="flex items-center gap-2">
-                      <Sparkles size={16} className="text-amber-600" />
+                      <Sparkles size={16} className="text-amber-700" />
                       <span className="text-xs font-black uppercase text-amber-900 tracking-wide">
                         Rekomendasi Cepat: Auto-Generate
                       </span>
@@ -3114,20 +3115,20 @@ export default function Users() {
 
                   <div className="relative flex items-center justify-center my-3">
                     <div className="border-t border-border-light w-full" />
-                    <span className="bg-bg-white px-3 text-[10px] font-black uppercase tracking-wider text-text-muted absolute">
+                    <span className="bg-bg-white px-3 text-xs font-black uppercase tracking-wider text-text-muted absolute">
                       atau tentukan password manual
                     </span>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-[10px] font-black text-text-muted uppercase">
+                      <label className="text-xs font-black text-text-muted uppercase">
                         Password Baru Kustom
                       </label>
                       <button
                         type="button"
                         onClick={handleGenerateRandomPassword}
-                        className="text-[10px] font-bold text-primary hover:underline cursor-pointer flex items-center gap-1"
+                        className="text-xs font-bold text-primary hover:underline cursor-pointer flex items-center gap-1"
                       >
                         <Sparkles size={11} /> Buat Acak
                       </button>
@@ -3150,7 +3151,7 @@ export default function Users() {
                         {showCustomPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
-                    <span className="text-[11px] text-text-muted mt-1 block">
+                    <span className="text-xs text-text-muted mt-1 block">
                       Kosongkan untuk auto-generate atau masukkan password khusus.
                     </span>
                   </div>

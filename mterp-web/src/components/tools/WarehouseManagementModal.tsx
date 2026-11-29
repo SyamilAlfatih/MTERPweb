@@ -16,6 +16,7 @@ import {
 import { Warehouse, WarehouseZone } from '../../types';
 import { createWarehouse, updateWarehouse, deleteWarehouse } from '../../api/api';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import {notify, confirmDialog } from '../../utils/feedback';
 
 interface WarehouseManagementModalProps {
   isOpen: boolean;
@@ -152,20 +153,20 @@ export default function WarehouseManagementModal({
 
   const handleDelete = async (wh: Warehouse) => {
     if (wh.isDefault) {
-      alert('Gudang default Head Office tidak dapat dihapus');
+      notify('Gudang default Head Office tidak dapat dihapus');
       return;
     }
     if ((wh.toolsCount || 0) > 0) {
-      alert(`Gudang masih memiliki ${wh.toolsCount} alat. Pindahkan alat terlebih dahulu.`);
+      notify(`Gudang masih memiliki ${wh.toolsCount} alat. Pindahkan alat terlebih dahulu.`);
       return;
     }
-    if (!window.confirm(`Yakin ingin menghapus gudang "${wh.name}"?`)) return;
+    if (!await confirmDialog(`Yakin ingin menghapus gudang "${wh.name}"?`)) return;
 
     try {
       await deleteWarehouse(wh._id);
       onRefresh();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menghapus gudang');
+      notify(err.response?.data?.msg || 'Gagal menghapus gudang');
     }
   };
 
@@ -203,7 +204,7 @@ export default function WarehouseManagementModal({
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-500 font-semibold flex items-center gap-2">
+            <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-600 font-semibold flex items-center gap-2">
               <AlertTriangle size={15} />
               <span>{errorMsg}</span>
             </div>
@@ -222,7 +223,7 @@ export default function WarehouseManagementModal({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                    Nama Fasilitas Gudang <span className="text-rose-500">*</span>
+                    Nama Fasilitas Gudang <span className="text-rose-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -236,7 +237,7 @@ export default function WarehouseManagementModal({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                    Kode Gudang <span className="text-rose-500">*</span>
+                    Kode Gudang <span className="text-rose-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -300,7 +301,7 @@ export default function WarehouseManagementModal({
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">
+                    <label className="block text-xs uppercase font-bold text-slate-500 mb-0.5">
                       Latitude
                     </label>
                     <input
@@ -321,7 +322,7 @@ export default function WarehouseManagementModal({
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">
+                    <label className="block text-xs uppercase font-bold text-slate-500 mb-0.5">
                       Longitude
                     </label>
                     <input
@@ -351,7 +352,7 @@ export default function WarehouseManagementModal({
                     <Layers size={15} className="text-cyan-500" />
                     <span>Zona & Hierarki Penyimpanan Rak/Bin</span>
                   </div>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     {formData.zones?.length || 0} Zona terkonfigurasi
                   </span>
                 </div>
@@ -368,18 +369,18 @@ export default function WarehouseManagementModal({
                             {z.name}
                           </span>
                           {z.code && (
-                            <span className="ml-2 px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-cyan-600 dark:text-cyan-400 rounded">
+                            <span className="ml-2 px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono text-cyan-600 dark:text-cyan-400 rounded">
                               {z.code}
                             </span>
                           )}
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="text-xs text-slate-400 mt-0.5">
                             {z.racks?.length || 0} Rak terdaftar
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleRemoveZone(idx)}
-                          className="p-1 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded"
+                          className="p-1 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -461,11 +462,11 @@ export default function WarehouseManagementModal({
                         <span className="font-bold text-slate-900 dark:text-white text-sm">
                           {wh.name}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono uppercase bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
                           {wh.code}
                         </span>
                         {wh.isDefault && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                             Head Office (Default)
                           </span>
                         )}
@@ -474,7 +475,7 @@ export default function WarehouseManagementModal({
                       <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
                         {wh.address && <span>{wh.address}</span>}
                         {wh.geo && (
-                          <span className="font-mono text-[11px] text-cyan-600 dark:text-cyan-400">
+                          <span className="font-mono text-xs text-cyan-600 dark:text-cyan-400">
                             {wh.geo.lat.toFixed(4)}, {wh.geo.lng.toFixed(4)}
                           </span>
                         )}
@@ -498,7 +499,7 @@ export default function WarehouseManagementModal({
                         <button
                           type="button"
                           onClick={() => handleDelete(wh)}
-                          className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                           title="Hapus Gudang"
                         >
                           <Trash2 size={15} />

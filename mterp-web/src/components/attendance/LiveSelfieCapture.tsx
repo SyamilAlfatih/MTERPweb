@@ -191,7 +191,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
       ? 'text-red-600 border-red-200'
       : accent === 'primary'
         ? 'text-primary border-border-light'
-        : 'text-emerald-600 border-emerald-200';
+        : 'text-emerald-700 border-emerald-200';
 
   if (previewUrl) {
     return (
@@ -202,7 +202,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
             alt="Preview selfie langsung"
             className="h-44 w-44 rounded-2xl border-2 border-emerald-500 object-cover shadow-xs"
           />
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs whitespace-nowrap">
+          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white shadow-xs whitespace-nowrap">
             <CheckCircle2 className="h-3 w-3" />
             Selfie Terverifikasi
           </span>
@@ -250,7 +250,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
           type="button"
           disabled={verifyingFace}
           onClick={() => void captureFrame()}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-60 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
         >
           {verifyingFace ? (
             <>
@@ -293,7 +293,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
                 ? 'Membuka kamera...'
                 : title}
           </span>
-          <span className="text-[11px] text-text-muted mt-0.5 block">
+          <span className="text-xs text-text-muted mt-0.5 block">
             Kamera langsung wajib • Foto galeri ditolak
           </span>
         </div>

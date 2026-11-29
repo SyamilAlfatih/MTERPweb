@@ -71,6 +71,7 @@ import { api } from '../api/client';
 import { getUsers } from '../api/iam.api';
 import { getWarehouses } from '../api/scm.api';
 import { Warehouse } from '../types';
+import { notify } from '../utils/feedback';
 
 // Visual definition for the 7 standard PPEs
 export const PPE_DEFINITIONS: Record<
@@ -294,11 +295,11 @@ export default function PPEUsages() {
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formWorkerId) {
-      alert('Pilih pekerja yang menggunakan APD');
+      notify('Pilih pekerja yang menggunakan APD');
       return;
     }
     if (formPpeItems.length === 0) {
-      alert('Pilih minimal 1 item APD');
+      notify('Pilih minimal 1 item APD');
       return;
     }
 
@@ -347,7 +348,7 @@ export default function PPEUsages() {
       await loadData();
     } catch (err: any) {
       console.error('Failed to create PPE usage:', err);
-      alert(err.response?.data?.msg || 'Gagal menyimpan catatan penggunaan APD');
+      notify(err.response?.data?.msg || 'Gagal menyimpan catatan penggunaan APD');
     } finally {
       setIsSubmitting(false);
     }
@@ -387,7 +388,7 @@ export default function PPEUsages() {
       await loadData();
     } catch (err: any) {
       console.error('Failed to return PPE:', err);
-      alert(err.response?.data?.msg || 'Gagal memverifikasi pengembalian');
+      notify(err.response?.data?.msg || 'Gagal memverifikasi pengembalian');
     } finally {
       setIsSubmitting(false);
     }
@@ -400,7 +401,7 @@ export default function PPEUsages() {
       await deletePPEUsage(id);
       await loadData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menghapus');
+      notify(err.response?.data?.msg || 'Gagal menghapus');
     }
   };
 
@@ -411,7 +412,7 @@ export default function PPEUsages() {
       await deletePPEItem(item._id);
       await loadData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menghapus item APD');
+      notify(err.response?.data?.msg || 'Gagal menghapus item APD');
     }
   };
 
@@ -427,7 +428,7 @@ export default function PPEUsages() {
       });
     } catch (err: any) {
       console.error('Failed to export PPE to Excel:', err);
-      alert('Gagal mengekspor data APD ke Excel.');
+      notify('Gagal mengekspor data APD ke Excel.');
     } finally {
       setIsExporting(false);
     }
@@ -461,7 +462,7 @@ export default function PPEUsages() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shadow-sm">
+            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shadow-sm">
               <HardHat className="w-7 h-7" />
             </div>
             <div>
@@ -496,7 +497,7 @@ export default function PPEUsages() {
             disabled={isExporting}
             className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm shadow-xs transition-all disabled:opacity-50 cursor-pointer"
           >
-            <FileSpreadsheet className={`w-4 h-4 text-emerald-600 dark:text-emerald-400 ${isExporting ? 'animate-bounce' : ''}`} />
+            <FileSpreadsheet className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 ${isExporting ? 'animate-bounce' : ''}`} />
             <span>{isExporting ? 'Mengekspor...' : 'Ekspor Excel (.xlsx)'}</span>
           </button>
 
@@ -542,7 +543,7 @@ export default function PPEUsages() {
           onClick={() => setActiveTab('records')}
           className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
             activeTab === 'records'
-              ? 'border-amber-500 text-amber-600 dark:text-amber-400'
+              ? 'border-amber-500 text-amber-700 dark:text-amber-400'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
@@ -595,7 +596,7 @@ export default function PPEUsages() {
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Sedang Dipakai
             </span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
               <Activity className="w-4 h-4" />
             </div>
           </div>
@@ -603,7 +604,7 @@ export default function PPEUsages() {
             <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
               {stats?.activeInUse ?? '-'}
             </span>
-            <span className="text-xs text-emerald-600 font-semibold">Aktif di Shift</span>
+            <span className="text-xs text-emerald-700 font-semibold">Aktif di Shift</span>
           </div>
           <p className="text-xs text-slate-400 mt-1">Personel aktif mengenakan APD di lapangan</p>
         </div>
@@ -649,13 +650,13 @@ export default function PPEUsages() {
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Tingkat Inspeksi K3
             </span>
-            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400">
               <FileCheck2 className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-3xl font-extrabold text-slate-900 dark:text-white">100%</span>
-            <span className="text-xs text-amber-600 font-semibold">Tersertifikasi</span>
+            <span className="text-xs text-amber-700 font-semibold">Tersertifikasi</span>
           </div>
           <p className="text-xs text-slate-400 mt-1">Diperiksa oleh HSE Officer & Manajer K3</p>
         </div>
@@ -785,7 +786,7 @@ export default function PPEUsages() {
                             <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                               <span>{u.workerName}</span>
                               {u.workerRole && (
-                                <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                <span className="text-xs uppercase font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
                                   {u.workerRole}
                                 </span>
                               )}
@@ -807,12 +808,12 @@ export default function PPEUsages() {
                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform"
                                   />
                                 </PhotoView>
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none text-white text-[10px]">
+                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none text-white text-xs">
                                   <Camera className="w-3.5 h-3.5" />
                                 </div>
                                 {u.evidence?.lat && u.evidence?.lng && (
                                   <div
-                                    className="absolute bottom-0 right-0 bg-rose-600 text-white p-0.5 rounded-tl text-[8px]"
+                                    className="absolute bottom-0 right-0 bg-rose-600 text-white p-0.5 rounded-tl text-xs"
                                     title="GPS Coordinates Recorded"
                                   >
                                     <MapPin className="w-2.5 h-2.5" />
@@ -822,7 +823,7 @@ export default function PPEUsages() {
                             ) : (
                               <div className="w-12 h-12 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-slate-300 dark:text-slate-600 bg-slate-50 dark:bg-slate-900/40">
                                 <Camera className="w-4 h-4" />
-                                <span className="text-[9px] mt-0.5 font-medium">N/A</span>
+                                <span className="text-xs mt-0.5 font-medium">N/A</span>
                               </div>
                             )}
                           </td>
@@ -837,7 +838,7 @@ export default function PPEUsages() {
                                   <span
                                     key={item}
                                     style={{ color: def.color, backgroundColor: def.bg, borderColor: def.borderColor }}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold border"
                                   >
                                     <Icon className="w-3 h-3" />
                                     {def.shortName}
@@ -863,7 +864,7 @@ export default function PPEUsages() {
                               {borrowedDate}
                             </div>
                             {u.returnedAt && (
-                              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                              <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
                                 Kembali: {new Date(u.returnedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
                               </div>
                             )}
@@ -883,7 +884,7 @@ export default function PPEUsages() {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                               Kondisi: <span className="font-medium text-slate-700 dark:text-slate-300">{isInUse ? u.conditionBefore : u.conditionAfter}</span>
                             </div>
                           </td>
@@ -893,7 +894,7 @@ export default function PPEUsages() {
                               <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
                               <span className="line-clamp-1">{u.inspectorName || 'HSE Manager'}</span>
                             </div>
-                            <div className="text-[10px] text-slate-400 mt-0.5">
+                            <div className="text-xs text-slate-400 mt-0.5">
                               Checklist K3 Terverifikasi
                             </div>
                           </td>
@@ -906,7 +907,7 @@ export default function PPEUsages() {
                                     setSelectedRecord(u);
                                     setShowReturnModal(true);
                                   }}
-                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
                                 >
                                   Verifikasi Kembali
                                 </button>
@@ -1063,7 +1064,7 @@ export default function PPEUsages() {
 
             <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Menampilkan {filteredCatalogItems.length} dari total {ppeItemsList.length} inventaris APD master</span>
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">
                 Stok Siap Pakai: {ppeItemsList.reduce((acc, curr) => acc + (curr.availableQty || 0), 0)} unit
               </span>
             </div>
@@ -1111,7 +1112,7 @@ export default function PPEUsages() {
                         ) : (
                           <div className="flex flex-col items-center justify-center text-slate-400 gap-1.5 p-4 text-center">
                             <HardHat className="w-12 h-12 stroke-[1.2] text-slate-300 dark:text-slate-600" />
-                            <span className="text-[11px] font-medium">Belum ada foto</span>
+                            <span className="text-xs font-medium">Belum ada foto</span>
                           </div>
                         )}
 
@@ -1124,7 +1125,7 @@ export default function PPEUsages() {
 
                         <div className="absolute top-2.5 right-2.5">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold shadow-xs ${
                               item.status === 'active'
                                 ? 'bg-emerald-500/90 text-white'
                                 : 'bg-slate-500/90 text-white'
@@ -1137,7 +1138,7 @@ export default function PPEUsages() {
                         {/* Condition Badge */}
                         <div className="absolute bottom-2.5 left-2.5">
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-bold backdrop-blur-md border shadow-xs ${
+                            className={`px-2 py-0.5 rounded-md text-xs font-bold backdrop-blur-md border shadow-xs ${
                               item.condition === 'Baik'
                                 ? 'bg-emerald-500/90 text-white border-emerald-400/40'
                                 : item.condition === 'Cukup Baik'
@@ -1155,7 +1156,7 @@ export default function PPEUsages() {
                       {/* Card Content */}
                       <div className="p-4 space-y-3">
                         <div>
-                          <div className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 mb-0.5">
+                          <div className="flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-0.5">
                             <Layers className="w-3 h-3" />
                             <span>{item.categoryLabel || item.category}</span>
                           </div>
@@ -1173,11 +1174,11 @@ export default function PPEUsages() {
                         <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-700/50">
                           <div className="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span className="text-slate-600 dark:text-slate-300">Stok Inventaris:</span>
-                            <span className={isOutOfStock ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}>
+                            <span className={isOutOfStock ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400'}>
                               {item.availableQty} {item.unit} Tersedia
                             </span>
                           </div>
-                          <div className="grid grid-cols-4 gap-1 text-center text-[10px]">
+                          <div className="grid grid-cols-4 gap-1 text-center text-xs">
                             <div className="bg-emerald-100/70 dark:bg-emerald-950/40 p-1 rounded border border-emerald-300/30">
                               <span className="block text-emerald-700 dark:text-emerald-300 font-bold">{item.availableQty}</span>
                               <span className="text-slate-500">Tersedia</span>
@@ -1199,18 +1200,18 @@ export default function PPEUsages() {
 
                         {/* Standards / Regulations Tag */}
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                          <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
                             <Scale className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
                             <span className="font-semibold text-slate-500">Regulasi:</span>
-                            <span className="font-mono text-[10px] bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded border border-blue-200/40 truncate">
+                            <span className="font-mono text-xs bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded border border-blue-200/40 truncate">
                               {item.standardRegulation?.indonesian || 'SNI / Permenaker 08/2010'}
                             </span>
                           </div>
                           {item.standardRegulation?.international && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                            <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
                               <Globe className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
                               <span className="font-semibold text-slate-500">Internasional:</span>
-                              <span className="font-mono text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-200/40 truncate">
+                              <span className="font-mono text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-200/40 truncate">
                                 {item.standardRegulation.international}
                               </span>
                             </div>
@@ -1218,7 +1219,7 @@ export default function PPEUsages() {
                         </div>
 
                         {(item.warehouseId || item.location) && (
-                          <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                             <Building2 className="w-3 h-3 text-blue-500 shrink-0" />
                             <span className="truncate">
                               Gudang:{' '}
@@ -1336,9 +1337,9 @@ export default function PPEUsages() {
                             </div>
                             <div>
                               <div className="font-semibold text-sm leading-tight">{tmpl.name}</div>
-                              <div className="text-[11px] text-slate-400 mt-0.5">{tmpl.categoryLabel}</div>
+                              <div className="text-xs text-slate-400 mt-0.5">{tmpl.categoryLabel}</div>
                               <div className="flex items-center gap-1 mt-1">
-                                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                   {tmpl.standardRegulation?.indonesian ? tmpl.standardRegulation.indonesian.split(';')[0] : 'SNI K3'}
                                 </span>
                               </div>
@@ -1372,11 +1373,11 @@ export default function PPEUsages() {
                             </div>
                             <div>
                               <div className="font-semibold text-sm leading-tight">{def.shortName}</div>
-                              <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{def.label}</div>
+                              <div className="text-xs text-slate-400 mt-0.5 line-clamp-1">{def.label}</div>
                             </div>
                           </div>
                           <ChevronRight
-                            className={`w-4 h-4 transition-transform ${isSelected ? 'text-amber-600 translate-x-1' : 'text-slate-400'}`}
+                            className={`w-4 h-4 transition-transform ${isSelected ? 'text-amber-700 translate-x-1' : 'text-slate-400'}`}
                           />
                         </button>
                       );
@@ -1402,11 +1403,11 @@ export default function PPEUsages() {
                             </div>
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">{item.code}</span>
+                                <span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">{item.code}</span>
                                 <span className="font-semibold text-sm leading-tight">{item.name}</span>
                               </div>
-                              <div className="text-[11px] text-slate-400 mt-0.5">{item.categoryLabel || item.category}</div>
-                              <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                              <div className="text-xs text-slate-400 mt-0.5">{item.categoryLabel || item.category}</div>
+                              <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
                                 Tersedia: {item.availableQty} {item.unit}
                               </div>
                             </div>
@@ -1499,7 +1500,7 @@ export default function PPEUsages() {
                     {/* Indonesian Regulation */}
                     <div className="space-y-2">
                       <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <FileBadge className="w-3.5 h-3.5 text-rose-500" />
+                        <FileBadge className="w-3.5 h-3.5 text-rose-600" />
                         <span>Regulasi Republik Indonesia</span>
                       </div>
                       <div className="space-y-1">
@@ -1510,7 +1511,7 @@ export default function PPEUsages() {
                           </div>
                         ))}
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 italic bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200/40 dark:border-slate-800">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 italic bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200/40 dark:border-slate-800">
                         Wajib memenuhi ketentuan Permenakertrans RI No. PER.08/MEN/VII/2010 dan sertifikasi SNI resmi.
                       </p>
                     </div>
@@ -1529,7 +1530,7 @@ export default function PPEUsages() {
                           </div>
                         ))}
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 italic bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200/40 dark:border-slate-800">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 italic bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200/40 dark:border-slate-800">
                         Memenuhi kriteria teknis keselamatan global OSHA 29 CFR 1926 dan standar ANSI/ISEA.
                       </p>
                     </div>
@@ -1579,7 +1580,7 @@ export default function PPEUsages() {
                 {/* Section 3: Do's and Don'ts */}
                 <div>
                   <div className="flex items-center gap-2 text-slate-900 dark:text-white font-extrabold text-base mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
-                    <Shield className="w-5 h-5 text-amber-500" />
+                    <Shield className="w-5 h-5 text-amber-700" />
                     <span>Hal yang Wajib (DO&apos;S) & Dilarang (DON&apos;TS)</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1608,7 +1609,7 @@ export default function PPEUsages() {
                       <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                         {activeSOPItem.guide?.dosAndDonts?.donts?.map((item: string, i: number) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="text-rose-500 font-black">✗</span>
+                            <span className="text-rose-600 font-black">✗</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -1652,7 +1653,7 @@ export default function PPEUsages() {
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-6 shadow-2xl my-8">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4 mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600">
+                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-700">
                   <HardHat className="w-5 h-5" />
                 </div>
                 <div>
@@ -1674,7 +1675,7 @@ export default function PPEUsages() {
               {/* Worker Selection */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                  Pilih Pekerja / Tenaga Kerja <span className="text-rose-500">*</span>
+                  Pilih Pekerja / Tenaga Kerja <span className="text-rose-600">*</span>
                 </label>
                 <select
                   required
@@ -1714,9 +1715,9 @@ export default function PPEUsages() {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                    Item APD yang Digunakan <span className="text-rose-500">*</span>
+                    Item APD yang Digunakan <span className="text-rose-600">*</span>
                   </label>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     {ppeItemsList.length > 0 ? `${ppeItemsList.length} Master APD Terdaftar` : '7 Standar APD'}
                   </span>
                 </div>
@@ -1759,14 +1760,14 @@ export default function PPEUsages() {
                             </div>
                             <div className="truncate">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">{item.code}</span>
+                                <span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">{item.code}</span>
                                 <span className="text-xs font-semibold truncate">{item.name}</span>
                               </div>
-                              <span className="text-[10px] text-slate-400 block truncate">{item.categoryLabel || item.category}</span>
+                              <span className="text-xs text-slate-400 block truncate">{item.categoryLabel || item.category}</span>
                             </div>
                           </div>
                           <span
-                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0 ${
+                            className={`text-xs font-bold px-1.5 py-0.5 rounded flex-shrink-0 ${
                               isOutOfStock
                                 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
                                 : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
@@ -1815,7 +1816,7 @@ export default function PPEUsages() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    Jenis Aktivitas Kerja <span className="text-rose-500">*</span>
+                    Jenis Aktivitas Kerja <span className="text-rose-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -1852,7 +1853,7 @@ export default function PPEUsages() {
                       type="checkbox"
                       checked={checklistFit}
                       onChange={(e) => setChecklistFit(e.target.checked)}
-                      className="rounded text-amber-600 focus:ring-amber-500"
+                      className="rounded text-amber-700 focus:ring-amber-500"
                     />
                     <span>Ukuran & Fitting Pas di Tubuh</span>
                   </label>
@@ -1861,7 +1862,7 @@ export default function PPEUsages() {
                       type="checkbox"
                       checked={checklistStraps}
                       onChange={(e) => setChecklistStraps(e.target.checked)}
-                      className="rounded text-amber-600 focus:ring-amber-500"
+                      className="rounded text-amber-700 focus:ring-amber-500"
                     />
                     <span>Cangkang & Tali Utuh (Tanpa Robek)</span>
                   </label>
@@ -1870,7 +1871,7 @@ export default function PPEUsages() {
                       type="checkbox"
                       checked={checklistLocks}
                       onChange={(e) => setChecklistLocks(e.target.checked)}
-                      className="rounded text-amber-600 focus:ring-amber-500"
+                      className="rounded text-amber-700 focus:ring-amber-500"
                     />
                     <span>Pengunci & Buckle Klik Mengunci</span>
                   </label>
@@ -1879,7 +1880,7 @@ export default function PPEUsages() {
                       type="checkbox"
                       checked={checklistStandard}
                       onChange={(e) => setChecklistStandard(e.target.checked)}
-                      className="rounded text-amber-600 focus:ring-amber-500"
+                      className="rounded text-amber-700 focus:ring-amber-500"
                     />
                     <span>Sertifikasi Standar Masih Berlaku</span>
                   </label>
@@ -1904,11 +1905,11 @@ export default function PPEUsages() {
               <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-                    <Camera className="w-4 h-4 text-amber-600" />
+                    <Camera className="w-4 h-4 text-amber-700" />
                     Foto Bukti Fisik APD (Watermark GPS)
                   </span>
                   {capturedCreatePhoto && (
-                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Foto Siap
                     </span>
@@ -1926,12 +1927,12 @@ export default function PPEUsages() {
                     </div>
                     <div className="flex-1 text-xs space-y-0.5">
                       <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                        <MapPin className="w-3.5 h-3.5 text-rose-600" />
                         {capturedCreatePhoto.lat && capturedCreatePhoto.lng
                           ? `${capturedCreatePhoto.lat.toFixed(5)}, ${capturedCreatePhoto.lng.toFixed(5)}`
                           : 'GPS Override Disahkan'}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {new Date(capturedCreatePhoto.capturedAt).toLocaleTimeString('id-ID')} WIB
                       </div>
                     </div>
@@ -1964,11 +1965,11 @@ export default function PPEUsages() {
                     }}
                     className="w-full py-2.5 px-3 rounded-xl border border-dashed border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/15 text-amber-900 dark:text-amber-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Camera className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                    <Camera className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                     Ambil Foto Bukti APD (Watermark GPS)
                   </button>
                 )}
-                <p className="text-[11px] text-slate-400 leading-tight">
+                <p className="text-xs text-slate-400 leading-tight">
                   Sistem otomatis menyematkan timestamp, nama APD, dan koordinat GPS anti-fraud ke dalam foto.
                 </p>
               </div>
@@ -2023,7 +2024,7 @@ export default function PPEUsages() {
                 </div>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {selectedRecord.ppeItems.map((item) => (
-                    <span key={item} className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px] font-bold">
+                    <span key={item} className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-bold">
                       {PPE_DEFINITIONS[item]?.shortName || item}
                     </span>
                   ))}
@@ -2063,11 +2064,11 @@ export default function PPEUsages() {
               <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-                    <Camera className="w-4 h-4 text-emerald-600" />
+                    <Camera className="w-4 h-4 text-emerald-700" />
                     Foto Bukti Pengembalian (Watermark GPS)
                   </span>
                   {capturedReturnPhoto && (
-                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Foto Siap
                     </span>
@@ -2085,12 +2086,12 @@ export default function PPEUsages() {
                     </div>
                     <div className="flex-1 text-xs space-y-0.5">
                       <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                        <MapPin className="w-3.5 h-3.5 text-rose-600" />
                         {capturedReturnPhoto.lat && capturedReturnPhoto.lng
                           ? `${capturedReturnPhoto.lat.toFixed(5)}, ${capturedReturnPhoto.lng.toFixed(5)}`
                           : 'GPS Override Disahkan'}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {new Date(capturedReturnPhoto.capturedAt).toLocaleTimeString('id-ID')} WIB
                       </div>
                     </div>
@@ -2123,7 +2124,7 @@ export default function PPEUsages() {
                     }}
                     className="w-full py-2.5 px-3 rounded-xl border border-dashed border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Camera className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <Camera className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     Ambil Foto Bukti Pengembalian
                   </button>
                 )}
@@ -2140,7 +2141,7 @@ export default function PPEUsages() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-md disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-md disabled:opacity-50"
                 >
                   {isSubmitting ? 'Memproses...' : 'Konfirmasi Pengembalian'}
                 </button>
@@ -2191,7 +2192,7 @@ export default function PPEUsages() {
                   {selectedRecord.ppeItems.map((item) => (
                     <span
                       key={item}
-                      className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
+                      className="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
                     >
                       {PPE_DEFINITIONS[item]?.label || item}
                     </span>
@@ -2230,12 +2231,12 @@ export default function PPEUsages() {
                 <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-slate-400 font-medium flex items-center gap-1">
-                      <Camera className="w-3.5 h-3.5 text-amber-500" />
+                      <Camera className="w-3.5 h-3.5 text-amber-700" />
                       Bukti Foto APD (Check-out):
                     </span>
                     {selectedRecord.evidence?.lat && selectedRecord.evidence?.lng && (
-                      <span className="text-[10px] text-blue-500 flex items-center gap-0.5">
-                        <MapPin className="w-2.5 h-2.5 text-rose-500" />
+                      <span className="text-xs text-blue-500 flex items-center gap-0.5">
+                        <MapPin className="w-2.5 h-2.5 text-rose-600" />
                         {selectedRecord.evidence.lat.toFixed(4)}, {selectedRecord.evidence.lng.toFixed(4)}
                       </span>
                     )}

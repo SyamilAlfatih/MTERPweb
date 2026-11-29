@@ -133,7 +133,7 @@ export default function MobileTabSwitcher() {
         aria-label={t('tabs.switcherTitle', 'Daftar Tab Terbuka')}
       >
         <Layers size={18} className="text-primary" />
-        <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-black flex items-center justify-center leading-none shadow-xs">
+        <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-xs font-black flex items-center justify-center leading-none shadow-xs">
           {tabs.length}
         </span>
       </button>
@@ -181,7 +181,7 @@ export default function MobileTabSwitcher() {
                     <span className="text-sm font-black text-text-primary leading-tight">
                       {t('tabs.switcherTitle', 'Daftar Tab Terbuka')}
                     </span>
-                    <span className="text-[11px] text-text-muted font-medium leading-tight">
+                    <span className="text-xs text-text-muted font-medium leading-tight">
                       {tabs.length} / 10 {t('tabs.activeTabsCount', 'tab aktif')}
                     </span>
                   </div>
@@ -236,7 +236,7 @@ export default function MobileTabSwitcher() {
                             {tab.title}
                           </span>
                           {tab.pinned && (
-                            <Pin size={12} className="text-amber-500 fill-amber-500 shrink-0" />
+                            <Pin size={12} className="text-amber-700 fill-amber-500 shrink-0" />
                           )}
                           {tab.dirty && (
                             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0 animate-pulse" title="Unsaved" />
@@ -250,7 +250,7 @@ export default function MobileTabSwitcher() {
                       {/* Status chip or close button */}
                       <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                         {isActive && (
-                          <span className="flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 px-2 py-1 rounded-lg mr-1">
+                          <span className="flex items-center gap-1 text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-lg mr-1">
                             <CheckCircle2 size={13} />
                             <span>Aktif</span>
                           </span>

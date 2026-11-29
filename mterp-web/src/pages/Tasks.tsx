@@ -24,6 +24,7 @@ import {
   CompletionEvidence 
 } from '../components/tasks/TaskCompletionModal';
 import { ProjectOption, UserOption } from '../types';
+import { notify } from '../utils/feedback';
 
 interface WorkItemOption {
   _id: string;
@@ -191,7 +192,7 @@ export default function Tasks() {
       setAnnouncement(`Status tugas "${task.title}" diubah menjadi ${statusLabels[newStatus]}`);
     } catch (err: any) {
       console.error('Failed to update status', err);
-      alert(err.response?.data?.msg || 'Gagal mengubah status tugas');
+      notify(err.response?.data?.msg || 'Gagal mengubah status tugas');
     }
   };
 
@@ -254,7 +255,7 @@ export default function Tasks() {
       setTasks(prev => prev.map(t => t._id === task._id ? res.data : t));
     } catch (err: any) {
       console.error('Failed to toggle subtask', err);
-      alert(err.response?.data?.msg || 'Gagal memperbarui subtugas');
+      notify(err.response?.data?.msg || 'Gagal memperbarui subtugas');
     }
   };
 
@@ -265,17 +266,17 @@ export default function Tasks() {
 
   const handleSendReminder = async (task: TaskData) => {
     if (!task.assignedTo?._id) {
-      alert('Tugas belum memiliki personil yang ditugaskan.');
+      notify('Tugas belum memiliki personil yang ditugaskan.');
       return;
     }
     setRemindingTaskId(task._id);
     try {
       await sendTaskReminder(task._id);
       setAnnouncement(`Pengingat push notification berhasil dikirim ke ${task.assignedTo.fullName}`);
-      alert(`Pengingat Web Push berhasil dikirim ke ${task.assignedTo.fullName}`);
+      notify(`Pengingat Web Push berhasil dikirim ke ${task.assignedTo.fullName}`);
     } catch (err: any) {
       console.error('Failed to send reminder', err);
-      alert(err.response?.data?.msg || 'Gagal mengirimkan pengingat');
+      notify(err.response?.data?.msg || 'Gagal mengirimkan pengingat');
     } finally {
       setRemindingTaskId(null);
     }
@@ -374,11 +375,11 @@ export default function Tasks() {
   const handleSubmit = async () => {
     if (modalMode === 'create') {
       if (!formData.title.trim()) {
-        alert('Judul tugas wajib diisi.');
+        notify('Judul tugas wajib diisi.');
         return;
       }
       if (formData.scope === 'project' && !formData.projectId) {
-        alert('Silakan pilih proyek untuk tugas kategori proyek.');
+        notify('Silakan pilih proyek untuk tugas kategori proyek.');
         return;
       }
     }
@@ -404,7 +405,7 @@ export default function Tasks() {
       setShowModal(false);
     } catch (err: any) {
       console.error('Submit error:', err);
-      alert(err.response?.data?.msg || t('tasks.messages.saveFailed'));
+      notify(err.response?.data?.msg || t('tasks.messages.saveFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -530,28 +531,28 @@ export default function Tasks() {
     switch (priority) {
       case 'urgent':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
             Urgent
           </span>
         );
       case 'high':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
             Tinggi
           </span>
         );
       case 'normal':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
             <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
             Biasa
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
             <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
             Rendah
           </span>
@@ -564,14 +565,14 @@ export default function Tasks() {
       case 'completed':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 shadow-2xs">
-            <CheckCircle2 size={13} className="text-emerald-600" />
+            <CheckCircle2 size={13} className="text-emerald-700" />
             Selesai
           </span>
         );
       case 'in_progress':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">
-            <Clock size={13} className="text-amber-600" />
+            <Clock size={13} className="text-amber-700" />
             Sedang Dikerjakan
           </span>
         );
@@ -637,7 +638,7 @@ export default function Tasks() {
 
   const handleExportCSV = () => {
     if (sortedTasks.length === 0) {
-      alert('Tidak ada data tugas yang dapat diekspor.');
+      notify('Tidak ada data tugas yang dapat diekspor.');
       return;
     }
 
@@ -713,7 +714,7 @@ export default function Tasks() {
                 setProjectFilter('');
                 setSearchParams({});
               }}
-              className="text-[11px] text-rose-500 hover:underline ml-1 cursor-pointer"
+              className="text-xs text-rose-600 hover:underline ml-1 cursor-pointer"
             >
               (Tampilkan Semua)
             </button>
@@ -732,7 +733,7 @@ export default function Tasks() {
               <h1 className="text-2xl font-black text-text-primary m-0 tracking-tight max-sm:text-xl">
                 {t('tasks.title')}
               </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-slate-100 text-slate-700 border border-slate-300 tracking-wider">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-slate-100 text-slate-700 border border-slate-300 tracking-wider">
                 <Sparkles size={11} className="text-primary" />
                 ERP Workbench
               </span>
@@ -788,7 +789,7 @@ export default function Tasks() {
               {stats.total}
             </span>
             <span className="text-xs font-bold text-text-secondary mt-1 truncate">Total Tugas</span>
-            <span className="text-[10px] text-text-muted mt-0.5 truncate">{stats.office} Kantor • {stats.project} Proyek</span>
+            <span className="text-xs text-text-muted mt-0.5 truncate">{stats.office} Kantor • {stats.project} Proyek</span>
           </div>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 text-slate-700 shrink-0">
             <Layers size={18} />
@@ -810,12 +811,12 @@ export default function Tasks() {
               <span className="text-2xl font-black text-indigo-700 leading-none font-mono tabular-nums tracking-tight">
                 {stats.my}
               </span>
-              <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-indigo-600 text-white">
+              <span className="px-1.5 py-0.2 rounded text-xs font-extrabold uppercase bg-indigo-600 text-white">
                 Fokus
               </span>
             </div>
             <span className="text-xs font-bold text-indigo-950 mt-1 truncate">Tugas Saya</span>
-            <span className="text-[10px] text-indigo-700/80 mt-0.5 truncate">Tanggung jawab Anda</span>
+            <span className="text-xs text-indigo-700/80 mt-0.5 truncate">Tanggung jawab Anda</span>
           </div>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-600 text-white shadow-xs shrink-0">
             <User size={18} />
@@ -837,7 +838,7 @@ export default function Tasks() {
               {stats.inProgress}
             </span>
             <span className="text-xs font-bold text-text-secondary mt-1 truncate">Sedang Berjalan</span>
-            <span className="text-[10px] text-text-muted mt-0.5 truncate">{stats.pending} Tertunda</span>
+            <span className="text-xs text-text-muted mt-0.5 truncate">{stats.pending} Tertunda</span>
           </div>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-100 text-amber-700 shrink-0">
             <Clock size={18} />
@@ -859,12 +860,12 @@ export default function Tasks() {
               <span className="text-2xl font-black text-emerald-700 leading-none font-mono tabular-nums tracking-tight">
                 {stats.completed}
               </span>
-              <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-800">
+              <span className="px-1.5 py-0.2 rounded text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800">
                 {completionRate}%
               </span>
             </div>
             <span className="text-xs font-bold text-text-secondary mt-1 truncate">Tuntas Terverifikasi</span>
-            <span className="text-[10px] text-text-muted mt-0.5 truncate">Bukti foto tersimpan</span>
+            <span className="text-xs text-text-muted mt-0.5 truncate">Bukti foto tersimpan</span>
           </div>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-100 text-emerald-700 shrink-0">
             <CheckCircle2 size={18} />
@@ -887,13 +888,13 @@ export default function Tasks() {
                 {stats.overdue + stats.nearDeadline}
               </span>
               {stats.overdue > 0 && (
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-rose-600 text-white animate-pulse">
+                <span className="px-1.5 py-0.2 rounded text-xs font-extrabold uppercase bg-rose-600 text-white animate-pulse">
                   Kritis
                 </span>
               )}
             </div>
             <span className="text-xs font-bold text-text-secondary mt-1 truncate">Tenggat Kritis</span>
-            <span className="text-[10px] text-rose-700 mt-0.5 truncate">
+            <span className="text-xs text-rose-700 mt-0.5 truncate">
               {stats.overdue} Lewat • {stats.nearDeadline} ≤48 Jam
             </span>
           </div>
@@ -920,7 +921,7 @@ export default function Tasks() {
             >
               <Layers size={13} />
               <span>Semua Lingkup</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${scopeFilter === 'all' ? 'bg-primary/10 text-primary font-bold' : 'bg-slate-200 text-slate-700'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'all' ? 'bg-primary/10 text-primary font-bold' : 'bg-slate-200 text-slate-700'}`}>
                 {stats.total}
               </span>
             </button>
@@ -936,7 +937,7 @@ export default function Tasks() {
             >
               <User size={13} />
               <span>Tugas Saya</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${scopeFilter === 'my' ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono font-bold ${scopeFilter === 'my' ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800'}`}>
                 {stats.my}
               </span>
             </button>
@@ -952,7 +953,7 @@ export default function Tasks() {
             >
               <Building2 size={13} />
               <span>Kantor & SOP</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${scopeFilter === 'office' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'office' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}`}>
                 {stats.office}
               </span>
             </button>
@@ -962,13 +963,13 @@ export default function Tasks() {
               onClick={() => setScopeFilter('project')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'project'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               <Briefcase size={13} />
               <span>Proyek Lapangan</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${scopeFilter === 'project' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'project' ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
                 {stats.project}
               </span>
             </button>
@@ -1084,7 +1085,7 @@ export default function Tasks() {
               title="Filter Urgensi Tenggat"
             >
               <option value="all">Semua Tenggat</option>
-              <option value="overdue">⚠️ Lewat Tenggat Saja</option>
+              <option value="overdue">Lewat Tenggat Saja</option>
               <option value="near_deadline">⏳ Mendekati Tenggat (≤48 Jam)</option>
             </select>
             <ChevronDown size={13} className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -1100,7 +1101,7 @@ export default function Tasks() {
             >
               <option value="all">Semua Pelaksana</option>
               <option value="my">👤 Ditugaskan ke Saya</option>
-              <option value="unassigned">⚠️ Belum Ada Pelaksana</option>
+              <option value="unassigned">Belum Ada Pelaksana</option>
               {users.map(u => (
                 <option key={u._id} value={u._id}>{u.fullName}</option>
               ))}
@@ -1125,51 +1126,51 @@ export default function Tasks() {
         {/* Row 3: Active Filters Removable Chips */}
         {hasActiveFilters && (
           <div className="flex items-center gap-1.5 pt-2 border-t border-dashed border-border-light flex-wrap text-xs">
-            <span className="text-[11px] font-bold text-text-muted uppercase">Aktif:</span>
+            <span className="text-xs font-bold text-text-muted uppercase">Aktif:</span>
             {scopeFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-semibold border border-slate-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300">
                 Lingkup: {scopeFilter === 'my' ? 'Tugas Saya' : scopeFilter === 'office' ? 'Kantor' : 'Proyek'}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setScopeFilter('all')} />
               </span>
             )}
             {statusFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-semibold border border-amber-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-300">
                 Status: {statusFilter === 'pending' ? 'Tertunda' : statusFilter === 'in_progress' ? 'Pengerjaan' : 'Selesai'}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setStatusFilter('all')} />
               </span>
             )}
             {priorityFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[11px] font-semibold border border-sky-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-xs font-semibold border border-sky-300">
                 Prioritas: {priorityFilter.toUpperCase()}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setPriorityFilter('all')} />
               </span>
             )}
             {projectFilter && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-300">
                 Proyek: {projects.find(p => p._id === projectFilter)?.nama || projectFilter}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => { setProjectFilter(''); setSearchParams({}); }} />
               </span>
             )}
             {departmentFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 text-[11px] font-semibold border border-indigo-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 text-xs font-semibold border border-indigo-300">
                 Departemen: {departmentFilter}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setDepartmentFilter('all')} />
               </span>
             )}
             {urgencyFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 text-[11px] font-semibold border border-rose-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 text-xs font-semibold border border-rose-300">
                 Urgensi: {urgencyFilter === 'overdue' ? 'Lewat Tenggat' : '≤48 Jam'}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setUrgencyFilter('all')} />
               </span>
             )}
             {assigneeFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 text-[11px] font-semibold border border-purple-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 text-xs font-semibold border border-purple-300">
                 Pelaksana: {assigneeFilter === 'my' ? 'Saya' : assigneeFilter === 'unassigned' ? 'Belum Ada' : users.find(u => u._id === assigneeFilter)?.fullName || 'Spesifik'}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setAssigneeFilter('all')} />
               </span>
             )}
             {searchQuery && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-semibold border border-slate-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300">
                 Cari: "{searchQuery}"
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setSearchQuery('')} />
               </span>
@@ -1184,14 +1185,14 @@ export default function Tasks() {
           <span className="font-black text-text-primary font-mono text-sm tabular-nums">{sortedTasks.length}</span>
           <span className="font-medium text-text-muted">tugas ditampilkan</span>
           {sortedTasks.length < tasks.length && (
-            <span className="text-[11px] text-text-muted">(dari total {tasks.length} tugas)</span>
+            <span className="text-xs text-text-muted">(dari total {tasks.length} tugas)</span>
           )}
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* Quick Sort selector */}
           <div className="flex items-center gap-1.5 bg-bg-white border border-border-light rounded-lg px-2.5 py-1.5 shadow-2xs">
-            <span className="text-[11px] font-semibold text-text-muted">Urutkan:</span>
+            <span className="text-xs font-semibold text-text-muted">Urutkan:</span>
             <select
               value={sortField}
               onChange={(e) => setSortField(e.target.value as any)}
@@ -1444,7 +1445,7 @@ export default function Tasks() {
                               {task.department || 'General'}
                             </span>
                             {task.projectId && (
-                              <span className="text-[11px] text-text-muted flex items-center gap-1 truncate max-w-[160px]">
+                              <span className="text-xs text-text-muted flex items-center gap-1 truncate max-w-[160px]">
                                 ↳ Proyek: {task.projectId.nama}
                               </span>
                             )}
@@ -1470,7 +1471,7 @@ export default function Tasks() {
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             {isMyTask && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-primary text-white shadow-2xs tracking-wide">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-primary text-white shadow-2xs tracking-wide">
                                 <User size={10} />
                                 Tugas Anda
                               </span>
@@ -1488,7 +1489,7 @@ export default function Tasks() {
                                   e.stopPropagation();
                                   setExpandedSubtaskTaskId(isSubtasksExpanded ? null : task._id);
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-colors cursor-pointer"
                                 title="Klik untuk membuka checklist dan mencentang subtugas"
                               >
                                 <CheckSquare size={11} className="text-primary" />
@@ -1517,7 +1518,7 @@ export default function Tasks() {
                               className="mt-2 p-3 bg-bg-secondary/70 rounded-xl border border-border-light space-y-2 animate-in slide-in-from-top-1 duration-150 max-w-md shadow-xs"
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <div className="text-[11px] font-bold text-text-secondary flex items-center justify-between pb-1.5 border-b border-border-light">
+                              <div className="text-xs font-bold text-text-secondary flex items-center justify-between pb-1.5 border-b border-border-light">
                                 <span className="flex items-center gap-1.5 text-text-primary">
                                   <CheckSquare size={13} className="text-primary" />
                                   Checklist Subtugas ({subtasksDone}/{subtasksTotal} Selesai)
@@ -1560,16 +1561,16 @@ export default function Tasks() {
                                   </div>
                                 </div>
                               </PhotoView>
-                              <div className="flex flex-col text-[11px] leading-tight pr-1">
+                              <div className="flex flex-col text-xs leading-tight pr-1">
                                 <span className="font-bold text-emerald-800 flex items-center gap-1">
-                                  <CheckCircle2 size={11} className="text-emerald-600" />
+                                  <CheckCircle2 size={11} className="text-emerald-700" />
                                   Bukti Terverifikasi
                                 </span>
                                 <span className="text-text-muted truncate max-w-[200px]">
                                   Oleh: {task.completionEvidence.submittedBy?.fullName || 'Personil'}
                                 </span>
                                 {task.completionEvidence.notes && (
-                                  <span className="text-text-secondary italic text-[10px] truncate max-w-[200px]">
+                                  <span className="text-text-secondary italic text-xs truncate max-w-[200px]">
                                     "{task.completionEvidence.notes}"
                                   </span>
                                 )}
@@ -1586,7 +1587,7 @@ export default function Tasks() {
                       >
                         {task.assignedTo ? (
                           <div className="flex items-center gap-2">
-                            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                               isMyTask ? 'bg-primary text-white shadow-2xs' : 'bg-slate-200 text-slate-700'
                             }`}>
                               {task.assignedTo.fullName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
@@ -1595,14 +1596,14 @@ export default function Tasks() {
                               <span className={`font-semibold text-xs truncate max-w-[130px] ${isMyTask ? 'text-primary font-bold' : 'text-text-primary'}`}>
                                 {task.assignedTo.fullName}
                               </span>
-                              <span className="text-[10px] text-text-muted capitalize truncate max-w-[130px]">
+                              <span className="text-xs text-text-muted capitalize truncate max-w-[130px]">
                                 {task.assignedTo.position || task.assignedTo.role}
                               </span>
                             </div>
                           </div>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
-                            <AlertCircle size={11} className="text-amber-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                            <AlertCircle size={11} className="text-amber-700" />
                             Belum Ditugaskan
                           </span>
                         )}
@@ -1632,21 +1633,21 @@ export default function Tasks() {
                               if (diffHours < 0) {
                                 const daysOverdue = Math.abs(Math.floor(diffHours / 24));
                                 return (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse w-fit">
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse w-fit">
                                     <AlertTriangle size={10} />
                                     Terlambat {daysOverdue > 0 ? `${daysOverdue}h` : ''}
                                   </span>
                                 );
                               } else if (diffHours <= 24) {
                                 return (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300 w-fit">
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 w-fit">
                                     <Clock size={10} />
                                     Hari Ini
                                   </span>
                                 );
                               } else if (diffHours <= 48) {
                                 return (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 w-fit">
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 w-fit">
                                     <Clock size={10} />
                                     2 Hari Lagi
                                   </span>
@@ -1728,7 +1729,7 @@ export default function Tasks() {
                               type="button"
                               onClick={() => handleSendReminder(task)}
                               disabled={remindingTaskId === task._id}
-                              className="p-1.5 rounded-md text-amber-600 hover:text-amber-800 hover:bg-amber-50 transition-colors cursor-pointer border border-transparent hover:border-amber-200"
+                              className="p-1.5 rounded-md text-amber-700 hover:text-amber-800 hover:bg-amber-50 transition-colors cursor-pointer border border-transparent hover:border-amber-200"
                               title={`Kirim Pengingat Web Push ke ${task.assignedTo.fullName}`}
                             >
                               <Bell size={14} className={remindingTaskId === task._id ? 'animate-spin' : ''} />
@@ -1756,7 +1757,7 @@ export default function Tasks() {
           <div className="px-4 py-3 bg-slate-50 border-t border-border-light flex items-center justify-between text-xs text-text-muted flex-wrap gap-2">
             <span className="font-medium">Total {sortedTasks.length} tugas ditemukan</span>
             <span className="hidden sm:inline text-text-secondary">
-              Navigasi keyboard: Gunakan tombol Panah (<kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">↑</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">↓</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">←</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">→</kbd>), <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">Enter</kbd> untuk eksekusi aksi
+              Navigasi keyboard: Gunakan tombol Panah (<kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">↑</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">↓</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">←</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">→</kbd>), <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">Enter</kbd> untuk eksekusi aksi
             </span>
           </div>
         </Card>
@@ -1794,7 +1795,7 @@ export default function Tasks() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     {isMyTask && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-primary text-white shadow-2xs tracking-wide">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-primary text-white shadow-2xs tracking-wide">
                         <User size={11} />
                         Tugas Anda
                       </span>
@@ -1825,21 +1826,21 @@ export default function Tasks() {
                       const diffHours = (new Date(task.dueDate).getTime() - Date.now()) / (1000 * 60 * 60);
                       if (diffHours < 0) {
                         return (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse">
                             <AlertTriangle size={11} />
                             Terlambat
                           </span>
                         );
                       } else if (diffHours <= 24) {
                         return (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
                             <Clock size={11} />
                             Tenggat Hari Ini
                           </span>
                         );
                       } else if (diffHours <= 48) {
                         return (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
                             <Clock size={11} />
                             2 Hari Lagi
                           </span>
@@ -1930,7 +1931,7 @@ export default function Tasks() {
                       </PhotoView>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                          <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
+                          <CheckCircle2 size={13} className="text-emerald-700 shrink-0" />
                           <span>Bukti Penyelesaian Terverifikasi</span>
                         </div>
                         {task.completionEvidence.notes && (
@@ -1938,7 +1939,7 @@ export default function Tasks() {
                             "{task.completionEvidence.notes}"
                           </p>
                         )}
-                        <div className="flex items-center gap-2 text-[11px] text-text-muted mt-0.5 flex-wrap">
+                        <div className="flex items-center gap-2 text-xs text-text-muted mt-0.5 flex-wrap">
                           <span>Oleh: <strong className="text-text-primary">{task.completionEvidence.submittedBy?.fullName || 'Personil'}</strong></span>
                           {task.completionEvidence.submittedAt && (
                             <span>• {formatWIBDate(task.completionEvidence.submittedAt, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} WIB</span>
@@ -1985,7 +1986,7 @@ export default function Tasks() {
                       type="button"
                       onClick={() => handleSendReminder(task)}
                       disabled={remindingTaskId === task._id}
-                      className="p-1.5 rounded-md text-amber-600 hover:text-amber-800 hover:bg-amber-50 transition-colors cursor-pointer border border-transparent hover:border-amber-200"
+                      className="p-1.5 rounded-md text-amber-700 hover:text-amber-800 hover:bg-amber-50 transition-colors cursor-pointer border border-transparent hover:border-amber-200"
                       title={`Kirim Pengingat Web Push ke ${task.assignedTo.fullName}`}
                     >
                       <Bell size={16} className={remindingTaskId === task._id ? 'animate-spin' : ''} />
@@ -2055,7 +2056,7 @@ export default function Tasks() {
                         type="button"
                         onClick={() => setFormData(prev => ({ ...prev, scope: 'project' }))}
                         className={`py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                          formData.scope === 'project' ? 'bg-emerald-600 text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
+                          formData.scope === 'project' ? 'bg-emerald-700 text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                         }`}
                       >
                         <Briefcase size={14} />
@@ -2205,7 +2206,7 @@ export default function Tasks() {
                             <button
                               type="button"
                               onClick={() => handleRemoveSubtaskFromForm(i)}
-                              className="text-rose-500 hover:text-rose-700 cursor-pointer p-0.5"
+                              className="text-rose-600 hover:text-rose-700 cursor-pointer p-0.5"
                             >
                               <Trash2 size={13} />
                             </button>

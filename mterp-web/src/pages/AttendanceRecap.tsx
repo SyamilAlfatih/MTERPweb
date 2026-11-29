@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api/api';
-import { Card, Button, EmptyState, AriaLiveRegion } from '../components/shared';
+import { Card, Button, EmptyState, AriaLiveRegion, TrustBadge } from '../components/shared';
 import { useAuth } from '../contexts/AuthContext';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -29,6 +29,7 @@ import {
 import { useDataGridKeyboard } from '../hooks/useDataGridKeyboard';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { formatRupiah, formatRupiahCompact } from '../utils/currency';
+import { notify } from '../utils/feedback';
 
 interface DayAttendanceData {
   attendanceId?: string;
@@ -716,7 +717,7 @@ export default function AttendanceRecap() {
       link.parentNode?.removeChild(link);
     } catch (error) {
       console.error('Failed to export excel:', error);
-      alert('Failed to export Excel file.');
+      notify('Failed to export Excel file.');
     }
   };
 
@@ -795,7 +796,7 @@ export default function AttendanceRecap() {
         >
           <div className="flex items-center gap-2">
             {toastMessage.type === 'success' ? (
-              <CheckCircle size={16} className="text-emerald-600 shrink-0" />
+              <CheckCircle size={16} className="text-emerald-700 shrink-0" />
             ) : (
               <AlertCircle size={16} className="text-rose-600 shrink-0" />
             )}
@@ -969,10 +970,10 @@ export default function AttendanceRecap() {
                 onChange={(e) => handleProjectChange(e.target.value)}
                 className="border-none bg-transparent text-xs font-semibold text-text-primary outline-none cursor-pointer pr-1 max-w-[220px]"
               >
-                <option value="">🏢 Semua Proyek ({projects.length})</option>
+                <option value="">Semua Proyek ({projects.length})</option>
                 {projects.map((p) => (
                   <option key={p._id} value={p._id}>
-                    🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
+                    {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
                   </option>
                 ))}
               </select>
@@ -981,14 +982,14 @@ export default function AttendanceRecap() {
             {/* Cut-Off Cycle Badge & Trigger */}
             {workforceFilter === 'office' ? (
               <div className="flex items-center gap-2 px-3 py-1.5 bg-indigo-50/90 border border-indigo-200 rounded-lg text-xs shadow-xs">
-                <span className="text-[11px] font-semibold text-indigo-900">
+                <span className="text-xs font-semibold text-indigo-900">
                   Cut-Off Manajemen: <strong className="text-indigo-950 font-bold">Tanggal {managementCutoffDay}</strong> ({formatWIBDate(startDate)} — {formatWIBDate(endDate)})
                 </span>
                 {canEdit && (
                   <button
                     type="button"
                     onClick={() => { setEditMgmtCutoffDay(managementCutoffDay); setMgmtCutoffModal(true); }}
-                    className="text-[11px] font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
+                    className="text-xs font-bold text-indigo-700 hover:text-indigo-950 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-indigo-300"
                     title="Ubah tanggal cut-off bulanan untuk staf manajemen"
                   >
                     ⚙️ Atur Cut-Off Bulanan
@@ -997,14 +998,14 @@ export default function AttendanceRecap() {
               </div>
             ) : selectedProjectObj ? (
               <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50/90 border border-emerald-200 rounded-lg text-xs shadow-xs">
-                <span className="text-[11px] font-semibold text-emerald-800">
+                <span className="text-xs font-semibold text-emerald-800">
                   Siklus Proyek: <strong className="text-emerald-950 font-bold">{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
                 {canEdit && (
                   <button
                     type="button"
                     onClick={() => openCutoffConfig(selectedProjectObj)}
-                    className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
+                    className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer flex items-center gap-1 pl-1.5 border-l border-emerald-300"
                     title="Ubah hari awal dan hari cut-off untuk proyek ini"
                   >
                     ⚙️ Atur Cut-Off
@@ -1013,7 +1014,7 @@ export default function AttendanceRecap() {
               </div>
             ) : (
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
-                <span className="text-[11px]">
+                <span className="text-xs">
                   Siklus Standar: <strong>{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
               </div>
@@ -1045,7 +1046,7 @@ export default function AttendanceRecap() {
               }`}
             >
               <Building size={14} />
-              <span>🏢 Kantor</span>
+              <span>Kantor</span>
             </button>
             <button
               onClick={() => handleWorkforceFilterChange('field')}
@@ -1056,7 +1057,7 @@ export default function AttendanceRecap() {
               }`}
             >
               <Layers size={14} />
-              <span>👷 Lapangan</span>
+              <span>Lapangan</span>
             </button>
           </div>
 
@@ -1082,7 +1083,7 @@ export default function AttendanceRecap() {
                   <X size={10} />
                 </button>
               ) : (
-                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[9px] font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
+                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-medium text-text-muted bg-bg-secondary border border-border-light rounded pointer-events-none">
                   /
                 </kbd>
               )}
@@ -1121,22 +1122,22 @@ export default function AttendanceRecap() {
             <thead>
               <tr role="row" className="bg-bg-secondary border-b border-border-light">
                 <th role="columnheader" className="sticky left-0 z-20 bg-bg-secondary p-4 text-left w-[50px]">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                     {t('attendanceRecap.table.no')}
                   </span>
                 </th>
                 <th role="columnheader" className="sticky left-[50px] z-20 bg-bg-secondary p-4 text-left w-[220px]">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                     {t('attendanceRecap.table.name')}
                   </span>
                 </th>
                 <th role="columnheader" className="p-4 text-left w-[140px]">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                     {t('attendanceRecap.table.position')}
                   </span>
                 </th>
                 <th role="columnheader" className="p-4 text-right w-[130px]">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                     {t('attendanceRecap.table.dailyWage')}
                   </span>
                 </th>
@@ -1146,7 +1147,7 @@ export default function AttendanceRecap() {
                   const isSunday = d.getUTCDay() === 0;
                   return (
                     <th role="columnheader" key={dateStr} className="p-3 text-center w-[50px] min-w-[50px]">
-                      <div className={`text-[9px] font-black leading-none mb-1 ${isSunday ? 'text-red-500' : 'text-text-muted opacity-60'}`}>
+                      <div className={`text-xs font-black leading-none mb-1 ${isSunday ? 'text-red-600' : 'text-text-muted opacity-60'}`}>
                         {formatWIBDate(d, { weekday: 'short' }).toUpperCase()}
                       </div>
                       <div className={`text-base font-black leading-none tabular-nums ${isSunday ? 'text-red-600' : 'text-text-primary'}`}>
@@ -1156,12 +1157,12 @@ export default function AttendanceRecap() {
                   );
                 })}
                 <th role="columnheader" className="sticky right-[80px] z-20 bg-bg-secondary p-4 text-right w-[80px] shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">
-                  <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                     {t('attendanceRecap.table.total')}
                   </span>
                 </th>
                 <th role="columnheader" className="sticky right-0 z-20 bg-bg-secondary p-4 text-right w-[80px]">
-                  <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-amber-700 uppercase tracking-widest">
                     OT Hrs
                   </span>
                 </th>
@@ -1247,22 +1248,22 @@ export default function AttendanceRecap() {
                           <div className="flex flex-col items-center gap-0.5">
                             {renderStatusIcon(dayData)}
                             {dayData?.trustStatus === 'manual_override' && (
-                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-purple-100 text-purple-800 border border-purple-300">
+                              <span className="text-xs font-black uppercase tracking-tight px-1 rounded leading-none bg-purple-100 text-purple-800 border border-purple-300">
                                 MANUAL
                               </span>
                             )}
                             {dayData?.trustStatus === 'incomplete_checkout' && (
-                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-100 text-amber-900 border border-amber-300">
+                              <span className="text-xs font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-100 text-amber-900 border border-amber-300">
                                 LUPA CO 0.5x
                               </span>
                             )}
                             {dayData?.status === 'OvertimeOnly' && (
-                              <span className="text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-50 text-amber-800 border border-amber-200">
+                              <span className="text-xs font-black uppercase tracking-tight px-1 rounded leading-none bg-amber-50 text-amber-800 border border-amber-200">
                                 OT ONLY
                               </span>
                             )}
                             {dayData?.workType && dayData.workType !== 'Project' && (
-                              <span className={`text-[8px] font-black uppercase tracking-tight px-1 rounded leading-none ${
+                              <span className={`text-xs font-black uppercase tracking-tight px-1 rounded leading-none ${
                                 dayData.workType === 'WFH'
                                   ? 'bg-blue-100 text-blue-800'
                                   : dayData.workType === 'Dinas'
@@ -1273,7 +1274,7 @@ export default function AttendanceRecap() {
                               </span>
                             )}
                             {(dayData?.overtimeHours || 0) > 0 && (
-                              <span className="text-[9px] font-black font-mono text-amber-600 leading-none tabular-nums">
+                              <span className="text-xs font-black font-mono text-amber-700 leading-none tabular-nums">
                                 +{dayData!.overtimeHours.toFixed(1)}h
                               </span>
                             )}
@@ -1288,7 +1289,7 @@ export default function AttendanceRecap() {
                     </td>
                     <td {...getCellProps(idx, 5 + dateColumns.length)} className="sticky right-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 p-4 text-right transition-colors focus:ring-2 focus:ring-primary focus:outline-none">
                       {(worker.totalOvertimeHours || 0) > 0 ? (
-                        <span className="text-sm font-black font-mono text-amber-600 tabular-nums">
+                        <span className="text-sm font-black font-mono text-amber-700 tabular-nums">
                           {worker.totalOvertimeHours.toFixed(1)}h
                         </span>
                       ) : (
@@ -1307,7 +1308,7 @@ export default function AttendanceRecap() {
                   <td colSpan={4} className="sticky left-0 z-10 bg-slate-50 p-3.5 text-text-muted uppercase tracking-wider">
                     <div className="flex items-center justify-between">
                       <span className="font-extrabold text-text-primary">Total & Rekap Kolom</span>
-                      <span className="text-[11px] font-bold text-text-muted">
+                      <span className="text-xs font-bold text-text-muted">
                         {workers.length} Pekerja
                       </span>
                     </div>
@@ -1324,7 +1325,7 @@ export default function AttendanceRecap() {
                       <td key={date} className="p-2 text-center border-l border-border-light/60">
                         <div className="flex flex-col items-center gap-0.5">
                           <span
-                            className={`text-[11px] font-black font-mono leading-none ${
+                            className={`text-xs font-black font-mono leading-none ${
                               presentCount > 0 ? 'text-primary' : 'text-text-muted/60'
                             }`}
                             title={`${presentCount} pekerja hadir pada ${date}`}
@@ -1332,7 +1333,7 @@ export default function AttendanceRecap() {
                             {presentCount}
                           </span>
                           {otSum > 0 && (
-                            <span className="text-[9px] font-bold font-mono text-amber-600 leading-none" title={`Total lembur ${otSum.toFixed(1)} jam`}>
+                            <span className="text-xs font-bold font-mono text-amber-700 leading-none" title={`Total lembur ${otSum.toFixed(1)} jam`}>
                               +{otSum.toFixed(1)}h
                             </span>
                           )}
@@ -1346,16 +1347,16 @@ export default function AttendanceRecap() {
                       <span className="text-xs font-black font-mono text-primary tabular-nums">
                         {workers.reduce((sum, w) => sum + w.totalScore, 0).toFixed(1)}
                       </span>
-                      <span className="text-[9px] text-text-muted font-normal uppercase leading-tight">Skor Total</span>
+                      <span className="text-xs text-text-muted font-normal uppercase leading-tight">Skor Total</span>
                     </div>
                   </td>
                   {/* Total Overtime Hours */}
                   <td className="sticky right-0 z-10 bg-slate-50 p-3.5 text-right border-l border-border-light">
                     <div className="flex flex-col items-end">
-                      <span className="text-xs font-black font-mono text-amber-600 tabular-nums">
+                      <span className="text-xs font-black font-mono text-amber-700 tabular-nums">
                         {workers.reduce((sum, w) => sum + (w.totalOvertimeHours || 0), 0).toFixed(1)}h
                       </span>
-                      <span className="text-[9px] text-text-muted font-normal uppercase leading-tight">Total Lembur</span>
+                      <span className="text-xs text-text-muted font-normal uppercase leading-tight">Total Lembur</span>
                     </div>
                   </td>
                 </tr>
@@ -1420,7 +1421,7 @@ export default function AttendanceRecap() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Legend Card */}
           <Card className="p-5 border-2 border-border-light shadow-sm">
-            <h3 className="text-[10px] font-bold text-text-muted uppercase tracking-widest mb-4">
+            <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-4">
               {t('attendanceRecap.summary.legend')}
             </h3>
             <div className="space-y-3">
@@ -1433,16 +1434,22 @@ export default function AttendanceRecap() {
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-3">
                   {renderStatusIcon({ status: item.icon, score: 1, overtimeHours: 0 })}
-                  <span className="text-[11px] font-bold text-text-secondary leading-tight">{item.label}</span>
+                  <span className="text-xs font-bold text-text-secondary leading-tight">{item.label}</span>
                 </div>
               ))}
+              <div className="pt-2 mt-2 border-t border-border-light flex flex-wrap gap-1.5">
+                <TrustBadge tier="verified_camera" compact />
+                <TrustBadge tier="verified_session" compact />
+                <TrustBadge tier="incomplete_checkout" compact />
+                <TrustBadge tier="manual_override" compact />
+              </div>
             </div>
           </Card>
 
           {/* Workforce Card */}
           <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1">
+              <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.totalWorkforce')}
               </h3>
               <div className="flex items-baseline gap-2">
@@ -1452,21 +1459,21 @@ export default function AttendanceRecap() {
             </div>
             <div className="flex items-center gap-2 mt-4 text-[#059669]">
               <TrendingUp size={14} />
-              <span className="text-[11px] font-bold leading-none">+12 {t('attendanceRecap.summary.fromLastWeek')}</span>
+              <span className="text-xs font-bold leading-none">+12 {t('attendanceRecap.summary.fromLastWeek')}</span>
             </div>
           </Card>
 
           {/* Attendance Rate Card */}
           <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1">
+              <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.avgAttendance')}
               </h3>
               <span className="text-3xl font-black text-primary">{summary.avgAttendance}%</span>
             </div>
-            <div className={`flex items-center gap-1.5 mt-4 ${summary.avgAttendance >= summary.siteTarget ? 'text-[#059669]' : 'text-red-500'}`}>
+            <div className={`flex items-center gap-1.5 mt-4 ${summary.avgAttendance >= summary.siteTarget ? 'text-[#059669]' : 'text-red-600'}`}>
               <div className={`w-2 h-2 rounded-full ${summary.avgAttendance >= summary.siteTarget ? 'bg-[#10B981]' : 'bg-red-500'} animate-pulse`} />
-              <span className="text-[11px] font-bold leading-none uppercase">
+              <span className="text-xs font-bold leading-none uppercase">
                 {summary.avgAttendance >= summary.siteTarget ? t('attendanceRecap.summary.aboveSiteTarget') : t('attendanceRecap.summary.belowSiteTarget')} ({summary.siteTarget}%)
               </span>
             </div>
@@ -1475,7 +1482,7 @@ export default function AttendanceRecap() {
           {/* Payroll Card */}
           <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1">
+              <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.pendingPayroll')}
               </h3>
               <span className="text-3xl font-black text-text-primary tabular-nums tracking-tighter">
@@ -1484,7 +1491,7 @@ export default function AttendanceRecap() {
             </div>
             <div className="flex items-center gap-2 mt-4 text-text-muted">
               <Wallet size={14} />
-              <span className="text-[11px] font-bold leading-none">
+              <span className="text-xs font-bold leading-none">
                 {t('attendanceRecap.summary.cycle')}: {formatWIBDate(summary.payrollCycleStart, { month: 'short', day: 'numeric' })} - {formatWIBDate(summary.payrollCycleEnd, { month: 'short', day: 'numeric' })}
               </span>
             </div>
@@ -1494,19 +1501,19 @@ export default function AttendanceRecap() {
           {(summary.totalOvertimeHours || 0) > 0 && (
             <Card className="p-5 border-2 border-amber-200 bg-amber-50 shadow-sm flex flex-col justify-between">
               <div>
-                <h3 className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-1">
+                <h3 className="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">
                   Total Overtime Hours
                 </h3>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-amber-600 tabular-nums">
+                  <span className="text-3xl font-black text-amber-700 tabular-nums">
                     {summary.totalOvertimeHours.toFixed(1)}
                   </span>
-                  <span className="text-sm font-bold text-amber-500">hrs</span>
+                  <span className="text-sm font-bold text-amber-700">hrs</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 mt-4 text-amber-500">
+              <div className="flex items-center gap-2 mt-4 text-amber-700">
                 <Clock size={14} />
-                <span className="text-[11px] font-bold leading-none uppercase">
+                <span className="text-xs font-bold leading-none uppercase">
                   Across {summary.totalWorkforce} worker{summary.totalWorkforce !== 1 ? 's' : ''}
                 </span>
               </div>
@@ -1549,7 +1556,7 @@ export default function AttendanceRecap() {
                     <h3 id="adjust-day-title" className="text-base font-bold text-text-primary m-0">
                       {editDayModal.worker.fullName}
                     </h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase">
                       {editDayModal.worker.role}
                     </span>
                   </div>
@@ -1572,7 +1579,7 @@ export default function AttendanceRecap() {
             <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
               {/* 1. Status Selection */}
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">
                   Status Kehadiran
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
@@ -1616,7 +1623,7 @@ export default function AttendanceRecap() {
                         }`}
                       >
                         <span className="leading-tight">{labels[st].title}</span>
-                        <span className={`text-[10px] font-mono leading-none ${isSelected ? 'text-white/80' : 'text-text-muted'}`}>
+                        <span className={`text-xs font-mono leading-none ${isSelected ? 'text-white/80' : 'text-text-muted'}`}>
                           ({labels[st].score})
                         </span>
                       </button>
@@ -1629,18 +1636,18 @@ export default function AttendanceRecap() {
               {['Present', 'Late', 'Half-day'].includes(editDayModal.status) && (
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-border-light space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5">
                       <Clock size={13} className="text-primary" />
                       <span>Jam Kerja (Sinkron Log)</span>
                     </label>
-                    <span className="text-[11px] font-bold font-mono text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-bold font-mono text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                       ⏱ {calculateHoursBetween(editDayModal.checkInTime, editDayModal.checkOutTime)} jam
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted block mb-1">Jam Masuk (Check-In)</span>
+                      <span className="text-xs font-bold text-text-muted block mb-1">Jam Masuk (Check-In)</span>
                       <input
                         type="time"
                         value={editDayModal.checkInTime}
@@ -1649,7 +1656,7 @@ export default function AttendanceRecap() {
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted block mb-1">Jam Pulang (Check-Out)</span>
+                      <span className="text-xs font-bold text-text-muted block mb-1">Jam Pulang (Check-Out)</span>
                       <input
                         type="time"
                         value={editDayModal.checkOutTime}
@@ -1661,25 +1668,25 @@ export default function AttendanceRecap() {
 
                   {/* Quick Presets */}
                   <div className="flex items-center gap-1.5 pt-1 flex-wrap">
-                    <span className="text-[10px] text-text-muted font-bold mr-1">Preset:</span>
+                    <span className="text-xs text-text-muted font-bold mr-1">Preset:</span>
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '08:00', checkOutTime: '17:00' })}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
                     >
                       Full 08-17
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '08:00', checkOutTime: '12:00' })}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
                     >
                       ½ Hari 08-12
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '09:30', checkOutTime: '17:00' })}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
                     >
                       Telat 09:30-17
                     </button>
@@ -1689,7 +1696,7 @@ export default function AttendanceRecap() {
 
               {/* 3. Project Assignment */}
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                   <Building size={13} className="text-primary" />
                   <span>Penugasan Proyek</span>
                 </label>
@@ -1711,8 +1718,8 @@ export default function AttendanceRecap() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Daily Wage */}
                 <div>
-                  <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                    <DollarSign size={13} className="text-emerald-600" />
+                  <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <DollarSign size={13} className="text-emerald-700" />
                     <span>Upah Pokok Harian</span>
                   </label>
                   <div className="relative">
@@ -1738,10 +1745,10 @@ export default function AttendanceRecap() {
                 {/* Overtime Hours */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
+                    <label className="text-xs font-bold text-text-muted uppercase tracking-wider">
                       Jam Lembur (OT)
                     </label>
-                    <span className="text-xs font-mono font-bold text-amber-600">
+                    <span className="text-xs font-mono font-bold text-amber-700">
                       +{Number(editDayModal.otHours || 0).toFixed(1)} jam
                     </span>
                   </div>
@@ -1794,7 +1801,7 @@ export default function AttendanceRecap() {
                 {/* Overtime Project Allocation */}
                 {editDayModal.otHours > 0 && (
                   <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1">
-                    <label className="block text-[11px] font-bold text-amber-900 uppercase">
+                    <label className="block text-xs font-bold text-amber-900 uppercase">
                       Alokasi Proyek Lembur
                     </label>
                     <select
@@ -1807,11 +1814,11 @@ export default function AttendanceRecap() {
                       <option value="">-- Sama dengan Proyek Harian --</option>
                       {projects.map((p) => (
                         <option key={p._id} value={p._id}>
-                          🏗️ {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
+                          {p.nama} {p.lokasi ? `(${p.lokasi})` : ''}
                         </option>
                       ))}
                     </select>
-                    <p className="text-[10px] text-amber-700 m-0">
+                    <p className="text-xs text-amber-700 m-0">
                       Pilih jika lembur dikerjakan di proyek berbeda dari jam kerja harian.
                     </p>
                   </div>
@@ -1831,7 +1838,7 @@ export default function AttendanceRecap() {
                     )}
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-emerald-700 uppercase font-black block">Total Upah Hari Ini</span>
+                    <span className="text-xs text-emerald-700 uppercase font-black block">Total Upah Hari Ini</span>
                     <span className="text-sm font-black font-mono text-emerald-900">
                       {formatRp(
                         (editDayModal.status === 'Half-day' ? Math.round(editDayModal.dailyRate / 2) : editDayModal.dailyRate) +
@@ -1844,7 +1851,7 @@ export default function AttendanceRecap() {
 
               {/* 5. Mandatory Reason + Step-Up Authentication (TOTP 2FA / Passphrase) */}
               <div>
-                <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                   <FileSpreadsheet size={13} className="text-primary" />
                   <span>Alasan Penyesuaian / Override Kehadiran (Wajib Audit, Min. 5 Karakter)</span>
                 </label>
@@ -1864,11 +1871,11 @@ export default function AttendanceRecap() {
 
               <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-[11px] font-black text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-black text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
                     <ShieldCheck size={14} className="text-indigo-600" />
                     <span>Otorisasi Step-Up (Wajib)</span>
                   </span>
-                  <div className="flex items-center gap-1 text-[10px] font-bold">
+                  <div className="flex items-center gap-1 text-xs font-bold">
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, authMode: 'totp', errorMsg: '' })}
@@ -1913,7 +1920,7 @@ export default function AttendanceRecap() {
                     className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs text-text-primary outline-none focus:border-indigo-600"
                   />
                 )}
-                <p className="text-[10px] text-indigo-800 m-0">
+                <p className="text-xs text-indigo-800 m-0">
                   Perubahan ini akan diberi badge <strong>Manual Override oleh {user?.fullName}</strong> dan dicatat ke Audit Trail.
                 </p>
               </div>
@@ -2061,7 +2068,7 @@ export default function AttendanceRecap() {
                 </button>
                 <button
                   type="button"
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer shadow-md hover:bg-emerald-700 transition-colors disabled:opacity-60"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-emerald-700 text-white rounded-xl text-xs font-bold cursor-pointer shadow-md hover:bg-emerald-800 transition-colors disabled:opacity-60"
                   disabled={configSaving}
                   onClick={handleSaveCutoffConfig}
                 >
@@ -2131,7 +2138,7 @@ export default function AttendanceRecap() {
                       }`}
                     >
                       <div className="text-xs">{preset.label}</div>
-                      <div className="text-[10px] text-text-muted">{preset.sub}</div>
+                      <div className="text-xs text-text-muted">{preset.sub}</div>
                     </button>
                   ))}
                 </div>
@@ -2155,7 +2162,7 @@ export default function AttendanceRecap() {
                   onChange={(e) => setEditMgmtCutoffDay(Number(e.target.value))}
                   className="w-full accent-indigo-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-text-muted mt-1">
+                <div className="flex justify-between text-xs text-text-muted mt-1">
                   <span>Tgl 1 (Kalender)</span>
                   <span>Tgl 15</span>
                   <span>Tgl 25 (Payroll)</span>
@@ -2171,10 +2178,10 @@ export default function AttendanceRecap() {
                     <div className="font-semibold text-indigo-900">
                       Pratinjau Periode Matrix Berjalan:
                     </div>
-                    <div className="font-mono text-[11px] text-indigo-800">
+                    <div className="font-mono text-xs text-indigo-800">
                       {formatWIBDate(previewRange.startDate)} — {formatWIBDate(previewRange.endDate)}
                     </div>
-                    <div className="text-[10px] text-indigo-700">
+                    <div className="text-xs text-indigo-700">
                       {previewRange.label}
                     </div>
                   </div>

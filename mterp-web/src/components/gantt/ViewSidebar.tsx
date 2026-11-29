@@ -84,7 +84,7 @@ export const ViewSidebar: React.FC<ViewSidebarProps> = ({
       }`}
     >
       {/* Sidebar Header / Toggle */}
-      <div className="flex items-center justify-between px-2.5 py-2 border-b border-slate-800 text-[10px] uppercase font-bold tracking-wider text-slate-400">
+      <div className="flex items-center justify-between px-2.5 py-2 border-b border-slate-800 text-xs uppercase font-bold tracking-wider text-slate-400">
         {!isCollapsed && <span>MS Project Views</span>}
         <button
           type="button"
@@ -130,7 +130,7 @@ export const ViewSidebar: React.FC<ViewSidebarProps> = ({
 
       {/* Bottom Status / Mode */}
       {!isCollapsed && (
-        <div className="p-2 border-t border-slate-800 text-[10px] text-slate-400 text-center">
+        <div className="p-2 border-t border-slate-800 text-xs text-slate-400 text-center">
           <span className="font-mono">MTERP CPM v2.0</span>
         </div>
       )}

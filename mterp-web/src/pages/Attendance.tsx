@@ -627,12 +627,12 @@ export default function Attendance() {
       {myIncompleteRecords.length > 0 && (
         <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2.5">
           <div className="flex items-start gap-2.5">
-            <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle size={18} className="text-amber-700 shrink-0 mt-0.5" />
             <div>
               <p className="text-xs font-bold text-amber-900 m-0">
                 Terdeteksi Presensi Lupa Check-Out ({myIncompleteRecords.length} Hari) — Tercatat 0.5x Hari
               </p>
-              <p className="text-[11px] text-amber-800 m-0 mt-0.5">
+              <p className="text-xs text-amber-800 m-0 mt-0.5">
                 Ajukan Klaim Lupa Check-Out agar supervisor dapat memverifikasi dan memulihkan skor penuh (1.0x).
               </p>
             </div>
@@ -646,7 +646,7 @@ export default function Attendance() {
                 </span>
               </div>
               {rec.forgotCheckoutClaim?.status === 'Pending' ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700">
                   Menunggu Verifikasi
                 </span>
               ) : (
@@ -658,7 +658,7 @@ export default function Attendance() {
                     setClaimWorkSummary(rec.workSummary || '');
                     setClaimReason('');
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold cursor-pointer"
                 >
                   Ajukan Klaim
                 </button>
@@ -671,7 +671,7 @@ export default function Attendance() {
       {/* Deprecation Banner for Supervisors */}
       {isSupervisor && (
         <div className="flex items-start gap-3 p-4 mb-5 rounded-xl bg-amber-50 border border-amber-200">
-          <AlertCircle size={20} className="text-amber-600 shrink-0 mt-0.5" />
+          <AlertCircle size={20} className="text-amber-700 shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-bold text-amber-800 m-0 mb-1">Halaman ini sudah deprecated</p>
             <p className="text-xs text-amber-700 m-0 mb-2">Gunakan Absensi Foto Grup untuk mencatat kehadiran seluruh pekerja sekaligus.</p>
@@ -695,7 +695,7 @@ export default function Attendance() {
           </div>
           <div className="flex items-center gap-1">
              <div className={`w-2 h-2 rounded-full ${isWorkingHours ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`}></div>
-             <span className="text-[10px] font-bold text-text-muted uppercase tracking-tight">System Online</span>
+             <span className="text-xs font-bold text-text-muted uppercase tracking-tight">System Online</span>
           </div>
         </div>
         <div className="flex items-baseline justify-between gap-4">
@@ -725,8 +725,8 @@ export default function Attendance() {
                   {hasCheckedIn ? <Check size={14} /> : isPermit ? <CalendarOff size={14} /> : <span>1</span>}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-[9px]">{t('attendance.steps.checkIn')}</span>
-                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedIn ? 'text-emerald-600' : 'text-text-primary'}`}>
+                  <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-xs">{t('attendance.steps.checkIn')}</span>
+                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedIn ? 'text-emerald-700' : 'text-text-primary'}`}>
                     {hasCheckedIn ? formatTimeDisplay(todayRecord!.checkIn!.time) : isPermit ? t('attendance.steps.permit') : '--:--'}
                   </span>
                 </div>
@@ -746,8 +746,8 @@ export default function Attendance() {
                   )}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-[9px]">{t('attendance.steps.working')}</span>
-                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedOut ? 'text-emerald-600' : (hasCheckedIn && !hasCheckedOut) ? 'text-primary' : 'text-text-primary'}`}>
+                  <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-xs">{t('attendance.steps.working')}</span>
+                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedOut ? 'text-emerald-700' : (hasCheckedIn && !hasCheckedOut) ? 'text-primary' : 'text-text-primary'}`}>
                     {getDuration() || '--'}
                   </span>
                 </div>
@@ -761,8 +761,8 @@ export default function Attendance() {
                   {hasCheckedOut ? <Check size={14} /> : <span>3</span>}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-[9px]">{t('attendance.steps.checkOut')}</span>
-                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedOut ? 'text-emerald-600' : 'text-text-primary'}`}>
+                  <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px] max-sm:text-xs">{t('attendance.steps.checkOut')}</span>
+                  <span className={`text-sm font-bold max-sm:text-xs ${hasCheckedOut ? 'text-emerald-700' : 'text-text-primary'}`}>
                     {hasCheckedOut ? formatTimeDisplay(todayRecord!.checkOut!.time) : '--:--'}
                   </span>
                 </div>
@@ -785,7 +785,7 @@ export default function Attendance() {
                   </>
                 )}
                 {todayRecord.isOffline && (
-                  <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                  <span className="ml-auto px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">
                     Offline (Menunggu Sinkron)
                   </span>
                 )}
@@ -860,13 +860,13 @@ export default function Attendance() {
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5">
-                <Camera size={14} className="text-emerald-600" />
+                <Camera size={14} className="text-emerald-700" />
                 <span>Foto Selfie Kehadiran (Wajib)</span>
               </span>
               {checkInPhotoPreview && (
                 <button
                   type="button"
-                  className="text-xs text-red-500 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                  className="text-xs text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                   onClick={() => {
                     setCheckInPhoto(null);
                     setCheckInPhotoPreview(null);
@@ -924,7 +924,7 @@ export default function Attendance() {
           )}
 
           {!checkInPhoto && !checkInDisabled && (
-            <p className="flex items-center justify-center gap-1 mt-3 text-xs text-amber-600 dark:text-amber-400 font-medium text-center">
+            <p className="flex items-center justify-center gap-1 mt-3 text-xs text-amber-700 dark:text-amber-400 font-medium text-center">
               <AlertCircle size={14} className="shrink-0" />
               <span>Foto selfie kehadiran wajib diambil atau diunggah sebelum check-in.</span>
             </p>
@@ -1069,13 +1069,13 @@ export default function Attendance() {
                   <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: info.color }} />
                   <div className="flex-1 flex flex-col min-w-0">
                     <span className="text-sm font-semibold text-text-primary">{formatDay(r.date)}</span>
-                    <span className="text-[11px] text-text-muted tabular-nums">
+                    <span className="text-xs text-text-muted tabular-nums">
                       {r.checkIn?.time ? formatTimeDisplay(r.checkIn.time) : '--:--'}
                       {' → '}
                       {r.checkOut?.time ? formatTimeDisplay(r.checkOut.time) : '--:--'}
                     </span>
                   </div>
-                  <span className="text-[9px] font-bold px-2 py-[2px] rounded-full whitespace-nowrap shrink-0" style={{ backgroundColor: info.bg, color: info.color }}>
+                  <span className="text-xs font-bold px-2 py-[2px] rounded-full whitespace-nowrap shrink-0" style={{ backgroundColor: info.bg, color: info.color }}>
                     {info.label}
                   </span>
                 </div>

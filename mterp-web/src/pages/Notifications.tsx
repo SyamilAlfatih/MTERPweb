@@ -82,14 +82,14 @@ function NotificationCard({
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2 mb-0.5">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[10px] font-black text-text-muted uppercase tracking-wider leading-none">
+            <span className="text-xs font-black text-text-muted uppercase tracking-wider leading-none">
               {notification.title}
             </span>
             {!notification.isRead && (
               <span className="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse" />
             )}
           </div>
-          <span className="text-[10px] text-text-muted shrink-0 font-medium">
+          <span className="text-xs text-text-muted shrink-0 font-medium">
             {timeAgo(notification.createdAt)}
           </span>
         </div>
@@ -225,7 +225,7 @@ export default function Notifications() {
           >
             {tab === 'all' ? 'All' : 'Unread'}
             {tab === 'unread' && unreadCount > 0 && (
-              <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-primary text-white text-[10px] font-black">
+              <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-primary text-white text-xs font-black">
                 {unreadCount}
               </span>
             )}

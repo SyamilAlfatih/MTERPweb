@@ -14,6 +14,7 @@ import {
 } from '../../types';
 import { submitSupplierComparisons } from '../../api/api';
 import { formatRupiah } from '../../utils/currency';
+import { notify } from '../../utils/feedback';
 
 export interface SupplierSourcingModalProps {
   order: MaterialRequest | null;
@@ -242,7 +243,7 @@ export function SupplierSourcingModal({
   const handleSubmitSourcing = async () => {
     const validSuppliers = candidateSuppliers.filter((s) => s.supplierName.trim().length > 0);
     if (validSuppliers.length === 0) {
-      alert('Mohon masukkan minimal 1 nama vendor/supplier');
+      notify('Mohon masukkan minimal 1 nama vendor/supplier');
       return;
     }
     const hasRecommended = validSuppliers.some((s) => s.isRecommended);
@@ -271,7 +272,7 @@ export function SupplierSourcingModal({
       onClose();
       await onSuccess();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal mengirim komparasi supplier');
+      notify(err.response?.data?.msg || 'Gagal mengirim komparasi supplier');
     } finally {
       setSubmittingSourcing(false);
     }
@@ -358,7 +359,7 @@ export function SupplierSourcingModal({
                     </span>
                     {supp.isRecommended && (
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+                        className={`text-xs px-1.5 py-0.2 rounded-full font-black ${
                           isActive ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
                         }`}
                       >
@@ -413,7 +414,7 @@ export function SupplierSourcingModal({
                   {/* Vendor Details Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl border border-border-light bg-slate-50/50">
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block">
+                      <label className="text-xs font-bold text-text-muted uppercase mb-1 block">
                         Nama Toko / PT Vendor *
                       </label>
                       <input
@@ -428,7 +429,7 @@ export function SupplierSourcingModal({
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block">
+                      <label className="text-xs font-bold text-text-muted uppercase mb-1 block">
                         Lokasi / Jarak
                       </label>
                       <input
@@ -443,7 +444,7 @@ export function SupplierSourcingModal({
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block">
+                      <label className="text-xs font-bold text-text-muted uppercase mb-1 block">
                         No. Kontak / PIC
                       </label>
                       <input
@@ -459,7 +460,7 @@ export function SupplierSourcingModal({
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[10px] font-bold text-text-muted uppercase block">
+                        <label className="text-xs font-bold text-text-muted uppercase block">
                           Syarat Pembayaran
                         </label>
                         <div className="flex items-center gap-1">
@@ -475,9 +476,9 @@ export function SupplierSourcingModal({
                                 settlementTerms: newIsPaylater ? 'Tempo Setelah GRN Tanpa Bunga' : '',
                               });
                             }}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-extrabold transition-all cursor-pointer border ${
                               currentSupp.isPaylater
-                                ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
+                                ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
                                 : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
                             }`}
                           >
@@ -507,7 +508,7 @@ export function SupplierSourcingModal({
                                 settlementTerms: preset.isPl ? 'Tempo Setelah GRN Tanpa Bunga' : '',
                               })
                             }
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-medium transition-colors border cursor-pointer ${
+                            className={`px-1.5 py-0.5 rounded text-xs font-medium transition-colors border cursor-pointer ${
                               currentSupp.paymentTerms === preset.val
                                 ? 'bg-primary text-white border-primary'
                                 : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
@@ -529,14 +530,14 @@ export function SupplierSourcingModal({
                       />
 
                       {currentSupp.isPaylater && (
-                        <div className="mt-1.5 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 leading-tight">
+                        <div className="mt-1.5 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-tight">
                           <span className="font-bold">Skema Paylater Aktif:</span> Material diambil / dikirim ke proyek tanpa uang muka (DP Rp 0). Pelunasan dilakukan setelah barang tiba (GRN) tanpa dikenakan beban bunga (Bunga 0%).
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block">
+                      <label className="text-xs font-bold text-text-muted uppercase mb-1 block">
                         Biaya Pengiriman / Ongkir (Rp)
                       </label>
                       <input
@@ -554,7 +555,7 @@ export function SupplierSourcingModal({
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block">
+                      <label className="text-xs font-bold text-text-muted uppercase mb-1 block">
                         Catatan / Garansi Vendor
                       </label>
                       <input
@@ -575,7 +576,7 @@ export function SupplierSourcingModal({
                       <span className="text-xs font-black uppercase text-text-primary tracking-wide">
                         Penawaran Harga Material ({itemsList.length} Item Sesuai PR)
                       </span>
-                      <span className="text-[11px] text-text-muted">
+                      <span className="text-xs text-text-muted">
                         Isi harga satuan per item yang ditawarkan oleh vendor ini
                       </span>
                     </div>
@@ -583,7 +584,7 @@ export function SupplierSourcingModal({
                     <div className="border border-border-light rounded-xl overflow-x-auto">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="bg-slate-50 border-b border-border-light text-[11px] font-black text-text-muted uppercase">
+                          <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                             <th className="py-2.5 px-2 w-8 text-center">No</th>
                             <th className="py-2.5 px-2 min-w-[140px]">Nama Material</th>
                             <th className="py-2.5 px-2 min-w-[140px] text-primary">Spesifikasi / Spec</th>
@@ -636,19 +637,19 @@ export function SupplierSourcingModal({
                   {/* Landed Cost Summary Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     <div className="p-3 rounded-xl border border-border-light bg-slate-50 text-right">
-                      <span className="text-[10px] font-bold text-text-muted uppercase block">Subtotal Material</span>
+                      <span className="text-xs font-bold text-text-muted uppercase block">Subtotal Material</span>
                       <span className="text-sm font-bold font-mono text-text-primary">
                         {formatRupiah(currentSupp.subtotalItems)}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl border border-border-light bg-slate-50 text-right">
-                      <span className="text-[10px] font-bold text-text-muted uppercase block">Ongkos Kirim (Shipping)</span>
+                      <span className="text-xs font-bold text-text-muted uppercase block">Ongkos Kirim (Shipping)</span>
                       <span className="text-sm font-bold font-mono text-text-primary">
                         {formatRupiah(currentSupp.shippingCost)}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl border-2 border-purple-300 bg-purple-50/50 text-right">
-                      <span className="text-[10px] font-black text-purple-700 uppercase block">Total Landed Cost (PO)</span>
+                      <span className="text-xs font-black text-purple-700 uppercase block">Total Landed Cost (PO)</span>
                       <span className="text-base font-black font-mono text-purple-900">
                         {formatRupiah(currentSupp.totalLandedCost)}
                       </span>
@@ -664,7 +665,7 @@ export function SupplierSourcingModal({
             <div className="border border-border-light rounded-xl overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-border-light text-[11px] font-black text-text-muted uppercase">
+                  <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                     <th className="py-2.5 px-2 w-8 text-center sticky left-0 bg-slate-50">No</th>
                     <th className="py-2.5 px-2 min-w-[130px] sticky left-8 bg-slate-50">Nama Material</th>
                     <th className="py-2.5 px-2 min-w-[130px] text-primary">Spesifikasi / Spec</th>
@@ -677,7 +678,7 @@ export function SupplierSourcingModal({
                         <div className="font-bold text-text-primary">
                           {supp.supplierName || `Vendor #${sIdx + 1}`}
                         </div>
-                        <div className="text-[9px] font-normal text-text-muted">
+                        <div className="text-xs font-normal text-text-muted">
                           {supp.location || 'Lokal'} • {supp.paymentTerms || '-'}
                         </div>
                       </th>
@@ -708,12 +709,12 @@ export function SupplierSourcingModal({
                               <div className="font-bold text-text-primary flex items-center justify-end gap-1">
                                 <span>{formatRupiah(unitPrice)}</span>
                                 {isLowest && (
-                                  <span className="px-1 py-0.2 rounded text-[9px] font-black bg-emerald-100 text-emerald-800">
+                                  <span className="px-1 py-0.2 rounded text-xs font-black bg-emerald-100 text-emerald-800">
                                     Termurah
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10px] text-text-muted">
+                              <div className="text-xs text-text-muted">
                                 Total: {formatRupiah(lineTotal)}
                               </div>
                             </td>
@@ -773,7 +774,7 @@ export function SupplierSourcingModal({
                             >
                               <div>{formatRupiah(supp.totalLandedCost)}</div>
                               {isLowestLanded && (
-                                <span className="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800">
+                                <span className="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">
                                   Terendah Keseluruhan
                                 </span>
                               )}
@@ -814,8 +815,8 @@ export function SupplierSourcingModal({
         {/* Bottom Section: Finance Approver Selection & Submission */}
         <div className="mt-5 pt-4 border-t border-border-light flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex-1 max-w-md">
-            <label className="text-[10px] font-bold text-text-muted uppercase mb-1 block flex items-center gap-1">
-              <ShieldCheck size={12} className="text-emerald-600" />
+            <label className="text-xs font-bold text-text-muted uppercase mb-1 block flex items-center gap-1">
+              <ShieldCheck size={12} className="text-emerald-700" />
               <span>Otorisasi PO Ditujukan Kepada (Direktur Keuangan / Budget Controller):</span>
             </label>
             {isOwner ? (

@@ -230,7 +230,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
           {/* Subtask notice if applicable */}
           {subtasksTotal > 0 && pendingSubtasks > 0 && (
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-xs text-amber-800">
-              <CheckSquare size={16} className="shrink-0 mt-0.5 text-amber-600" />
+              <CheckSquare size={16} className="shrink-0 mt-0.5 text-amber-700" />
               <div>
                 <span className="font-semibold">Perhatian Subtugas: </span>
                 <span>
@@ -245,7 +245,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-text-primary flex items-center justify-between">
               <span>Foto Bukti Penyelesaian *</span>
-              <span className="text-[11px] font-normal text-text-muted">Format: JPG, PNG, WEBP (Maks. 10MB)</span>
+              <span className="text-xs font-normal text-text-muted">Format: JPG, PNG, WEBP (Maks. 10MB)</span>
             </label>
 
             {!previewUrl ? (
@@ -260,7 +260,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                     : 'border-border-medium hover:border-primary hover:bg-slate-50/60'
                 }`}
               >
-                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2.5">
                   <Camera size={24} />
                 </div>
                 <div className="text-sm font-semibold text-text-primary">
@@ -303,10 +303,10 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                   </button>
                 </div>
                 <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
-                  <span className="text-[11px] bg-black/70 backdrop-blur-xs text-white px-2 py-0.5 rounded-md truncate max-w-[70%]">
+                  <span className="text-xs bg-black/70 backdrop-blur-xs text-white px-2 py-0.5 rounded-md truncate max-w-[70%]">
                     {file?.name}
                   </span>
-                  <span className="text-[10px] bg-emerald-600/90 text-white px-2 py-0.5 rounded-md font-semibold">
+                  <span className="text-xs bg-emerald-600/90 text-white px-2 py-0.5 rounded-md font-semibold">
                     Siap Diunggah
                   </span>
                 </div>
@@ -341,7 +341,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
               className="w-full p-3 border border-border-medium rounded-xl text-xs text-text-primary bg-bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all resize-none"
               maxLength={500}
             />
-            <div className="flex justify-between text-[11px] text-text-muted">
+            <div className="flex justify-between text-xs text-text-muted">
               <span>Rincian hasil verifikasi lapangan atau nomor berita acara</span>
               <span>{notes.length}/500</span>
             </div>
@@ -353,7 +353,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
               <User size={13} className="text-primary" />
               <span>Pelapor Penyelesaian: {user?.fullName || 'Pengguna Aktif'} ({user?.role || 'Staff'})</span>
             </div>
-            <div className="flex items-center gap-2 text-text-muted text-[11px]">
+            <div className="flex items-center gap-2 text-text-muted text-xs">
               <Calendar size={13} />
               <span>Waktu Submit: {formatWIBDate(new Date().toISOString(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })} WIB</span>
             </div>

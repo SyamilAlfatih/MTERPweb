@@ -359,13 +359,13 @@ export default function LocalPurchaseForm({
           {selectedRAB && (
             <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-border-light/60">
               <div className="bg-bg-white p-2.5 rounded border border-border-light">
-                <span className="block text-[11px] text-text-muted font-medium">Anggaran RAB</span>
+                <span className="block text-xs text-text-muted font-medium">Anggaran RAB</span>
                 <span className="text-xs font-mono font-bold text-text-primary">
                   {(selectedRAB.budgetedQuantity || 0).toLocaleString('id-ID')} {selectedRAB.unitOfMeasure}
                 </span>
               </div>
               <div className="bg-bg-white p-2.5 rounded border border-border-light">
-                <span className="block text-[11px] text-text-muted font-medium">Sudah Terealisasi</span>
+                <span className="block text-xs text-text-muted font-medium">Sudah Terealisasi</span>
                 <span className="text-xs font-mono font-bold text-text-secondary">
                   {(selectedRAB.realizedQuantity || 0).toLocaleString('id-ID')} {selectedRAB.unitOfMeasure}
                 </span>
@@ -377,13 +377,13 @@ export default function LocalPurchaseForm({
                     : 'bg-semantic-success/10 border-semantic-success/30 text-semantic-success'
                 }`}
               >
-                <span className="block text-[11px] font-medium">Sisa Kuota Fisik</span>
+                <span className="block text-xs font-medium">Sisa Kuota Fisik</span>
                 <span className="text-xs font-mono font-bold">
                   {remainingQty.toLocaleString('id-ID')} {selectedRAB.unitOfMeasure}
                 </span>
               </div>
               <div className="bg-bg-white p-2.5 rounded border border-border-light">
-                <span className="block text-[11px] text-text-muted font-medium">Tarif Satuan RAB</span>
+                <span className="block text-xs text-text-muted font-medium">Tarif Satuan RAB</span>
                 <span className="text-xs font-mono font-bold text-text-primary">
                   Rp {(selectedRAB.unitRate || 0).toLocaleString('id-ID')}
                 </span>
@@ -618,7 +618,7 @@ export default function LocalPurchaseForm({
                   <span className="text-xs font-semibold text-text-primary">
                     Pilih File Foto / Kamera HP
                   </span>
-                  <span className="text-[11px] text-text-muted mt-0.5">
+                  <span className="text-xs text-text-muted mt-0.5">
                     JPG, PNG, atau WebP (Maks. 10MB)
                   </span>
                   <input

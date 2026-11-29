@@ -16,6 +16,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Card, Badge } from '../components/shared';
 import { formatDate as formatWIBDate, todayWIB } from '../utils/date';
 import { exportSpklToPdf, SpklPdfData } from '../utils/exportSpklPdf';
+import { notify } from '../utils/feedback';
 
 // ─── TYPES & INTERFACES ─────────────────────────────────────────────────────
 
@@ -802,7 +803,7 @@ export default function OvertimeSPKL() {
           assignedPmId: allocationModal.pmId || null,
           assignedFinanceId: allocationModal.financeId || null,
         });
-        alert('Alokasi verifikator berhasil diperbarui oleh Owner!');
+        notify('Alokasi verifikator berhasil diperbarui oleh Owner!');
         setAllocationModal(p => ({ ...p, isOpen: false, loading: false }));
         fetchRecords();
       } catch (err: any) {
@@ -821,7 +822,7 @@ export default function OvertimeSPKL() {
           assignedPmId: allocationModal.pmId || null,
           assignedFinanceId: allocationModal.financeId || null,
         });
-        alert(`Berhasil mengalokasikan verifikator untuk ${selectedApprovalIds.length} dokumen SPKL!`);
+        notify(`Berhasil mengalokasikan verifikator untuk ${selectedApprovalIds.length} dokumen SPKL!`);
         setAllocationModal(p => ({ ...p, isOpen: false, loading: false }));
         setSelectedApprovalIds([]);
         fetchRecords();
@@ -887,13 +888,13 @@ export default function OvertimeSPKL() {
   // ── Handle Save Individual SPKL ──────────────────────────────────────────
   const handleSubmitIndividual = async (isDraft = false) => {
     if (!selectedWorkerId || !selectedProjectId) {
-      alert('Pilih pekerja dan proyek terlebih dahulu.');
+      notify('Pilih pekerja dan proyek terlebih dahulu.');
       return;
     }
 
     const validItems = workItems.filter(w => w.taskDescription.trim() !== '');
     if (validItems.length === 0) {
-      alert('Minimal harus mengisi 1 rincian pekerjaan pada Bagian III.');
+      notify('Minimal harus mengisi 1 rincian pekerjaan pada Bagian III.');
       return;
     }
 
@@ -923,12 +924,12 @@ export default function OvertimeSPKL() {
       };
 
       const res = await api.post('/spkl/individual', payload);
-      alert(res.data.message || 'SPKL Berhasil diterbitkan!');
+      notify(res.data.message || 'SPKL Berhasil diterbitkan!');
       setActiveTab('list');
       fetchRecords();
     } catch (err: any) {
       console.error('Error creating SPKL', err);
-      alert(err.response?.data?.msg || 'Gagal menyimpan SPKL');
+      notify(err.response?.data?.msg || 'Gagal menyimpan SPKL');
     }
   };
 
@@ -991,12 +992,12 @@ export default function OvertimeSPKL() {
 
   const handleSubmitBulk = async () => {
     if (!selectedProjectId || bulkWorkers.length === 0) {
-      alert('Pilih proyek dan minimal 1 pekerja untuk lembur massal.');
+      notify('Pilih proyek dan minimal 1 pekerja untuk lembur massal.');
       return;
     }
     const validItems = workItems.filter(w => w.taskDescription.trim() !== '');
     if (validItems.length === 0) {
-      alert('Wajib mengisi minimal 1 tugas bersama pada Bagian III.');
+      notify('Wajib mengisi minimal 1 tugas bersama pada Bagian III.');
       return;
     }
 
@@ -1033,13 +1034,13 @@ export default function OvertimeSPKL() {
         assignedFinanceId: assignedFinanceId || null,
       });
 
-      alert(res.data.message || 'Penugasan lembur massal berhasil dibuat!');
+      notify(res.data.message || 'Penugasan lembur massal berhasil dibuat!');
       setBulkWorkers([]);
       setActiveTab('list');
       fetchRecords();
     } catch (err: any) {
       console.error('Error submitting bulk SPKL', err);
-      alert(err.response?.data?.msg || 'Gagal menyimpan lembur massal');
+      notify(err.response?.data?.msg || 'Gagal menyimpan lembur massal');
     } finally {
       setBulkSubmitting(false);
     }
@@ -1123,19 +1124,19 @@ export default function OvertimeSPKL() {
           note: passphraseModal.note || 'Diverifikasi oleh Supervisor',
           passphrase: passphraseModal.passphrase,
         });
-        alert('SPKL berhasil diverifikasi Supervisor!');
+        notify('SPKL berhasil diverifikasi Supervisor!');
       } else if (passphraseModal.actionType === 'pm' && passphraseModal.recordId) {
         await api.post(`/spkl/${passphraseModal.recordId}/approve-pm`, {
           note: passphraseModal.note || 'Disetujui Project Manager',
           passphrase: passphraseModal.passphrase,
         });
-        alert('SPKL berhasil disetujui Project Manager!');
+        notify('SPKL berhasil disetujui Project Manager!');
       } else if (passphraseModal.actionType === 'finance' && passphraseModal.recordId) {
         await api.post(`/spkl/${passphraseModal.recordId}/verify-finance`, {
           note: passphraseModal.note || 'Verifikasi Final Finance Director',
           passphrase: passphraseModal.passphrase,
         });
-        alert('SPKL diverifikasi final oleh Finance dan otomatis disinkronkan ke Presensi/Slip Gaji!');
+        notify('SPKL diverifikasi final oleh Finance dan otomatis disinkronkan ke Presensi/Slip Gaji!');
       } else if (passphraseModal.actionType === 'batch') {
         const res = await api.post('/spkl/batch-verify', {
           spklIds: selectedApprovalIds,
@@ -1143,7 +1144,7 @@ export default function OvertimeSPKL() {
           note: passphraseModal.note,
           passphrase: passphraseModal.passphrase,
         });
-        alert(res.data.message || 'Verifikasi massal berhasil diproses!');
+        notify(res.data.message || 'Verifikasi massal berhasil diproses!');
         setSelectedApprovalIds([]);
       }
 
@@ -1179,7 +1180,7 @@ export default function OvertimeSPKL() {
       await api.post(`/spkl/${rejectionModal.recordId}/reject`, {
         reason: rejectionModal.reason,
       });
-      alert('Dokumen SPKL telah ditolak / dikembalikan untuk revisi.');
+      notify('Dokumen SPKL telah ditolak / dikembalikan untuk revisi.');
       setRejectionModal(r => ({ ...r, isOpen: false }));
       fetchRecords();
     } catch (err: any) {
@@ -1192,46 +1193,46 @@ export default function OvertimeSPKL() {
     switch (status) {
       case 'finance_verified':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
             Final Finance (Synced)
           </span>
         );
       case 'pm_approved':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-blue-50 text-blue-800 border border-blue-200 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-blue-50 text-blue-800 border border-blue-200 shadow-2xs">
             <Check className="w-3.5 h-3.5 text-blue-600" />
             Approved PM
           </span>
         );
       case 'supervisor_verified':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs">
-            <Clock className="w-3.5 h-3.5 text-amber-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs">
+            <Clock className="w-3.5 h-3.5 text-amber-700" />
             Verif Supervisor
           </span>
         );
       case 'submitted':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs">
             Diajukan
           </span>
         );
       case 'draft':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-300 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-300 shadow-2xs">
             Draft
           </span>
         );
       case 'rejected':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-full bg-rose-50 text-rose-800 border border-rose-200 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-800 border border-rose-200 shadow-2xs">
             <XCircle className="w-3.5 h-3.5 text-rose-600" />
             Ditolak / Revisi
           </span>
         );
       default:
-        return <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-slate-100 text-slate-700">{status}</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700">{status}</span>;
     }
   };
 
@@ -1264,13 +1265,13 @@ export default function OvertimeSPKL() {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-md">
+              <span className="text-xs font-extrabold tracking-wider uppercase px-2.5 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-md">
                 ISO 9001:2015 • 14001:2015 • 45001:2018 • SMK3
               </span>
-              <span className="text-[10px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700">
+              <span className="text-xs font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700">
                 FRM-MTE-HR-014 Rev. 02
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/40">
+              <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/40">
                 ⚡ PP No. 35/2021 Compliant
               </span>
             </div>
@@ -1288,7 +1289,7 @@ export default function OvertimeSPKL() {
           <div className="grid grid-cols-3 sm:flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 w-full sm:w-auto shrink-0 shadow-inner">
             <button
               onClick={() => setActiveTab('list')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'list'
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1300,7 +1301,7 @@ export default function OvertimeSPKL() {
             </button>
             <button
               onClick={() => setActiveTab('create')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'create'
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1312,7 +1313,7 @@ export default function OvertimeSPKL() {
             </button>
             <button
               onClick={() => setActiveTab('approvals')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
                 activeTab === 'approvals'
                   ? 'bg-amber-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1329,7 +1330,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => navigate('/approval-config')}
-                className="min-h-[44px] px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-xs border border-amber-300"
+                className="min-h-[44px] px-2.5 sm:px-3 py-2 text-xs sm:text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-xs border border-amber-300"
                 title="Pusat Kebijakan & Otorisasi Approver Global (Owner Only)"
               >
                 <SlidersHorizontal className="w-4 h-4 shrink-0 text-slate-950" />
@@ -1346,41 +1347,41 @@ export default function OvertimeSPKL() {
             onClick={() => { setActiveTab('list'); setFilterStatus('all'); }}
             className="p-3 bg-slate-900/60 hover:bg-slate-800/60 rounded-xl border border-slate-800 transition-colors cursor-pointer group"
           >
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Terbit</span>
+            <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">Total Terbit</span>
             <span className="text-xl font-extrabold text-white font-mono group-hover:text-blue-400 transition-colors">{summary.total || 0}</span>
-            <span className="text-[10px] text-slate-500 block truncate">Akumulasi dokumen</span>
+            <span className="text-xs text-slate-500 block truncate">Akumulasi dokumen</span>
           </div>
           <div
             onClick={() => { setActiveTab('list'); setFilterStatus('submitted'); }}
             className="p-3 bg-slate-900/60 hover:bg-amber-950/40 rounded-xl border border-amber-900/30 transition-colors cursor-pointer group"
           >
-            <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">Verif SPV</span>
+            <span className="text-xs text-amber-400 font-bold uppercase tracking-wider block">Verif SPV</span>
             <span className="text-xl font-extrabold text-amber-300 font-mono group-hover:scale-105 transition-transform inline-block">{summary.pendingSupervisor || 0}</span>
-            <span className="text-[10px] text-amber-500/80 block truncate">Menunggu mandor/SPV</span>
+            <span className="text-xs text-amber-700/80 block truncate">Menunggu mandor/SPV</span>
           </div>
           <div
             onClick={() => { setActiveTab('list'); setFilterStatus('supervisor_verified'); }}
             className="p-3 bg-slate-900/60 hover:bg-blue-950/40 rounded-xl border border-blue-900/30 transition-colors cursor-pointer group"
           >
-            <span className="text-[10px] text-blue-400 font-bold uppercase tracking-wider block">Approval PM</span>
+            <span className="text-xs text-blue-400 font-bold uppercase tracking-wider block">Approval PM</span>
             <span className="text-xl font-extrabold text-blue-300 font-mono group-hover:scale-105 transition-transform inline-block">{summary.pendingPm || 0}</span>
-            <span className="text-[10px] text-blue-500/80 block truncate">Persetujuan site/PM</span>
+            <span className="text-xs text-blue-500/80 block truncate">Persetujuan site/PM</span>
           </div>
           <div
             onClick={() => { setActiveTab('list'); setFilterStatus('pm_approved'); }}
             className="p-3 bg-slate-900/60 hover:bg-purple-950/40 rounded-xl border border-purple-900/30 transition-colors cursor-pointer group"
           >
-            <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider block">Verif Finance</span>
+            <span className="text-xs text-purple-400 font-bold uppercase tracking-wider block">Verif Finance</span>
             <span className="text-xl font-extrabold text-purple-300 font-mono group-hover:scale-105 transition-transform inline-block">{summary.pendingFinance || 0}</span>
-            <span className="text-[10px] text-purple-500/80 block truncate">Audit kantor pusat</span>
+            <span className="text-xs text-purple-500/80 block truncate">Audit kantor pusat</span>
           </div>
           <div
             onClick={() => { setActiveTab('list'); setFilterStatus('finance_verified'); }}
             className="p-3 bg-slate-900/60 hover:bg-emerald-950/40 rounded-xl border border-emerald-900/30 transition-colors cursor-pointer group col-span-2 sm:col-span-1"
           >
-            <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block">Payroll Synced</span>
+            <span className="text-xs text-emerald-400 font-bold uppercase tracking-wider block">Payroll Synced</span>
             <span className="text-xl font-extrabold text-emerald-300 font-mono group-hover:scale-105 transition-transform inline-block">{summary.verified || 0}</span>
-            <span className="text-[10px] text-emerald-500/80 block truncate">Terkunci slip gaji</span>
+            <span className="text-xs text-emerald-500/80 block truncate">Terkunci slip gaji</span>
           </div>
         </div>
       </div>
@@ -1504,7 +1505,7 @@ export default function OvertimeSPKL() {
             {/* Quick Date Presets & Custom WIB Range */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-bold text-text-muted flex items-center gap-1 mr-1">
+                <span className="text-xs font-bold text-text-muted flex items-center gap-1 mr-1">
                   <Calendar className="w-3.5 h-3.5" /> Periode:
                 </span>
                 {(
@@ -1523,7 +1524,7 @@ export default function OvertimeSPKL() {
                       setFilterDatePreset(preset.key);
                       setPage(1);
                     }}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       filterDatePreset === preset.key
                         ? 'bg-slate-900 text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -1564,7 +1565,7 @@ export default function OvertimeSPKL() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 flex items-center gap-1 cursor-pointer"
                 >
                   <X className="w-3 h-3" /> Reset Filter
                 </button>
@@ -1604,7 +1605,7 @@ export default function OvertimeSPKL() {
                         <span className="font-mono font-bold text-xs text-blue-900 block">
                           {rec.spklNumber}
                         </span>
-                        <span className="text-[11px] text-text-muted">
+                        <span className="text-xs text-text-muted">
                           {formatWIBDate(rec.overtimeDate)}
                         </span>
                       </div>
@@ -1613,20 +1614,20 @@ export default function OvertimeSPKL() {
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div>
-                        <span className="text-[10px] text-text-muted block">Pekerja:</span>
+                        <span className="text-xs text-text-muted block">Pekerja:</span>
                         <span className="font-bold text-text-primary block truncate">
                           {rec.workerSnapshot?.fullName || rec.workerId?.fullName}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-mono">
+                        <span className="text-xs text-slate-500 font-mono">
                           NIK: {rec.workerSnapshot?.nik || '-'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-text-muted block">Proyek &amp; Lokasi:</span>
+                        <span className="text-xs text-text-muted block">Proyek &amp; Lokasi:</span>
                         <span className="font-semibold text-text-primary block truncate">
                           {rec.projectId?.nama || 'Proyek'}
                         </span>
-                        <span className="text-[10px] text-text-muted block truncate">
+                        <span className="text-xs text-text-muted block truncate">
                           {rec.location}
                         </span>
                       </div>
@@ -1634,13 +1635,13 @@ export default function OvertimeSPKL() {
 
                     <div className="flex items-center justify-between p-2 bg-blue-50/60 border border-blue-100 rounded-xl text-xs">
                       <div>
-                        <span className="text-[10px] text-slate-500 block">Jadwal:</span>
+                        <span className="text-xs text-slate-500 block">Jadwal:</span>
                         <span className="font-medium text-slate-800">
                           {rec.scheduleActual?.startTime} - {rec.scheduleActual?.endTime} ({rec.scheduleActual?.breakMinutes || 0}m)
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] text-blue-700 font-bold block">Output Jam:</span>
+                        <span className="text-xs text-blue-700 font-bold block">Output Jam:</span>
                         <span className="font-mono font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
                           {rec.scheduleActual?.effectiveHours || 0} Jam OT
                         </span>
@@ -1673,7 +1674,7 @@ export default function OvertimeSPKL() {
               <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                 <table className="w-full text-left text-xs border-collapse min-w-[750px]">
                   <thead>
-                    <tr className="bg-slate-50/80 text-text-secondary uppercase text-[10px] font-extrabold tracking-wider border-b border-border-light">
+                    <tr className="bg-slate-50/80 text-text-secondary uppercase text-xs font-extrabold tracking-wider border-b border-border-light">
                       <th
                         onClick={() => handleSortToggle('spklNumber')}
                         className="p-3 cursor-pointer hover:text-blue-700 select-none"
@@ -1727,19 +1728,19 @@ export default function OvertimeSPKL() {
                         </td>
                         <td className="p-3">
                           <div className="font-bold text-text-primary">{rec.workerSnapshot?.fullName || rec.workerId?.fullName}</div>
-                          <div className="text-[10px] text-text-muted">
+                          <div className="text-xs text-text-muted">
                             NIK: {rec.workerSnapshot?.nik || '-'} • {rec.workerSnapshot?.position || 'Pekerja'}
                           </div>
                         </td>
                         <td className="p-3 text-text-secondary">
                           <span className="font-semibold text-text-primary block">{rec.projectId?.nama || 'Proyek'}</span>
-                          <span className="text-[10px] text-text-muted">{rec.location}</span>
+                          <span className="text-xs text-text-muted">{rec.location}</span>
                         </td>
                         <td className="p-3 text-center">
-                          <div className="font-semibold text-text-primary text-[11px]">
+                          <div className="font-semibold text-text-primary text-xs">
                             {rec.scheduleActual?.startTime} - {rec.scheduleActual?.endTime}
                           </div>
-                          <div className="text-[10px] text-text-muted mt-0.5">
+                          <div className="text-xs text-text-muted mt-0.5">
                             Istirahat: {rec.scheduleActual?.breakMinutes || 0}m
                           </div>
                         </td>
@@ -1755,7 +1756,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => setSelectedRecordForDetail(rec)}
-                            className="px-2.5 py-1.5 rounded-lg border border-border-light hover:bg-bg-secondary text-text-secondary hover:text-blue-600 transition-colors cursor-pointer text-[11px] font-semibold"
+                            className="px-2.5 py-1.5 rounded-lg border border-border-light hover:bg-bg-secondary text-text-secondary hover:text-blue-600 transition-colors cursor-pointer text-xs font-semibold"
                             title="Lihat Detail SPKL"
                           >
                             Detail
@@ -1763,7 +1764,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => handleExportPdf(rec)}
-                            className="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition-colors cursor-pointer text-[11px] font-bold inline-flex items-center gap-1"
+                            className="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition-colors cursor-pointer text-xs font-bold inline-flex items-center gap-1"
                             title="Unduh PDF Resmi 1:1"
                           >
                             <Printer className="w-3.5 h-3.5" />
@@ -1832,7 +1833,7 @@ export default function OvertimeSPKL() {
             {/* Mobile / Tablet View Switcher (Individual Mode Only) */}
             {entryMode === 'individual' && (
               <div className="flex items-center gap-2 lg:hidden">
-                <span className="text-[11px] font-bold text-slate-500">Tampilan:</span>
+                <span className="text-xs font-bold text-slate-500">Tampilan:</span>
                 <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-bold">
                   <button
                     onClick={() => setMobileFormView('form')}
@@ -1863,13 +1864,13 @@ export default function OvertimeSPKL() {
                       <Briefcase className="w-4 h-4 text-blue-600" />
                       I. Identitas Karyawan / Pelaksana Lembur
                     </h3>
-                    <span className="text-[10px] text-text-muted font-medium">Standard FRM-MTE-HR-014</span>
+                    <span className="text-xs text-text-muted font-medium">Standard FRM-MTE-HR-014</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary mb-1">
-                        Pilih Pekerja <span className="text-red-500">*</span>
+                      <label className="block text-xs font-bold text-text-secondary mb-1">
+                        Pilih Pekerja <span className="text-red-600">*</span>
                       </label>
                       <select
                         value={selectedWorkerId}
@@ -1885,7 +1886,7 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary mb-1">Nomor Induk Karyawan (NIK)</label>
+                      <label className="block text-xs font-bold text-text-secondary mb-1">Nomor Induk Karyawan (NIK)</label>
                       <input
                         type="text"
                         value={activeWorker?.nik || 'MTE-EMP-00' + (activeWorker?._id?.slice(-3) || '01')}
@@ -1895,7 +1896,7 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary mb-1">Departemen / Divisi</label>
+                      <label className="block text-xs font-bold text-text-secondary mb-1">Departemen / Divisi</label>
                       <input
                         type="text"
                         value={departmentName}
@@ -1906,8 +1907,8 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary mb-1">
-                        Lokasi Proyek Penugasan <span className="text-red-500">*</span>
+                      <label className="block text-xs font-bold text-text-secondary mb-1">
+                        Lokasi Proyek Penugasan <span className="text-red-600">*</span>
                       </label>
                       <select
                         value={selectedProjectId}
@@ -1930,7 +1931,7 @@ export default function OvertimeSPKL() {
                       II. Jadwal &amp; Realisasi Waktu Lembur
                     </h3>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-text-secondary">Hari/Tanggal:</span>
+                      <span className="text-xs font-bold text-text-secondary">Hari/Tanggal:</span>
                       <input
                         type="date"
                         value={overtimeDate}
@@ -1942,7 +1943,7 @@ export default function OvertimeSPKL() {
 
                   {/* Shift Quick Presets */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                       Preset Jam Lembur Cepat:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -1958,7 +1959,7 @@ export default function OvertimeSPKL() {
                             setActEnd(p.end);
                             setActBreak(p.brk);
                           }}
-                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 transition-colors cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 transition-colors cursor-pointer"
                         >
                           {p.label}
                         </button>
@@ -1985,7 +1986,7 @@ export default function OvertimeSPKL() {
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Mulai</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Mulai</label>
                           <input
                             type="time"
                             value={planStart}
@@ -1994,7 +1995,7 @@ export default function OvertimeSPKL() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Selesai</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Selesai</label>
                           <input
                             type="time"
                             value={planEnd}
@@ -2003,7 +2004,7 @@ export default function OvertimeSPKL() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Istirahat</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Istirahat</label>
                           <div className="flex items-center gap-1">
                             <input
                               type="number"
@@ -2013,7 +2014,7 @@ export default function OvertimeSPKL() {
                               onChange={e => setPlanBreak(Number(e.target.value))}
                               className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-white text-center"
                             />
-                            <span className="text-[10px] text-slate-400">m</span>
+                            <span className="text-xs text-slate-400">m</span>
                           </div>
                         </div>
                       </div>
@@ -2028,7 +2029,7 @@ export default function OvertimeSPKL() {
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Mulai</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Mulai</label>
                           <input
                             type="time"
                             value={actStart}
@@ -2037,7 +2038,7 @@ export default function OvertimeSPKL() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Selesai</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Selesai</label>
                           <input
                             type="time"
                             value={actEnd}
@@ -2046,7 +2047,7 @@ export default function OvertimeSPKL() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5 font-bold">Istirahat</label>
+                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Istirahat</label>
                           <div className="flex items-center gap-1">
                             <input
                               type="number"
@@ -2056,7 +2057,7 @@ export default function OvertimeSPKL() {
                               onChange={e => setActBreak(Number(e.target.value))}
                               className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-white font-bold text-emerald-950 text-center"
                             />
-                            <span className="text-[10px] text-slate-400">m</span>
+                            <span className="text-xs text-slate-400">m</span>
                           </div>
                         </div>
                       </div>
@@ -2066,7 +2067,7 @@ export default function OvertimeSPKL() {
                   {/* Desktop View: 2-Row Dual Table */}
                   <div className="hidden sm:block overflow-x-auto rounded-xl border border-blue-200">
                     <table className="w-full text-xs text-left border-collapse min-w-[500px]">
-                      <thead className="bg-blue-50 text-blue-950 font-bold text-[10px] uppercase border-b border-blue-200">
+                      <thead className="bg-blue-50 text-blue-950 font-bold text-xs uppercase border-b border-blue-200">
                         <tr>
                           <th className="p-2.5">Tahapan Waktu</th>
                           <th className="p-2.5">Jam Mulai</th>
@@ -2105,7 +2106,7 @@ export default function OvertimeSPKL() {
                                 onChange={e => setPlanBreak(Number(e.target.value))}
                                 className="p-1.5 border border-border-light rounded-lg text-xs w-16 bg-white"
                               />
-                              <span className="text-[10px] text-slate-500">m</span>
+                              <span className="text-xs text-slate-500">m</span>
                             </div>
                           </td>
                           <td className="p-2 text-center font-bold text-slate-800 font-mono">
@@ -2142,7 +2143,7 @@ export default function OvertimeSPKL() {
                                 onChange={e => setActBreak(Number(e.target.value))}
                                 className="p-1.5 border border-emerald-300 rounded-lg text-xs w-16 bg-white font-bold text-emerald-950"
                               />
-                              <span className="text-[10px] text-slate-500">m</span>
+                              <span className="text-xs text-slate-500">m</span>
                             </div>
                           </td>
                           <td className="p-2 text-center font-black text-emerald-800 font-mono bg-emerald-50/60">
@@ -2156,19 +2157,19 @@ export default function OvertimeSPKL() {
                   {/* OT Hours Output Summary Card */}
                   <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div>
-                      <span className="text-[10px] uppercase font-black text-blue-900 block tracking-wide">
+                      <span className="text-xs uppercase font-black text-blue-900 block tracking-wide">
                         Output Otorisasi Jam Lembur (OT Hours)
                       </span>
                       <span className="font-black text-blue-950 text-base">
                         {actDuration} Jam Lembur Efektif
                       </span>
-                      <span className="text-[10px] text-blue-700 block mt-0.5">
+                      <span className="text-xs text-blue-700 block mt-0.5">
                         Dokumen ini menghasilkan jam lembur resmi yang diverifikasi dan disinkronkan ke Presensi &amp; Payroll.
                       </span>
                     </div>
 
                     <div className="text-right sm:text-right">
-                      <span className="text-[10px] uppercase font-bold text-slate-500 block">Total Jam OT Disetujui</span>
+                      <span className="text-xs uppercase font-bold text-slate-500 block">Total Jam OT Disetujui</span>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-xs">
                         <Clock className="w-3.5 h-3.5" />
                         {actDuration} Jam OT
@@ -2195,18 +2196,18 @@ export default function OvertimeSPKL() {
 
                   {/* Linked Project WBS Task Chips */}
                   {loadingWbs ? (
-                    <div className="p-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-[11px] text-blue-700 flex items-center gap-2">
+                    <div className="p-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-xs text-blue-700 flex items-center gap-2">
                       <div className="w-3.5 h-3.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data WBS dari proyek terpilih...</span>
                     </div>
                   ) : projectWbsTasks.length > 0 ? (
                     <div className="p-3 bg-blue-50/60 border border-blue-200/80 rounded-xl space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-blue-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-blue-900 uppercase tracking-wider flex items-center gap-1.5">
                           <Layers className="w-3.5 h-3.5 text-blue-600" />
                           WBS Proyek Terkait ({projectWbsTasks.length} Pekerjaan Terdaftar):
                         </span>
-                        <span className="text-[10px] text-blue-700 hidden sm:inline">Klik item untuk menambah baris otomatis</span>
+                        <span className="text-xs text-blue-700 hidden sm:inline">Klik item untuk menambah baris otomatis</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
                         {projectWbsTasks.map(task => (
@@ -2214,19 +2215,19 @@ export default function OvertimeSPKL() {
                             key={task.id}
                             type="button"
                             onClick={() => handleAddWbsItem(task)}
-                            className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-white hover:bg-blue-600 hover:text-white text-slate-700 transition-all cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
+                            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white hover:bg-blue-600 hover:text-white text-slate-700 transition-all cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
                             title={`Tambah baris: ${task.name}`}
                           >
                             <Plus className="w-3 h-3 text-blue-600 group-hover:text-white flex-shrink-0" />
                             {task.wbsCode ? <span className="font-mono font-bold text-blue-800 group-hover:text-white flex-shrink-0">[{task.wbsCode}]</span> : null}
                             <span className="truncate max-w-[200px]">{task.name}</span>
-                            {task.volume && <span className="text-[9px] text-slate-400 group-hover:text-blue-100 flex-shrink-0">({task.volume})</span>}
+                            {task.volume && <span className="text-xs text-slate-400 group-hover:text-blue-100 flex-shrink-0">({task.volume})</span>}
                           </button>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[10px] text-slate-500 flex items-center gap-1.5">
+                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 flex items-center gap-1.5">
                       <Info className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
                       Proyek ini belum memiliki WBS terdaftar. Anda dapat mengetik uraian pekerjaan secara bebas atau memilih template umum di bawah.
                     </div>
@@ -2234,7 +2235,7 @@ export default function OvertimeSPKL() {
 
                   {/* Categorized Template Chips */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                       Template Pekerjaan Cepat (Opsional):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -2245,7 +2246,7 @@ export default function OvertimeSPKL() {
                               key={`${category}-${tIdx}`}
                               type="button"
                               onClick={() => handleAddWorkItem(tmpl)}
-                              className="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 transition-colors cursor-pointer border border-slate-200"
+                              className="px-2 py-0.5 text-xs rounded-md bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 transition-colors cursor-pointer border border-slate-200"
                             >
                               + {tmpl}
                             </button>
@@ -2261,13 +2262,13 @@ export default function OvertimeSPKL() {
                       <div key={idx} className="p-3 bg-white border border-border-light rounded-xl shadow-xs space-y-2.5">
                         <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                           <span className="font-bold text-xs text-blue-900 flex items-center gap-1.5">
-                            <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-[10px]">
+                            <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs">
                               {idx + 1}
                             </span>
                             Tugas Lembur #{idx + 1}
                           </span>
                           <div className="flex items-center gap-2">
-                            <label className="flex items-center gap-1 text-[11px] font-bold text-slate-700 cursor-pointer">
+                            <label className="flex items-center gap-1 text-xs font-bold text-slate-700 cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={item.isFinished}
@@ -2280,7 +2281,7 @@ export default function OvertimeSPKL() {
                               <button
                                 type="button"
                                 onClick={() => handleRemoveWorkItem(idx)}
-                                className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"
+                                className="text-rose-600 hover:text-rose-700 p-1 cursor-pointer"
                                 title="Hapus tugas"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -2308,7 +2309,7 @@ export default function OvertimeSPKL() {
                         )}
 
                         <div>
-                          <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Uraian Tugas Lembur:</label>
+                          <label className="block text-xs font-bold text-slate-500 mb-0.5">Uraian Tugas Lembur:</label>
                           <input
                             type="text"
                             placeholder="Uraian pekerjaan (pilih WBS atau ketik kustom)..."
@@ -2320,7 +2321,7 @@ export default function OvertimeSPKL() {
 
                         <div className="grid grid-cols-3 gap-2">
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Vol. Rencana</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Vol. Rencana</label>
                             <input
                               type="text"
                               placeholder="Mis: 45 m²"
@@ -2330,7 +2331,7 @@ export default function OvertimeSPKL() {
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Vol. Aktual</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Vol. Aktual</label>
                             <input
                               type="text"
                               placeholder="Mis: 45 m²"
@@ -2340,7 +2341,7 @@ export default function OvertimeSPKL() {
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Progress (%)</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Progress (%)</label>
                             <input
                               type="number"
                               min="0"
@@ -2358,7 +2359,7 @@ export default function OvertimeSPKL() {
                   {/* Desktop View: Full Table */}
                   <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                     <table className="w-full text-xs text-left border-collapse min-w-[550px]">
-                      <thead className="bg-slate-50 text-slate-700 font-bold text-[10px] uppercase border-b border-border-light">
+                      <thead className="bg-slate-50 text-slate-700 font-bold text-xs uppercase border-b border-border-light">
                         <tr>
                           <th className="p-2 text-center w-8">No</th>
                           <th className="p-2">Uraian Tugas Lembur (WBS / Kustom)</th>
@@ -2381,7 +2382,7 @@ export default function OvertimeSPKL() {
                                     handleSelectWbsForWorkItem(idx, e.target.value);
                                     e.target.value = '';
                                   }}
-                                  className="w-full p-1 text-[10px] border border-blue-200 bg-blue-50/40 rounded text-blue-900 outline-none cursor-pointer focus:border-blue-500"
+                                  className="w-full p-1 text-xs border border-blue-200 bg-blue-50/40 rounded text-blue-900 outline-none cursor-pointer focus:border-blue-500"
                                 >
                                   <option value="">🏷️ Ambil dari WBS Proyek... (Opsional)</option>
                                   {projectWbsTasks.map(t => (
@@ -2464,17 +2465,17 @@ export default function OvertimeSPKL() {
                           IV. Penugasan Otorisasi (Verifikator &amp; Approver)
                         </h3>
                         {isOwner ? (
-                          <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
+                          <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
                             👑 Khusus Owner
                           </span>
                         ) : (
-                          <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
                             <Lock className="w-2.5 h-2.5 text-slate-400" />
                             Ditetapkan Owner
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-text-muted m-0 mt-0.5">
+                      <p className="text-xs text-text-muted m-0 mt-0.5">
                         Alur otorisasi berjenjang 3 tahap (Supervisor Lapangan ➔ Project Manager ➔ Finance &amp; Payroll).
                       </p>
                     </div>
@@ -2490,8 +2491,8 @@ export default function OvertimeSPKL() {
                           Alokasi Verifikator
                         </button>
                       ) : (
-                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
-                          <Zap className="w-3 h-3 text-emerald-600" />
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                          <Zap className="w-3 h-3 text-emerald-700" />
                           Notifikasi Otomatis Aktif
                         </span>
                       )}
@@ -2503,22 +2504,22 @@ export default function OvertimeSPKL() {
                     {/* Stage 1: Supervisor */}
                     <div className="p-3.5 bg-amber-50/50 rounded-xl border border-amber-200/90 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase text-amber-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-amber-950 flex items-center gap-1">
                           <UserCheck className="w-3.5 h-3.5 text-amber-700" />
                           1. Supervisor Lapangan
                         </span>
-                        <span className="text-[9px] font-bold uppercase text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-bold uppercase text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
                           Tahap 1
                         </span>
                       </div>
                       <div className="font-bold text-slate-900 text-xs truncate">
                         {assignedSupervisorUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate">
+                      <div className="text-xs text-slate-500 truncate">
                         {assignedSupervisorUser ? `${assignedSupervisorUser.role?.toUpperCase()} • ${assignedSupervisorUser.department || 'Operasional'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
-                      <div className="text-[9px] text-amber-700 font-medium pt-1 border-t border-amber-200/60 flex items-center gap-1">
-                        <Zap className="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                      <div className="text-xs text-amber-700 font-medium pt-1 border-t border-amber-200/60 flex items-center gap-1">
+                        <Zap className="w-2.5 h-2.5 text-amber-700 shrink-0" />
                         <span>Verifikasi absensi &amp; jam aktual lembur</span>
                       </div>
                     </div>
@@ -2526,21 +2527,21 @@ export default function OvertimeSPKL() {
                     {/* Stage 2: PM */}
                     <div className="p-3.5 bg-blue-50/50 rounded-xl border border-blue-200/90 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase text-blue-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-blue-950 flex items-center gap-1">
                           <Award className="w-3.5 h-3.5 text-blue-700" />
                           2. Project Manager
                         </span>
-                        <span className="text-[9px] font-bold uppercase text-blue-800 bg-blue-100 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-bold uppercase text-blue-800 bg-blue-100 px-1.5 py-0.5 rounded">
                           Tahap 2
                         </span>
                       </div>
                       <div className="font-bold text-slate-900 text-xs truncate">
                         {assignedPmUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate">
+                      <div className="text-xs text-slate-500 truncate">
                         {assignedPmUser ? `${assignedPmUser.role?.toUpperCase()} • ${assignedPmUser.department || 'Proyek'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
-                      <div className="text-[9px] text-blue-700 font-medium pt-1 border-t border-blue-200/60 flex items-center gap-1">
+                      <div className="text-xs text-blue-700 font-medium pt-1 border-t border-blue-200/60 flex items-center gap-1">
                         <Zap className="w-2.5 h-2.5 text-blue-600 shrink-0" />
                         <span>Persetujuan capaian &amp; anggaran proyek</span>
                       </div>
@@ -2549,31 +2550,31 @@ export default function OvertimeSPKL() {
                     {/* Stage 3: Finance */}
                     <div className="p-3.5 bg-emerald-50/50 rounded-xl border border-emerald-200/90 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase text-emerald-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-emerald-950 flex items-center gap-1">
                           <Building className="w-3.5 h-3.5 text-emerald-700" />
                           3. Finance Director
                         </span>
-                        <span className="text-[9px] font-bold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-bold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">
                           Tahap 3
                         </span>
                       </div>
                       <div className="font-bold text-slate-900 text-xs truncate">
                         {assignedFinanceUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate">
+                      <div className="text-xs text-slate-500 truncate">
                         {assignedFinanceUser ? `${assignedFinanceUser.role?.toUpperCase()} • ${assignedFinanceUser.department || 'Keuangan'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
-                      <div className="text-[9px] text-emerald-700 font-medium pt-1 border-t border-emerald-200/60 flex items-center gap-1">
-                        <Zap className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
+                      <div className="text-xs text-emerald-700 font-medium pt-1 border-t border-emerald-200/60 flex items-center gap-1">
+                        <Zap className="w-2.5 h-2.5 text-emerald-700 shrink-0" />
                         <span>Otorisasi final &amp; sinkronisasi slip gaji</span>
                       </div>
                     </div>
                   </div>
 
                   {isOwner && (
-                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600">
+                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
                       <div className="flex items-center gap-2">
-                        <Info className="w-4 h-4 text-amber-500 shrink-0" />
+                        <Info className="w-4 h-4 text-amber-700 shrink-0" />
                         <span>Ingin mengubah pejabat verifikator untuk dokumen ini?</span>
                       </div>
                       <button
@@ -2612,21 +2613,21 @@ export default function OvertimeSPKL() {
               <div className={`lg:col-span-5 ${mobileFormView === 'form' ? 'hidden lg:block' : 'block'}`}>
                 <div className="sticky top-20 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-text-secondary uppercase flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-text-secondary uppercase flex items-center gap-1.5">
                       <Eye className="w-3.5 h-3.5 text-blue-600" />
                       Live Executive Replica (Standar 1:1 A4)
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowA4Fullscreen(true)}
-                      className="text-[11px] font-bold text-blue-600 hover:text-blue-800 transition-colors cursor-pointer flex items-center gap-1"
+                      className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors cursor-pointer flex items-center gap-1"
                     >
                       Perbesar
                     </button>
                   </div>
 
                   {/* High-Fidelity Paper Sheet */}
-                  <div className="bg-white p-5 rounded-2xl border border-slate-300 shadow-2xl ring-1 ring-slate-900/5 font-sans text-[10px] text-slate-800 space-y-3.5 max-h-[84vh] overflow-y-auto">
+                  <div className="bg-white p-5 rounded-2xl border border-slate-300 shadow-2xl ring-1 ring-slate-900/5 font-sans text-xs text-slate-800 space-y-3.5 max-h-[84vh] overflow-y-auto">
                     {/* Header */}
                     <div className="flex items-start justify-between border-b pb-2">
                       <div>
@@ -2636,12 +2637,12 @@ export default function OvertimeSPKL() {
                       </div>
                       <div className="text-right">
                         <div className="text-[7.5px] font-bold text-blue-600">ISO 9001 | 14001 | 45001</div>
-                        <div className="text-[7.5px] font-extrabold text-emerald-600">SMK3 TERVERIFIKASI</div>
+                        <div className="text-[7.5px] font-extrabold text-emerald-700">SMK3 TERVERIFIKASI</div>
                       </div>
                     </div>
 
                     <div className="text-center pt-0.5">
-                      <div className="text-[11px] font-black uppercase text-slate-900">
+                      <div className="text-xs font-black uppercase text-slate-900">
                         SURAT PERINTAH &amp; BUKTI KERJA LEMBUR (SPKL)
                       </div>
                       <div className="text-[7px] text-red-700 italic">
@@ -2651,10 +2652,10 @@ export default function OvertimeSPKL() {
 
                     {/* Section I */}
                     <div className="border border-blue-900 rounded">
-                      <div className="bg-blue-800 text-white font-bold text-[8px] px-2 py-0.5">
+                      <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                         I. IDENTITAS KARYAWAN / PELAKSANA LEMBUR
                       </div>
-                      <div className="p-2 space-y-1 text-[8px]">
+                      <div className="p-2 space-y-1 text-xs">
                         <div>Nama Lengkap : <span className="font-bold">{activeWorker?.fullName || '-'}</span></div>
                         <div>NIK : <span className="font-mono">{activeWorker?.nik || 'MTE-EMP-001'}</span></div>
                         <div>Departemen : {departmentName}</div>
@@ -2665,7 +2666,7 @@ export default function OvertimeSPKL() {
 
                     {/* Section II */}
                     <div className="border border-blue-900 rounded">
-                      <div className="bg-blue-800 text-white font-bold text-[8px] px-2 py-0.5">
+                      <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                         II. JADWAL &amp; REALISASI WAKTU LEMBUR
                       </div>
                       <div className="p-1 text-[7px] font-bold">
@@ -2702,7 +2703,7 @@ export default function OvertimeSPKL() {
 
                     {/* Section III */}
                     <div className="border border-blue-900 rounded">
-                      <div className="bg-blue-800 text-white font-bold text-[8px] px-2 py-0.5">
+                      <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                         III. RINCIAN PEKERJAAN &amp; HASIL YANG DICAPAI (OUTPUT)
                       </div>
                       <table className="w-full text-[7px] text-left">
@@ -2731,10 +2732,10 @@ export default function OvertimeSPKL() {
 
                     {/* Section IV Signatures */}
                     <div className="border border-blue-900 rounded">
-                      <div className="bg-blue-800 text-white font-bold text-[8px] px-2 py-0.5">
+                      <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                         IV. TANDA TANGAN PERSETUJUAN &amp; VERIFIKASI
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-[8px] sm:text-[7px] gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-xs sm:text-[7px] gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-2">
                         <div className="p-1">
                           <div className="font-bold">Karyawan</div>
                           <div className="text-[7px] sm:text-[6px] text-slate-500">Pelaksana Lembur</div>
@@ -2777,7 +2778,7 @@ export default function OvertimeSPKL() {
               {/* Parameter Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <Card className="p-4 border border-border-light shadow-sm space-y-2.5 rounded-2xl">
-                  <span className="text-[10px] uppercase font-bold text-blue-900 block tracking-wider">
+                  <span className="text-xs uppercase font-bold text-blue-900 block tracking-wider">
                     1. Proyek &amp; Tanggal Lembur
                   </span>
                   <div className="space-y-2 text-xs">
@@ -2800,12 +2801,12 @@ export default function OvertimeSPKL() {
                 </Card>
 
                 <Card className="p-4 border border-border-light shadow-sm space-y-2.5 rounded-2xl">
-                  <span className="text-[10px] uppercase font-bold text-emerald-900 block tracking-wider">
+                  <span className="text-xs uppercase font-bold text-emerald-900 block tracking-wider">
                     2. Jadwal Standar Regu
                   </span>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <label className="text-[9px] font-bold text-text-muted block">Mulai</label>
+                      <label className="text-xs font-bold text-text-muted block">Mulai</label>
                       <input
                         type="time"
                         value={actStart}
@@ -2814,7 +2815,7 @@ export default function OvertimeSPKL() {
                       />
                     </div>
                     <div>
-                      <label className="text-[9px] font-bold text-text-muted block">Selesai</label>
+                      <label className="text-xs font-bold text-text-muted block">Selesai</label>
                       <input
                         type="time"
                         value={actEnd}
@@ -2823,7 +2824,7 @@ export default function OvertimeSPKL() {
                       />
                     </div>
                     <div>
-                      <label className="text-[9px] font-bold text-text-muted block">Istirahat</label>
+                      <label className="text-xs font-bold text-text-muted block">Istirahat</label>
                       <input
                         type="number"
                         min="0"
@@ -2833,18 +2834,18 @@ export default function OvertimeSPKL() {
                       />
                     </div>
                   </div>
-                  <div className="text-[11px] font-bold text-emerald-800">
+                  <div className="text-xs font-bold text-emerald-800">
                     Durasi Efektif Standar: <span className="font-mono text-sm">{actDuration} Jam</span>
                   </div>
                 </Card>
 
                 <Card className="p-4 border border-border-light shadow-sm space-y-2 rounded-2xl">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold text-purple-900 block tracking-wider">
+                    <span className="text-xs uppercase font-bold text-purple-900 block tracking-wider">
                       3. Tugas Utama Tim Bersama
                     </span>
                     {projectWbsTasks.length > 0 && (
-                      <span className="text-[9px] font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
+                      <span className="text-xs font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
                         WBS Aktif
                       </span>
                     )}
@@ -2903,7 +2904,7 @@ export default function OvertimeSPKL() {
                     <h3 className="text-xs font-black text-text-primary uppercase tracking-wider m-0">
                       Pilih Anggota Regu / Crew Lapangan ({bulkWorkers.length} Terpilih)
                     </h3>
-                    <p className="text-[11px] text-text-muted m-0">Centang atau klik nama pekerja yang bertugas pada regu lembur ini.</p>
+                    <p className="text-xs text-text-muted m-0">Centang atau klik nama pekerja yang bertugas pada regu lembur ini.</p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -2914,7 +2915,7 @@ export default function OvertimeSPKL() {
                           key={r}
                           type="button"
                           onClick={() => setBulkRoleFilter(r)}
-                          className={`px-2.5 py-1.5 text-[11px] font-bold rounded-lg uppercase transition-all cursor-pointer shrink-0 ${
+                          className={`px-2.5 py-1.5 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer shrink-0 ${
                             bulkRoleFilter === r
                               ? 'bg-blue-600 text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -2942,7 +2943,7 @@ export default function OvertimeSPKL() {
                         onClick={() => {
                           filteredBulkWorkerCandidates.slice(0, 10).forEach(toggleWorkerInBulk);
                         }}
-                        className="min-h-[38px] px-3 py-1.5 text-[11px] font-bold rounded-xl border border-border-light bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer shrink-0"
+                        className="min-h-[38px] px-3 py-1.5 text-xs font-bold rounded-xl border border-border-light bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer shrink-0"
                       >
                         + 10
                       </button>
@@ -2950,7 +2951,7 @@ export default function OvertimeSPKL() {
                         <button
                           type="button"
                           onClick={() => setBulkWorkers([])}
-                          className="min-h-[38px] px-3 py-1.5 text-[11px] font-bold rounded-xl text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                          className="min-h-[38px] px-3 py-1.5 text-xs font-bold rounded-xl text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
                         >
                           Reset
                         </button>
@@ -2974,7 +2975,7 @@ export default function OvertimeSPKL() {
                         }`}
                       >
                         <div className="font-bold truncate">{w.fullName}</div>
-                        <div className={`text-[10px] truncate ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>
+                        <div className={`text-xs truncate ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>
                           {w.role || 'Pekerja'} • {w.nik || 'NIK -'}
                         </div>
                       </button>
@@ -2992,7 +2993,7 @@ export default function OvertimeSPKL() {
                         <Layers className="w-4 h-4 text-blue-600" />
                         Variance Matrix Grid (Edit Jam Lembur &amp; Waktu Pulang Per-Pekerja)
                       </h3>
-                      <p className="text-[11px] text-text-muted m-0">
+                      <p className="text-xs text-text-muted m-0">
                         Sesuaikan waktu lembur individu atau jam pulang masing-masing regu. Total jam lembur efektif dihitung otomatis.
                       </p>
                     </div>
@@ -3000,7 +3001,7 @@ export default function OvertimeSPKL() {
                     {/* Batch Quick Updaters */}
                     <div className="flex flex-wrap items-center gap-2 text-xs bg-slate-50 p-2 rounded-xl border border-slate-200">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold text-slate-500">Jam Pulang Semua:</span>
+                        <span className="text-xs font-bold text-slate-500">Jam Pulang Semua:</span>
                         <input
                           type="time"
                           value={bulkGlobalEndTime}
@@ -3010,7 +3011,7 @@ export default function OvertimeSPKL() {
                         <button
                           type="button"
                           onClick={handleApplyGlobalEndTime}
-                          className="px-2 py-1 bg-blue-600 text-white rounded text-[10px] font-bold cursor-pointer"
+                          className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-bold cursor-pointer"
                         >
                           Terapkan Semua
                         </button>
@@ -3033,7 +3034,7 @@ export default function OvertimeSPKL() {
                         <div className="flex items-start justify-between">
                           <div>
                             <span className="font-bold text-xs text-text-primary block">{bw.fullName}</span>
-                            <span className="text-[10px] text-slate-500 font-mono">NIK: {bw.nik || '-'} • <span className="text-blue-700 font-bold">{bw.role}</span></span>
+                            <span className="text-xs text-slate-500 font-mono">NIK: {bw.nik || '-'} • <span className="text-blue-700 font-bold">{bw.role}</span></span>
                           </div>
                           <button
                             type="button"
@@ -3046,7 +3047,7 @@ export default function OvertimeSPKL() {
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs">
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Mulai</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Mulai</label>
                             <input
                               type="time"
                               value={bw.actualStartTime || actStart}
@@ -3055,7 +3056,7 @@ export default function OvertimeSPKL() {
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Selesai</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Selesai</label>
                             <input
                               type="time"
                               value={bw.actualEndTime || actEnd}
@@ -3064,7 +3065,7 @@ export default function OvertimeSPKL() {
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Istirahat (m)</label>
+                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Istirahat (m)</label>
                             <input
                               type="number"
                               min="0"
@@ -3076,7 +3077,7 @@ export default function OvertimeSPKL() {
                           </div>
                         </div>
                         <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-xs">
-                          <span className="text-[11px] text-slate-500">Output Jam Lembur:</span>
+                          <span className="text-xs text-slate-500">Output Jam Lembur:</span>
                           <span className="font-mono font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
                             {bw.effectiveHours || actDuration} Jam OT
                           </span>
@@ -3088,7 +3089,7 @@ export default function OvertimeSPKL() {
                   {/* Desktop View: Spreadsheet Grid */}
                   <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                     <table className="w-full text-xs text-left border-collapse min-w-[650px]">
-                      <thead className="bg-slate-50 text-slate-700 font-bold text-[10px] uppercase border-b border-border-light">
+                      <thead className="bg-slate-50 text-slate-700 font-bold text-xs uppercase border-b border-border-light">
                         <tr>
                           <th className="p-2.5">Nama Anggota</th>
                           <th className="p-2.5">Peran</th>
@@ -3104,10 +3105,10 @@ export default function OvertimeSPKL() {
                           <tr key={bw.workerId} className="hover:bg-slate-50/60">
                             <td className="p-2.5 font-bold text-text-primary">
                               {bw.fullName}
-                              <div className="text-[10px] text-slate-400 font-normal">NIK: {bw.nik || '-'}</div>
+                              <div className="text-xs text-slate-400 font-normal">NIK: {bw.nik || '-'}</div>
                             </td>
                             <td className="p-2.5 text-text-secondary">
-                              <span className="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-semibold">
+                              <span className="px-2 py-0.5 rounded bg-slate-100 text-xs font-semibold">
                                 {bw.role}
                               </span>
                             </td>
@@ -3166,11 +3167,11 @@ export default function OvertimeSPKL() {
                           Penugasan Otorisasi Batch ({bulkWorkers.length} Dokumen SPKL)
                         </span>
                         {isOwner ? (
-                          <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                          <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                             👑 Khusus Owner
                           </span>
                         ) : (
-                          <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
                             🔒 Ditetapkan Owner
                           </span>
                         )}
@@ -3186,7 +3187,7 @@ export default function OvertimeSPKL() {
                             Alokasi Verifikator
                           </button>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
                             🔔 Web Push Aktif
                           </span>
                         )}
@@ -3195,40 +3196,40 @@ export default function OvertimeSPKL() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
-                        <span className="text-[10px] font-black uppercase text-amber-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-amber-950 flex items-center gap-1">
                           <UserCheck className="w-3.5 h-3.5 text-amber-700" />
                           1. Supervisor (Tahap 1)
                         </span>
                         <div className="font-bold text-slate-900 text-xs truncate">
                           {assignedSupervisorUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-[10px] text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 truncate">
                           {assignedSupervisorUser ? `${assignedSupervisorUser.role?.toUpperCase()} • ${assignedSupervisorUser.department || 'Operasional'}` : '-'}
                         </div>
                       </div>
 
                       <div className="p-3 bg-white rounded-xl border border-blue-200 space-y-1">
-                        <span className="text-[10px] font-black uppercase text-blue-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-blue-950 flex items-center gap-1">
                           <Award className="w-3.5 h-3.5 text-blue-700" />
                           2. PM Approval (Tahap 2)
                         </span>
                         <div className="font-bold text-slate-900 text-xs truncate">
                           {assignedPmUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-[10px] text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 truncate">
                           {assignedPmUser ? `${assignedPmUser.role?.toUpperCase()} • ${assignedPmUser.department || 'Proyek'}` : '-'}
                         </div>
                       </div>
 
                       <div className="p-3 bg-white rounded-xl border border-emerald-200 space-y-1">
-                        <span className="text-[10px] font-black uppercase text-emerald-950 flex items-center gap-1">
+                        <span className="text-xs font-black uppercase text-emerald-950 flex items-center gap-1">
                           <Building className="w-3.5 h-3.5 text-emerald-700" />
                           3. Finance (Tahap 3)
                         </span>
                         <div className="font-bold text-slate-900 text-xs truncate">
                           {assignedFinanceUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-[10px] text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 truncate">
                           {assignedFinanceUser ? `${assignedFinanceUser.role?.toUpperCase()} • ${assignedFinanceUser.department || 'Keuangan'}` : '-'}
                         </div>
                       </div>
@@ -3265,7 +3266,7 @@ export default function OvertimeSPKL() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-border-light">
             <div>
               <h2 className="text-sm font-black text-text-primary uppercase tracking-wider m-0 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0" />
                 Antrian Otorisasi Berjenjang SPKL (4-Tier Audit)
               </h2>
               <p className="text-xs text-text-muted m-0">
@@ -3302,7 +3303,7 @@ export default function OvertimeSPKL() {
                     <button
                       type="button"
                       onClick={() => openPassphraseModal('batch', undefined, 'finance')}
-                      className="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs min-h-[38px]"
+                      className="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs min-h-[38px]"
                     >
                       ✓ Verifikasi Finance Semua
                     </button>
@@ -3391,7 +3392,7 @@ export default function OvertimeSPKL() {
                             <span className="font-mono font-bold text-xs text-blue-900 block">
                               {rec.spklNumber}
                             </span>
-                            <span className="text-[10px] text-text-muted">
+                            <span className="text-xs text-text-muted">
                               {formatWIBDate(rec.overtimeDate)}
                             </span>
                           </div>
@@ -3401,20 +3402,20 @@ export default function OvertimeSPKL() {
 
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <span className="text-[10px] text-text-muted block">Pekerja:</span>
+                          <span className="text-xs text-text-muted block">Pekerja:</span>
                           <span className="font-bold text-text-primary block truncate">
                             {rec.workerSnapshot?.fullName}
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-xs text-slate-500 font-mono">
                             NIK: {rec.workerSnapshot?.nik || '-'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-text-muted block">Proyek &amp; Lokasi:</span>
+                          <span className="text-xs text-text-muted block">Proyek &amp; Lokasi:</span>
                           <span className="font-semibold text-text-primary block truncate">
                             {rec.projectId?.nama || 'Proyek'}
                           </span>
-                          <span className="text-[10px] text-text-muted block truncate">
+                          <span className="text-xs text-text-muted block truncate">
                             {rec.location}
                           </span>
                         </div>
@@ -3422,13 +3423,13 @@ export default function OvertimeSPKL() {
 
                       <div className="flex items-center justify-between p-2 bg-amber-50/40 border border-amber-200/60 rounded-xl text-xs">
                         <div>
-                          <span className="text-[10px] text-amber-800 font-bold block">Realisasi Jam:</span>
+                          <span className="text-xs text-amber-800 font-bold block">Realisasi Jam:</span>
                           <span className="font-medium text-slate-800">
                             {rec.scheduleActual?.startTime} - {rec.scheduleActual?.endTime} ({rec.scheduleActual?.breakMinutes || 0}m)
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-blue-700 font-bold block">Output Jam OT:</span>
+                          <span className="text-xs text-blue-700 font-bold block">Output Jam OT:</span>
                           <span className="font-mono font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
                             {rec.scheduleActual?.effectiveHours || 0} Jam OT
                           </span>
@@ -3448,8 +3449,8 @@ export default function OvertimeSPKL() {
                               Verifikasi SPV Lapangan
                             </button>
                           ) : (
-                            <div className="text-[11px] text-amber-900/80 bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
-                              <Lock className="w-3 h-3 text-amber-600 shrink-0" />
+                            <div className="text-xs text-amber-900/80 bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
+                              <Lock className="w-3 h-3 text-amber-700 shrink-0" />
                               <span>Menunggu verifikasi: <b>{getAssignedSupervisorName(rec) || 'Supervisor'}</b></span>
                             </div>
                           )
@@ -3465,7 +3466,7 @@ export default function OvertimeSPKL() {
                               Setujui (Approval Project Manager)
                             </button>
                           ) : (
-                            <div className="text-[11px] text-blue-900/80 bg-blue-50/80 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
+                            <div className="text-xs text-blue-900/80 bg-blue-50/80 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
                               <Lock className="w-3 h-3 text-blue-600 shrink-0" />
                               <span>Menunggu persetujuan: <b>{getAssignedPmName(rec) || 'Project Manager'}</b></span>
                             </div>
@@ -3476,13 +3477,13 @@ export default function OvertimeSPKL() {
                             <button
                               type="button"
                               onClick={() => openPassphraseModal('finance', rec)}
-                              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+                              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
                             >
                               <Check className="w-4 h-4" />
                               Verifikasi Finance &amp; Sync Presensi
                             </button>
                           ) : (
-                            <div className="text-[11px] text-purple-900/80 bg-purple-50/80 border border-purple-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
+                            <div className="text-xs text-purple-900/80 bg-purple-50/80 border border-purple-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 font-medium">
                               <Lock className="w-3 h-3 text-purple-600 shrink-0" />
                               <span>Menunggu verifikasi: <b>{getAssignedFinanceName(rec) || 'Divisi Finance / Payroll'}</b></span>
                             </div>
@@ -3493,7 +3494,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => setSelectedRecordForDetail(rec)}
-                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-border-light bg-slate-50 hover:bg-slate-100 text-text-primary text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
+                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-border-light bg-slate-50 hover:bg-slate-100 text-text-primary text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
                           >
                             <Eye className="w-3.5 h-3.5 text-blue-600" />
                             Detail
@@ -3501,7 +3502,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => handleExportPdf(rec)}
-                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
+                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
                           >
                             <Printer className="w-3.5 h-3.5" />
                             PDF
@@ -3510,10 +3511,10 @@ export default function OvertimeSPKL() {
                             <button
                               type="button"
                               onClick={() => openAllocationModal({ record: rec })}
-                              className="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
+                              className="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
                               title="Alokasi Verifikator Khusus Dokumen Ini"
                             >
-                              <SlidersHorizontal className="w-3.5 h-3.5 text-amber-600" />
+                              <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700" />
                               Alokasi
                             </button>
                           )}
@@ -3521,7 +3522,7 @@ export default function OvertimeSPKL() {
                             <button
                               type="button"
                               onClick={() => openRejectionModal(rec)}
-                              className="min-h-[38px] px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition-colors cursor-pointer"
+                              className="min-h-[38px] px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors cursor-pointer"
                             >
                               Tolak
                             </button>
@@ -3537,7 +3538,7 @@ export default function OvertimeSPKL() {
               <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                 <table className="w-full text-left text-xs border-collapse min-w-[750px]">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-700 uppercase text-[10px] font-extrabold tracking-wider border-b border-border-light">
+                    <tr className="bg-slate-50 text-slate-700 uppercase text-xs font-extrabold tracking-wider border-b border-border-light">
                       <th className="p-3 w-8">
                         <input
                           type="checkbox"
@@ -3583,7 +3584,7 @@ export default function OvertimeSPKL() {
                           <td className="p-3 font-mono font-bold text-blue-900">{rec.spklNumber}</td>
                           <td className="p-3 font-bold text-text-primary">
                             {rec.workerSnapshot?.fullName}
-                            <div className="text-[10px] text-text-muted font-normal">NIK: {rec.workerSnapshot?.nik || '-'}</div>
+                            <div className="text-xs text-text-muted font-normal">NIK: {rec.workerSnapshot?.nik || '-'}</div>
                           </td>
                           <td className="p-3 text-text-secondary">{rec.location}</td>
                           <td className="p-3 text-center font-mono font-bold text-blue-800">
@@ -3601,12 +3602,12 @@ export default function OvertimeSPKL() {
                                 <button
                                   type="button"
                                   onClick={() => openPassphraseModal('supervisor', rec)}
-                                  className="px-3 py-1.5 rounded-lg border border-amber-300 text-amber-900 bg-amber-50 hover:bg-amber-100 text-[11px] font-bold transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg border border-amber-300 text-amber-900 bg-amber-50 hover:bg-amber-100 text-xs font-bold transition-colors cursor-pointer"
                                 >
                                   Verif SPV
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md border border-amber-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedSupervisorName(rec) || 'Supervisor'}`}>
+                                <span className="text-xs text-amber-800 bg-amber-50 px-2 py-1 rounded-md border border-amber-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedSupervisorName(rec) || 'Supervisor'}`}>
                                   🔒 SPV: {getAssignedSupervisorName(rec) || 'Ditugaskan'}
                                 </span>
                               )
@@ -3616,12 +3617,12 @@ export default function OvertimeSPKL() {
                                 <button
                                   type="button"
                                   onClick={() => openPassphraseModal('pm', rec)}
-                                  className="px-3 py-1.5 rounded-lg border border-blue-300 text-blue-900 bg-blue-50 hover:bg-blue-100 text-[11px] font-bold transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg border border-blue-300 text-blue-900 bg-blue-50 hover:bg-blue-100 text-xs font-bold transition-colors cursor-pointer"
                                 >
                                   Approve PM
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-blue-800 bg-blue-50 px-2 py-1 rounded-md border border-blue-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedPmName(rec) || 'Project Manager'}`}>
+                                <span className="text-xs text-blue-800 bg-blue-50 px-2 py-1 rounded-md border border-blue-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedPmName(rec) || 'Project Manager'}`}>
                                   🔒 PM: {getAssignedPmName(rec) || 'Ditugaskan'}
                                 </span>
                               )
@@ -3631,12 +3632,12 @@ export default function OvertimeSPKL() {
                                 <button
                                   type="button"
                                   onClick={() => openPassphraseModal('finance', rec)}
-                                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors shadow-sm cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-sm cursor-pointer"
                                 >
                                   Verif Finance &amp; Sync
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-purple-800 bg-purple-50 px-2 py-1 rounded-md border border-purple-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedFinanceName(rec) || 'Finance'}`}>
+                                <span className="text-xs text-purple-800 bg-purple-50 px-2 py-1 rounded-md border border-purple-200/60 font-semibold" title={`Ditugaskan ke: ${getAssignedFinanceName(rec) || 'Finance'}`}>
                                   🔒 Finance: {getAssignedFinanceName(rec) || 'Ditugaskan'}
                                 </span>
                               )
@@ -3645,7 +3646,7 @@ export default function OvertimeSPKL() {
                               <button
                                 type="button"
                                 onClick={() => openRejectionModal(rec)}
-                                className="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-[11px] font-bold transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold transition-colors cursor-pointer"
                                 title="Tolak atau Minta Revisi"
                               >
                                 Tolak
@@ -3704,7 +3705,7 @@ export default function OvertimeSPKL() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900 m-0">Otorisasi Digital SPKL</h3>
-                  <p className="text-[11px] text-slate-500 m-0">Verifikasi tanda tangan elektronik aman</p>
+                  <p className="text-xs text-slate-500 m-0">Verifikasi tanda tangan elektronik aman</p>
                 </div>
               </div>
               <button
@@ -3734,7 +3735,7 @@ export default function OvertimeSPKL() {
               )}
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Catatan Otorisasi (Opsional)
                 </label>
                 <input
@@ -3747,10 +3748,10 @@ export default function OvertimeSPKL() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                  Masukkan Password Login Akun Anda <span className="text-red-500">*</span>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Masukkan Password Login Akun Anda <span className="text-red-600">*</span>
                 </label>
-                <p className="text-[10px] text-slate-500 mb-1.5 flex items-center gap-1">
+                <p className="text-xs text-slate-500 mb-1.5 flex items-center gap-1">
                   <Info className="w-3 h-3 text-blue-600 flex-shrink-0" />
                   <span>Passphrase otorisasi adalah kata sandi (password) akun login Anda di MTERP.</span>
                 </p>
@@ -3771,7 +3772,7 @@ export default function OvertimeSPKL() {
                   </button>
                 </div>
                 {passphraseModal.error && (
-                  <p className="text-[11px] text-rose-600 font-bold mt-1.5 flex items-center gap-1">
+                  <p className="text-xs text-rose-600 font-bold mt-1.5 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5" />
                     {passphraseModal.error}
                   </p>
@@ -3812,7 +3813,7 @@ export default function OvertimeSPKL() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900 m-0">Tolak / Minta Revisi SPKL</h3>
-                  <p className="text-[11px] text-slate-500 m-0">{rejectionModal.recordNumber} • {rejectionModal.workerName}</p>
+                  <p className="text-xs text-slate-500 m-0">{rejectionModal.recordNumber} • {rejectionModal.workerName}</p>
                 </div>
               </div>
               <button
@@ -3826,8 +3827,8 @@ export default function OvertimeSPKL() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                  Alasan Penolakan / Catatan Perbaikan <span className="text-red-500">*</span>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Alasan Penolakan / Catatan Perbaikan <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   rows={3}
@@ -3837,7 +3838,7 @@ export default function OvertimeSPKL() {
                   className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-rose-500 bg-white text-xs"
                 />
                 {rejectionModal.error && (
-                  <p className="text-[11px] text-rose-600 font-bold mt-1 flex items-center gap-1">
+                  <p className="text-xs text-rose-600 font-bold mt-1 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5" />
                     {rejectionModal.error}
                   </p>
@@ -3873,17 +3874,17 @@ export default function OvertimeSPKL() {
           <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
             <div className="flex items-start justify-between pb-3 border-b">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200 shrink-0">
                   <SlidersHorizontal className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-black text-slate-900 m-0">Alokasi Verifikator SPKL</h3>
-                    <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                    <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                       👑 Khusus Owner
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 m-0 mt-0.5">
+                  <p className="text-xs text-slate-500 m-0 mt-0.5">
                     {allocationModal.recordId ? (
                       <>Dokumen: <b className="font-mono text-blue-900">{allocationModal.recordNumber}</b> • {allocationModal.workerName}</>
                     ) : allocationModal.isBatch ? (
@@ -3908,7 +3909,7 @@ export default function OvertimeSPKL() {
                 <Info className="w-4 h-4 text-amber-700 shrink-0" />
                 Kewenangan Pengaturan Verifikator
               </span>
-              <p className="text-slate-700 m-0 text-[11px] leading-relaxed">
+              <p className="text-slate-700 m-0 text-xs leading-relaxed">
                 Sebagai Owner, Anda dapat menetapkan personil berwenang pada 3 tahapan otorisasi:
                 <b> Supervisor Lapangan</b> (Tahap 1) ➔ <b>Project Manager</b> (Tahap 2) ➔ <b>Finance Director / Payroll</b> (Tahap 3).
                 Jika dikosongkan (opsi Bebas), setiap staf dengan role terkait berwenang memproses.
@@ -3918,12 +3919,12 @@ export default function OvertimeSPKL() {
             <div className="space-y-3.5 text-xs">
               {/* Stage 1: Supervisor */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-amber-900 font-extrabold">
-                    <UserCheck className="w-3.5 h-3.5 text-amber-600" />
+                    <UserCheck className="w-3.5 h-3.5 text-amber-700" />
                     1. Supervisor Lapangan (Tahap 1)
                   </span>
-                  <span className="text-[10px] text-slate-500 font-normal">Verifikasi Absensi &amp; Jam Lapangan</span>
+                  <span className="text-xs text-slate-500 font-normal">Verifikasi Absensi &amp; Jam Lapangan</span>
                 </label>
                 <select
                   value={allocationModal.supervisorId}
@@ -3941,12 +3942,12 @@ export default function OvertimeSPKL() {
 
               {/* Stage 2: PM */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-blue-900 font-extrabold">
                     <Award className="w-3.5 h-3.5 text-blue-600" />
                     2. Project Manager (Tahap 2)
                   </span>
-                  <span className="text-[10px] text-slate-500 font-normal">Persetujuan Output &amp; Anggaran</span>
+                  <span className="text-xs text-slate-500 font-normal">Persetujuan Output &amp; Anggaran</span>
                 </label>
                 <select
                   value={allocationModal.pmId}
@@ -3964,12 +3965,12 @@ export default function OvertimeSPKL() {
 
               {/* Stage 3: Finance */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-emerald-900 font-extrabold">
-                    <Building className="w-3.5 h-3.5 text-emerald-600" />
+                    <Building className="w-3.5 h-3.5 text-emerald-700" />
                     3. Verifikator Finance / Payroll (Tahap 3)
                   </span>
-                  <span className="text-[10px] text-slate-500 font-normal">Otorisasi Final &amp; Sinkronisasi Slip</span>
+                  <span className="text-xs text-slate-500 font-normal">Otorisasi Final &amp; Sinkronisasi Slip</span>
                 </label>
                 <select
                   value={allocationModal.financeId}
@@ -3986,7 +3987,7 @@ export default function OvertimeSPKL() {
               </div>
 
               {allocationModal.error && (
-                <p className="text-[11px] text-rose-600 font-bold mt-2 flex items-center gap-1">
+                <p className="text-xs text-rose-600 font-bold mt-2 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   {allocationModal.error}
                 </p>
@@ -4021,7 +4022,7 @@ export default function OvertimeSPKL() {
           <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
-                <span className="text-[10px] font-bold text-blue-600 uppercase font-mono block">
+                <span className="text-xs font-bold text-blue-600 uppercase font-mono block">
                   {selectedRecordForDetail.spklNumber}
                 </span>
                 <h3 className="text-base font-black text-slate-900 m-0">Detail Dokumen Resmi SPKL</h3>
@@ -4038,14 +4039,14 @@ export default function OvertimeSPKL() {
             <div className="space-y-3.5 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Pekerja Pelaksana:</span>
+                  <span className="text-slate-500 block text-xs">Pekerja Pelaksana:</span>
                   <span className="font-bold text-slate-900">{selectedRecordForDetail.workerSnapshot?.fullName}</span>
-                  <span className="block text-[10px] text-slate-500 font-mono">NIK: {selectedRecordForDetail.workerSnapshot?.nik || '-'}</span>
+                  <span className="block text-xs text-slate-500 font-mono">NIK: {selectedRecordForDetail.workerSnapshot?.nik || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Lokasi &amp; Departemen:</span>
+                  <span className="text-slate-500 block text-xs">Lokasi &amp; Departemen:</span>
                   <span className="font-bold text-slate-900">{selectedRecordForDetail.location}</span>
-                  <span className="block text-[10px] text-slate-500">{selectedRecordForDetail.workerSnapshot?.department}</span>
+                  <span className="block text-xs text-slate-500">{selectedRecordForDetail.workerSnapshot?.department}</span>
                 </div>
               </div>
 
@@ -4062,14 +4063,14 @@ export default function OvertimeSPKL() {
               {/* Tasks List */}
               <div className="space-y-1">
                 <div className="font-bold text-slate-900">Rincian Pekerjaan &amp; Output Fisik:</div>
-                <div className="border rounded-2xl divide-y text-[11px]">
+                <div className="border rounded-2xl divide-y text-xs">
                   {selectedRecordForDetail.workItems?.map((it: any, i: number) => (
                     <div key={i} className="p-2.5 flex items-center justify-between">
                       <div>
                         <span className="font-bold text-slate-900 mr-2">{i + 1}. {it.taskDescription}</span>
-                        <span className="text-slate-500 text-[10px]">({it.volumeActual || it.volumePlanned || 'Output fisik'})</span>
+                        <span className="text-slate-500 text-xs">({it.volumeActual || it.volumePlanned || 'Output fisik'})</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-xs">
                         {it.isFinished ? '✓ Selesai' : `${it.progressPercent}%`}
                       </span>
                     </div>
@@ -4080,7 +4081,7 @@ export default function OvertimeSPKL() {
               {/* 4-Tier Audit Signatures Log */}
               <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                 <div className="font-bold text-slate-900">Log Otorisasi Digital Berjenjang (4-Tier Audit):</div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div className="p-2 bg-white rounded-xl border">
                     <span className="text-slate-400 block">Karyawan:</span>
                     <span className="font-bold text-emerald-700">✓ Ditandatangani</span>
@@ -4090,7 +4091,7 @@ export default function OvertimeSPKL() {
                     <span className={`font-bold ${selectedRecordForDetail.signatures?.supervisor?.signed ? 'text-emerald-700' : 'text-slate-400'}`}>
                       {selectedRecordForDetail.signatures?.supervisor?.signed ? '✓ Diverifikasi' : 'Menunggu'}
                     </span>
-                    <span className="text-[9px] text-slate-500 block truncate mt-0.5">
+                    <span className="text-xs text-slate-500 block truncate mt-0.5">
                       {selectedRecordForDetail.signatures?.supervisor?.signedBy?.fullName || selectedRecordForDetail.signatures?.supervisor?.assignedTo?.fullName || selectedRecordForDetail.assignedSupervisorId?.fullName || '-'}
                     </span>
                   </div>
@@ -4099,7 +4100,7 @@ export default function OvertimeSPKL() {
                     <span className={`font-bold ${selectedRecordForDetail.signatures?.projectManager?.signed ? 'text-emerald-700' : 'text-slate-400'}`}>
                       {selectedRecordForDetail.signatures?.projectManager?.signed ? '✓ Disetujui' : 'Menunggu'}
                     </span>
-                    <span className="text-[9px] text-slate-500 block truncate mt-0.5">
+                    <span className="text-xs text-slate-500 block truncate mt-0.5">
                       {selectedRecordForDetail.signatures?.projectManager?.signedBy?.fullName || selectedRecordForDetail.signatures?.projectManager?.assignedTo?.fullName || selectedRecordForDetail.assignedPmId?.fullName || '-'}
                     </span>
                   </div>
@@ -4160,7 +4161,7 @@ export default function OvertimeSPKL() {
                       setSelectedRecordForDetail(null);
                       openPassphraseModal('finance', r);
                     }}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <Check className="w-4 h-4" />
                     Verifikasi Finance &amp; Sync
@@ -4213,11 +4214,11 @@ export default function OvertimeSPKL() {
               <div className="flex items-start justify-between border-b pb-2">
                 <div>
                   <div className="text-base font-black text-slate-900">PT MEGA TAMA ENERCO</div>
-                  <div className="text-[9px] text-slate-500">Jl. Raya Alun-Alun Pangalengan No. 221</div>
+                  <div className="text-xs text-slate-500">Jl. Raya Alun-Alun Pangalengan No. 221</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[9px] font-bold text-blue-600">ISO 9001 | 14001 | 45001</div>
-                  <div className="text-[9px] font-extrabold text-emerald-600">SMK3 TERVERIFIKASI</div>
+                  <div className="text-xs font-bold text-blue-600">ISO 9001 | 14001 | 45001</div>
+                  <div className="text-xs font-extrabold text-emerald-700">SMK3 TERVERIFIKASI</div>
                 </div>
               </div>
 
@@ -4225,7 +4226,7 @@ export default function OvertimeSPKL() {
                 <div className="text-sm font-black uppercase text-slate-900">
                   SURAT PERINTAH &amp; BUKTI KERJA LEMBUR (SPKL)
                 </div>
-                <div className="text-[8px] text-red-700 italic">
+                <div className="text-xs text-red-700 italic">
                   Dokumen Resmi Bukti Penugasan, Pelaksanaan dan Pengajuan Kompensasi Lembur Karyawan
                 </div>
               </div>
@@ -4241,11 +4242,11 @@ export default function OvertimeSPKL() {
 
               {/* III. Rincian Pekerjaan */}
               <div className="border border-blue-900 rounded overflow-hidden">
-                <div className="bg-blue-800 text-white font-bold text-[9px] px-2 py-0.5">
+                <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                   III. RINCIAN PEKERJAAN &amp; OUTPUT
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-[9px] border-collapse min-w-[420px]">
+                  <table className="w-full text-xs border-collapse min-w-[420px]">
                     <thead className="bg-slate-100 text-slate-700 font-bold border-b">
                       <tr>
                         <th className="p-1 text-center w-8">No</th>
@@ -4272,10 +4273,10 @@ export default function OvertimeSPKL() {
 
               {/* IV. Signatures */}
               <div className="border border-blue-900 rounded overflow-hidden">
-                <div className="bg-blue-800 text-white font-bold text-[9px] px-2 py-0.5">
+                <div className="bg-blue-800 text-white font-bold text-xs px-2 py-0.5">
                   IV. TANDA TANGAN PERSETUJUAN &amp; VERIFIKASI
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-[8px] gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-xs gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-3">
                   <div className="p-1">
                     <div className="font-bold">Karyawan</div>
                     <div className="text-[7px] text-slate-500">Pelaksana Lembur</div>

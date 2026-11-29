@@ -277,7 +277,7 @@ export default function Dashboard() {
                     {/* User Greeting & Context */}
                     <div className="space-y-1.5 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
                                 <Sparkles size={12} />
                                 {userRole}
                             </span>
@@ -317,7 +317,7 @@ export default function Dashboard() {
                                 <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
                                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-border-light dark:border-slate-800">
                                         <span className="text-xs font-black text-text-primary uppercase tracking-wider">Pilih Lingkup Proyek</span>
-                                        <span className="text-[11px] font-mono text-text-muted">
+                                        <span className="text-xs font-mono text-text-muted">
                                             {data.projectList.length} Proyek
                                         </span>
                                     </div>
@@ -418,13 +418,13 @@ export default function Dashboard() {
                             <span className="text-xs font-semibold text-text-muted">Proyek Aktif</span>
                         </div>
                         <div className="flex items-center gap-1.5 mt-3.5 flex-wrap">
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
                                 {data.statusCounts['In Progress'] || 0} Berjalan
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
                                 {data.statusCounts['Completed'] || 0} Selesai
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                 {data.statusCounts['Planning'] || 0} Rencana
                             </span>
                         </div>
@@ -443,7 +443,7 @@ export default function Dashboard() {
                 <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Realisasi Biaya Lapangan</span>
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-100 dark:border-amber-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                             <DollarSign size={20} />
                         </div>
                     </div>
@@ -462,8 +462,8 @@ export default function Dashboard() {
                                     style={{ width: `${Math.min(budgetPercent, 100)}%` }}
                                 />
                             </div>
-                            <div className="flex justify-between items-center text-[11px] font-semibold">
-                                <span className={budgetPercent > 90 ? 'text-rose-600 font-bold' : 'text-amber-600 dark:text-amber-400'}>
+                            <div className="flex justify-between items-center text-xs font-semibold">
+                                <span className={budgetPercent > 90 ? 'text-rose-600 font-bold' : 'text-amber-700 dark:text-amber-400'}>
                                     {budgetPercent}% terpakai
                                 </span>
                                 <span className="text-text-muted truncate max-w-[150px]">
@@ -482,7 +482,7 @@ export default function Dashboard() {
                 <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Rata-Rata Progres Fisik</span>
-                        <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                             <TrendingUp size={20} />
                         </div>
                     </div>
@@ -491,7 +491,7 @@ export default function Dashboard() {
                             <span className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tabular-nums tracking-tight">
                                 {data.avgProgress}%
                             </span>
-                            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                 Terpantau
                             </span>
@@ -503,7 +503,7 @@ export default function Dashboard() {
                                     style={{ width: `${Math.min(data.avgProgress, 100)}%` }}
                                 />
                             </div>
-                            <div className="flex justify-between items-center text-[11px] text-text-muted font-semibold">
+                            <div className="flex justify-between items-center text-xs text-text-muted font-semibold">
                                 <span>Verifikasi Lapangan</span>
                                 <span className="text-text-secondary">{data.progressTimeline.length} Catatan Laporan</span>
                             </div>
@@ -535,13 +535,13 @@ export default function Dashboard() {
                             <span className="text-xs font-semibold text-text-muted">Total Pekerjaan</span>
                         </div>
                         <div className="flex items-center gap-1.5 mt-3.5 flex-wrap">
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
                                 {data.taskStatusCounts.in_progress || 0} Dikerjakan
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
                                 {data.taskStatusCounts.pending || 0} Menunggu
                             </span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
                                 {data.taskStatusCounts.completed || 0} Selesai
                             </span>
                         </div>
@@ -571,7 +571,7 @@ export default function Dashboard() {
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
                                 <span className="text-sm font-black text-amber-950 dark:text-amber-200">Menunggu Persetujuan</span>
-                                <span className="px-2 py-0.2 rounded-full text-[11px] font-black bg-amber-200/80 dark:bg-amber-800 text-amber-900 dark:text-amber-100">
+                                <span className="px-2 py-0.2 rounded-full text-xs font-black bg-amber-200/80 dark:bg-amber-800 text-amber-900 dark:text-amber-100">
                                     {data.pendingRequests}
                                 </span>
                             </div>
@@ -595,7 +595,7 @@ export default function Dashboard() {
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
                                 <span className="text-sm font-black text-rose-950 dark:text-rose-200">Upah Belum Terbayar</span>
-                                <span className="px-2 py-0.2 rounded-full text-[10px] font-black bg-rose-200/80 dark:bg-rose-800 text-rose-900 dark:text-rose-100 tabular-nums">
+                                <span className="px-2 py-0.2 rounded-full text-xs font-black bg-rose-200/80 dark:bg-rose-800 text-rose-900 dark:text-rose-100 tabular-nums">
                                     {formatCurrency(data.totalUnpaid)}
                                 </span>
                             </div>
@@ -613,13 +613,13 @@ export default function Dashboard() {
                     className="p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 flex items-center justify-between gap-3 cursor-pointer hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 transition-colors shadow-2xs group"
                 >
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
                             <UserCheck size={20} />
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
                                 <span className="text-sm font-black text-emerald-950 dark:text-emerald-200">Presensi Hari Ini</span>
-                                <span className="px-2 py-0.2 rounded-full text-[11px] font-black bg-emerald-200/80 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100">
+                                <span className="px-2 py-0.2 rounded-full text-xs font-black bg-emerald-200/80 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100">
                                     {attendanceRate}%
                                 </span>
                             </div>
@@ -644,7 +644,7 @@ export default function Dashboard() {
                             </div>
                             <p className="text-xs text-text-muted m-0">Akumulasi tren persentase penyelesaian fisik pekerjaan lapangan</p>
                         </div>
-                        <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
+                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
                             {selectedProjectName}
                         </span>
                     </div>
@@ -749,7 +749,7 @@ export default function Dashboard() {
                                     <span className="text-2xl font-black text-slate-900 dark:text-white leading-none">
                                         {data.totalTasks}
                                     </span>
-                                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider mt-0.5">
+                                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider mt-0.5">
                                         Tugas
                                     </span>
                                 </div>
@@ -782,7 +782,7 @@ export default function Dashboard() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                         <div className="space-y-0.5">
                             <div className="flex items-center gap-2">
-                                <Users size={16} className="text-emerald-600" />
+                                <Users size={16} className="text-emerald-700" />
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white m-0">Tren Presensi 7 Hari Terakhir</h3>
                             </div>
                             <p className="text-xs text-text-muted m-0">Tingkat kehadiran, keterlambatan, izin, dan alpa pekerja lapangan</p>
@@ -837,10 +837,10 @@ export default function Dashboard() {
                     <div>
                         <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
-                                <Wallet size={16} className="text-amber-600" />
+                                <Wallet size={16} className="text-amber-700" />
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white m-0">Upah Bulan Ini</h3>
                             </div>
-                            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                            <span className="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                 Berjalan
                             </span>
                         </div>
@@ -889,7 +889,7 @@ export default function Dashboard() {
                                 <div>
                                     <span className="font-semibold text-emerald-900 dark:text-emerald-200 block">Realisasi Dibayar</span>
                                     {data.payrollRealization && data.payrollRealization.paidCount > 0 && (
-                                        <span className="text-[10px] text-emerald-700 dark:text-emerald-300">
+                                        <span className="text-xs text-emerald-700 dark:text-emerald-300">
                                             {data.payrollRealization.paidCount} slip lunas ({data.payrollRealization.realizationRate}%)
                                         </span>
                                     )}
@@ -902,7 +902,7 @@ export default function Dashboard() {
                                 <div>
                                     <span className="font-semibold text-rose-900 dark:text-rose-200 block">Menunggu Pembayaran</span>
                                     {data.payrollRealization && data.payrollRealization.pendingCount > 0 && (
-                                        <span className="text-[10px] text-rose-700 dark:text-rose-300">
+                                        <span className="text-xs text-rose-700 dark:text-rose-300">
                                             {data.payrollRealization.pendingCount} slip belum lunas
                                         </span>
                                     )}
@@ -942,7 +942,7 @@ export default function Dashboard() {
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <UserCheck size={18} className="text-emerald-600" />
+                                    <UserCheck size={18} className="text-emerald-700" />
                                     <h3 className="text-base font-bold text-slate-900 dark:text-white m-0">Presensi Personel Hari Ini</h3>
                                     <span className="px-2 py-0.2 rounded-full text-xs font-mono font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                                         {filteredWorkers.length}
@@ -993,7 +993,7 @@ export default function Dashboard() {
                                     }`}
                                 >
                                     <span>{f.label}</span>
-                                    <span className="text-[10px] font-mono opacity-80">({f.count})</span>
+                                    <span className="text-xs font-mono opacity-80">({f.count})</span>
                                 </button>
                             ))}
                         </div>
@@ -1015,11 +1015,11 @@ export default function Dashboard() {
                                                         <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                                                             {w.name}
                                                         </span>
-                                                        <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 capitalize shrink-0">
+                                                        <span className="text-xs font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 capitalize shrink-0">
                                                             {w.role}
                                                         </span>
                                                     </div>
-                                                    <div className="flex items-center gap-1.5 text-[11px] text-text-muted truncate mt-0.5">
+                                                    <div className="flex items-center gap-1.5 text-xs text-text-muted truncate mt-0.5">
                                                         <Building2 size={11} className="shrink-0" />
                                                         <span className="truncate">{w.project || 'Di Luar Proyek'}</span>
                                                     </div>
@@ -1028,15 +1028,15 @@ export default function Dashboard() {
 
                                             {/* Times & Status */}
                                             <div className="flex items-center gap-3 shrink-0">
-                                                <div className="hidden sm:flex flex-col items-end text-[11px]">
+                                                <div className="hidden sm:flex flex-col items-end text-xs">
                                                     <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
                                                         Masuk: {w.checkIn ? formatWIBTime(w.checkIn) : '--:--'}
                                                     </span>
-                                                    <span className="text-[10px] font-mono text-text-muted">
+                                                    <span className="text-xs font-mono text-text-muted">
                                                         Pulang: {w.checkOut ? formatWIBTime(w.checkOut) : '--:--'}
                                                     </span>
                                                 </div>
-                                                <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border whitespace-nowrap ${conf.bg}`}>
+                                                <span className={`text-xs font-black px-2.5 py-0.5 rounded-full border whitespace-nowrap ${conf.bg}`}>
                                                     {conf.label}
                                                 </span>
                                             </div>
@@ -1089,7 +1089,7 @@ export default function Dashboard() {
                                     desc: 'Check-in, absen swafoto GPS & SPKL lembur',
                                     icon: Clock,
                                     route: '/attendance',
-                                    color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40',
+                                    color: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40',
                                 },
                                 {
                                     title: 'Laporan Harian Proyek',
@@ -1103,7 +1103,7 @@ export default function Dashboard() {
                                     desc: 'Review kasbon, PO material & disposisi',
                                     icon: CheckSquare,
                                     route: '/approvals',
-                                    color: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900/40',
+                                    color: 'text-amber-700 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900/40',
                                 },
                                 {
                                     title: 'Inventaris Alat & Mesin',
@@ -1135,7 +1135,7 @@ export default function Dashboard() {
                                                 <h4 className="text-xs font-bold text-slate-900 dark:text-white m-0 truncate group-hover:text-primary transition-colors">
                                                     {navItem.title}
                                                 </h4>
-                                                <p className="text-[11px] text-text-muted m-0 truncate">
+                                                <p className="text-xs text-text-muted m-0 truncate">
                                                     {navItem.desc}
                                                 </p>
                                             </div>
@@ -1147,7 +1147,7 @@ export default function Dashboard() {
                         </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-text-muted text-center">
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-text-muted text-center">
                         MTERP Operational Intelligence v2.0
                     </div>
                 </Card>

@@ -187,7 +187,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     {(() => {
                                         const rBadge = getRoleBadge(slip.workerId?.role);
                                         return (
-                                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
+                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${rBadge.bg} ${rBadge.text} ${rBadge.border}`}>
                                                 {rBadge.label}
                                             </span>
                                         );
@@ -197,7 +197,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     )}
                                 </div>
                             </div>
-                            <span className="text-[9px] font-bold px-2.5 py-[3px] rounded-full uppercase tracking-[0.3px] whitespace-nowrap shrink-0" style={{
+                            <span className="text-xs font-bold px-2.5 py-[3px] rounded-full uppercase tracking-[0.3px] whitespace-nowrap shrink-0" style={{
                                 color: STATUS_BADGE[slip.status]?.color,
                                 background: STATUS_BADGE[slip.status]?.bg,
                             }}>
@@ -234,32 +234,32 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                     <div className="grid grid-cols-3 gap-2">
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-text-primary">{slip.attendanceSummary.totalDays}</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.totalDays')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.totalDays')}</span>
                         </div>
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-[#059669]">{slip.attendanceSummary.presentDays}</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.present')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.present')}</span>
                         </div>
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-[#D97706]">{slip.attendanceSummary.lateDays}</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.late')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.late')}</span>
                         </div>
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-[#DC2626]">{slip.attendanceSummary.absentDays}</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.absent')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.absent')}</span>
                         </div>
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-[#7C3AED]">{slip.attendanceSummary.permitDays}</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.permit')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.permit')}</span>
                         </div>
                         <div className="text-center p-3 bg-bg-secondary rounded-md">
                             <span className="block text-lg font-bold font-mono tabular-nums text-text-primary">{slip.attendanceSummary.totalHours}h</span>
-                            <span className="text-[9px] font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.totalHours')}</span>
+                            <span className="text-xs font-semibold text-text-muted uppercase tracking-[0.3px]">{t('slipGaji.modals.detail.totalHours')}</span>
                         </div>
                         {(slip.attendanceSummary.totalOvertimeHours || 0) > 0 && (
                             <div className="text-center p-3 bg-amber-50 rounded-md col-span-3 border border-amber-100">
-                                <span className="block text-lg font-bold font-mono tabular-nums text-amber-600">{slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h</span>
-                                <span className="text-[9px] font-semibold text-amber-500 uppercase tracking-[0.3px]">Jam Lembur</span>
+                                <span className="block text-lg font-bold font-mono tabular-nums text-amber-700">{slip.attendanceSummary.totalOvertimeHours.toFixed(1)}h</span>
+                                <span className="text-xs font-semibold text-amber-700 uppercase tracking-[0.3px]">Jam Lembur</span>
                             </div>
                         )}
                     </div>
@@ -316,14 +316,14 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                 {slip.authorization.directorPassphrase ? (
                                     <>
                                         <span className="text-sm font-semibold text-text-primary">{slip.authorization.directorName}</span>
-                                        <span className="text-[10px] text-text-muted">
+                                        <span className="text-xs text-text-muted">
                                             {formatWIBDate(slip.authorization.directorSignedAt, { day: 'numeric', month: 'short', year: 'numeric' })}
                                         </span>
                                         <CheckCircle2 size={14} className="text-[#059669]" />
                                     </>
                                 ) : (
                                     <>
-                                        <span className="text-[10px] text-text-muted italic">{t('slipGaji.modals.detail.digitalAuth.awaiting')}</span>
+                                        <span className="text-xs text-text-muted italic">{t('slipGaji.modals.detail.digitalAuth.awaiting')}</span>
                                         {userRole === 'director' && onOpenAuth && (
                                             <button className="flex items-center gap-1 mt-1 text-xs px-2.5 py-1 rounded bg-[#0D9488] text-white transition-colors hover:bg-[#0F766E] cursor-pointer" onClick={() => onOpenAuth(slip._id)}>
                                                 <Shield size={12} /> {t('slipGaji.modals.detail.digitalAuth.btnSign')}
@@ -341,14 +341,14 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                 {slip.authorization.ownerPassphrase ? (
                                     <>
                                         <span className="text-sm font-semibold text-text-primary">{slip.authorization.ownerName}</span>
-                                        <span className="text-[10px] text-text-muted">
+                                        <span className="text-xs text-text-muted">
                                             {formatWIBDate(slip.authorization.ownerSignedAt, { day: 'numeric', month: 'short', year: 'numeric' })}
                                         </span>
                                         <CheckCircle2 size={14} className="text-[#059669]" />
                                     </>
                                 ) : (
                                     <>
-                                        <span className="text-[10px] text-text-muted italic">{t('slipGaji.modals.detail.digitalAuth.awaiting')}</span>
+                                        <span className="text-xs text-text-muted italic">{t('slipGaji.modals.detail.digitalAuth.awaiting')}</span>
                                         {userRole === 'owner' && onOpenAuth && (
                                             <button className="flex items-center gap-1 mt-1 text-xs px-2.5 py-1 rounded bg-[#0D9488] text-white transition-colors hover:bg-[#0F766E] cursor-pointer" onClick={() => onOpenAuth(slip._id)}>
                                                 <Shield size={12} /> {t('slipGaji.modals.detail.digitalAuth.btnSign')}
@@ -368,7 +368,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     <FileCheck2 size={16} className="text-emerald-700" />
                                     <span>Bukti Pembayaran (Transfer Bank)</span>
                                 </div>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white flex items-center gap-1">
+                                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white flex items-center gap-1">
                                     <CheckCircle2 size={11} /> LUNAS (SSOT)
                                 </span>
                             </div>
@@ -412,7 +412,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                         <div className="p-6 flex flex-col items-center justify-center gap-2 text-emerald-700 group-hover:text-emerald-800">
                                             <FileText size={36} />
                                             <span className="text-xs font-bold">Lihat Dokumen PDF Bukti Transfer</span>
-                                            <span className="text-[10px] text-text-muted flex items-center gap-1">
+                                            <span className="text-xs text-text-muted flex items-center gap-1">
                                                 Klik untuk membuka di tab baru <ExternalLink size={11} />
                                             </span>
                                         </div>
@@ -441,7 +441,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     <FileCheck2 size={16} className="text-emerald-700" />
                                     <span>Slip Siap Ditransfer & Difinalisasi</span>
                                 </div>
-                                <p className="text-[11px] text-emerald-700 m-0 mt-0.5">
+                                <p className="text-xs text-emerald-700 m-0 mt-0.5">
                                     Otorisasi lengkap. Unggah screenshot bukti transfer untuk menandai slip LUNAS dan sinkronisasi SSOT kehadiran.
                                 </p>
                             </div>

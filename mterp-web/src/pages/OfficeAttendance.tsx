@@ -42,7 +42,7 @@ import { PhotoView } from 'react-photo-view';
 import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
 import { useIsActiveTab } from '../contexts/TabsContext';
-import { Card, Button, Input, Badge, Alert } from '../components/shared';
+import { Card, Button, Input, Badge, Alert, TrustBadge, Sheet } from '../components/shared';
 import { formatDate as formatWIBDate, formatTime as formatWIBTime, todayWIB, wibDate } from '../utils/date';
 import { OfflineAttendanceBanner } from '../components/attendance/OfflineAttendanceBanner';
 import { useImageCompression } from '../utils/useImageCompression';
@@ -1135,7 +1135,7 @@ export default function OfficeAttendance() {
           {/* Right: Live Digital Clock & Real-time Status Capsule */}
           <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-3 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-inner shrink-0">
             <div className="text-left lg:text-right">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-indigo-200/90 block">
+              <span className="text-xs font-bold uppercase tracking-widest text-indigo-200/90 block">
                 Waktu Indonesia Barat (WIB)
               </span>
               <div className="text-2xl sm:text-3xl font-black tracking-tight font-mono text-white tabular-nums">
@@ -1208,7 +1208,7 @@ export default function OfficeAttendance() {
               <Users size={15} />
               <span>Kehadiran Tim Kantor</span>
               {teamData?.summary && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/30 text-white">
+                <span className="px-1.5 py-0.5 rounded-full text-xs font-black bg-indigo-500/30 text-white">
                   {teamData.summary.present}/{teamData.summary.totalOfficeStaff}
                 </span>
               )}
@@ -1281,11 +1281,11 @@ export default function OfficeAttendance() {
                   <div className="text-xs space-y-0.5">
                     <div className="font-black text-text-primary flex items-center gap-2">
                       <span>{formatWIBDate(rec.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
                         {rec.workType || 'WFO'} • Check-In {rec.checkIn?.time ? formatWIBTime(rec.checkIn.time) : '-'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-text-muted">
+                    <div className="text-xs text-text-muted">
                       Status Klaim:{' '}
                       <strong className={claimStatus === 'Pending' ? 'text-blue-600' : claimStatus === 'Rejected' ? 'text-red-600' : 'text-amber-700'}>
                         {claimStatus === 'Pending'
@@ -1349,7 +1349,7 @@ export default function OfficeAttendance() {
                       {formatWIBDate(claimRec.date, { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
-                  <div className="text-[11px] text-text-secondary">
+                  <div className="text-xs text-text-secondary">
                     Check-In: <strong>{claimRec.checkIn?.time ? formatWIBTime(claimRec.checkIn.time) : '-'}</strong> → Klaim Pulang:{' '}
                     <strong>
                       {claimRec.forgotCheckoutClaim?.requestedCheckOutTime
@@ -1357,7 +1357,7 @@ export default function OfficeAttendance() {
                         : '17:00'}
                     </strong>
                   </div>
-                  <div className="text-[11px] text-text-muted line-clamp-1">
+                  <div className="text-xs text-text-muted line-clamp-1">
                     Alasan: {claimRec.forgotCheckoutClaim?.reason} | Kerja: {claimRec.forgotCheckoutClaim?.workSummary}
                   </div>
                 </div>
@@ -1370,7 +1370,7 @@ export default function OfficeAttendance() {
                       setReviewNotes('');
                       setReviewAuthMode(user?.twoFactorEnabled ? 'totp' : 'passphrase');
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
                   >
                     Setujui (Step-Up)
                   </button>
@@ -1409,7 +1409,7 @@ export default function OfficeAttendance() {
                       <span className="text-xs font-black uppercase tracking-wider text-emerald-100">
                         Shift Kerja Aktif
                       </span>
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-white/20 text-white">
+                      <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider bg-white/20 text-white">
                         {todayRecord?.workType || 'WFO'}
                       </span>
                     </div>
@@ -1424,21 +1424,22 @@ export default function OfficeAttendance() {
                         </strong>
                       </span>
                       <span>&bull;</span>
-                      <span className="truncate max-w-[200px]">
-                        📍 {cleanOfficeLocation(todayRecord?.officeLocation)}
+                      <span className="inline-flex items-center gap-1 truncate max-w-[200px]">
+                        <MapPin size={13} className="shrink-0" aria-hidden="true" />
+                        <span className="truncate">{cleanOfficeLocation(todayRecord?.officeLocation)}</span>
                       </span>
                     </p>
                   </div>
 
                   {/* Real-time Stopwatch Counter */}
                   <div className="bg-black/25 backdrop-blur-md px-6 py-3.5 rounded-2xl border border-white/25 text-center shrink-0 shadow-inner">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-200 block">
+                    <span className="text-xs font-black uppercase tracking-widest text-emerald-200 block">
                       Durasi Kerja Aktif
                     </span>
                     <div className="text-2xl sm:text-3xl font-black font-mono tracking-wider tabular-nums text-white my-0.5">
                       {workingDuration?.hours}:{workingDuration?.mins}:{workingDuration?.secs}
                     </div>
-                    <span className="text-[11px] text-emerald-100/80 font-medium">Jam : Menit : Detik</span>
+                    <span className="text-xs text-emerald-100/80 font-medium">Jam : Menit : Detik</span>
                   </div>
                 </div>
               </div>
@@ -1467,30 +1468,30 @@ export default function OfficeAttendance() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                   <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                    <span className="text-[10px] uppercase font-bold text-blue-200 block">Mode Kerja</span>
+                    <span className="text-xs uppercase font-bold text-blue-200 block">Mode Kerja</span>
                     <span className="text-sm font-black text-white">{todayRecord?.workType || 'WFO'}</span>
                   </div>
                   <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                    <span className="text-[10px] uppercase font-bold text-blue-200 block">Check-In</span>
+                    <span className="text-xs uppercase font-bold text-blue-200 block">Check-In</span>
                     <span className="text-sm font-black text-white font-mono">
                       {todayRecord?.checkIn?.time ? formatWIBTime(todayRecord.checkIn.time) : '-'} WIB
                     </span>
                   </div>
                   <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                    <span className="text-[10px] uppercase font-bold text-blue-200 block">Check-Out</span>
+                    <span className="text-xs uppercase font-bold text-blue-200 block">Check-Out</span>
                     <span className="text-sm font-black text-white font-mono">
                       {todayRecord?.checkOut?.time ? formatWIBTime(todayRecord.checkOut.time) : '-'} WIB
                     </span>
                   </div>
                   <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                    <span className="text-[10px] uppercase font-bold text-blue-200 block">Total Durasi</span>
+                    <span className="text-xs uppercase font-bold text-blue-200 block">Total Durasi</span>
                     <span className="text-sm font-black text-white font-mono">{workingDuration?.rawHours || 0} Jam</span>
                   </div>
                 </div>
 
                 {todayRecord?.workSummary && (
                   <div className="bg-white/10 p-4 rounded-xl border border-white/15 text-xs space-y-1">
-                    <span className="font-bold text-blue-200 block uppercase tracking-wider text-[10px]">
+                    <span className="font-bold text-blue-200 block uppercase tracking-wider text-xs">
                       Catatan Capaian Kerja Harian:
                     </span>
                     <p className="m-0 text-white/95 leading-relaxed whitespace-pre-wrap font-sans">
@@ -1556,21 +1557,21 @@ export default function OfficeAttendance() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-xs font-bold text-text-primary truncate">{t.title}</span>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
+                            <span className={`text-xs font-bold px-1.5 py-0.2 rounded ${
                               (t.scope || 'project') === 'office'
                                 ? 'bg-indigo-50 text-indigo-700'
                                 : 'bg-emerald-50 text-emerald-700'
                             }`}>
                               {(t.scope || 'project') === 'office' ? `Kantor: ${t.department || 'General'}` : (t.projectId?.nama || 'Proyek')}
                             </span>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded uppercase ${
+                            <span className={`text-xs font-bold px-1.5 py-0.2 rounded uppercase ${
                               t.priority === 'urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'
                             }`}>
                               {t.priority}
                             </span>
                           </div>
                           {t.subtasks && t.subtasks.length > 0 && (
-                            <div className="text-[11px] text-text-muted mt-0.5">
+                            <div className="text-xs text-text-muted mt-0.5">
                               Subtugas: {t.subtasks.filter(s => s.isCompleted).length}/{t.subtasks.length}
                             </div>
                           )}
@@ -1628,16 +1629,16 @@ export default function OfficeAttendance() {
                     >
                       <div className="flex items-center justify-between w-full mb-3">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${workType === 'WFO' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-bg-secondary text-text-muted'
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${workType === 'WFO' ? 'bg-emerald-700 text-white shadow-sm' : 'bg-bg-secondary text-text-muted'
                             }`}
                         >
                           <Building2 size={20} />
                         </div>
-                        {workType === 'WFO' && <CheckCircle2 size={18} className="text-emerald-600" />}
+                        {workType === 'WFO' && <CheckCircle2 size={18} className="text-emerald-700" />}
                       </div>
                       <div>
                         <span className="font-black text-sm text-text-primary block">WFO (Office)</span>
-                        <span className="text-[11px] text-text-muted leading-tight block mt-0.5">
+                        <span className="text-xs text-text-muted leading-tight block mt-0.5">
                           {HEAD_OFFICE.name}
                         </span>
                       </div>
@@ -1663,7 +1664,7 @@ export default function OfficeAttendance() {
                       </div>
                       <div>
                         <span className="font-black text-sm text-text-primary block">WFH (Remote)</span>
-                        <span className="text-[11px] text-text-muted leading-tight block mt-0.5">
+                        <span className="text-xs text-text-muted leading-tight block mt-0.5">
                           Bekerja dari Rumah / WFA
                         </span>
                       </div>
@@ -1685,11 +1686,11 @@ export default function OfficeAttendance() {
                         >
                           <Briefcase size={20} />
                         </div>
-                        {workType === 'Dinas' && <CheckCircle2 size={18} className="text-amber-600" />}
+                        {workType === 'Dinas' && <CheckCircle2 size={18} className="text-amber-700" />}
                       </div>
                       <div>
                         <span className="font-black text-sm text-text-primary block">Dinas Luar</span>
-                        <span className="text-[11px] text-text-muted leading-tight block mt-0.5">
+                        <span className="text-xs text-text-muted leading-tight block mt-0.5">
                           Meeting Klien / Luar Kota
                         </span>
                       </div>
@@ -1763,7 +1764,7 @@ export default function OfficeAttendance() {
                       <button
                         type="button"
                         onClick={removePhoto}
-                        className="text-xs text-red-500 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
+                        className="text-xs text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <X size={14} />
                         <span>Hapus Foto</span>
@@ -1812,7 +1813,7 @@ export default function OfficeAttendance() {
                         </PhotoView>
                       </div>
                       <div className="space-y-1">
-                        <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
+                        <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
                           <CheckCircle2 size={14} /> Foto Selfie Terlampir
                         </span>
                         <p className="text-xs text-text-muted m-0">
@@ -1846,14 +1847,14 @@ export default function OfficeAttendance() {
                             : 'Buka Kamera Langsung (Wajib Selfie Baru + Watermark)'}
                         </span>
                       </button>
-                      <p className="text-[11px] text-text-muted text-center m-0">
+                      <p className="text-xs text-text-muted text-center m-0">
                         Keamanan Aktif: Unggah foto dari galeri dinonaktifkan. Sistem menyematkan watermark waktu WIB, GPS, dan kode verifikasi.
                       </p>
                     </div>
                   )}
 
                   {cameraError && (
-                    <p className="text-xs text-amber-600 m-0 flex items-center gap-1.5 font-medium">
+                    <p className="text-xs text-amber-700 m-0 flex items-center gap-1.5 font-medium">
                       <AlertCircle size={14} /> {cameraError}
                     </p>
                   )}
@@ -1890,7 +1891,7 @@ export default function OfficeAttendance() {
                         <span className="text-xs font-bold text-text-primary block">
                           Verifikasi Radius Geofence (GeoJSON)
                         </span>
-                        <span className="text-[11px] text-text-muted block">
+                        <span className="text-xs text-text-muted block">
                           Titik Kantor: <strong>{HEAD_OFFICE.name}</strong> (Radius: {HEAD_OFFICE.radiusMeters}m)
                         </span>
                       </div>
@@ -1901,7 +1902,7 @@ export default function OfficeAttendance() {
                         href={`https://www.google.com/maps?q=${HEAD_OFFICE.lat},${HEAD_OFFICE.lng}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1 bg-bg-white px-2.5 py-1 rounded-lg border border-border-light"
+                        className="text-xs font-bold text-primary hover:underline flex items-center gap-1 bg-bg-white px-2.5 py-1 rounded-lg border border-border-light"
                         title="Buka titik koordinat kantor di Google Maps"
                       >
                         <ExternalLink size={12} />
@@ -1911,7 +1912,7 @@ export default function OfficeAttendance() {
                         type="button"
                         onClick={fetchLocation}
                         disabled={gpsLoading}
-                        className="text-[11px] font-bold text-text-primary bg-bg-white hover:bg-border-light px-2.5 py-1 rounded-lg border border-border-light flex items-center gap-1 cursor-pointer transition-colors disabled:opacity-50"
+                        className="text-xs font-bold text-text-primary bg-bg-white hover:bg-border-light px-2.5 py-1 rounded-lg border border-border-light flex items-center gap-1 cursor-pointer transition-colors disabled:opacity-50"
                       >
                         <RefreshCw size={11} className={gpsLoading ? 'animate-spin' : ''} />
                         <span>GPS Ulang</span>
@@ -1930,17 +1931,17 @@ export default function OfficeAttendance() {
                       {workType === 'WFO' ? (
                         isInsideOfficeRadius ? (
                           <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-2.5">
-                            <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 size={16} className="text-emerald-700 shrink-0 mt-0.5" />
                             <div className="space-y-0.5 text-xs">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-bold text-emerald-800">
                                   Terverifikasi di Lokasi Kantor (Dalam Radius)
                                 </span>
-                                <span className="px-2 py-0.2 rounded-full text-[10px] font-black bg-emerald-200 text-emerald-900 border border-emerald-300">
+                                <span className="px-2 py-0.2 rounded-full text-xs font-black bg-emerald-200 text-emerald-900 border border-emerald-300">
                                   {distanceToHeadOffice} m dari Head Office
                                 </span>
                               </div>
-                              <p className="text-[11px] text-emerald-700 m-0">
+                              <p className="text-xs text-emerald-700 m-0">
                                 Posisi GPS Anda valid di dalam area {HEAD_OFFICE.name} (maksimal {HEAD_OFFICE.radiusMeters} meter).
                               </p>
                             </div>
@@ -1948,17 +1949,17 @@ export default function OfficeAttendance() {
                         ) : (
                           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-1">
                             <div className="flex items-center gap-2 text-xs flex-wrap">
-                              <AlertTriangle size={15} className="text-amber-600 shrink-0" />
+                              <AlertTriangle size={15} className="text-amber-700 shrink-0" />
                               <span className="font-bold text-amber-800">
                                 Peringatan: Di Luar Radius Kantor (Out-of-Range)
                               </span>
-                              <span className="px-2 py-0.2 rounded-full text-[10px] font-black bg-amber-200 text-amber-900 border border-amber-300">
+                              <span className="px-2 py-0.2 rounded-full text-xs font-black bg-amber-200 text-amber-900 border border-amber-300">
                                 {distanceToHeadOffice !== null && distanceToHeadOffice > 1000
                                   ? `${(distanceToHeadOffice / 1000).toFixed(2)} km dari HQ`
                                   : `${distanceToHeadOffice} m dari HQ`}
                               </span>
                             </div>
-                            <p className="text-[11px] text-amber-800 m-0 leading-relaxed">
+                            <p className="text-xs text-amber-800 m-0 leading-relaxed">
                               Anda terdeteksi di luar batas radius {HEAD_OFFICE.radiusMeters}m. Sesuai <strong>Kebijakan Fleksibel (Soft Policy)</strong>, Anda tetap dapat melakukan check-in, dan presensi akan ditandai sebagai <strong>Out-of-Range</strong> untuk peninjauan HR/Manajemen. Mohon pastikan rencana kerja diisi pada catatan.
                             </p>
                           </div>
@@ -1968,7 +1969,7 @@ export default function OfficeAttendance() {
                           <Home size={15} className="text-blue-600 shrink-0" />
                           <div>
                             <span className="font-bold text-blue-800">Moda WFH (Remote Work) Aktif</span>
-                            <p className="text-[11px] text-blue-700 m-0">
+                            <p className="text-xs text-blue-700 m-0">
                               Batas kantor dibebaskan. Titik GPS ({coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}) tersimpan untuk audit lokasi kerja remote.
                             </p>
                           </div>
@@ -1978,7 +1979,7 @@ export default function OfficeAttendance() {
                           <Briefcase size={15} className="text-purple-600 shrink-0" />
                           <div>
                             <span className="font-bold text-purple-800">Moda Perjalanan Dinas Luar Aktif</span>
-                            <p className="text-[11px] text-purple-700 m-0">
+                            <p className="text-xs text-purple-700 m-0">
                               Batas kantor dibebaskan. Titik GPS tersimpan sebagai bukti verifikasi kunjungan dinas/klien.
                             </p>
                           </div>
@@ -1986,7 +1987,7 @@ export default function OfficeAttendance() {
                       )}
 
                       {/* GPS Readout Coordinates */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-text-muted px-1 gap-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-text-muted px-1 gap-1">
                         <span className="font-mono">
                           GPS Terdeteksi: {coords.lat.toFixed(6)}, {coords.lng.toFixed(6)}
                         </span>
@@ -2026,7 +2027,7 @@ export default function OfficeAttendance() {
                   className="w-full !rounded-2xl !py-3.5 font-black text-sm shadow-md"
                 />
                 {!selfiePhoto && (
-                  <p className="text-xs text-amber-600 dark:text-amber-400 font-medium text-center flex items-center justify-center gap-1.5 mt-2">
+                  <p className="text-xs text-amber-700 dark:text-amber-400 font-medium text-center flex items-center justify-center gap-1.5 mt-2">
                     <AlertCircle size={14} className="shrink-0" />
                     <span>Foto selfie kehadiran wajib diambil atau diunggah untuk mengaktifkan tombol check-in.</span>
                   </p>
@@ -2039,7 +2040,7 @@ export default function OfficeAttendance() {
               <Card className="p-6 sm:p-8 space-y-6 shadow-md border-border-light bg-bg-white">
                 <div className="border-b border-border-light pb-4">
                   <h2 className="text-lg sm:text-xl font-black text-text-primary m-0 flex items-center gap-2">
-                    <LogOut size={20} className="text-amber-500" />
+                    <LogOut size={20} className="text-amber-700" />
                     <span>Check-Out & Laporan Capaian Kerja</span>
                   </h2>
                   <p className="text-xs sm:text-sm text-text-muted mt-1 m-0">
@@ -2056,7 +2057,7 @@ export default function OfficeAttendance() {
                         <CheckSquare size={15} className="text-indigo-600" />
                         Pilih Tugas yang Diselesaikan Hari Ini (Otomatis Masuk Laporan):
                       </span>
-                      <span className="text-[11px] text-indigo-700 font-bold font-mono">
+                      <span className="text-xs text-indigo-700 font-bold font-mono">
                         {completedTaskIds.length} dipilih
                       </span>
                     </div>
@@ -2073,7 +2074,7 @@ export default function OfficeAttendance() {
                             className="rounded border-border-medium text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                           />
                           <span className="font-semibold text-text-primary flex-1 truncate">{t.title}</span>
-                          <span className="text-[10px] font-bold text-text-muted px-1.5 py-0.5 rounded bg-bg-secondary">
+                          <span className="text-xs font-bold text-text-muted px-1.5 py-0.5 rounded bg-bg-secondary">
                             {(t.scope || 'project') === 'office' ? (t.department || 'Kantor') : (t.projectId?.nama || 'Proyek')}
                           </span>
                         </label>
@@ -2088,7 +2089,7 @@ export default function OfficeAttendance() {
                     <label className="text-xs font-bold uppercase tracking-wider text-text-muted block">
                       Ringkasan Hasil Kerja / Capaian Harian (Work Summary)
                     </label>
-                    <span className="text-[11px] text-text-muted">Klik chip untuk memasukkan poin:</span>
+                    <span className="text-xs text-text-muted">Klik chip untuk memasukkan poin:</span>
                   </div>
 
                   {/* Suggestion Chips */}
@@ -2098,7 +2099,7 @@ export default function OfficeAttendance() {
                         key={item}
                         type="button"
                         onClick={() => addSuggestionToSummary(item)}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-bg-secondary hover:bg-primary/10 text-text-secondary hover:text-primary border border-border-light transition-all cursor-pointer flex items-center gap-1 active:scale-95"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-bg-secondary hover:bg-primary/10 text-text-secondary hover:text-primary border border-border-light transition-all cursor-pointer flex items-center gap-1 active:scale-95"
                       >
                         <PlusCircle size={12} />
                         <span>{item}</span>
@@ -2125,7 +2126,7 @@ export default function OfficeAttendance() {
                       <button
                         type="button"
                         onClick={removePhoto}
-                        className="text-xs text-red-500 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
+                        className="text-xs text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <X size={14} />
                         <span>Hapus Foto</span>
@@ -2172,7 +2173,7 @@ export default function OfficeAttendance() {
                         </PhotoView>
                       </div>
                       <div className="space-y-1">
-                        <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
+                        <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
                           <CheckCircle2 size={14} /> Foto Selfie Check-Out Siap
                         </span>
                         <p className="text-xs text-text-muted m-0">Foto akan dilampirkan pada catatan check-out.</p>
@@ -2193,7 +2194,7 @@ export default function OfficeAttendance() {
                             : 'Buka Kamera Langsung (Wajib Selfie Baru + Watermark)'}
                         </span>
                       </button>
-                      <p className="text-[11px] text-text-muted text-center m-0">
+                      <p className="text-xs text-text-muted text-center m-0">
                         Unggah galeri dinonaktifkan. Selfie langsung wajib diambil untuk check-out.
                       </p>
                     </div>
@@ -2229,7 +2230,7 @@ export default function OfficeAttendance() {
                     {user?.fullName || 'Office Staff'}
                   </h3>
                   <p className="text-xs text-text-muted m-0 truncate">@{user?.username}</p>
-                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
                     {userRoleBadge}
                   </span>
                 </div>
@@ -2261,7 +2262,7 @@ export default function OfficeAttendance() {
 
             {/* ════════ DEDICATED RECAP & LOGS GATEWAYS ════════ */}
             <div className="space-y-3">
-              <span className="text-[11px] font-black uppercase tracking-widest text-text-muted block px-1">
+              <span className="text-xs font-black uppercase tracking-widest text-text-muted block px-1">
                 Portal Rekapitulasi & Log Presensi
               </span>
 
@@ -2294,7 +2295,7 @@ export default function OfficeAttendance() {
                 className="group p-4 bg-bg-white rounded-2xl border border-border-light hover:border-emerald-500/50 shadow-xs hover:shadow-md transition-all cursor-pointer relative overflow-hidden"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <BarChart3 size={20} />
                   </div>
                   <div className="w-7 h-7 rounded-full bg-bg-secondary group-hover:bg-emerald-50 flex items-center justify-center text-text-muted group-hover:text-emerald-600 transition-colors">
@@ -2344,7 +2345,7 @@ export default function OfficeAttendance() {
           {/* Summary KPIs */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-text-muted block">
+              <span className="text-xs font-black uppercase tracking-wider text-text-muted block">
                 Total Staf Kantor
               </span>
               <span className="text-2xl font-black text-text-primary block mt-1">
@@ -2353,37 +2354,37 @@ export default function OfficeAttendance() {
             </div>
 
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 block">
+              <span className="text-xs font-black uppercase tracking-wider text-emerald-700 block">
                 Hadir Hari Ini
               </span>
-              <span className="text-2xl font-black text-emerald-600 block mt-1">
+              <span className="text-2xl font-black text-emerald-700 block mt-1">
                 {teamData?.summary.present || 0}
               </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-primary block">WFO (Kantor)</span>
+              <span className="text-xs font-black uppercase tracking-wider text-primary block">WFO (Kantor)</span>
               <span className="text-2xl font-black text-primary block mt-1">
                 {teamData?.summary.wfoCount || 0}
               </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 block">WFH (Remote)</span>
+              <span className="text-xs font-black uppercase tracking-wider text-blue-600 block">WFH (Remote)</span>
               <span className="text-2xl font-black text-blue-600 block mt-1">
                 {teamData?.summary.wfhCount || 0}
               </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 block">Dinas Luar</span>
-              <span className="text-2xl font-black text-amber-600 block mt-1">
+              <span className="text-xs font-black uppercase tracking-wider text-amber-700 block">Dinas Luar</span>
+              <span className="text-2xl font-black text-amber-700 block mt-1">
                 {teamData?.summary.dinasCount || 0}
               </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-bg-white border border-border-light shadow-xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 block">Izin / Cuti</span>
+              <span className="text-xs font-black uppercase tracking-wider text-purple-600 block">Izin / Cuti</span>
               <span className="text-2xl font-black text-purple-600 block mt-1">
                 {teamData?.summary.permitCount || 0}
               </span>
@@ -2463,7 +2464,7 @@ export default function OfficeAttendance() {
 
                     {isPresent ? (
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shrink-0 ${item.workType === 'WFO'
+                        className={`px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider shrink-0 ${item.workType === 'WFO'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : item.workType === 'WFH'
                             ? 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -2473,11 +2474,11 @@ export default function OfficeAttendance() {
                         {item.workType}
                       </span>
                     ) : item.status === 'Permit' ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200 shrink-0">
                         Izin / Cuti
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
                         Belum Hadir
                       </span>
                     )}
@@ -2500,35 +2501,33 @@ export default function OfficeAttendance() {
                         </div>
                       )}
                       {item.officeLocation && (
-                        <div className="text-[11px] text-text-muted truncate pt-1">
-                          📍 {cleanOfficeLocation(item.officeLocation)}
+                        <div className="text-xs text-text-muted truncate pt-1 flex items-center gap-1">
+                          <MapPin size={12} className="shrink-0" aria-hidden="true" />
+                          <span className="truncate">{cleanOfficeLocation(item.officeLocation)}</span>
                         </div>
                       )}
                       {item.workSummary && (
-                        <div className="text-[11px] text-indigo-700 bg-indigo-50/60 p-1.5 rounded mt-1 line-clamp-2">
-                          📋 {item.workSummary}
+                        <div className="text-xs text-indigo-700 bg-indigo-50/60 p-1.5 rounded mt-1 line-clamp-2 flex items-start gap-1">
+                          <ClipboardList size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{item.workSummary}</span>
                         </div>
                       )}
                       {/* 4-Tier Trust Badge in Office Team Card */}
                       <div className="pt-1.5 flex items-center justify-between gap-2 border-t border-border-light/50 mt-1">
-                        {item.record?.entrySource === 'manual_override' ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
-                            <ShieldCheck size={11} />
-                            <span>Manual Override ({item.record?.manualAdjustment?.adjustedByName || 'Admin'})</span>
-                          </span>
+                        {item.record?.entrySource === 'manual_override' || item.record?.trustStatus === 'manual_override' ? (
+                          <TrustBadge
+                            tier="manual_override"
+                            actor={item.record?.manualAdjustment?.adjustedByName || 'Admin'}
+                            detail={item.record?.manualAdjustment?.reason}
+                            compact
+                          />
                         ) : item.record?.trustStatus === 'incomplete_checkout' ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                            <AlertTriangle size={11} />
-                            <span>Incomplete (Lupa Check-Out • 0.5x)</span>
-                          </span>
+                          <TrustBadge tier="incomplete_checkout" compact />
                         ) : item.checkInPhoto ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            <ShieldCheck size={11} />
-                            <span>Verified Camera + GPS</span>
-                          </span>
+                          <TrustBadge tier="verified_camera" compact />
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                            <AlertCircle size={11} />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                            <AlertCircle size={12} aria-hidden="true" />
                             <span>Tanpa Foto Check-In</span>
                           </span>
                         )}
@@ -2668,220 +2667,199 @@ export default function OfficeAttendance() {
         </div>
       )}
 
-      {/* ── MODAL: AJUKAN KLAIM LUPA CHECK-OUT (WORKER) ─────────────────── */}
-      {claimModalRecord && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl border border-border-light">
-            <div className="flex items-center justify-between border-b border-border-light pb-3">
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-text-primary m-0">
-                  Klaim Lupa Check-Out
-                </h3>
-                <p className="text-xs text-text-muted m-0">
-                  Tanggal: {formatWIBDate(claimModalRecord.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                </p>
-              </div>
+      {/* ── SHEET: AJUKAN KLAIM LUPA CHECK-OUT (WORKER) ─────────────────── */}
+      <Sheet
+        open={Boolean(claimModalRecord)}
+        title="Klaim Lupa Check-Out"
+        onClose={() => setClaimModalRecord(null)}
+        size="sm"
+      >
+        {claimModalRecord && (
+          <form onSubmit={handleSubmitForgotCheckoutClaim} className="space-y-4">
+            <p className="text-xs text-text-muted m-0">
+              Tanggal:{' '}
+              <strong className="text-text-primary">
+                {formatWIBDate(claimModalRecord.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              </strong>
+            </p>
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                Jam Pulang / Check-Out Aktual (WIB)
+              </label>
+              <input
+                type="time"
+                required
+                value={claimOutTime}
+                onChange={(e) => setClaimOutTime(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light font-mono font-bold text-text-primary"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                Ringkasan Pekerjaan Hari Tersebut (Wajib, Min. 5 Karakter)
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={claimWorkSummary}
+                onChange={(e) => setClaimWorkSummary(e.target.value)}
+                placeholder="Tuliskan hasil kerja yang Anda selesaikan pada hari tersebut..."
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                Alasan Lupa Check-Out (Wajib)
+              </label>
+              <textarea
+                rows={2}
+                required
+                value={claimReason}
+                onChange={(e) => setClaimReason(e.target.value)}
+                placeholder="Contoh: Baterai HP habis saat perjalanan pulang dari rapat klien..."
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
               <button
                 type="button"
                 onClick={() => setClaimModalRecord(null)}
-                className="p-1 rounded-xl text-text-muted hover:text-text-primary cursor-pointer"
+                className="min-h-11 px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
               >
-                <X size={18} />
+                Batal
               </button>
+              <Button
+                type="submit"
+                title="Kirim Klaim ke Atasan"
+                variant="primary"
+                size="medium"
+                loading={claimSubmitting}
+                disabled={claimSubmitting}
+                className="!rounded-xl font-bold !bg-amber-700 hover:!bg-amber-800"
+              />
+            </div>
+          </form>
+        )}
+      </Sheet>
+
+      {/* ── SHEET: STEP-UP VERIFICATION KLAIM LUPA CHECK-OUT (SUPERVISOR) ── */}
+      <Sheet
+        open={Boolean(reviewClaimModalRecord)}
+        title={reviewAction === 'approve' ? 'Setujui Klaim Lupa Check-Out' : 'Tolak Klaim Lupa Check-Out'}
+        onClose={() => setReviewClaimModalRecord(null)}
+        size="md"
+      >
+        {reviewClaimModalRecord && (
+          <form onSubmit={handleReviewForgotCheckoutClaim} className="space-y-4">
+            <p className="text-xs text-text-muted m-0">
+              Pegawai: <strong className="text-text-primary">{reviewClaimModalRecord.userId?.fullName}</strong> •{' '}
+              {formatWIBDate(reviewClaimModalRecord.date, { day: 'numeric', month: 'short', year: 'numeric' })}
+            </p>
+            <div className="p-3 rounded-xl bg-bg-secondary/50 border border-border-light text-xs space-y-1">
+              <div>
+                <strong>Ringkasan Kerja:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.workSummary || '-'}
+              </div>
+              <div>
+                <strong>Alasan Lupa Check-Out:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.reason || '-'}
+              </div>
             </div>
 
-            <form onSubmit={handleSubmitForgotCheckoutClaim} className="space-y-4">
-              <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
-                  Jam Pulang / Check-Out Aktual (WIB)
-                </label>
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+                Catatan Verifikasi Atasan (Opsional)
+              </label>
+              <input
+                type="text"
+                value={reviewNotes}
+                onChange={(e) => setReviewNotes(e.target.value)}
+                placeholder="Catatan persetujuan / penolakan..."
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+              />
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-black text-indigo-950 flex items-center gap-1.5">
+                  <ShieldCheck size={15} className="text-indigo-600" aria-hidden="true" />
+                  Verifikasi Step-Up
+                </span>
+                <div className="flex items-center gap-1 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setReviewAuthMode('totp')}
+                    className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
+                      reviewAuthMode === 'totp'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white text-indigo-700 border border-indigo-200'
+                    }`}
+                  >
+                    Kode 2FA (6-Digit)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReviewAuthMode('passphrase')}
+                    className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
+                      reviewAuthMode === 'passphrase'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white text-indigo-700 border border-indigo-200'
+                    }`}
+                  >
+                    Passphrase Akun
+                  </button>
+                </div>
+              </div>
+
+              {reviewAuthMode === 'totp' ? (
                 <input
-                  type="time"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={9}
                   required
-                  value={claimOutTime}
-                  onChange={(e) => setClaimOutTime(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light font-mono font-bold text-text-primary"
+                  value={reviewTotpCode}
+                  onChange={(e) => setReviewTotpCode(e.target.value)}
+                  placeholder="Masukkan 6-digit kode Authenticator / Backup Code"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-white border border-indigo-300 text-text-primary"
                 />
-              </div>
-
-              <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
-                  Ringkasan Pekerjaan Hari Tersebut (Wajib, Min. 5 Karakter)
-                </label>
-                <textarea
-                  rows={3}
+              ) : (
+                <input
+                  type="password"
                   required
-                  value={claimWorkSummary}
-                  onChange={(e) => setClaimWorkSummary(e.target.value)}
-                  placeholder="Tuliskan hasil kerja yang Anda selesaikan pada hari tersebut..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
+                  value={reviewPassphrase}
+                  onChange={(e) => setReviewPassphrase(e.target.value)}
+                  placeholder="Masukkan password akun Anda untuk otorisasi Step-Up"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-indigo-300 text-text-primary"
                 />
-              </div>
+              )}
+            </div>
 
-              <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
-                  Alasan Lupa Check-Out (Wajib)
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={claimReason}
-                  onChange={(e) => setClaimReason(e.target.value)}
-                  placeholder="Contoh: Baterai HP habis saat perjalanan pulang dari rapat klien..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
-                <button
-                  type="button"
-                  onClick={() => setClaimModalRecord(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
-                >
-                  Batal
-                </button>
-                <Button
-                  type="submit"
-                  title="Kirim Klaim ke Atasan"
-                  variant="primary"
-                  size="medium"
-                  loading={claimSubmitting}
-                  disabled={claimSubmitting}
-                  className="!rounded-xl font-bold !bg-amber-600 hover:!bg-amber-700"
-                />
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ── MODAL: STEP-UP VERIFICATION KLAIM LUPA CHECK-OUT (SUPERVISOR) ── */}
-      {reviewClaimModalRecord && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl border border-border-light">
-            <div className="flex items-center justify-between border-b border-border-light pb-3">
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-text-primary m-0">
-                  {reviewAction === 'approve' ? 'Setujui Klaim Lupa Check-Out' : 'Tolak Klaim Lupa Check-Out'}
-                </h3>
-                <p className="text-xs text-text-muted m-0">
-                  Pegawai: <strong>{reviewClaimModalRecord.userId?.fullName}</strong> •{' '}
-                  {formatWIBDate(reviewClaimModalRecord.date, { day: 'numeric', month: 'short', year: 'numeric' })}
-                </p>
-              </div>
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
               <button
                 type="button"
                 onClick={() => setReviewClaimModalRecord(null)}
-                className="p-1 rounded-xl text-text-muted hover:text-text-primary cursor-pointer"
+                className="min-h-11 px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
               >
-                <X size={18} />
+                Batal
               </button>
+              <Button
+                type="submit"
+                title={reviewAction === 'approve' ? 'Verifikasi & Setujui Klaim' : 'Verifikasi & Tolak Klaim'}
+                variant="primary"
+                size="medium"
+                loading={reviewSubmitting}
+                disabled={reviewSubmitting}
+                className={`!rounded-xl font-bold ${
+                  reviewAction === 'approve'
+                    ? '!bg-emerald-700 hover:!bg-emerald-800'
+                    : '!bg-rose-700 hover:!bg-rose-800'
+                }`}
+              />
             </div>
-
-            <form onSubmit={handleReviewForgotCheckoutClaim} className="space-y-4">
-              <div className="p-3 rounded-xl bg-bg-secondary/50 border border-border-light text-xs space-y-1">
-                <div>
-                  <strong>Ringkasan Kerja:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.workSummary || '-'}
-                </div>
-                <div>
-                  <strong>Alasan Lupa Check-Out:</strong> {reviewClaimModalRecord.forgotCheckoutClaim?.reason || '-'}
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
-                  Catatan Verifikasi Atasan (Opsional)
-                </label>
-                <input
-                  type="text"
-                  value={reviewNotes}
-                  onChange={(e) => setReviewNotes(e.target.value)}
-                  placeholder="Catatan persetujuan / penolakan..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-secondary/40 border border-border-light text-text-primary"
-                />
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-indigo-950 flex items-center gap-1.5">
-                    <ShieldCheck size={15} className="text-indigo-600" />
-                    Verifikasi Step-Up (Pilih Metode Otorisasi)
-                  </span>
-                  <div className="flex items-center gap-1 text-[11px] font-bold">
-                    <button
-                      type="button"
-                      onClick={() => setReviewAuthMode('totp')}
-                      className={`px-2.5 py-1 rounded-lg cursor-pointer ${
-                        reviewAuthMode === 'totp'
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-white text-indigo-700 border border-indigo-200'
-                      }`}
-                    >
-                      Kode 2FA (6-Digit)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setReviewAuthMode('passphrase')}
-                      className={`px-2.5 py-1 rounded-lg cursor-pointer ${
-                        reviewAuthMode === 'passphrase'
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-white text-indigo-700 border border-indigo-200'
-                      }`}
-                    >
-                      Passphrase Akun
-                    </button>
-                  </div>
-                </div>
-
-                {reviewAuthMode === 'totp' ? (
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={9}
-                    required
-                    value={reviewTotpCode}
-                    onChange={(e) => setReviewTotpCode(e.target.value)}
-                    placeholder="Masukkan 6-digit kode Authenticator / Backup Code"
-                    className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-white border border-indigo-300 text-text-primary"
-                  />
-                ) : (
-                  <input
-                    type="password"
-                    required
-                    value={reviewPassphrase}
-                    onChange={(e) => setReviewPassphrase(e.target.value)}
-                    placeholder="Masukkan password akun Anda untuk otorisasi Step-Up"
-                    className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-indigo-300 text-text-primary"
-                  />
-                )}
-              </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
-                <button
-                  type="button"
-                  onClick={() => setReviewClaimModalRecord(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary cursor-pointer"
-                >
-                  Batal
-                </button>
-                <Button
-                  type="submit"
-                  title={reviewAction === 'approve' ? 'Verifikasi & Setujui Klaim' : 'Verifikasi & Tolak Klaim'}
-                  variant="primary"
-                  size="medium"
-                  loading={reviewSubmitting}
-                  disabled={reviewSubmitting}
-                  className={`!rounded-xl font-bold ${
-                    reviewAction === 'approve'
-                      ? '!bg-emerald-600 hover:!bg-emerald-700'
-                      : '!bg-rose-600 hover:!bg-rose-700'
-                  }`}
-                />
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+          </form>
+        )}
+      </Sheet>
     </div>
   );
 }

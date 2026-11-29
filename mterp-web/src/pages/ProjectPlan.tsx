@@ -57,6 +57,7 @@ import {
 } from 'lucide-react';
 import './ProjectPlan.css';
 import { useSetBreadcrumb } from '../contexts/BreadcrumbContext';
+import { notify } from '../utils/feedback';
 
 export const ProjectPlan: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -274,7 +275,7 @@ export const ProjectPlan: React.FC = () => {
       setTasks(res.tasks);
       setSelectedTaskIds([res.task._id]);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to create task');
+      notify(err.response?.data?.msg || 'Failed to create task');
     }
   };
 
@@ -296,7 +297,7 @@ export const ProjectPlan: React.FC = () => {
       setTasks(res.tasks);
       setSelectedTaskIds([res.task._id]);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to create milestone');
+      notify(err.response?.data?.msg || 'Failed to create milestone');
     }
   };
 
@@ -349,7 +350,7 @@ export const ProjectPlan: React.FC = () => {
         setTasks(res.tasks);
         setSelectedTaskIds([]);
       } catch (err: any) {
-        alert(err.response?.data?.msg || 'Failed to delete task');
+        notify(err.response?.data?.msg || 'Failed to delete task');
       }
     } else {
       if (!window.confirm(`Hapus ${count} tugas terpilih secara bersamaan?`)) return;
@@ -366,7 +367,7 @@ export const ProjectPlan: React.FC = () => {
         setTasks(lastTasks);
         setSelectedTaskIds([]);
       } catch (err: any) {
-        alert(err.response?.data?.msg || 'Failed to delete some tasks');
+        notify(err.response?.data?.msg || 'Failed to delete some tasks');
       }
     }
   };
@@ -385,7 +386,7 @@ export const ProjectPlan: React.FC = () => {
       }
       setTasks(lastTasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Cannot indent some tasks');
+      notify(err.response?.data?.msg || 'Cannot indent some tasks');
     }
   };
 
@@ -403,7 +404,7 @@ export const ProjectPlan: React.FC = () => {
       }
       setTasks(lastTasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Cannot outdent some tasks');
+      notify(err.response?.data?.msg || 'Cannot outdent some tasks');
     }
   };
 
@@ -441,7 +442,7 @@ export const ProjectPlan: React.FC = () => {
 
     const existingPreds = succTask.predecessors || [];
     if (existingPreds.some(p => (typeof p.taskId === 'string' ? p.taskId : p.taskId?._id) === predId)) {
-      alert('These tasks are already linked.');
+      notify('These tasks are already linked.');
       return;
     }
 
@@ -452,7 +453,7 @@ export const ProjectPlan: React.FC = () => {
       ]);
       setTasks(res.tasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Cannot link tasks');
+      notify(err.response?.data?.msg || 'Cannot link tasks');
     }
   };
 
@@ -463,7 +464,7 @@ export const ProjectPlan: React.FC = () => {
       const res = await setProjectTaskPredecessors(id, taskId, []);
       setTasks(res.tasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Cannot unlink tasks');
+      notify(err.response?.data?.msg || 'Cannot unlink tasks');
     }
   };
 
@@ -480,9 +481,9 @@ export const ProjectPlan: React.FC = () => {
     try {
       const res = await setProjectBaseline(id, targetIdx);
       setTasks(res.tasks);
-      alert(res.msg || `Baseline ${targetIdx === 0 ? '' : targetIdx} snapshot saved.`);
+      notify(res.msg || `Baseline ${targetIdx === 0 ? '' : targetIdx} snapshot saved.`);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to set baseline');
+      notify(err.response?.data?.msg || 'Failed to set baseline');
     }
   };
 
@@ -492,9 +493,9 @@ export const ProjectPlan: React.FC = () => {
     try {
       const res = await clearProjectBaseline(id, targetIdx);
       setTasks(res.tasks);
-      alert(res.msg || `Baseline ${targetIdx === 0 ? '' : targetIdx} snapshot cleared.`);
+      notify(res.msg || `Baseline ${targetIdx === 0 ? '' : targetIdx} snapshot cleared.`);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to clear baseline');
+      notify(err.response?.data?.msg || 'Failed to clear baseline');
     }
   };
 
@@ -511,7 +512,7 @@ export const ProjectPlan: React.FC = () => {
       const res = await apiRecalculate(id);
       setTasks(res.tasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to recalculate schedule');
+      notify(err.response?.data?.msg || 'Failed to recalculate schedule');
     }
   };
 
@@ -520,9 +521,9 @@ export const ProjectPlan: React.FC = () => {
     try {
       const res = await importWorkItemsToPlan(id);
       setTasks(res.tasks);
-      alert(`Imported ${res.importedCount} work items into the project plan.`);
+      notify(`Imported ${res.importedCount} work items into the project plan.`);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to import work items');
+      notify(err.response?.data?.msg || 'Failed to import work items');
     }
   };
 
@@ -532,7 +533,7 @@ export const ProjectPlan: React.FC = () => {
       const res = await updateProjectPlanTask(id, taskId, updatedData);
       setTasks(res.tasks);
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Failed to update task');
+      notify(err.response?.data?.msg || 'Failed to update task');
     }
   };
 
@@ -589,7 +590,7 @@ export const ProjectPlan: React.FC = () => {
           <div>
             <h1 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
               <span>{project ? project.nama : 'Loading project...'}</span>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
+              <span className="text-xs uppercase font-mono px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
                 MS Project Schedule
               </span>
             </h1>
@@ -604,7 +605,7 @@ export const ProjectPlan: React.FC = () => {
             </span>
           )}
           {tasks.length > 0 && (
-            <span className="bg-white/10 px-2.5 py-0.5 rounded-full font-mono text-[11px] text-slate-200 border border-white/10">
+            <span className="bg-white/10 px-2.5 py-0.5 rounded-full font-mono text-xs text-slate-200 border border-white/10">
               {tasks.length} {tasks.length === 1 ? 'Task' : 'Tasks'}
             </span>
           )}
@@ -659,7 +660,7 @@ export const ProjectPlan: React.FC = () => {
           try {
             await exportProjectExcel(id);
           } catch (e: any) {
-            alert('Failed to export Excel');
+            notify('Failed to export Excel');
           }
         }}
         onExportXML={async () => {
@@ -667,7 +668,7 @@ export const ProjectPlan: React.FC = () => {
           try {
             await exportProjectXML(id);
           } catch (e: any) {
-            alert('Failed to export XML');
+            notify('Failed to export XML');
           }
         }}
         onPrint={() => setIsPrintOpen(true)}
@@ -702,7 +703,7 @@ export const ProjectPlan: React.FC = () => {
           ) : error ? (
             <div className="flex-1 flex items-center justify-center bg-white p-6">
               <div className="max-w-md text-center">
-                <AlertTriangle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
+                <AlertTriangle className="w-10 h-10 text-rose-600 mx-auto mb-3" />
                 <h3 className="text-sm font-bold text-slate-800 mb-1">Failed to load schedule</h3>
                 <p className="text-xs text-slate-600 mb-4">{error}</p>
                 <button
@@ -726,7 +727,7 @@ export const ProjectPlan: React.FC = () => {
                     setResources(prev => [...prev, res.resource]);
                   }
                 } catch (e: any) {
-                  alert(e?.response?.data?.msg || 'Failed to add resource');
+                  notify(e?.response?.data?.msg || 'Failed to add resource');
                 }
               }}
               onUpdateResource={async (resId, updated) => {
@@ -737,7 +738,7 @@ export const ProjectPlan: React.FC = () => {
                     setResources(prev => prev.map(r => r._id === resId ? res.resource : r));
                   }
                 } catch (e: any) {
-                  alert(e?.response?.data?.msg || 'Failed to update resource');
+                  notify(e?.response?.data?.msg || 'Failed to update resource');
                 }
               }}
               onDeleteResource={async resId => {
@@ -746,7 +747,7 @@ export const ProjectPlan: React.FC = () => {
                   await deleteProjectResource(id, resId);
                   setResources(prev => prev.filter(r => r._id !== resId));
                 } catch (e: any) {
-                  alert(e?.response?.data?.msg || 'Failed to delete resource');
+                  notify(e?.response?.data?.msg || 'Failed to delete resource');
                 }
               }}
               onLevelResources={async () => {
@@ -755,10 +756,10 @@ export const ProjectPlan: React.FC = () => {
                   const res = await levelProjectResources(id);
                   if (res.success && res.tasks) {
                     setTasks(res.tasks);
-                    alert(res.msg || 'Resource leveling completed.');
+                    notify(res.msg || 'Resource leveling completed.');
                   }
                 } catch (e: any) {
-                  alert(e?.response?.data?.msg || 'Failed to level resources');
+                  notify(e?.response?.data?.msg || 'Failed to level resources');
                 }
               }}
             />
@@ -823,7 +824,7 @@ export const ProjectPlan: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleImportWorkItems}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all hover:shadow"
+                    className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-all hover:shadow"
                   >
                     Import Work Items
                   </button>
@@ -893,7 +894,7 @@ export const ProjectPlan: React.FC = () => {
           {selectedTaskIds.length > 0 && activeView === 'gantt' && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 bg-slate-900/95 text-white dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-2xl border border-slate-700 flex flex-wrap items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
               <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white font-mono text-[11px] font-bold shadow-xs">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white font-mono text-xs font-bold shadow-xs">
                   {selectedTaskIds.length}
                 </span>
                 <span className="text-xs font-semibold text-slate-100 whitespace-nowrap">
@@ -905,13 +906,13 @@ export const ProjectPlan: React.FC = () => {
 
               {/* Quick Bulk Progress Buttons */}
               <div className="flex items-center gap-1">
-                <span className="text-[11px] text-slate-400 font-medium mr-1">Progress:</span>
+                <span className="text-xs text-slate-400 font-medium mr-1">Progress:</span>
                 {[0, 25, 50, 75, 100].map(pct => (
                   <button
                     key={pct}
                     type="button"
                     onClick={() => handleSetPercent(pct)}
-                    className="px-1.5 py-0.5 bg-slate-800 hover:bg-blue-600 text-[10px] font-mono font-semibold rounded text-slate-200 hover:text-white transition-colors"
+                    className="px-1.5 py-0.5 bg-slate-800 hover:bg-blue-600 text-xs font-mono font-semibold rounded text-slate-200 hover:text-white transition-colors"
                   >
                     {pct}%
                   </button>
@@ -993,13 +994,13 @@ export const ProjectPlan: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-slate-400">
+          <span className="text-xs text-slate-400">
             View: <strong className="uppercase text-blue-300 font-mono">{activeView}</strong>
           </span>
-          <span className="text-[10px] text-slate-400">
+          <span className="text-xs text-slate-400">
             Zoom: <strong className="uppercase text-slate-200">{zoomLevel}</strong>
           </span>
-          <span className="text-[10px] text-slate-400">
+          <span className="text-xs text-slate-400">
             Baseline: <strong className={tasks.some(t => t.baselineStart) ? 'text-emerald-400' : 'text-slate-400'}>{tasks.some(t => t.baselineStart) ? 'Saved' : 'None'}</strong>
           </span>
         </div>

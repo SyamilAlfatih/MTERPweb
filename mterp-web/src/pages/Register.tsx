@@ -4,6 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../api/api';
 import { Input, Button } from '../components/shared';
+import { notify } from '../utils/feedback';
 
 export default function Register() {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ export default function Register() {
 
     try {
       await api.post('/auth/verify', { email: formData.email, otp });
-      alert(t('auth.register.accountActive'));
+      notify(t('auth.register.accountActive'));
       navigate('/');
     } catch (err: any) {
       setError(err.response?.data?.msg || t('auth.register.invalidOtp'));

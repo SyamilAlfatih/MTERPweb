@@ -490,7 +490,7 @@ export default function CommandPalette() {
           <button
             type="button"
             onClick={handleClose}
-            className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold text-slate-400 bg-slate-200/60 dark:bg-slate-800 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer border border-slate-300/60 dark:border-slate-700"
+            className="flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-semibold text-slate-400 bg-slate-200/60 dark:bg-slate-800 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer border border-slate-300/60 dark:border-slate-700"
           >
             ESC
           </button>
@@ -527,13 +527,13 @@ export default function CommandPalette() {
               return (
                 <React.Fragment key={item.id}>
                   {showCategoryHeader && (
-                    <div className="flex items-center justify-between px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 select-none">
+                    <div className="flex items-center justify-between px-3 pt-3 pb-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 select-none">
                       <span>{item.categoryLabel}</span>
                       {item.category === 'recent' && (
                         <button
                           type="button"
                           onClick={clearRecents}
-                          className="text-[10px] font-semibold text-slate-400 hover:text-red-500 lowercase transition-colors cursor-pointer bg-transparent border-none p-0"
+                          className="text-xs font-semibold text-slate-400 hover:text-red-500 lowercase transition-colors cursor-pointer bg-transparent border-none p-0"
                         >
                           {t('common.clear', 'hapus')}
                         </button>
@@ -575,7 +575,7 @@ export default function CommandPalette() {
                         </span>
                         {item.badge && (
                           <span
-                            className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold uppercase shrink-0 ${
+                            className={`px-1.5 py-0.2 rounded-full text-xs font-bold uppercase shrink-0 ${
                               isSelected
                                 ? 'bg-white/20 text-white'
                                 : 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-blue-300'
@@ -595,7 +595,7 @@ export default function CommandPalette() {
                     {/* Action Hint */}
                     <div className="shrink-0 flex items-center">
                       {isSelected ? (
-                        <div className="flex items-center gap-1 text-[11px] font-bold text-white/90 bg-white/15 px-2 py-1 rounded-lg">
+                        <div className="flex items-center gap-1 text-xs font-bold text-white/90 bg-white/15 px-2 py-1 rounded-lg">
                           <span>{t('commandPalette.open', 'Buka')}</span>
                           <CornerDownLeft size={12} />
                         </div>
@@ -611,31 +611,31 @@ export default function CommandPalette() {
         </div>
 
         {/* Footer toolbar with shortcut hints & role info */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-[10px]">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-[10px]">↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-xs">↑</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-xs">↓</kbd>
               <span>{t('commandPalette.navigate', 'Pilih')}</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-[10px]">↵</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-xs">↵</kbd>
               <span>{t('commandPalette.select', 'Eksekusi')}</span>
             </span>
             <span className="hidden md:flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-[10px]">
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-xs">
                 {isMac ? '⌘' : 'Ctrl'}+↵
               </kbd>
               <span>Tab Baru</span>
             </span>
             <span className="hidden sm:flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-[10px]">esc</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs font-semibold text-xs">esc</kbd>
               <span>{t('commandPalette.close', 'Tutup')}</span>
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-block text-[10px] text-slate-400">
+            <span className="hidden sm:inline-block text-xs text-slate-400">
               {isMac ? '⌘K' : 'Ctrl+K'}
             </span>
             <div className="flex items-center gap-1.5">

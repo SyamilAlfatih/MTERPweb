@@ -14,6 +14,7 @@ import { PhotoView } from 'react-photo-view';
 import { getImageUrl } from '../utils/image';
 import { formatDate as formatWIBDate } from '../utils/date';
 import { ProjectData, UserOption } from '../types';
+import {notify, confirmDialog } from '../utils/feedback';
 
 interface ToolData {
   _id: string;
@@ -106,7 +107,7 @@ export default function ProjectTools() {
       setSelectedToolToAdd('');
     } catch (err: any) {
       console.error('Failed to add tool', err);
-      alert(err.response?.data?.msg || t('projectTools.messages.addFailed'));
+      notify(err.response?.data?.msg || t('projectTools.messages.addFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -127,21 +128,21 @@ export default function ProjectTools() {
       setSelectedUser('');
     } catch (err: any) {
       console.error('Failed to assign user', err);
-      alert(err.response?.data?.msg || t('projectTools.messages.assignFailed'));
+      notify(err.response?.data?.msg || t('projectTools.messages.assignFailed'));
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleUnassign = async (tool: ToolData) => {
-    if (!confirm(t('projectTools.messages.unassignConfirm', { name: tool.nama, user: tool.assignedTo?.fullName }))) return;
+    if (!await confirmDialog(t('projectTools.messages.unassignConfirm', { name: tool.nama, user: tool.assignedTo?.fullName }))) return;
 
     try {
       await api.put(`/tools/${tool._id}/unassign`);
       await fetchData();
     } catch (err: any) {
       console.error('Failed to unassign tool', err);
-      alert(err.response?.data?.msg || t('projectTools.messages.unassignFailed'));
+      notify(err.response?.data?.msg || t('projectTools.messages.unassignFailed'));
     }
   };
 
@@ -171,7 +172,7 @@ export default function ProjectTools() {
       setSelectedTool(null);
     } catch (err: any) {
       console.error('Failed to return tool', err);
-      alert(err.response?.data?.msg || t('projectTools.messages.returnFailed'));
+      notify(err.response?.data?.msg || t('projectTools.messages.returnFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -184,7 +185,7 @@ export default function ProjectTools() {
       await exportToolsExcel({ projectId });
     } catch (err: any) {
       console.error('Failed to export project tools:', err);
-      alert(err?.response?.data?.msg || 'Gagal mengekspor data peralatan ke Excel');
+      notify(err?.response?.data?.msg || 'Gagal mengekspor data peralatan ke Excel');
     } finally {
       setIsExporting(false);
     }
@@ -259,7 +260,7 @@ export default function ProjectTools() {
               type="button"
               onClick={handleExportExcel}
               disabled={isExporting}
-              className="flex items-center gap-1.5 py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-md text-xs font-semibold transition-all shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-md text-xs font-semibold transition-all shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
               title="Ekspor ke Excel (.xlsx)"
             >
               {isExporting ? (
@@ -597,7 +598,7 @@ export default function ProjectTools() {
                   )}
                 </div>
                 {!returnPhoto && (
-                  <span className="text-[10px] text-danger font-bold uppercase mt-1 self-start">* Photo is required on return</span>
+                  <span className="text-xs text-danger font-bold uppercase mt-1 self-start">* Photo is required on return</span>
                 )}
                 <input 
                   id="return-photo-input"

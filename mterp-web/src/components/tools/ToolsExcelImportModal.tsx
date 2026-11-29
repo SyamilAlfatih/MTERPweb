@@ -173,7 +173,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-light dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-500/20">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-500/20">
               <FileSpreadsheet size={18} />
             </div>
             <div>
@@ -204,7 +204,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
             </div>
             <button
               onClick={() => setErrorMessage(null)}
-              className="text-rose-500 hover:text-rose-700 p-0.5 cursor-pointer bg-transparent border-none"
+              className="text-rose-600 hover:text-rose-700 p-0.5 cursor-pointer bg-transparent border-none"
             >
               <X size={14} />
             </button>
@@ -291,19 +291,19 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-3 rounded-xl border border-border-light bg-slate-50/50 dark:bg-slate-800/20 space-y-1">
                   <span className="font-bold text-text-primary block">1. Kolom Wajib</span>
-                  <p className="text-text-muted m-0 text-[11px]">
+                  <p className="text-text-muted m-0 text-xs">
                     Kolom <code className="text-primary font-mono font-bold">Nama Alat</code> harus ada dan tidak boleh kosong.
                   </p>
                 </div>
                 <div className="p-3 rounded-xl border border-border-light bg-slate-50/50 dark:bg-slate-800/20 space-y-1">
                   <span className="font-bold text-text-primary block">2. Status & Kondisi</span>
-                  <p className="text-text-muted m-0 text-[11px]">
-                    Kondisi otomatis dinormalisasi ke: <span className="font-semibold text-emerald-600">Baik</span>, <span className="font-semibold text-amber-600">Maintenance</span>, atau <span className="font-semibold text-rose-600">Rusak</span>.
+                  <p className="text-text-muted m-0 text-xs">
+                    Kondisi otomatis dinormalisasi ke: <span className="font-semibold text-emerald-700">Baik</span>, <span className="font-semibold text-amber-700">Maintenance</span>, atau <span className="font-semibold text-rose-600">Rusak</span>.
                   </p>
                 </div>
                 <div className="p-3 rounded-xl border border-border-light bg-slate-50/50 dark:bg-slate-800/20 space-y-1">
                   <span className="font-bold text-text-primary block">3. Lokasi Default</span>
-                  <p className="text-text-muted m-0 text-[11px]">
+                  <p className="text-text-muted m-0 text-xs">
                     Jika kolom lokasi kosong, otomatis disimpan di <span className="font-semibold">Head Office PT Mega Tama Enerco</span>.
                   </p>
                 </div>
@@ -326,11 +326,11 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                       <span className="text-xs font-bold text-text-primary truncate max-w-[200px] sm:max-w-xs">
                         {file?.name}
                       </span>
-                      <span className="text-[10px] text-text-muted font-mono">
+                      <span className="text-xs text-text-muted font-mono">
                         ({((file?.size || 0) / 1024).toFixed(1)} KB)
                       </span>
                     </div>
-                    <span className="text-[11px] text-text-muted">
+                    <span className="text-xs text-text-muted">
                       Total {summary?.total || 0} baris ditemukan dalam file
                     </span>
                   </div>
@@ -352,7 +352,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     onClick={() => setPreviewFilter('valid')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all border flex items-center gap-1 ${
                       previewFilter === 'valid'
-                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        ? 'bg-emerald-700 text-white border-emerald-600'
                         : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                     }`}
                   >
@@ -411,7 +411,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     />
                     <div>
                       <span className="text-xs font-bold text-text-primary block">Lewati Duplikat (Aman)</span>
-                      <span className="text-[11px] text-text-muted leading-tight block">
+                      <span className="text-xs text-text-muted leading-tight block">
                         Hanya alat baru yang disimpan; data alat yang sudah ada tidak disentuh.
                       </span>
                     </div>
@@ -434,7 +434,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     />
                     <div>
                       <span className="text-xs font-bold text-text-primary block">Perbarui Data / Stok</span>
-                      <span className="text-[11px] text-text-muted leading-tight block">
+                      <span className="text-xs text-text-muted leading-tight block">
                         Perbarui stok, lokasi & kondisi jika nama alat sudah terdaftar di sistem.
                       </span>
                     </div>
@@ -457,7 +457,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     />
                     <div>
                       <span className="text-xs font-bold text-text-primary block">Tambah Sebagai Baru</span>
-                      <span className="text-[11px] text-text-muted leading-tight block">
+                      <span className="text-xs text-text-muted leading-tight block">
                         Tetap masukkan sebagai baris alat baru terpisah meskipun nama serupa.
                       </span>
                     </div>
@@ -470,7 +470,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                 <div className="max-h-[340px] overflow-y-auto overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead className="bg-slate-100/90 dark:bg-slate-800 sticky top-0 z-10 border-b border-border-light">
-                      <tr className="text-text-muted font-bold text-[10px] uppercase tracking-wider">
+                      <tr className="text-text-muted font-bold text-xs uppercase tracking-wider">
                         <th className="py-2 px-2.5 w-10 text-center">No</th>
                         <th className="py-2 px-2.5 w-24">Status</th>
                         <th className="py-2 px-2.5 min-w-[180px]">Nama Alat / Mesin</th>
@@ -510,17 +510,17 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                               </td>
                               <td className="py-1.5 px-2.5">
                                 {isInvalid ? (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700">
+                                  <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700">
                                     <AlertCircle size={11} />
                                     <span>Error</span>
                                   </span>
                                 ) : isDuplicate ? (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                                  <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                                     <AlertTriangle size={11} />
                                     <span>Duplikat</span>
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700">
+                                  <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700">
                                     <CheckCircle2 size={11} />
                                     <span>Valid</span>
                                   </span>
@@ -529,7 +529,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                               <td className="py-1.5 px-2.5 font-semibold text-text-primary">
                                 {row.nama}
                                 {row.errors.length > 0 && (
-                                  <span className="block text-[10px] text-rose-600 font-normal">
+                                  <span className="block text-xs text-rose-600 font-normal">
                                     {row.errors.join(', ')}
                                   </span>
                                 )}
@@ -539,7 +539,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                               <td className="py-1.5 px-2.5 text-center text-text-muted">{row.satuan}</td>
                               <td className="py-1.5 px-2.5 text-center">
                                 <span
-                                  className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                                  className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
                                     row.kondisi === 'Baik'
                                       ? 'bg-emerald-100 text-emerald-700'
                                       : row.kondisi === 'Maintenance'
@@ -599,7 +599,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                 type="button"
                 onClick={handleCommitImport}
                 disabled={isSubmitting || !summary || summary.valid + summary.duplicates === 0}
-                className="flex items-center gap-1.5 py-1.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-1.5 py-1.5 px-4 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

@@ -532,7 +532,7 @@ export default function Approvals() {
                 <button
                   type="button"
                   onClick={lockSession}
-                  className="ml-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+                  className="ml-1 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
                 >
                   Kunci
                 </button>
@@ -581,7 +581,7 @@ export default function Approvals() {
                 {tab.id === 'history' && <History className="h-3.5 w-3.5" />}
                 <span>{tab.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${activeTab === tab.id
+                  className={`rounded-full px-1.5 py-0.5 text-xs font-bold ${activeTab === tab.id
                     ? 'bg-white/20 text-white'
                     : 'bg-white text-slate-700'
                     }`}
@@ -731,12 +731,12 @@ export default function Approvals() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold ${mod.pillClass}`}
+                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold ${mod.pillClass}`}
                         >
                           <ModIcon className="h-3 w-3" />
                           {mod.label}
                         </span>
-                        <span className="text-[11px] text-slate-400">{item.dateLabel}</span>
+                        <span className="text-xs text-slate-400">{item.dateLabel}</span>
                       </div>
 
                       <p className="mt-1.5 truncate text-sm font-bold text-slate-900">
@@ -756,7 +756,7 @@ export default function Approvals() {
 
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${item.normalizedStatus === 'PR_REJECTED' || item.normalizedStatus === 'rejected' || item.normalizedStatus === 'Rejected'
+                          className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${item.normalizedStatus === 'PR_REJECTED' || item.normalizedStatus === 'rejected' || item.normalizedStatus === 'Rejected'
                             ? 'bg-red-50 text-red-700'
                             : item.isHistory
                               ? 'bg-emerald-50 text-emerald-700'
@@ -836,7 +836,7 @@ export default function Approvals() {
 
                     {selectedItem.amount > 0 && (
                       <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left sm:text-right shrink-0">
-                        <span className="block text-[11px] font-medium text-slate-500">
+                        <span className="block text-xs font-medium text-slate-500">
                           Total Estimasi / Nominal
                         </span>
                         <span className="text-lg font-bold text-slate-900">
@@ -851,7 +851,7 @@ export default function Approvals() {
                     <div className="flex items-center gap-2 text-slate-600">
                       <User className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-400">Pemohon</span>
+                        <span className="block text-xs uppercase text-slate-400">Pemohon</span>
                         <span className="font-semibold text-slate-800">
                           {selectedItem.requester} ({selectedItem.requesterRole})
                         </span>
@@ -861,7 +861,7 @@ export default function Approvals() {
                     <div className="flex items-center gap-2 text-slate-600">
                       <Briefcase className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-400">Proyek</span>
+                        <span className="block text-xs uppercase text-slate-400">Proyek</span>
                         <span className="font-semibold text-slate-800">{selectedItem.projectName}</span>
                       </div>
                     </div>
@@ -869,7 +869,7 @@ export default function Approvals() {
                     <div className="flex items-center gap-2 text-slate-600">
                       <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-400">Tanggal</span>
+                        <span className="block text-xs uppercase text-slate-400">Tanggal</span>
                         <span className="font-semibold text-slate-800">{selectedItem.dateLabel}</span>
                       </div>
                     </div>
@@ -911,7 +911,7 @@ export default function Approvals() {
                                 <td className="py-2.5 pr-3">
                                   <p className="font-semibold text-slate-900">{itm.item}</p>
                                   {itm.specifications && (
-                                    <p className="text-[11px] text-slate-500">{itm.specifications}</p>
+                                    <p className="text-xs text-slate-500">{itm.specifications}</p>
                                   )}
                                 </td>
                                 <td className="py-2.5 px-3 text-slate-700">
@@ -984,8 +984,8 @@ export default function Approvals() {
                 {selectedItem.isPending && selectedItem.canAct ? (
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-slate-500">
-                      Pintasan keyboard: <kbd className="rounded border px-1.5 py-0.5 text-[10px]">A</kbd> Setujui •{' '}
-                      <kbd className="rounded border px-1.5 py-0.5 text-[10px]">R</kbd> Tolak
+                      Pintasan keyboard: <kbd className="rounded border px-1.5 py-0.5 text-xs">A</kbd> Setujui •{' '}
+                      <kbd className="rounded border px-1.5 py-0.5 text-xs">R</kbd> Tolak
                     </p>
                     <div className="flex items-center gap-2.5">
                       <Button

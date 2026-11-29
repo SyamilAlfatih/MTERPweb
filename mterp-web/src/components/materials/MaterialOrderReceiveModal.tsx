@@ -3,6 +3,7 @@ import { Camera } from 'lucide-react';
 import { MaterialRequest } from '../../types';
 import { SignaturePad } from '../shared';
 import { receiveMaterialOrder } from '../../api/api';
+import { notify } from '../../utils/feedback';
 
 export interface MaterialOrderReceiveModalProps {
   order: MaterialRequest | null;
@@ -62,11 +63,11 @@ export function MaterialOrderReceiveModal({
   const handleReceiveSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!sitePhotoFile) {
-      alert('Foto bukti fisik material di lokasi proyek wajib diunggah');
+      notify('Foto bukti fisik material di lokasi proyek wajib diunggah');
       return;
     }
     if (!receiverSignature) {
-      alert('Tanda tangan digital penerima proyek wajib dibuat sebelum menyelesaikan penerimaan barang');
+      notify('Tanda tangan digital penerima proyek wajib dibuat sebelum menyelesaikan penerimaan barang');
       return;
     }
 
@@ -86,7 +87,7 @@ export function MaterialOrderReceiveModal({
       onClose();
       await onSuccess();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal mengonfirmasi penerimaan barang');
+      notify(err.response?.data?.msg || 'Gagal mengonfirmasi penerimaan barang');
     } finally {
       setSubmittingReceive(false);
     }
@@ -128,7 +129,7 @@ export function MaterialOrderReceiveModal({
             <span className="text-xs font-bold text-text-muted uppercase mb-1 block">Verifikasi Kuantitas Fisik per Baris</span>
             <div className="border border-border-light rounded-xl overflow-hidden">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 border-b border-border-light text-[11px] font-black text-text-muted uppercase">
+                <thead className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                   <tr>
                     <th className="p-2">Nama Material</th>
                     <th className="p-2 text-primary">Spesifikasi / Spec</th>
@@ -204,7 +205,7 @@ export function MaterialOrderReceiveModal({
               <span className="text-xs font-black uppercase text-text-primary tracking-wide block">
                 Tanda Tangan Digital Verifikasi Lapangan (GRN)
               </span>
-              <span className="text-[11px] text-text-muted">Gunakan sentuhan layar (HP/Tablet) atau kursor</span>
+              <span className="text-xs text-text-muted">Gunakan sentuhan layar (HP/Tablet) atau kursor</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>

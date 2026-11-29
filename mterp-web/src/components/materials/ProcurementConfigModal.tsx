@@ -14,6 +14,7 @@ import {
   MaterialRequest,
 } from '../../types';
 import { updateProcurementConfig, assignProcurementAuthorizers } from '../../api/api';
+import { notify } from '../../utils/feedback';
 
 export interface ProcurementConfigModalProps {
   isOpen: boolean;
@@ -70,9 +71,9 @@ export function ProcurementConfigModal({
         autoAssignEnabled: globalAutoAssign,
       });
       await onConfigUpdated();
-      alert('Kebijakan approver global berhasil disimpan');
+      notify('Kebijakan approver global berhasil disimpan');
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menyimpan kebijakan approver');
+      notify(err.response?.data?.msg || 'Gagal menyimpan kebijakan approver');
     } finally {
       setSavingGlobalConfig(false);
     }
@@ -115,7 +116,7 @@ export function ProcurementConfigModal({
                 <h4 className="text-sm font-black text-indigo-950 m-0">
                   Kebijakan Alur Approver Global (Untuk Seluruh PR)
                 </h4>
-                <p className="text-[11px] text-text-muted m-0">
+                <p className="text-xs text-text-muted m-0">
                   Konfigurasi personil approver perusahaan. Seluruh PR yang diajukan akan otomatis dialirkan ke sini tanpa perlu dipilih manual.
                 </p>
               </div>
@@ -135,7 +136,7 @@ export function ProcurementConfigModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div>
-              <label className="text-[11px] font-bold text-blue-900 uppercase mb-1 block flex items-center gap-1">
+              <label className="text-xs font-bold text-blue-900 uppercase mb-1 block flex items-center gap-1">
                 <UserCheck size={13} className="text-blue-600" />
                 <span>1. Default Reviewer QC / SPV</span>
               </label>
@@ -154,7 +155,7 @@ export function ProcurementConfigModal({
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-indigo-900 uppercase mb-1 block flex items-center gap-1">
+              <label className="text-xs font-bold text-indigo-900 uppercase mb-1 block flex items-center gap-1">
                 <ShieldCheck size={13} className="text-indigo-600" />
                 <span>2. Default Penyetuju Ops (Direktur Ops)</span>
               </label>
@@ -173,8 +174,8 @@ export function ProcurementConfigModal({
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-emerald-900 uppercase mb-1 block flex items-center gap-1">
-                <DollarSign size={13} className="text-emerald-600" />
+              <label className="text-xs font-bold text-emerald-900 uppercase mb-1 block flex items-center gap-1">
+                <DollarSign size={13} className="text-emerald-700" />
                 <span>3. Default Penyetuju Keuangan (Direktur Keuangan)</span>
               </label>
               <select
@@ -213,45 +214,45 @@ export function ProcurementConfigModal({
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-white border border-border-light space-y-1">
-                <span className="text-[10px] font-black text-slate-500 uppercase block">Tahap 1</span>
+                <span className="text-xs font-black text-slate-500 uppercase block">Tahap 1</span>
                 <span className="font-bold text-text-primary block">Pengajuan PR Baru</span>
-                <p className="text-[11px] text-text-muted m-0">Berdasarkan RAB Proyek atau item kustom, multi-item material.</p>
+                <p className="text-xs text-text-muted m-0">Berdasarkan RAB Proyek atau item kustom, multi-item material.</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-blue-200 bg-blue-50/20 space-y-1">
-                <span className="text-[10px] font-black text-blue-600 uppercase block">Tahap 2</span>
+                <span className="text-xs font-black text-blue-600 uppercase block">Tahap 2</span>
                 <span className="font-bold text-blue-900 block">Reviu QC / SPV</span>
-                <p className="text-[11px] text-text-muted m-0">Supervisor atau Quality Control memverifikasi spesifikasi & qty.</p>
+                <p className="text-xs text-text-muted m-0">Supervisor atau Quality Control memverifikasi spesifikasi & qty.</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-indigo-200 bg-indigo-50/20 space-y-1">
-                <span className="text-[10px] font-black text-indigo-600 uppercase block">Tahap 3</span>
+                <span className="text-xs font-black text-indigo-600 uppercase block">Tahap 3</span>
                 <span className="font-bold text-indigo-900 block">Persetujuan Ops Director</span>
-                <p className="text-[11px] text-text-muted m-0">Otorisasi PR resmi dengan passphrase tanda tangan digital.</p>
+                <p className="text-xs text-text-muted m-0">Otorisasi PR resmi dengan passphrase tanda tangan digital.</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-purple-200 bg-purple-50/20 space-y-1">
-                <span className="text-[10px] font-black text-purple-600 uppercase block">Tahap 4</span>
+                <span className="text-xs font-black text-purple-600 uppercase block">Tahap 4</span>
                 <span className="font-bold text-purple-900 block">Komparasi Supplier Multi-Item</span>
-                <p className="text-[11px] text-text-muted m-0">Membandingkan tarif per item vendor, ongkir, dan landed cost.</p>
+                <p className="text-xs text-text-muted m-0">Membandingkan tarif per item vendor, ongkir, dan landed cost.</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-emerald-200 bg-emerald-50/20 space-y-1">
-                <span className="text-[10px] font-black text-emerald-600 uppercase block">Tahap 5</span>
+                <span className="text-xs font-black text-emerald-700 uppercase block">Tahap 5</span>
                 <span className="font-bold text-emerald-900 block">Persetujuan Finance Director</span>
-                <p className="text-[11px] text-text-muted m-0">Approval anggaran PO mengikat, ditandai sebagai Siap Beli (Must Purchase).</p>
+                <p className="text-xs text-text-muted m-0">Approval anggaran PO mengikat, ditandai sebagai Siap Beli (Must Purchase).</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-sky-200 bg-sky-50/20 space-y-1">
-                <span className="text-[10px] font-black text-sky-600 uppercase block">Tahap 6</span>
+                <span className="text-xs font-black text-sky-600 uppercase block">Tahap 6</span>
                 <span className="font-bold text-sky-900 block">Pengiriman (On The Way)</span>
-                <p className="text-[11px] text-text-muted m-0">Input no. polisi, nama supir, dan foto Surat Jalan supplier.</p>
+                <p className="text-xs text-text-muted m-0">Input no. polisi, nama supir, dan foto Surat Jalan supplier.</p>
               </div>
 
               <div className="p-3 rounded-lg bg-white border border-teal-200 bg-teal-50/20 space-y-1 col-span-1 sm:col-span-2">
-                <span className="text-[10px] font-black text-teal-600 uppercase block">Tahap 7</span>
+                <span className="text-xs font-black text-teal-600 uppercase block">Tahap 7</span>
                 <span className="font-bold text-teal-900 block">Penerimaan Fisik di Proyek (Goods Receipt)</span>
-                <p className="text-[11px] text-text-muted m-0">Wajib unggah foto fisik material tiba di lokasi proyek & ceklist kuantitas per baris sebelum masuk inventaris stok.</p>
+                <p className="text-xs text-text-muted m-0">Wajib unggah foto fisik material tiba di lokasi proyek & ceklist kuantitas per baris sebelum masuk inventaris stok.</p>
               </div>
             </div>
           </div>
@@ -265,7 +266,7 @@ export function ProcurementConfigModal({
                   <UserCheck size={14} className="text-blue-600" />
                   <span>Reviewer QC / SPV</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
                   {authorizers.reviewers.length} Personel
                 </span>
               </div>
@@ -273,7 +274,7 @@ export function ProcurementConfigModal({
                 {authorizers.reviewers.map((u) => (
                   <div key={u._id} className="py-2 text-xs">
                     <div className="font-bold text-text-primary">{u.fullName}</div>
-                    <div className="text-[11px] text-text-muted flex items-center justify-between">
+                    <div className="text-xs text-text-muted flex items-center justify-between">
                       <span>{u.role}</span>
                       <span className="italic">{u.email}</span>
                     </div>
@@ -289,7 +290,7 @@ export function ProcurementConfigModal({
                   <ShieldCheck size={14} className="text-indigo-600" />
                   <span>Ops Director Approver</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
                   {authorizers.opsApprovers.length} Personel
                 </span>
               </div>
@@ -297,7 +298,7 @@ export function ProcurementConfigModal({
                 {authorizers.opsApprovers.map((u) => (
                   <div key={u._id} className="py-2 text-xs">
                     <div className="font-bold text-text-primary">{u.fullName}</div>
-                    <div className="text-[11px] text-text-muted flex items-center justify-between">
+                    <div className="text-xs text-text-muted flex items-center justify-between">
                       <span>{u.role}</span>
                       <span className="italic">{u.email}</span>
                     </div>
@@ -310,10 +311,10 @@ export function ProcurementConfigModal({
             <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase text-emerald-900 flex items-center gap-1.5">
-                  <DollarSign size={14} className="text-emerald-600" />
+                  <DollarSign size={14} className="text-emerald-700" />
                   <span>Finance Director Approver</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
                   {authorizers.financeApprovers.length} Personel
                 </span>
               </div>
@@ -321,7 +322,7 @@ export function ProcurementConfigModal({
                 {authorizers.financeApprovers.map((u) => (
                   <div key={u._id} className="py-2 text-xs">
                     <div className="font-bold text-text-primary">{u.fullName}</div>
-                    <div className="text-[11px] text-text-muted flex items-center justify-between">
+                    <div className="text-xs text-text-muted flex items-center justify-between">
                       <span>{u.role}</span>
                       <span className="italic">{u.email}</span>
                     </div>
@@ -398,7 +399,7 @@ export function OrderAuthorizerAssignModal({
       onClose();
       await onSuccess();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal memperbarui penugasan approver');
+      notify(err.response?.data?.msg || 'Gagal memperbarui penugasan approver');
     } finally {
       setSavingAssignment(false);
     }
@@ -473,7 +474,7 @@ export function OrderAuthorizerAssignModal({
 
           <div>
             <label className="text-xs font-bold text-text-muted uppercase mb-1 block flex items-center gap-1.5">
-              <DollarSign size={14} className="text-emerald-600" />
+              <DollarSign size={14} className="text-emerald-700" />
               <span>3. Penyetuju PO & Budget (Direktur Keuangan)</span>
             </label>
             <select

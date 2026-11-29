@@ -165,7 +165,7 @@ export default function Login() {
           <div className="w-16 h-16 rounded-[18px] bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mb-4 -rotate-6 shadow-hypr">
             <HardHat color="white" size={32} />
           </div>
-          <h1 className="text-[36px] font-black text-primary tracking-tight m-0 max-sm:text-[28px]">mterp<span className="text-primary-light">.</span></h1>
+          <h1 className="text-[36px] font-black text-primary tracking-tight m-0 max-sm:text-[28px]">mterp<span className="text-primary">.</span></h1>
           <p className="text-base text-text-muted font-medium m-0 max-sm:text-sm">{t('auth.login.subtitle')}</p>
         </div>
 
@@ -181,11 +181,11 @@ export default function Login() {
                   <span className="text-xs font-black uppercase tracking-wider text-amber-900">
                     {!isOnline ? 'Koneksi Terputus (Offline)' : 'Server Sedang Tidak Terjangkau'}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-200/80 text-amber-900 border border-amber-300/80">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-200/80 text-amber-900 border border-amber-300/80">
                     Mode Darurat
                   </span>
                 </div>
-                <p className="text-[11px] text-amber-950/80 leading-relaxed m-0 mb-3">
+                <p className="text-xs text-amber-950/80 leading-relaxed m-0 mb-3">
                   {!isOnline
                     ? 'Perangkat Anda tidak terhubung ke jaringan internet.'
                     : 'Server backend tidak dapat dihubungi atau sedang offline.'}
@@ -194,8 +194,8 @@ export default function Login() {
                 {/* Requirement callout */}
                 <div className="p-3 rounded-xl bg-white/90 border border-amber-200/90 space-y-1.5 mb-3 shadow-xs">
                   <div className="flex items-start gap-2">
-                    <ShieldAlert size={16} className="text-amber-600 shrink-0 mt-0.5" />
-                    <div className="text-[11px] text-amber-950 leading-snug">
+                    <ShieldAlert size={16} className="text-amber-700 shrink-0 mt-0.5" />
+                    <div className="text-xs text-amber-950 leading-snug">
                       <strong className="font-bold text-amber-950 block mb-0.5">Syarat Wajib Absensi Offline:</strong>
                       Untuk mencatat kehadiran mandiri atau sesi grup di lapangan saat offline, Pengguna / Supervisor <u>wajib sudah pernah login dengan kredensial akun minimal 1 kali sebelumnya saat online</u> pada perangkat ini agar profil dan data proyek telah tersimpan di cache lokal.
                     </div>
@@ -205,22 +205,22 @@ export default function Login() {
                 {/* Account status check */}
                 {cachedUser ? (
                   <div className="space-y-2">
-                    <div className="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 p-2 rounded-lg flex items-center gap-1.5 font-medium">
-                      <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                    <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2 rounded-lg flex items-center gap-1.5 font-medium">
+                      <CheckCircle2 size={14} className="text-emerald-700 shrink-0" />
                       <span>Kredensial tersimpan: <strong>{cachedUser.fullName || cachedUser.username}</strong> ({cachedUser.role})</span>
                     </div>
                     <button
                       type="button"
                       id="login-offline-btn"
                       onClick={handleOfflineEnter}
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <UserCheck size={15} />
                       <span>Lanjut Mode Offline ({cachedUser.fullName || cachedUser.username})</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="p-2.5 rounded-xl bg-red-50/90 border border-red-200 text-[11px] text-red-800 flex items-start gap-2">
+                  <div className="p-2.5 rounded-xl bg-red-50/90 border border-red-200 text-xs text-red-800 flex items-start gap-2">
                     <AlertCircle size={15} className="text-red-600 shrink-0 mt-0.5" />
                     <span>
                       <strong>Perangkat Belum Pernah Login:</strong> Tidak ada kredensial akun tersimpan pada perangkat ini. Anda <u>belum dapat</u> menggunakan mode offline. Sambungkan internet atau aktifkan server untuk melakukan login pertama kali.
@@ -235,12 +235,12 @@ export default function Login() {
                     id="recheck-server-btn"
                     onClick={checkServerHealth}
                     disabled={checkingServer}
-                    className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-xs font-semibold text-amber-800 hover:text-amber-950 flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <RefreshCw size={11} className={checkingServer ? 'animate-spin' : ''} />
                     <span>{checkingServer ? 'Memeriksa...' : 'Cek Status Server'}</span>
                   </button>
-                  <span className="text-[10px] text-amber-700/60 font-semibold">MTERP Offline Sync</span>
+                  <span className="text-xs text-amber-700/60 font-semibold">MTERP Offline Sync</span>
                 </div>
               </div>
             </div>

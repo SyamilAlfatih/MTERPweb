@@ -157,7 +157,7 @@ export default function MaterialUsage() {
           </div>
         </div>
         <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300">
-          <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-amber-100 text-amber-600">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-amber-100 text-amber-700">
             <FileText size={20} />
           </div>
           <div className="flex flex-col gap-0.5">
@@ -300,7 +300,7 @@ export default function MaterialUsage() {
                         <span className="flex items-center gap-1.5 text-sm text-slate-600">
                           <Package size={14} /> Used: <strong>{supply.totalQtyUsed || 0}</strong> / {supply.qty} {supply.unit}
                         </span>
-                        <span className={`text-sm font-semibold ${isLow ? 'text-red-500' : 'text-emerald-600'}`}>
+                        <span className={`text-sm font-semibold ${isLow ? 'text-red-600' : 'text-emerald-700'}`}>
                           Remaining: {remaining} {supply.unit}
                         </span>
                       </div>
@@ -361,7 +361,7 @@ export default function MaterialUsage() {
                     <span className="font-semibold text-violet-600">
                       -{log.qtyUsed} {log.supplyId?.unit || ''}
                     </span>
-                    <span className="text-emerald-600 font-medium">
+                    <span className="text-emerald-700 font-medium">
                       Left: {log.qtyLeft} {log.supplyId?.unit || ''}
                     </span>
                     {log.recordedBy && (

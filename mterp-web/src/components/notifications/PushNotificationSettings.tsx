@@ -62,7 +62,7 @@ export function PushNotificationSettings() {
           <div
             className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
               isPushSubscribed
-                ? 'bg-emerald-50 text-emerald-600'
+                ? 'bg-emerald-50 text-emerald-700'
                 : 'bg-primary/10 text-primary'
             }`}
           >
@@ -153,13 +153,13 @@ export function PushNotificationSettings() {
       {isPushSubscribed && activeDevicesCount > 0 && (
         <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
           <div className="flex items-center gap-1.5">
-            <Smartphone size={14} className="text-emerald-600" />
+            <Smartphone size={14} className="text-emerald-700" />
             <span>
               {activeDevicesCount} perangkat terhubung dengan notifikasi push akun Anda
             </span>
           </div>
           {testSent && (
-            <span className="flex items-center gap-1 text-emerald-600 font-medium">
+            <span className="flex items-center gap-1 text-emerald-700 font-medium">
               <CheckCircle2 size={13} />
               Notifikasi uji coba berhasil dikirim!
             </span>
@@ -170,7 +170,7 @@ export function PushNotificationSettings() {
       {/* Warning for Browser Permission Denied */}
       {pushPermission === 'denied' && (
         <div className="mt-3.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2.5">
-          <AlertTriangle size={16} className="shrink-0 text-amber-600 mt-0.5" />
+          <AlertTriangle size={16} className="shrink-0 text-amber-700 mt-0.5" />
           <div className="space-y-1">
             <p className="font-semibold">Izin Notifikasi Diblokir di Peramban</p>
             <p className="text-amber-700 leading-normal">
@@ -200,7 +200,7 @@ export function PushNotificationSettings() {
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-red-500 hover:text-red-700 font-bold ml-2"
+            className="text-red-600 hover:text-red-700 font-bold ml-2"
           >
             ✕
           </button>

@@ -174,7 +174,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                       : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <FileSpreadsheet className={`w-6 h-6 mt-0.5 ${fileType === 'excel' ? 'text-emerald-600' : 'text-slate-400'}`} />
+                  <FileSpreadsheet className={`w-6 h-6 mt-0.5 ${fileType === 'excel' ? 'text-emerald-700' : 'text-slate-400'}`} />
                   <div>
                     <div className="font-bold text-sm text-slate-800">Excel Spreadsheet (.xlsx)</div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -236,7 +236,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                     <span className="text-xs font-bold text-slate-800">
                       Gantikan semua pekerjaan yang ada (Replace All)
                     </span>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5">
                       Jika dicentang, seluruh task jadwal lama akan dihapus dan diganti dengan berkas yang baru diimpor. Jika tidak, data akan ditambahkan (append).
                     </p>
                   </div>
@@ -251,7 +251,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 <span>
                   Ditemukan <strong>{previewData.totalTasks} pekerjaan</strong> siap diimpor ke jadwal proyek.
                 </span>
-                <span className="text-[11px] text-blue-600 font-normal">
+                <span className="text-xs text-blue-600 font-normal">
                   Mode: {replaceExisting ? 'Gantikan Jadwal Lama' : 'Tambahkan'}
                 </span>
               </div>
@@ -304,7 +304,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
 
           {step === 'success' && (
             <div className="py-10 flex flex-col items-center justify-center text-center">
-              <div className="p-3 bg-emerald-100 text-emerald-600 rounded-full mb-3">
+              <div className="p-3 bg-emerald-100 text-emerald-700 rounded-full mb-3">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h4 className="text-base font-bold text-slate-800">Jadwal Berhasil Diimpor!</h4>
@@ -350,7 +350,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 type="button"
                 disabled={loading}
                 onClick={handleCommit}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white rounded-lg text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors"
               >
                 {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                 <span>Konfirmasi & Simpan Jadwal</span>

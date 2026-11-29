@@ -1101,7 +1101,7 @@ export default function AddProject() {
               {i < currentStep ? <Check size={16} strokeWidth={3} /> : i + 1}
             </div>
             <span
-              className={`text-[11px] text-center line-clamp-1 max-sm:text-[9px] ${
+              className={`text-xs text-center line-clamp-1 max-sm:text-xs ${
                 i === currentStep ? 'text-primary font-bold' : 'text-text-muted font-medium'
               }`}
             >
@@ -1302,7 +1302,7 @@ export default function AddProject() {
                 <button
                   type="button"
                   onClick={() => handleAddMaterialRow()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-600 bg-amber-500/10 border border-amber-500/20 rounded-lg hover:bg-amber-500/20 transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-700 bg-amber-500/10 border border-amber-500/20 rounded-lg hover:bg-amber-500/20 transition-colors cursor-pointer"
                   title="Tambah item pengadaan material / supply baru"
                 >
                   <Plus size={14} />
@@ -1321,7 +1321,7 @@ export default function AddProject() {
                   <button
                     type="button"
                     onClick={handleClearTasks}
-                    className="p-1.5 text-xs text-red-500 hover:bg-red-500/10 rounded-lg border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
+                    className="p-1.5 text-xs text-red-600 hover:bg-red-500/10 rounded-lg border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
                     title="Bersihkan Semua Baris"
                   >
                     <Trash2 size={15} />
@@ -1334,53 +1334,53 @@ export default function AddProject() {
             <div className="grid grid-cols-4 gap-3 max-md:grid-cols-2">
               <div className="p-3 bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl border border-primary/20 shadow-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase font-bold text-primary">Total Anggaran WBS</span>
+                  <span className="text-xs uppercase font-bold text-primary">Total Anggaran WBS</span>
                   <DollarSign size={14} className="text-primary" />
                 </div>
                 <div className="text-base font-extrabold text-primary font-mono tabular-nums">
                   Rp {formatRupiah(totalAggregatedCost)}
                 </div>
-                <div className="text-[10px] text-text-muted mt-0.5">
+                <div className="text-xs text-text-muted mt-0.5">
                   {summaryPackagesCount} Paket Grup WBS
                 </div>
               </div>
 
               <div className="p-3 bg-gradient-to-br from-emerald-500/5 to-emerald-500/10 rounded-xl border border-emerald-500/20 shadow-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400">Pekerjaan Lapangan (Work)</span>
-                  <Layers size={14} className="text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-400">Pekerjaan Lapangan (Work)</span>
+                  <Layers size={14} className="text-emerald-700 dark:text-emerald-400" />
                 </div>
-                <div className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">
+                <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
                   Rp {formatRupiah(totalWorkCost)}
                 </div>
-                <div className="text-[10px] text-text-muted mt-0.5">
+                <div className="text-xs text-text-muted mt-0.5">
                   {workItemsCount} Item Pekerjaan Fisik
                 </div>
               </div>
 
               <div className="p-3 bg-gradient-to-br from-amber-500/5 to-amber-500/10 rounded-xl border border-amber-500/20 shadow-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400">Pengadaan Material (Supply)</span>
-                  <Package size={14} className="text-amber-600 dark:text-amber-400" />
+                  <span className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400">Pengadaan Material (Supply)</span>
+                  <Package size={14} className="text-amber-700 dark:text-amber-400" />
                 </div>
-                <div className="text-base font-extrabold text-amber-600 dark:text-amber-400 font-mono tabular-nums">
+                <div className="text-base font-extrabold text-amber-700 dark:text-amber-400 font-mono tabular-nums">
                   Rp {formatRupiah(totalSupplyCost)}
                 </div>
-                <div className="text-[10px] text-text-muted mt-0.5">
+                <div className="text-xs text-text-muted mt-0.5">
                   {supplyItemsCount} Item Logistik & Swakelola
                 </div>
               </div>
 
               <div className="p-3 bg-bg-secondary rounded-xl border border-border shadow-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase font-bold text-text-muted">Distribusi Biaya</span>
+                  <span className="text-xs uppercase font-bold text-text-muted">Distribusi Biaya</span>
                   <TrendingUp size={14} className="text-text-muted" />
                 </div>
                 <div className="text-xs font-semibold text-text-primary mt-1">
-                  Pekerjaan: <span className="font-bold text-emerald-600 font-mono tabular-nums">{getWeight(totalWorkCost)}%</span>
+                  Pekerjaan: <span className="font-bold text-emerald-700 font-mono tabular-nums">{getWeight(totalWorkCost)}%</span>
                 </div>
                 <div className="text-xs font-semibold text-text-primary mt-0.5">
-                  Material: <span className="font-bold text-amber-600 font-mono tabular-nums">{getWeight(totalSupplyCost)}%</span>
+                  Material: <span className="font-bold text-amber-700 font-mono tabular-nums">{getWeight(totalSupplyCost)}%</span>
                 </div>
               </div>
             </div>
@@ -1401,7 +1401,7 @@ export default function AddProject() {
                   <button
                     type="button"
                     onClick={handleSelectAll}
-                    className="text-[11px] text-slate-300 hover:text-white underline font-medium"
+                    className="text-xs text-slate-300 hover:text-white underline font-medium"
                   >
                     {selectedTaskIds.length === tasks.length ? 'Batal Semua' : `Pilih Semua (${tasks.length})`}
                   </button>
@@ -1412,7 +1412,7 @@ export default function AddProject() {
                   {/* Bulk Type Change */}
                   <div className="flex items-center gap-1 bg-slate-800 dark:bg-slate-700 rounded-lg px-2 py-1 border border-slate-700">
                     <Layers size={13} className="text-slate-400" />
-                    <span className="text-[11px] text-slate-400 font-medium mr-1">Tipe:</span>
+                    <span className="text-xs text-slate-400 font-medium mr-1">Tipe:</span>
                     <select
                       onChange={(e) => {
                         if (e.target.value) {
@@ -1434,7 +1434,7 @@ export default function AddProject() {
                   {/* Bulk Category Change */}
                   <div className="flex items-center gap-1 bg-slate-800 dark:bg-slate-700 rounded-lg px-2 py-1 border border-slate-700">
                     <Tag size={13} className="text-slate-400" />
-                    <span className="text-[11px] text-slate-400 font-medium mr-1">Kategori:</span>
+                    <span className="text-xs text-slate-400 font-medium mr-1">Kategori:</span>
                     <select
                       onChange={(e) => {
                         if (e.target.value) {
@@ -1457,7 +1457,7 @@ export default function AddProject() {
                   {/* Bulk Unit Change */}
                   <div className="flex items-center gap-1 bg-slate-800 dark:bg-slate-700 rounded-lg px-2 py-1 border border-slate-700">
                     <Boxes size={13} className="text-slate-400" />
-                    <span className="text-[11px] text-slate-400 font-medium mr-1">Satuan:</span>
+                    <span className="text-xs text-slate-400 font-medium mr-1">Satuan:</span>
                     <select
                       onChange={(e) => {
                         if (e.target.value) {
@@ -1527,7 +1527,7 @@ export default function AddProject() {
               <div className="overflow-x-auto">
                 <table role="grid" className="w-full text-left text-xs border-collapse min-w-[1140px]">
                   <thead>
-                    <tr role="row" className="bg-bg-secondary border-b border-border text-text-secondary font-bold text-[11px] uppercase tracking-wider">
+                    <tr role="row" className="bg-bg-secondary border-b border-border text-text-secondary font-bold text-xs uppercase tracking-wider">
                       <th role="columnheader" className="py-2.5 px-3 w-[44px] text-center">
                         <input
                           type="checkbox"
@@ -1594,7 +1594,7 @@ export default function AddProject() {
                           <td role="gridcell" className="py-2 px-3 whitespace-nowrap">
                             <div className="flex items-center gap-1.5">
                               <span
-                                className={`px-2 py-0.5 rounded font-mono text-[10px] font-extrabold tabular-nums ${
+                                className={`px-2 py-0.5 rounded font-mono text-xs font-extrabold tabular-nums ${
                                   isSummary
                                     ? 'bg-purple-500/20 text-purple-700 dark:text-purple-300'
                                     : task.itemType === 'supply'
@@ -1606,7 +1606,7 @@ export default function AddProject() {
                               >
                                 {task.wbsCode || `${index + 1}`}
                               </span>
-                              <span className="text-[10px] text-text-muted font-mono">L{task.outlineLevel}</span>
+                              <span className="text-xs text-text-muted font-mono">L{task.outlineLevel}</span>
                             </div>
                           </td>
 
@@ -1661,7 +1661,7 @@ export default function AddProject() {
                           {/* Category */}
                           <td role="gridcell" className="py-2 px-3">
                             {isSummary || isMilestone ? (
-                              <span className="text-[11px] text-text-muted italic px-2">Umum</span>
+                              <span className="text-xs text-text-muted italic px-2">Umum</span>
                             ) : (
                               <select
                                 value={task.category}
@@ -1680,7 +1680,7 @@ export default function AddProject() {
                           {/* Volume (Right-aligned numeric) */}
                           <td role="gridcell" className="py-2 px-2 text-right">
                             {isSummary || isMilestone ? (
-                              <span className="text-[11px] text-text-muted px-2 block font-mono">-</span>
+                              <span className="text-xs text-text-muted px-2 block font-mono">-</span>
                             ) : (
                               <input
                                 type="number"
@@ -1696,7 +1696,7 @@ export default function AddProject() {
                           {/* Unit (Left-aligned) */}
                           <td role="gridcell" className="py-2 px-2 text-left">
                             {isMilestone ? (
-                              <span className="text-[11px] text-text-muted px-2 block">-</span>
+                              <span className="text-xs text-text-muted px-2 block">-</span>
                             ) : (
                               <select
                                 value={task.unit || 'ls'}
@@ -1715,7 +1715,7 @@ export default function AddProject() {
                           {/* Unit Rate (CostInput with 1.000.000 look) */}
                           <td role="gridcell" className="py-2 px-2 text-right">
                             {isSummary || isMilestone ? (
-                              <span className="text-[11px] text-text-muted px-2 block font-mono">-</span>
+                              <span className="text-xs text-text-muted px-2 block font-mono">-</span>
                             ) : (
                               <CostInput
                                 compact
@@ -1733,7 +1733,7 @@ export default function AddProject() {
                                 Rp {formatRupiah(displayCost)}
                               </div>
                             ) : isMilestone ? (
-                              <span className="text-[11px] text-text-muted px-2 block font-mono">Rp 0</span>
+                              <span className="text-xs text-text-muted px-2 block font-mono">Rp 0</span>
                             ) : (
                               <CostInput
                                 compact
@@ -1747,7 +1747,7 @@ export default function AddProject() {
                           {/* Duration (Right-aligned numeric) */}
                           <td role="gridcell" className="py-2 px-2 text-right">
                             {isMilestone ? (
-                              <span className="text-[10px] text-blue-500 font-bold font-mono px-1">0 h</span>
+                              <span className="text-xs text-blue-500 font-bold font-mono px-1">0 h</span>
                             ) : (
                               <div className="flex items-center justify-end gap-1">
                                 <input
@@ -1757,7 +1757,7 @@ export default function AddProject() {
                                   onChange={(e) => updateTask(index, 'duration', Math.max(1, Number(e.target.value) || 1))}
                                   className="w-12 py-1 px-1 rounded-lg border border-border bg-bg-primary text-xs text-text-primary font-mono tabular-nums text-right focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 h-8"
                                 />
-                                <span className="text-[10px] text-text-muted">h</span>
+                                <span className="text-xs text-text-muted">h</span>
                               </div>
                             )}
                           </td>
@@ -1791,7 +1791,7 @@ export default function AddProject() {
                               <button
                                 type="button"
                                 onClick={() => handleAddSubtask(index)}
-                                className="px-1.5 h-6 rounded flex items-center gap-0.5 bg-bg-secondary text-[10px] font-bold text-text-secondary hover:bg-primary/10 hover:text-primary transition-colors border border-border"
+                                className="px-1.5 h-6 rounded flex items-center gap-0.5 bg-bg-secondary text-xs font-bold text-text-secondary hover:bg-primary/10 hover:text-primary transition-colors border border-border"
                                 title="Tambah Subtask di bawah baris ini"
                               >
                                 <Plus size={10} />
@@ -1867,17 +1867,17 @@ export default function AddProject() {
               </div>
 
               {/* ERP UX Guidance & Keyboard Navigation Footer */}
-              <div className="p-3 bg-bg-secondary/40 border-t border-border flex items-center justify-between text-[11px] text-text-muted max-sm:flex-col max-sm:items-start max-sm:gap-2">
+              <div className="p-3 bg-bg-secondary/40 border-t border-border flex items-center justify-between text-xs text-text-muted max-sm:flex-col max-sm:items-start max-sm:gap-2">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1 font-semibold text-text-secondary">
                     <Keyboard size={13} />
                     <span>ERP Keyboard Ergonomics:</span>
                   </span>
-                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-[10px] font-mono">Tab</kbd> Geser kolom</span>
-                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-[10px] font-mono">→</kbd> Indent</span>
-                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-[10px] font-mono">←</kbd> Outdent</span>
+                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-xs font-mono">Tab</kbd> Geser kolom</span>
+                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-xs font-mono">→</kbd> Indent</span>
+                  <span><kbd className="px-1.5 py-0.5 rounded bg-bg-primary border border-border text-xs font-mono">←</kbd> Outdent</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                   <ShieldCheck size={14} />
                   <span>Formatted dot currency (1.000.000) active</span>
                 </div>
@@ -1902,19 +1902,19 @@ export default function AddProject() {
             {/* KPI Cards Row */}
             <div className="grid grid-cols-4 gap-3 max-sm:grid-cols-2">
               <div className="p-3 bg-bg-secondary rounded-xl border border-border">
-                <span className="text-[10px] uppercase font-bold text-text-muted block mb-1">Total Anggaran WBS</span>
+                <span className="text-xs uppercase font-bold text-text-muted block mb-1">Total Anggaran WBS</span>
                 <span className="text-sm font-extrabold text-primary block font-mono tabular-nums">Rp {formatRupiah(effectiveBudget)}</span>
               </div>
               <div className="p-3 bg-bg-secondary rounded-xl border border-border">
-                <span className="text-[10px] uppercase font-bold text-text-muted block mb-1">Item Pekerjaan (Work)</span>
-                <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 block font-mono tabular-nums">{workItemsCount} Subtask</span>
+                <span className="text-xs uppercase font-bold text-text-muted block mb-1">Item Pekerjaan (Work)</span>
+                <span className="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 block font-mono tabular-nums">{workItemsCount} Subtask</span>
               </div>
               <div className="p-3 bg-bg-secondary rounded-xl border border-border">
-                <span className="text-[10px] uppercase font-bold text-text-muted block mb-1">Pengadaan Material</span>
-                <span className="text-sm font-extrabold text-amber-600 dark:text-amber-400 block font-mono tabular-nums">{supplyItemsCount} Item</span>
+                <span className="text-xs uppercase font-bold text-text-muted block mb-1">Pengadaan Material</span>
+                <span className="text-sm font-extrabold text-amber-700 dark:text-amber-400 block font-mono tabular-nums">{supplyItemsCount} Item</span>
               </div>
               <div className="p-3 bg-bg-secondary rounded-xl border border-border">
-                <span className="text-[10px] uppercase font-bold text-text-muted block mb-1">Periode Proyek</span>
+                <span className="text-xs uppercase font-bold text-text-muted block mb-1">Periode Proyek</span>
                 <span className="text-xs font-bold text-text-primary block truncate font-mono">
                   {projectData.startDate || 'TBA'} s/d {projectData.endDate || 'TBA'}
                 </span>
@@ -1965,15 +1965,15 @@ export default function AddProject() {
                         {t.outlineLevel > 1 && (
                           <CornerDownRight size={13} className="text-text-muted shrink-0 opacity-60" />
                         )}
-                        <span className="text-[10px] font-mono font-extrabold text-primary bg-primary/10 px-1.5 py-0.5 rounded tabular-nums">
+                        <span className="text-xs font-mono font-extrabold text-primary bg-primary/10 px-1.5 py-0.5 rounded tabular-nums">
                           {t.wbsCode}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                             t.itemType === 'supply'
-                              ? 'bg-amber-500/10 text-amber-600'
+                              ? 'bg-amber-500/10 text-amber-700'
                               : t.itemType === 'work'
-                              ? 'bg-emerald-500/10 text-emerald-600'
+                              ? 'bg-emerald-500/10 text-emerald-700'
                               : t.itemType === 'milestone'
                               ? 'bg-blue-500/10 text-blue-600'
                               : 'bg-purple-500/10 text-purple-600'
@@ -1983,7 +1983,7 @@ export default function AddProject() {
                         </span>
                         <span className="text-text-primary font-medium truncate">{t.name || '(Tanpa Nama)'}</span>
                         {!isSummary && !isMilestone && (
-                          <span className="text-[10px] text-text-muted font-mono tabular-nums">
+                          <span className="text-xs text-text-muted font-mono tabular-nums">
                             ({t.quantity} {t.unit} @ Rp {formatRupiah(t.unitRate)})
                           </span>
                         )}
@@ -2076,7 +2076,7 @@ export default function AddProject() {
                 >
                   {tab.label}
                   {tab.count > 0 && (
-                    <span className="ml-2 text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold tabular-nums">{tab.count}</span>
+                    <span className="ml-2 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold tabular-nums">{tab.count}</span>
                   )}
                 </button>
               ))}
@@ -2112,15 +2112,15 @@ export default function AddProject() {
                   {importData.tasks?.map((t: any, idx: number) => (
                     <div key={idx} className="p-2.5 bg-bg-secondary rounded-lg flex justify-between items-center">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold bg-primary/10 text-primary px-1.5 py-0.5 rounded tabular-nums">
+                        <span className="text-xs font-mono font-bold bg-primary/10 text-primary px-1.5 py-0.5 rounded tabular-nums">
                           {t.wbsCode || `${idx + 1}`}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                             t.itemType === 'supply'
-                              ? 'bg-amber-500/10 text-amber-600'
+                              ? 'bg-amber-500/10 text-amber-700'
                               : t.itemType === 'work'
-                              ? 'bg-emerald-500/10 text-emerald-600'
+                              ? 'bg-emerald-500/10 text-emerald-700'
                               : t.itemType === 'milestone'
                               ? 'bg-blue-500/10 text-blue-600'
                               : 'bg-purple-500/10 text-purple-600'
@@ -2130,7 +2130,7 @@ export default function AddProject() {
                         </span>
                         <div>
                           <span className="font-bold text-text-primary block">{t.name}</span>
-                          <span className="text-text-muted text-[11px] font-mono tabular-nums">
+                          <span className="text-text-muted text-xs font-mono tabular-nums">
                             {t.quantity} {t.unit} (L{t.outlineLevel || 1})
                           </span>
                         </div>

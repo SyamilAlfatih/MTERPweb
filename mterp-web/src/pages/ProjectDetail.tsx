@@ -78,7 +78,7 @@ const SCurveTooltip = ({ active, payload, label }: any) => {
     <div className="bg-bg-primary border border-border rounded-lg p-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] min-w-[200px] backdrop-blur-[12px]">
       <div className="text-sm font-bold text-text-primary mb-1">
         {data.date}
-        {data.isToday && <span className="inline-block ml-2 py-[1px] px-[6px] text-[9px] font-extrabold text-[#f59e0b] bg-[#f59e0b]/12 rounded-full tracking-[0.5px] align-middle">{data.todayLabel}</span>}
+        {data.isToday && <span className="inline-block ml-2 py-[1px] px-[6px] text-xs font-extrabold text-[#f59e0b] bg-[#f59e0b]/12 rounded-full tracking-[0.5px] align-middle">{data.todayLabel}</span>}
       </div>
       <div className="h-[1px] bg-border my-2" />
       <div className="flex items-center gap-2 text-sm text-text-secondary py-[2px]">
@@ -799,7 +799,7 @@ export default function ProjectDetail() {
                 <span className={`w-1.5 h-1.5 rounded-full ${progress >= 100 ? 'bg-emerald-500' : progress > 0 ? 'bg-blue-500 animate-pulse' : 'bg-amber-500'}`} />
                 {projStatus}
               </span>
-              <span className="text-[11px] font-mono font-bold text-text-muted bg-bg-secondary px-2 py-0.5 rounded border border-border-light">
+              <span className="text-xs font-mono font-bold text-text-muted bg-bg-secondary px-2 py-0.5 rounded border border-border-light">
                 #PRJ-{(id || '').slice(-6).toUpperCase()}
               </span>
             </div>
@@ -807,7 +807,7 @@ export default function ProjectDetail() {
             <div className="flex items-center gap-4 text-xs text-text-secondary flex-wrap">
               {(project.lokasi || project.location) && (
                 <span className="flex items-center gap-1 text-text-muted">
-                  <MapPin size={13} className="text-rose-500 shrink-0" />
+                  <MapPin size={13} className="text-rose-600 shrink-0" />
                   <span>{project.lokasi || project.location}</span>
                 </span>
               )}
@@ -865,7 +865,7 @@ export default function ProjectDetail() {
             className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
             title="Berkas & Dokumen Teknis"
           >
-            <FolderOpen size={15} className="text-amber-500" />
+            <FolderOpen size={15} className="text-amber-700" />
             <span>Dokumen</span>
           </button>
         </div>
@@ -877,7 +877,7 @@ export default function ProjectDetail() {
         <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Realisasi Fisik Proyek</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
               <Activity size={18} />
             </div>
           </div>
@@ -892,8 +892,8 @@ export default function ProjectDetail() {
                 style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px]">
-              <span className={`inline-flex items-center gap-1 font-bold ${isAheadOfSchedule ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className="flex items-center justify-between text-xs">
+              <span className={`inline-flex items-center gap-1 font-bold ${isAheadOfSchedule ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                 {isAheadOfSchedule ? <CheckCircle2 size={13} /> : <AlertTriangle size={13} />}
                 {isAheadOfSchedule ? '+' : ''}{scheduleDeviation.toFixed(1)}% {isAheadOfSchedule ? 'Mendahului' : 'Terlambat'}
               </span>
@@ -924,8 +924,8 @@ export default function ProjectDetail() {
                 style={{ width: `${Math.min(100, Math.max(0, Number(budgetUtilizationPct)))}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px]">
-              <span className={`font-bold ${isUnderBudget ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <div className="flex items-center justify-between text-xs">
+              <span className={`font-bold ${isUnderBudget ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                 {costVariance >= 0 ? '+' : ''}{costVariance.toFixed(1)}% {isUnderBudget ? 'Hemat Biaya' : 'Over Budget'}
               </span>
               <span className="text-text-muted">Variansi Biaya</span>
@@ -946,7 +946,7 @@ export default function ProjectDetail() {
               <span className="text-3xl font-black text-text-primary tracking-tight font-mono">
                 {cpi > 0 ? cpi.toFixed(2) : '1.00'}
               </span>
-              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                 cpi >= 1.0
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                   : cpi >= 0.9
@@ -959,7 +959,7 @@ export default function ProjectDetail() {
             <p className="text-xs text-text-muted m-0 mb-3 leading-relaxed">
               {cpi >= 1.0 ? 'Nilai fisik melebihi biaya riil yang dikeluarkan.' : 'Biaya aktual perlu dikendalikan agar sesuai rencana.'}
             </p>
-            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-border-light">
+            <div className="flex items-center justify-between text-xs pt-2 border-t border-border-light">
               <span className="text-text-muted">Total Anggaran Rencana:</span>
               <span className="font-mono font-bold text-text-primary">{formatRupiah(totalPlannedCost)}</span>
             </div>
@@ -970,7 +970,7 @@ export default function ProjectDetail() {
         <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Jadwal & Periode Kontrak</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
               <Clock size={18} />
             </div>
           </div>
@@ -989,7 +989,7 @@ export default function ProjectDetail() {
                 style={{ width: `${elapsedPct}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-xs">
               <span className="text-text-primary font-semibold font-mono">
                 {fmtShort(gs)} → {fmtShort(ge)}
               </span>
@@ -1024,7 +1024,7 @@ export default function ProjectDetail() {
               <Icon size={16} />
               <span>{tab.label}</span>
               {typeof tab.count === 'number' && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono font-bold ${
                   isActive ? 'bg-primary text-white' : 'bg-bg-secondary text-text-muted'
                 }`}>
                   {tab.count}
@@ -1059,7 +1059,7 @@ export default function ProjectDetail() {
                     ].map((opt) => (
                       <button
                         key={opt.id}
-                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-[10px] font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${scurveType === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${scurveType === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                         onClick={() => setScurveType(opt.id as any)}
                       >
                         {opt.label}
@@ -1079,7 +1079,7 @@ export default function ProjectDetail() {
                     ].map((opt) => (
                       <button
                         key={opt.id}
-                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-[10px] font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${granularity === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${granularity === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                         onClick={() => setGranularity(opt.id as any)}
                       >
                         {opt.label}
@@ -1124,7 +1124,7 @@ export default function ProjectDetail() {
             {vizMode === 'dynamic_scurve' && (
               <div className="flex gap-4 mb-4 p-3 bg-bg-secondary rounded-lg max-sm:flex-col">
                 <div className="flex flex-col gap-1 flex-1">
-                  <label className="text-[10px] font-bold text-text-muted uppercase">Start Date</label>
+                  <label className="text-xs font-bold text-text-muted uppercase">Start Date</label>
                   <input
                     type="date"
                     className="p-2 rounded-md border border-border bg-bg-white text-sm outline-none focus:border-primary"
@@ -1133,7 +1133,7 @@ export default function ProjectDetail() {
                   />
                 </div>
                 <div className="flex flex-col gap-1 flex-1">
-                  <label className="text-[10px] font-bold text-text-muted uppercase">End Date</label>
+                  <label className="text-xs font-bold text-text-muted uppercase">End Date</label>
                   <input
                     type="date"
                     className="p-2 rounded-md border border-border bg-bg-white text-sm outline-none focus:border-primary"
@@ -1339,12 +1339,12 @@ export default function ProjectDetail() {
                     <div className="relative" style={{ minWidth: Math.max(600, months.length * 80) }}>
                       {/* Month header */}
                       <div className="flex items-stretch min-h-[36px] border-b-2 border-border mb-1">
-                        <div className="w-[160px] min-w-[160px] max-sm:w-[100px] max-sm:min-w-[100px] max-sm:text-[10px] shrink-0 flex items-center gap-2 py-1 px-2 text-xs text-text-secondary font-semibold overflow-hidden">&nbsp;</div>
+                        <div className="w-[160px] min-w-[160px] max-sm:w-[100px] max-sm:min-w-[100px] max-sm:text-xs shrink-0 flex items-center gap-2 py-1 px-2 text-xs text-text-secondary font-semibold overflow-hidden">&nbsp;</div>
                         <div className="flex-1 relative min-h-[32px]">
                           {months.map((m, i) => (
                             <div
                               key={i}
-                              className="absolute top-0 bottom-0 flex items-center justify-center text-[10px] font-bold text-text-muted uppercase tracking-[0.5px] border-l border-border box-border"
+                              className="absolute top-0 bottom-0 flex items-center justify-center text-xs font-bold text-text-muted uppercase tracking-[0.5px] border-l border-border box-border"
                               style={{
                                 left: `${toPercent(m)}%`,
                                 width: `${i < months.length - 1 ? toPercent(months[i + 1]) - toPercent(m) : 100 - toPercent(m)}%`,
@@ -1367,7 +1367,7 @@ export default function ProjectDetail() {
 
                         return (
                           <div key={idx} className="flex items-stretch min-h-[36px] border-b border-border transition-colors hover:bg-bg-secondary last:border-b-0">
-                            <div className="w-[160px] min-w-[160px] max-sm:w-[100px] max-sm:min-w-[100px] max-sm:text-[10px] shrink-0 flex items-center gap-2 py-1 px-2 text-xs text-text-secondary font-semibold overflow-hidden" title={item.name}>
+                            <div className="w-[160px] min-w-[160px] max-sm:w-[100px] max-sm:min-w-[100px] max-sm:text-xs shrink-0 flex items-center gap-2 py-1 px-2 text-xs text-text-secondary font-semibold overflow-hidden" title={item.name}>
                               <span className="w-2 h-2 rounded-full shrink-0" style={{ background: barColor }} />
                               <span className="overflow-hidden text-ellipsis whitespace-nowrap">{item.name}</span>
                             </div>
@@ -1385,7 +1385,7 @@ export default function ProjectDetail() {
                               >
                                 <div className="absolute top-0 left-0 bottom-0 rounded-md transition-[width] duration-300" style={{ width: `${item.progress}%`, background: fillColor }} />
                                 {width > 8 && (
-                                  <span className="relative z-[2] text-[9px] font-extrabold px-[6px] whitespace-nowrap tracking-[0.3px]" style={{ color: item.progress > 50 ? '#fff' : barColor }}>
+                                  <span className="relative z-[2] text-xs font-extrabold px-[6px] whitespace-nowrap tracking-[0.3px]" style={{ color: item.progress > 50 ? '#fff' : barColor }}>
                                     {item.progress}%
                                   </span>
                                 )}
@@ -1512,7 +1512,7 @@ export default function ProjectDetail() {
             <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-bg-secondary/70 border-b border-border text-text-muted font-bold uppercase tracking-wider text-[10px]">
+                  <tr className="bg-bg-secondary/70 border-b border-border text-text-muted font-bold uppercase tracking-wider text-xs">
                     <th className="py-2.5 px-3 w-16 text-center">WBS</th>
                     <th className="py-2.5 px-3 min-w-[220px]">Uraian Item / Pekerjaan</th>
                     <th className="py-2.5 px-3 text-center">Tipe</th>
@@ -1546,7 +1546,7 @@ export default function ProjectDetail() {
                         }`}
                       >
                         {/* WBS Code */}
-                        <td className={`${rowPad} text-center font-mono text-[11px] text-text-muted font-bold`}>
+                        <td className={`${rowPad} text-center font-mono text-xs text-text-muted font-bold`}>
                           {t.wbsCode || idx + 1}
                         </td>
 
@@ -1569,15 +1569,15 @@ export default function ProjectDetail() {
                         {/* Type Badge */}
                         <td className={`${rowPad} text-center`}>
                           {isSummary ? (
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                            <span className="inline-block px-1.5 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
                               WBS Group
                             </span>
                           ) : t.itemType === 'supply' ? (
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+                            <span className="inline-block px-1.5 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                               Material
                             </span>
                           ) : (
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                            <span className="inline-block px-1.5 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
                               Pekerjaan
                             </span>
                           )}
@@ -1589,7 +1589,7 @@ export default function ProjectDetail() {
                         </td>
 
                         {/* Unit */}
-                        <td className={`${rowPad} text-center uppercase text-[10px]`}>
+                        <td className={`${rowPad} text-center uppercase text-xs`}>
                           {isSummary ? '-' : (t.unit || 'pcs')}
                         </td>
 
@@ -1610,7 +1610,7 @@ export default function ProjectDetail() {
                         {/* Weight */}
                         {canSeeFinancials && (
                           <td className={`${rowPad} text-center`}>
-                            <span className="text-[10px] font-mono font-bold text-text-muted bg-bg-secondary px-1.5 py-0.5 rounded">
+                            <span className="text-xs font-mono font-bold text-text-muted bg-bg-secondary px-1.5 py-0.5 rounded">
                               {weight}%
                             </span>
                           </td>
@@ -1631,7 +1631,7 @@ export default function ProjectDetail() {
                                 style={{ width: `${Math.min(100, Math.max(0, t.percentComplete || 0))}%` }}
                               />
                             </div>
-                            <span className="text-[10px] font-bold font-mono tabular-nums w-8 text-right text-text-primary">
+                            <span className="text-xs font-bold font-mono tabular-nums w-8 text-right text-text-primary">
                               {t.percentComplete || 0}%
                             </span>
                           </div>
@@ -1660,7 +1660,7 @@ export default function ProjectDetail() {
                 </tbody>
                 {/* ERP Summary Footer */}
                 <tfoot>
-                  <tr className="bg-bg-secondary/80 font-bold border-t-2 border-border text-text-primary text-[11px]">
+                  <tr className="bg-bg-secondary/80 font-bold border-t-2 border-border text-text-primary text-xs">
                     <td colSpan={3} className="py-3 px-3 text-left font-bold uppercase tracking-wider">
                       Total Akumulasi ({filteredTasks.length} Item Ditampilkan)
                     </td>
@@ -1691,12 +1691,12 @@ export default function ProjectDetail() {
                       </div>
                     </td>
                     {canSeeFinancials && (
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">
+                      <td className="py-3 px-3 text-right font-mono tabular-nums text-emerald-700 dark:text-emerald-400 font-bold">
                         {formatRupiah(totalActualCost)}
                       </td>
                     )}
                     <td className="py-3 px-3 text-center">
-                      <span className="text-[10px] font-bold text-text-muted">Master Sync</span>
+                      <span className="text-xs font-bold text-text-muted">Master Sync</span>
                     </td>
                   </tr>
                 </tfoot>
@@ -1736,24 +1736,24 @@ export default function ProjectDetail() {
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-3">
-              <div className="text-[11px] font-semibold text-text-muted">Total Tugas</div>
+              <div className="text-xs font-semibold text-text-muted">Total Tugas</div>
               <div className="text-xl font-bold font-mono text-text-primary">{projectTasks.length}</div>
             </div>
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-3">
-              <div className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Menunggu (Pending)</div>
-              <div className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400">
+              <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">Menunggu (Pending)</div>
+              <div className="text-xl font-bold font-mono text-amber-700 dark:text-amber-400">
                 {projectTasks.filter(t => t.status === 'pending').length}
               </div>
             </div>
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-3">
-              <div className="text-[11px] font-semibold text-blue-600 dark:text-blue-400">Sedang Berjalan</div>
+              <div className="text-xs font-semibold text-blue-600 dark:text-blue-400">Sedang Berjalan</div>
               <div className="text-xl font-bold font-mono text-blue-600 dark:text-blue-400">
                 {projectTasks.filter(t => t.status === 'in_progress').length}
               </div>
             </div>
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-3">
-              <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Selesai (Done)</div>
-              <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+              <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Selesai (Done)</div>
+              <div className="text-xl font-bold font-mono text-emerald-700 dark:text-emerald-400">
                 {projectTasks.filter(t => t.status === 'completed').length}
               </div>
             </div>
@@ -1780,7 +1780,7 @@ export default function ProjectDetail() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-border bg-bg-secondary/60 text-text-muted font-bold uppercase text-[10px] tracking-wider">
+                    <tr className="border-b border-border bg-bg-secondary/60 text-text-muted font-bold uppercase text-xs tracking-wider">
                       <th className="py-2.5 px-3 w-10 text-center">Status</th>
                       <th className="py-2.5 px-3">Judul Tugas</th>
                       <th className="py-2.5 px-3">Prioritas</th>
@@ -1812,15 +1812,15 @@ export default function ProjectDetail() {
                             {t.title}
                           </div>
                           {t.description && (
-                            <div className="text-[11px] text-text-muted line-clamp-1">{t.description}</div>
+                            <div className="text-xs text-text-muted line-clamp-1">{t.description}</div>
                           )}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                             t.priority === 'urgent'
                               ? 'bg-rose-500/10 text-rose-600 border border-rose-500/20'
                               : t.priority === 'high'
-                              ? 'bg-amber-500/10 text-amber-600 border border-amber-500/20'
+                              ? 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
                               : t.priority === 'medium'
                               ? 'bg-blue-500/10 text-blue-600 border border-blue-500/20'
                               : 'bg-slate-500/10 text-slate-600 border border-slate-500/20'
@@ -1831,7 +1831,7 @@ export default function ProjectDetail() {
                         <td className="py-2.5 px-3 text-text-secondary font-medium">
                           {t.assignedTo?.name || 'Belum ditugaskan'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-text-muted">
+                        <td className="py-2.5 px-3 font-mono text-xs text-text-muted">
                           {t.dueDate ? new Date(t.dueDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-'}
                         </td>
                         <td className="py-2.5 px-3 text-right">
@@ -1870,10 +1870,10 @@ export default function ProjectDetail() {
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                     <Receipt size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                     SCM Direct
                   </span>
                 </div>
@@ -1886,7 +1886,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/project-swakelola/${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
               >
                 <span>Buka Swakelola SCM</span>
                 <ArrowUpRight size={14} />
@@ -1900,7 +1900,7 @@ export default function ProjectDetail() {
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                     <CalendarRange size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                     Jadwal Master
                   </span>
                 </div>
@@ -1927,7 +1927,7 @@ export default function ProjectDetail() {
                   <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                     <FileText size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                     {dailyReports.length} Laporan
                   </span>
                 </div>
@@ -1951,10 +1951,10 @@ export default function ProjectDetail() {
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-amber-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                     <Package size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                     Logistik
                   </span>
                 </div>
@@ -1989,7 +1989,7 @@ export default function ProjectDetail() {
                   <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center">
                     <Wrench size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                     Inventaris
                   </span>
                 </div>
@@ -2016,7 +2016,7 @@ export default function ProjectDetail() {
                   <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                     <FolderOpen size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                     Repository
                   </span>
                 </div>
@@ -2043,7 +2043,7 @@ export default function ProjectDetail() {
                   <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
                     <CheckSquare size={20} />
                   </div>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
                     {projectTasks.length} Tugas
                   </span>
                 </div>
@@ -2196,9 +2196,9 @@ export default function ProjectDetail() {
                               return url ? (
                                 <div key={i} className="relative shrink-0 flex flex-col gap-1 w-[120px]">
                                   <div className="w-[120px] h-[120px] rounded-lg overflow-hidden border border-border bg-bg-secondary flex items-center justify-center">
-                                    <img src={getImageUrl(url)} alt={alt || `Foto ${i+1}`} className="w-full h-full object-cover text-[10px] text-text-muted text-center" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                                    <img src={getImageUrl(url)} alt={alt || `Foto ${i+1}`} className="w-full h-full object-cover text-xs text-text-muted text-center" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                                   </div>
-                                  {alt && <span className="text-[10px] text-text-muted truncate">{alt}</span>}
+                                  {alt && <span className="text-xs text-text-muted truncate">{alt}</span>}
                                 </div>
                               ) : null;
                             })}
@@ -2238,7 +2238,7 @@ export default function ProjectDetail() {
       {reportToDelete && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200" onClick={() => setReportToDelete(null)}>
           <div ref={deleteModalRef} role="dialog" aria-modal="true" aria-labelledby="modal-delete-report-title" className="bg-bg-primary rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-in zoom-in-95 duration-200" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-500/10 text-red-500 mb-4 mx-auto">
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-500/10 text-red-600 mb-4 mx-auto">
               <AlertTriangle size={24} />
             </div>
             <h3 id="modal-delete-report-title" className="text-xl font-bold text-center text-text-primary m-0 mb-2">Hapus Laporan?</h3>

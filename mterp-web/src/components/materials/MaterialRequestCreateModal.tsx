@@ -21,6 +21,7 @@ import {
 } from '../../types';
 import api, { createMaterialRequest } from '../../api/api';
 import { formatRupiah } from '../../utils/currency';
+import {notify, confirmDialog } from '../../utils/feedback';
 
 export const EMPTY_LINE_ITEM: IProcurementItem = {
   isRabBased: false,
@@ -210,23 +211,23 @@ export function MaterialRequestCreateModal({
   const handleCreatePrSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (prMode === 'RAB' && !prProjectId) {
-      alert('Mohon pilih proyek tujuan untuk Purchase Request berbasis RAB');
+      notify('Mohon pilih proyek tujuan untuk Purchase Request berbasis RAB');
       return;
     }
     if (!prDateNeeded) {
-      alert('Mohon tentukan tanggal kebutuhan');
+      notify('Mohon tentukan tanggal kebutuhan');
       return;
     }
     const validItems = prItems.filter((i) => i.item.trim().length > 0 && Number(i.qty) > 0);
     if (validItems.length === 0) {
-      alert('Mohon lengkapi minimal 1 baris material dengan nama dan kuantitas valid');
+      notify('Mohon lengkapi minimal 1 baris material dengan nama dan kuantitas valid');
       return;
     }
 
     if (prMode === 'RAB' && projectRabItems.length > 0) {
       const anyRabLinked = validItems.some((i) => i.isRabBased && i.rabItemId);
       if (!anyRabLinked) {
-        const proceed = window.confirm(
+        const proceed = await confirmDialog(
           'Anda memilih mode Berbasis RAB namun belum memilih mata anggaran RAB pada baris material. Apakah Anda ingin tetap melanjutkan?'
         );
         if (!proceed) return;
@@ -248,7 +249,7 @@ export function MaterialRequestCreateModal({
       onClose();
       await onSuccess();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal mengajukan Purchase Request');
+      notify(err.response?.data?.msg || 'Gagal mengajukan Purchase Request');
     } finally {
       setSubmittingPr(false);
     }
@@ -298,14 +299,14 @@ export function MaterialRequestCreateModal({
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-black text-text-primary">Berbasis RAB (RAB-Based)</span>
                   <span
-                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
+                    className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
                       prMode === 'RAB' ? 'bg-primary/10 text-primary' : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     Terkontrol Anggaran
                   </span>
                 </div>
-                <p className="text-[11px] text-text-muted mt-0.5 leading-snug">
+                <p className="text-xs text-text-muted mt-0.5 leading-snug">
                   Material ditautkan ke mata anggaran WBS proyek. Memastikan harga dan kuantitas sesuai plafon RAB.
                 </p>
               </div>
@@ -331,14 +332,14 @@ export function MaterialRequestCreateModal({
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-black text-text-primary">Non-RAB (Kustom / Operasional)</span>
                   <span
-                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
+                    className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
                       prMode === 'NON_RAB' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     Bebas / Fleksibel
                   </span>
                 </div>
-                <p className="text-[11px] text-text-muted mt-0.5 leading-snug">
+                <p className="text-xs text-text-muted mt-0.5 leading-snug">
                   Pengadaan bebas untuk kebutuhan darurat, operasional umum kantor/workshop, atau material tak terduga.
                 </p>
               </div>
@@ -353,7 +354,7 @@ export function MaterialRequestCreateModal({
                   {prMode === 'RAB' ? 'Proyek Tujuan *' : 'Proyek / Alokasi'}
                 </label>
                 {prMode === 'NON_RAB' && (
-                  <span className="text-[10px] text-text-muted italic">(Opsional)</span>
+                  <span className="text-xs text-text-muted italic">(Opsional)</span>
                 )}
               </div>
               <select
@@ -372,7 +373,7 @@ export function MaterialRequestCreateModal({
                 ))}
               </select>
               {prMode === 'RAB' && prProjectId && (
-                <div className="mt-1.5 text-[11px]">
+                <div className="mt-1.5 text-xs">
                   {loadingRab ? (
                     <span className="text-text-muted flex items-center gap-1">
                       <Clock size={11} className="animate-spin text-primary" /> Memuat data anggaran RAB...
@@ -434,19 +435,19 @@ export function MaterialRequestCreateModal({
                 <ShieldCheck size={15} className="text-blue-600" />
                 <span>Alur Persetujuan Otomatis (Kebijakan Perusahaan)</span>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
                 Auto-Routing Aktif
               </span>
             </div>
-            <p className="text-[11px] text-text-muted m-0">
+            <p className="text-xs text-text-muted m-0">
               PR ini akan langsung didistribusikan secara otomatis ke personil berwenang tanpa perlu penugasan manual satu per satu:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
               <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
                 <UserCheck size={14} className="text-blue-600 shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[9px] font-bold text-text-muted uppercase block">1. Tinjau QC / SPV</span>
-                  <span className="font-bold text-text-primary text-[11px] truncate block">
+                  <span className="text-xs font-bold text-text-muted uppercase block">1. Tinjau QC / SPV</span>
+                  <span className="font-bold text-text-primary text-xs truncate block">
                     {authorizers.reviewers.find((u) => u._id === prReviewerId)?.fullName ||
                       (typeof procurementConfig?.defaultReviewerId === 'object' && procurementConfig.defaultReviewerId?.fullName) ||
                       'Reviewer QC / SPV'}
@@ -457,8 +458,8 @@ export function MaterialRequestCreateModal({
               <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
                 <ShieldCheck size={14} className="text-indigo-600 shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[9px] font-bold text-text-muted uppercase block">2. Approval Ops</span>
-                  <span className="font-bold text-text-primary text-[11px] truncate block">
+                  <span className="text-xs font-bold text-text-muted uppercase block">2. Approval Ops</span>
+                  <span className="font-bold text-text-primary text-xs truncate block">
                     {authorizers.opsApprovers.find((u) => u._id === prOpsApproverId)?.fullName ||
                       (typeof procurementConfig?.defaultOpsApproverId === 'object' && procurementConfig.defaultOpsApproverId?.fullName) ||
                       'Direktur Operasional'}
@@ -467,10 +468,10 @@ export function MaterialRequestCreateModal({
               </div>
 
               <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
-                <DollarSign size={14} className="text-emerald-600 shrink-0" />
+                <DollarSign size={14} className="text-emerald-700 shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[9px] font-bold text-text-muted uppercase block">3. Approval Keuangan</span>
-                  <span className="font-bold text-text-primary text-[11px] truncate block">
+                  <span className="text-xs font-bold text-text-muted uppercase block">3. Approval Keuangan</span>
+                  <span className="font-bold text-text-primary text-xs truncate block">
                     {authorizers.financeApprovers.find((u) => u._id === prFinanceApproverId)?.fullName ||
                       (typeof procurementConfig?.defaultFinanceApproverId === 'object' && procurementConfig.defaultFinanceApproverId?.fullName) ||
                       'Direktur Keuangan'}
@@ -484,7 +485,7 @@ export function MaterialRequestCreateModal({
                 <button
                   type="button"
                   onClick={() => setShowOwnerOverridePrApprovers((prev) => !prev)}
-                  className="text-[11px] font-bold text-primary hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-xs font-bold text-primary hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <SlidersHorizontal size={12} />
                   <span>{showOwnerOverridePrApprovers ? 'Tutup Penyesuaian Manual' : 'Sesuaikan Personil Khusus (Owner Override)'}</span>
@@ -495,7 +496,7 @@ export function MaterialRequestCreateModal({
             {isOwner && showOwnerOverridePrApprovers && (
               <div className="p-3 mt-2 rounded-lg bg-white border border-border-light grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div>
-                  <label className="text-[9px] font-bold text-text-muted uppercase mb-1 block">Override QC / SPV</label>
+                  <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Override QC / SPV</label>
                   <select
                     value={prReviewerId}
                     onChange={(e) => setPrReviewerId(e.target.value)}
@@ -511,7 +512,7 @@ export function MaterialRequestCreateModal({
                 </div>
 
                 <div>
-                  <label className="text-[9px] font-bold text-text-muted uppercase mb-1 block">Override Ops Director</label>
+                  <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Override Ops Director</label>
                   <select
                     value={prOpsApproverId}
                     onChange={(e) => setPrOpsApproverId(e.target.value)}
@@ -527,7 +528,7 @@ export function MaterialRequestCreateModal({
                 </div>
 
                 <div>
-                  <label className="text-[9px] font-bold text-text-muted uppercase mb-1 block">Override Finance Director</label>
+                  <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Override Finance Director</label>
                   <select
                     value={prFinanceApproverId}
                     onChange={(e) => setPrFinanceApproverId(e.target.value)}
@@ -553,7 +554,7 @@ export function MaterialRequestCreateModal({
                   Daftar Material ({prItems.length} Baris)
                 </span>
                 <span
-                  className={`text-[10px] font-black px-2 py-0.5 rounded-md ${
+                  className={`text-xs font-black px-2 py-0.5 rounded-md ${
                     prMode === 'RAB'
                       ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
                       : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -575,7 +576,7 @@ export function MaterialRequestCreateModal({
             <div className="border border-border-light rounded-xl overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-border-light text-[11px] font-black text-text-muted uppercase">
+                  <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                     <th className="py-2.5 px-2 w-8 text-center">No</th>
                     <th className="py-2.5 px-2 w-48">Tipe / Sumber</th>
                     <th className="py-2.5 px-2 min-w-[160px]">Nama Material *</th>
@@ -602,7 +603,7 @@ export function MaterialRequestCreateModal({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleItemRabType(idx, true)}
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer transition-all ${
+                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-all ${
                                     isRabRow
                                       ? 'bg-primary text-white shadow-2xs'
                                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -613,7 +614,7 @@ export function MaterialRequestCreateModal({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleItemRabType(idx, false)}
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer transition-all ${
+                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-all ${
                                     !isRabRow
                                       ? 'bg-amber-600 text-white shadow-2xs'
                                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -628,7 +629,7 @@ export function MaterialRequestCreateModal({
                                   <select
                                     value={itm.rabItemId || ''}
                                     onChange={(e) => handleSelectRabItem(idx, e.target.value)}
-                                    className="w-full p-1 text-[11px] rounded border border-border-light bg-bg-white font-medium"
+                                    className="w-full p-1 text-xs rounded border border-border-light bg-bg-white font-medium"
                                   >
                                     <option value="">-- Pilih Mata Anggaran RAB --</option>
                                     {projectRabItems.map((rab) => (
@@ -638,18 +639,18 @@ export function MaterialRequestCreateModal({
                                     ))}
                                   </select>
                                 ) : (
-                                  <span className="text-[10px] text-amber-600 italic block">
+                                  <span className="text-xs text-amber-700 italic block">
                                     {prProjectId ? 'RAB tidak ditemukan' : 'Pilih proyek dahulu'}
                                   </span>
                                 )
                               ) : (
-                                <span className="text-[10px] text-amber-700 font-bold block">
+                                <span className="text-xs text-amber-700 font-bold block">
                                   Kustom (Non-RAB)
                                 </span>
                               )}
                             </div>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                               <Package size={10} />
                               <span>Non-RAB</span>
                             </span>
@@ -667,7 +668,7 @@ export function MaterialRequestCreateModal({
                             className="w-full p-1.5 text-xs rounded border border-border-light bg-bg-white font-bold text-text-primary"
                           />
                           {itm.wbsCode && (
-                            <span className="inline-block mt-0.5 text-[9px] font-mono px-1 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            <span className="inline-block mt-0.5 text-xs font-mono px-1 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                               WBS: {itm.wbsCode}
                             </span>
                           )}

@@ -140,12 +140,12 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
         {/* Top Header */}
         <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <span className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${urgency.bg} shadow-xs flex items-center gap-1 font-mono`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wider ${urgency.bg} shadow-xs flex items-center gap-1 font-mono`}>
               <Clock size={11} />
               {urgency.label}
             </span>
             {urgentTasks.length > 1 && (
-              <span className="text-[11px] text-white/60 font-mono font-semibold">
+              <span className="text-xs text-white/60 font-mono font-semibold">
                 ({currentIndex + 1}/{urgentTasks.length})
               </span>
             )}
@@ -176,12 +176,12 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
         <div className="mt-3 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] text-white/70 mb-0.5">
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${currentTask.scope === 'office' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+              <div className="flex items-center gap-1.5 text-xs text-white/70 mb-0.5">
+                <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${currentTask.scope === 'office' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
                   {currentTask.scope === 'office' ? `🏛️ Kantor: ${currentTask.department || 'General'}` : `🏗️ Proyek: ${currentTask.projectId?.nama || 'Lapangan'}`}
                 </span>
                 {isAssignedToCurrent && (
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-primary text-white shadow-2xs">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-primary text-white shadow-2xs">
                     Tugas Anda
                   </span>
                 )}
@@ -193,7 +193,7 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
           </div>
 
           {currentTask.subtasks && currentTask.subtasks.length > 0 && (
-            <div className="flex items-center justify-between text-[11px] text-white/70 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5">
+            <div className="flex items-center justify-between text-xs text-white/70 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5">
               <span className="flex items-center gap-1">
                 <CheckSquare size={12} className="text-emerald-400" />
                 Subtugas Selesai:
@@ -241,7 +241,7 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
 
           {/* Web Push Prompt banner if not subscribed */}
           {isPushSupported && !isPushSubscribed && (
-            <div className="mt-2.5 p-2 bg-indigo-950/70 border border-indigo-500/30 rounded-xl flex items-center justify-between gap-2 text-[11px] text-indigo-200">
+            <div className="mt-2.5 p-2 bg-indigo-950/70 border border-indigo-500/30 rounded-xl flex items-center justify-between gap-2 text-xs text-indigo-200">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Bell size={13} className="text-indigo-400 shrink-0" />
                 <span className="truncate">Aktifkan Notifikasi Web Push agar tidak ketinggalan tenggat.</span>
@@ -250,7 +250,7 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
                 type="button"
                 onClick={handleEnablePush}
                 disabled={enablingPush}
-                className="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold shrink-0 transition-colors cursor-pointer"
+                className="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer"
               >
                 {enablingPush ? 'Memproses...' : 'Aktifkan'}
               </button>

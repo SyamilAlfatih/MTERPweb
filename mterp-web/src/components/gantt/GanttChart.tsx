@@ -301,7 +301,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
               className="absolute top-0 bottom-0 pointer-events-none border-l-2 border-blue-500 z-30 today-indicator-line"
               style={{ left: todayX }}
             >
-              <div className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm -ml-[18px] -mt-2 tracking-wider uppercase today-pulse-badge">
+              <div className="bg-blue-600 text-white text-xs font-bold px-1.5 py-0.5 rounded shadow-sm -ml-[18px] -mt-2 tracking-wider uppercase today-pulse-badge">
                 TODAY
               </div>
             </div>
@@ -407,15 +407,15 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                     >
                       <div className={`w-4 h-4 rotate-45 border-2 shadow-xs transition-transform group-hover:scale-125 ${
                         isCompleted
-                          ? (isCritical ? 'bg-rose-600 border-rose-800' : 'bg-emerald-600 border-emerald-800')
+                          ? (isCritical ? 'bg-rose-600 border-rose-800' : 'bg-emerald-700 border-emerald-800')
                           : (isCritical ? 'bg-rose-100 border-rose-600' : 'bg-amber-100 border-amber-600')
                       }`} />
                       <span
-                        className="ml-3 max-w-[220px] truncate text-[11px] font-medium text-slate-800 drop-shadow-xs pointer-events-none"
+                        className="ml-3 max-w-[220px] truncate text-xs font-medium text-slate-800 drop-shadow-xs pointer-events-none"
                         title={`${task.name} (${task.startDate ? task.startDate.slice(5, 10) : ''})`}
                       >
                         {task.name} ({task.startDate ? task.startDate.slice(5, 10) : ''})
-                        {isCompleted && <span className="ml-1 text-emerald-600 font-bold">✓</span>}
+                        {isCompleted && <span className="ml-1 text-emerald-700 font-bold">✓</span>}
                       </span>
                     </div>
                   ) : task.isSummary ? (
@@ -453,11 +453,11 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                         />
                       </div>
                       <span
-                        className="absolute left-[calc(100%+10px)] -top-1 max-w-[240px] truncate text-[11px] font-bold text-slate-900 whitespace-nowrap pointer-events-none"
+                        className="absolute left-[calc(100%+10px)] -top-1 max-w-[240px] truncate text-xs font-bold text-slate-900 whitespace-nowrap pointer-events-none"
                         title={`${task.name} (${task.percentComplete || 0}%)`}
                       >
                         {task.name}
-                        <span className="ml-1.5 text-[10px] font-normal text-slate-500">
+                        <span className="ml-1.5 text-xs font-normal text-slate-500">
                           ({task.percentComplete || 0}%)
                         </span>
                       </span>
@@ -501,12 +501,12 @@ export const GanttChart: React.FC<GanttChartProps> = ({
 
                       {/* Task Name Label on the Right */}
                       <span
-                        className="absolute left-[calc(100%+8px)] max-w-[240px] truncate text-[11px] font-medium text-slate-800 whitespace-nowrap pointer-events-none drop-shadow-xs"
+                        className="absolute left-[calc(100%+8px)] max-w-[240px] truncate text-xs font-medium text-slate-800 whitespace-nowrap pointer-events-none drop-shadow-xs"
                         title={`${task.name} ${task.percentComplete > 0 ? `(${task.percentComplete}%)` : ''}`}
                       >
                         {task.name}
                         {task.percentComplete > 0 && (
-                          <span className="ml-1 text-[10px] font-semibold text-slate-600">
+                          <span className="ml-1 text-xs font-semibold text-slate-600">
                             {task.percentComplete}%
                           </span>
                         )}
@@ -531,9 +531,9 @@ export const GanttChart: React.FC<GanttChartProps> = ({
         >
           <div className="font-bold text-sm text-blue-300 mb-1 flex items-center justify-between border-b border-slate-700 pb-1">
             <span className="truncate max-w-[160px]">{hoveredTask.name}</span>
-            <span className="text-slate-400 font-mono text-[10px]">WBS: {hoveredTask.wbsCode || '-'}</span>
+            <span className="text-slate-400 font-mono text-xs">WBS: {hoveredTask.wbsCode || '-'}</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-slate-300 mt-1.5">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs text-slate-300 mt-1.5">
             <div>
               <span className="text-slate-400">Duration:</span>{' '}
               {hoveredTask.isMilestone ? '0d' : `${hoveredTask.duration}d`}
@@ -564,7 +564,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
               </div>
             ) : null}
             {hoveredTask.baselineStart && (
-              <div className="col-span-2 text-slate-400 border-t border-slate-700/80 pt-1 mt-1 text-[10px]">
+              <div className="col-span-2 text-slate-400 border-t border-slate-700/80 pt-1 mt-1 text-xs">
                 Baseline: {hoveredTask.baselineStart.slice(0, 10)} — {hoveredTask.baselineFinish?.slice(0, 10)}
               </div>
             )}

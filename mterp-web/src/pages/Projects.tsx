@@ -46,6 +46,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Card, Badge, ProgressBar, Button, Input, EmptyState, LoadingOverlay, Alert } from '../components/shared';
 import { ProjectData, ApiKey } from '../types';
 import { formatDate } from '../utils/date';
+import {notify, confirmDialog } from '../utils/feedback';
 
 export default function Projects() {
   const { t } = useTranslation();
@@ -111,7 +112,7 @@ export default function Projects() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm(t('projects.actions.deleteConfirm') || 'Apakah Anda yakin ingin menghapus proyek ini?')) return;
+    if (!await confirmDialog(t('projects.actions.deleteConfirm') || 'Apakah Anda yakin ingin menghapus proyek ini?')) return;
     try {
       await api.delete(`/projects/${id}`);
       setProjects((prev) => prev.filter((p) => p._id !== id));
@@ -201,9 +202,9 @@ export default function Projects() {
       fetchApiKeys();
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        alert(error.response?.data?.msg || 'Failed to create API key');
+        notify(error.response?.data?.msg || 'Failed to create API key');
       } else {
-        alert('An unexpected error occurred');
+        notify('An unexpected error occurred');
       }
     }
   };
@@ -214,18 +215,18 @@ export default function Projects() {
       fetchApiKeys();
     } catch (error) {
       console.error('Toggle key error:', error);
-      alert('Failed to update API key');
+      notify('Failed to update API key');
     }
   };
 
   const handleDeleteApiKey = async (id: string) => {
-    if (window.confirm('Delete this API Key? External applications using it will lose access immediately.')) {
+    if (await confirmDialog('Delete this API Key? External applications using it will lose access immediately.')) {
       try {
         await deleteApiKey(id);
         fetchApiKeys();
       } catch (error) {
         console.error('Delete key error:', error);
-        alert('Failed to delete API key');
+        notify('Failed to delete API key');
       }
     }
   };
@@ -302,7 +303,7 @@ export default function Projects() {
   const renderStatusBadge = (progress: number, status?: string) => {
     if (progress >= 100 || status?.toLowerCase() === 'completed') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 whitespace-nowrap">
           <CheckCircle2 size={12} />
           <span>{t('projects.status.completed') || 'Selesai'}</span>
         </span>
@@ -310,14 +311,14 @@ export default function Projects() {
     }
     if (progress > 0 || status?.toLowerCase() === 'in_progress') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20 whitespace-nowrap">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
           <span>{t('projects.status.inProgress') || 'Sedang Berjalan'}</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/10 text-slate-600 border border-slate-500/20 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-500/10 text-slate-600 border border-slate-500/20 whitespace-nowrap">
         <span>{t('projects.status.pending') || 'Belum Dimulai'}</span>
       </span>
     );
@@ -373,7 +374,7 @@ export default function Projects() {
           >
             <Key size={15} />
             <span>API Keys</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-600 font-mono font-bold">
+            <span className="text-xs px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-700 font-mono font-bold">
               {apiKeys.length}
             </span>
           </button>
@@ -414,9 +415,9 @@ export default function Projects() {
         <div className="bg-bg-white border border-border-light rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-text-muted mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Rata-Rata Progres</span>
-            <TrendingUp size={18} className="text-emerald-600" />
+            <TrendingUp size={18} className="text-emerald-700" />
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-600 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-700 tabular-nums">
             {avgProgress}%
           </div>
           <div className="mt-2 w-full h-1.5 bg-bg-secondary rounded-full overflow-hidden border border-border-light">
@@ -445,14 +446,14 @@ export default function Projects() {
         <div className="bg-bg-white border border-border-light rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-text-muted mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Status Pelaksanaan</span>
-            <Clock size={18} className="text-amber-500" />
+            <Clock size={18} className="text-amber-700" />
           </div>
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xl sm:text-2xl font-mono font-bold text-text-primary">
                 {inProgressProjects}
               </span>
-              <p className="text-[11px] text-text-muted mt-0.5">Sedang Berjalan</p>
+              <p className="text-xs text-text-muted mt-0.5">Sedang Berjalan</p>
             </div>
             {pendingProjects > 0 && (
               <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-700 text-xs font-bold border border-amber-500/20">
@@ -484,7 +485,7 @@ export default function Projects() {
             >
               <span>{tab.label}</span>
               <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                className={`px-1.5 py-0.2 rounded-full text-xs font-bold ${
                   statusFilter === tab.id ? 'bg-white/20 text-white' : 'bg-bg-secondary text-text-muted'
                 }`}
               >
@@ -541,7 +542,7 @@ export default function Projects() {
               title="Tampilan Tabel ERP Matrix"
             >
               <List size={15} />
-              <span className="hidden xl:inline text-[11px]">Tabel</span>
+              <span className="hidden xl:inline text-xs">Tabel</span>
             </button>
             <button
               onClick={() => setViewMode('grid')}
@@ -553,7 +554,7 @@ export default function Projects() {
               title="Tampilan Grid Kartu"
             >
               <LayoutGrid size={15} />
-              <span className="hidden xl:inline text-[11px]">Grid</span>
+              <span className="hidden xl:inline text-xs">Grid</span>
             </button>
           </div>
         </div>
@@ -625,7 +626,7 @@ export default function Projects() {
                             <span className="font-bold text-sm text-text-primary group-hover:text-primary transition-colors block">
                               {project.nama || project.name}
                             </span>
-                            <span className="text-[11px] text-text-muted block truncate max-w-xs">
+                            <span className="text-xs text-text-muted block truncate max-w-xs">
                               {project.description || 'Proyek Konstruksi MTERP'}
                             </span>
                           </div>
@@ -648,7 +649,7 @@ export default function Projects() {
                       {/* Physical Progress */}
                       <td className="py-3.5 px-4">
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[11px]">
+                          <div className="flex items-center justify-between text-xs">
                             <span className="text-text-muted font-medium">Realisasi</span>
                             <span className="font-mono font-bold text-text-primary">{prog}%</span>
                           </div>
@@ -692,7 +693,7 @@ export default function Projects() {
                               e.stopPropagation();
                               navigate(`/project/${project._id}/swakelola`);
                             }}
-                            className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 transition-all cursor-pointer"
                             title="Buka Supply Chain Swakelola (RAB & UMK)"
                           >
                             <ShoppingCart size={15} />
@@ -819,14 +820,14 @@ export default function Projects() {
                 {/* 2x2 ERP Stats Matrix */}
                 <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                   <div className="bg-bg-secondary/40 p-2.5 rounded-lg border border-border-light/50">
-                    <span className="text-[10px] uppercase font-bold text-text-muted block">Pagu Anggaran</span>
+                    <span className="text-xs uppercase font-bold text-text-muted block">Pagu Anggaran</span>
                     <span className="font-mono font-bold text-text-primary block truncate">
                       {budget > 0 ? `Rp ${budget.toLocaleString('id-ID')}` : 'Tidak diset'}
                     </span>
                   </div>
 
                   <div className="bg-bg-secondary/40 p-2.5 rounded-lg border border-border-light/50">
-                    <span className="text-[10px] uppercase font-bold text-text-muted block">Target Selesai</span>
+                    <span className="text-xs uppercase font-bold text-text-muted block">Target Selesai</span>
                     <span className="font-medium text-text-primary block truncate">
                       {targetDate}
                     </span>
@@ -852,7 +853,7 @@ export default function Projects() {
                         e.stopPropagation();
                         navigate(`/project/${project._id}/swakelola`);
                       }}
-                      className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors cursor-pointer"
                       title="Supply Chain Swakelola (RAB & UMK)"
                     >
                       <ShoppingCart size={15} />
@@ -932,7 +933,7 @@ export default function Projects() {
                 <h3 className="text-base font-black uppercase tracking-tight m-0">
                   Manajemen API Key (Akses Aplikasi Eksternal)
                 </h3>
-                <span className="bg-amber-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full uppercase">
+                <span className="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-full uppercase">
                   External Access
                 </span>
               </div>
@@ -999,14 +1000,14 @@ export default function Projects() {
                   <div key={key._id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-slate-50 transition-colors">
                     <div className="flex items-start gap-3">
                       <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        key.isActive ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-400'
+                        key.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-400'
                       }`}>
                         <Key size={18} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-black text-sm text-text-primary">{key.name}</span>
-                          <span className={`text-[10px] font-black uppercase px-2 py-0.2 rounded-full border ${
+                          <span className={`text-xs font-black uppercase px-2 py-0.2 rounded-full border ${
                             key.isActive 
                               ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30' 
                               : 'bg-red-500/10 text-red-700 border-red-500/30'
@@ -1014,7 +1015,7 @@ export default function Projects() {
                             {key.isActive ? 'Aktif' : 'Non-aktif'}
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] text-text-muted font-bold mt-0.5">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted font-bold mt-0.5">
                           <span>Prefix: <code className="font-mono text-slate-800 font-black">{key.keyPrefix}••••••••</code></span>
                           <span>•</span>
                           <span>Dibuat: {new Date(key.createdAt).toLocaleDateString('id-ID')}</span>
@@ -1107,7 +1108,7 @@ export default function Projects() {
                 {[0, 1, 2].map(step => (
                   <div key={step} className="flex-1 flex flex-col gap-1.5">
                     <div className={`h-1.5 rounded-full transition-all duration-300 ${wizardStep >= step ? 'bg-primary' : 'bg-border'}`} />
-                    <span className={`text-[10px] font-bold uppercase tracking-wider ${wizardStep === step ? 'text-primary' : 'text-text-muted'}`}>
+                    <span className={`text-xs font-bold uppercase tracking-wider ${wizardStep === step ? 'text-primary' : 'text-text-muted'}`}>
                       {step === 0 ? 'Name' : step === 1 ? 'Options' : 'Confirm'}
                     </span>
                   </div>
@@ -1170,7 +1171,7 @@ export default function Projects() {
                               {opt.label}
                             </span>
                           </div>
-                          <p className="text-[11px] text-text-muted m-0">{opt.desc}</p>
+                          <p className="text-xs text-text-muted m-0">{opt.desc}</p>
                         </div>
                       </label>
                     ))}
@@ -1191,7 +1192,7 @@ export default function Projects() {
                   
                   <div className="inline-flex flex-wrap justify-center gap-2 max-w-sm px-4">
                     {Object.entries(cloneOptions).map(([key, val]) => val && (
-                      <div key={key} className="px-3 py-1 bg-bg-secondary rounded-full text-[10px] font-bold text-text-muted border border-border">
+                      <div key={key} className="px-3 py-1 bg-bg-secondary rounded-full text-xs font-bold text-text-muted border border-border">
                         {key === 'includeTasks' ? 'Struktur WBS' :
                          key === 'includeWorkItems' ? 'Pekerjaan' :
                          key === 'includeSupplies' ? 'Material' :
@@ -1252,7 +1253,7 @@ export default function Projects() {
 
             <form onSubmit={handleCreateApiKey} className="p-6 space-y-4">
               <div>
-                <label className="block text-[10px] font-black text-text-muted uppercase mb-1.5">
+                <label className="block text-xs font-black text-text-muted uppercase mb-1.5">
                   Nama Identitas Kunci (Label) *
                 </label>
                 <input 
@@ -1310,7 +1311,7 @@ export default function Projects() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-black text-text-muted uppercase mb-1.5">
+              <label className="block text-xs font-black text-text-muted uppercase mb-1.5">
                 Kunci API (Header: X-API-Key)
               </label>
               <div className="flex items-center gap-2">

@@ -34,6 +34,7 @@ import {
 } from '../../api/api';
 import { formatRupiah } from '../../utils/currency';
 import { formatDate } from '../../utils/date';
+import { notify } from '../../utils/feedback';
 
 export type BulkActionType = 'review' | 'ops' | 'finance' | 'receive' | 'payment' | 'delete';
 
@@ -186,19 +187,19 @@ export function MaterialBulkActionModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!passphrase || passphrase.length < 4) {
-      alert('Passphrase akun Anda wajib diisi (minimal 4 karakter) untuk otorisasi digital.');
+      notify('Passphrase akun Anda wajib diisi (minimal 4 karakter) untuk otorisasi digital.');
       return;
     }
     if (actionType === 'review' && reviewDecision === 'reject' && !notes.trim()) {
-      alert('Mohon cantumkan alasan penolakan pada kolom catatan.');
+      notify('Mohon cantumkan alasan penolakan pada kolom catatan.');
       return;
     }
     if (actionType === 'receive' && !sitePhotoFile) {
-      alert('Foto bukti fisik material di lokasi proyek wajib diunggah.');
+      notify('Foto bukti fisik material di lokasi proyek wajib diunggah.');
       return;
     }
     if (actionType === 'payment' && !bonFile) {
-      alert('Foto bukti bon pembayaran / kuitansi kasir wajib diunggah.');
+      notify('Foto bukti bon pembayaran / kuitansi kasir wajib diunggah.');
       return;
     }
 
@@ -349,9 +350,9 @@ export function MaterialBulkActionModal({
               }`}
             >
               {failureCount === 0 ? (
-                <CheckCircle2 size={24} className="text-emerald-600 shrink-0" />
+                <CheckCircle2 size={24} className="text-emerald-700 shrink-0" />
               ) : (
-                <AlertCircle size={24} className="text-amber-600 shrink-0" />
+                <AlertCircle size={24} className="text-amber-700 shrink-0" />
               )}
               <div>
                 <p className="font-black text-sm">
@@ -374,7 +375,7 @@ export function MaterialBulkActionModal({
                 >
                   <div className="flex items-center gap-2">
                     {res.success ? (
-                      <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                      <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
                     ) : (
                       <XCircle size={16} className="text-rose-600 shrink-0" />
                     )}
@@ -382,12 +383,12 @@ export function MaterialBulkActionModal({
                   </div>
                   <div>
                     {res.success ? (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300">
                         Berhasil
                       </span>
                     ) : (
                       <span
-                        className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-900 border border-rose-300"
+                        className="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300"
                         title={res.error}
                       >
                         {res.error || 'Gagal'}
@@ -419,7 +420,7 @@ export function MaterialBulkActionModal({
                   onClick={() => setReviewDecision('approve')}
                   className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     reviewDecision === 'approve'
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-emerald-700 text-white shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
@@ -477,7 +478,7 @@ export function MaterialBulkActionModal({
                   return (
                     <div
                       key={ord._id}
-                      className="flex items-center justify-between text-[11px] p-2 rounded-lg bg-white border border-slate-200/80"
+                      className="flex items-center justify-between text-xs p-2 rounded-lg bg-white border border-slate-200/80"
                     >
                       <div className="flex items-center gap-2 truncate max-w-[65%]">
                         <span className="font-mono font-bold text-slate-900">
@@ -513,8 +514,8 @@ export function MaterialBulkActionModal({
                 </span>
 
                 <div>
-                  <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
-                    Kondisi Fisik Material Tiba <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                    Kondisi Fisik Material Tiba <span className="text-rose-600">*</span>
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     {[
@@ -539,8 +540,8 @@ export function MaterialBulkActionModal({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
-                    Foto Bukti Material Tiba di Lokasi Proyek <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                    Foto Bukti Material Tiba di Lokasi Proyek <span className="text-rose-600">*</span>
                   </label>
                   <div className="flex items-center gap-3">
                     <label className="flex-1 flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-teal-300 bg-white hover:bg-teal-50/30 transition-colors cursor-pointer text-center">
@@ -548,7 +549,7 @@ export function MaterialBulkActionModal({
                       <span className="text-xs font-bold text-teal-950">
                         {sitePhotoFile ? sitePhotoFile.name : 'Pilih / Ambil Foto Material'}
                       </span>
-                      <span className="text-[10px] text-slate-400 mt-0.5">JPG / PNG maks 5MB</span>
+                      <span className="text-xs text-slate-400 mt-0.5">JPG / PNG maks 5MB</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -576,8 +577,8 @@ export function MaterialBulkActionModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
-                      Tanggal Pelunasan <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                      Tanggal Pelunasan <span className="text-rose-600">*</span>
                     </label>
                     <input
                       type="date"
@@ -589,8 +590,8 @@ export function MaterialBulkActionModal({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
-                      Metode Pembayaran <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                      Metode Pembayaran <span className="text-rose-600">*</span>
                     </label>
                     <select
                       value={paymentMethod}
@@ -606,7 +607,7 @@ export function MaterialBulkActionModal({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
                     Rekening / Kas Sumber Dana
                   </label>
                   <input
@@ -620,11 +621,11 @@ export function MaterialBulkActionModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
-                      Foto Bon / Kuitansi Fisik <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                      Foto Bon / Kuitansi Fisik <span className="text-rose-600">*</span>
                     </label>
                     <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-emerald-300 bg-white hover:bg-emerald-50/30 transition-colors cursor-pointer text-center">
-                      <Receipt size={18} className="text-emerald-600 mb-1" />
+                      <Receipt size={18} className="text-emerald-700 mb-1" />
                       <span className="text-xs font-bold text-emerald-950 truncate max-w-[180px]">
                         {bonFile ? bonFile.name : 'Unggah Bon Kasir'}
                       </span>
@@ -638,7 +639,7 @@ export function MaterialBulkActionModal({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
                       Bukti Transfer Bank (Opsional)
                     </label>
                     <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-50 transition-colors cursor-pointer text-center">
@@ -664,7 +665,7 @@ export function MaterialBulkActionModal({
                 htmlFor="bulk-passphrase"
                 className="block text-xs font-black uppercase tracking-wider text-slate-800"
               >
-                Passphrase Akun (Otorisasi Digital) <span className="text-rose-500">*</span>
+                Passphrase Akun (Otorisasi Digital) <span className="text-rose-600">*</span>
               </label>
               <div className="relative">
                 <input
@@ -685,7 +686,7 @@ export function MaterialBulkActionModal({
                   {showPassphrase ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500 flex items-center gap-1">
+              <p className="text-xs text-slate-500 flex items-center gap-1">
                 <Lock size={12} className="shrink-0 text-slate-400" />
                 <span>Otorisasi massal akan ditandatangani secara digital atas nama akun Anda.</span>
               </p>
@@ -701,7 +702,7 @@ export function MaterialBulkActionModal({
                   ? 'Alasan Penolakan (Wajib Diisi)'
                   : 'Catatan Transaksi (Opsional)'}
                 {actionType === 'review' && reviewDecision === 'reject' && (
-                  <span className="text-rose-500"> *</span>
+                  <span className="text-rose-600"> *</span>
                 )}
               </label>
               <textarea
@@ -761,7 +762,7 @@ export function MaterialBulkActionModal({
                     : actionType === 'receive'
                     ? 'bg-teal-600 hover:bg-teal-700'
                     : actionType === 'payment'
-                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    ? 'bg-emerald-700 hover:bg-emerald-800'
                     : 'bg-primary hover:bg-primary-hover'
                 }`}
               >

@@ -1133,7 +1133,7 @@ export default function DailyReport() {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1">
                     <h4 className="text-base font-bold text-text-primary m-0 leading-tight">{item.name}</h4>
-                    <p className="text-[11px] font-bold text-text-muted mt-1 uppercase">Target: <span className="text-text-secondary">{item.qty} {item.unit}</span> &bull; Current: <span className="text-primary">{item.currentProgress}%</span></p>
+                    <p className="text-xs font-bold text-text-muted mt-1 uppercase">Target: <span className="text-text-secondary">{item.qty} {item.unit}</span> &bull; Current: <span className="text-primary">{item.currentProgress}%</span></p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <input 
@@ -1146,7 +1146,7 @@ export default function DailyReport() {
                     <span className="text-xs font-bold text-text-muted w-8">{item.unit}</span>
                     <button 
                       onClick={() => handleRemoveWorkItem(i)}
-                      className="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all ml-2"
+                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all ml-2"
                     >
                       <X size={16} />
                     </button>
@@ -1156,7 +1156,7 @@ export default function DailyReport() {
                 {/* Cost Row */}
                 <div className="pt-3 border-t border-border-light flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
                   <div className="flex-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Planned Cost</span>
+                    <span className="text-xs font-bold text-text-muted uppercase block mb-1">Planned Cost</span>
                     <span className="text-sm font-bold text-text-primary">{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.cost || 0)}</span>
                   </div>
                   <div className="flex-1 sm:max-w-[200px]">
@@ -1196,7 +1196,7 @@ export default function DailyReport() {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1">
                     <h4 className="text-base font-bold text-text-primary m-0 leading-tight">{item.item}</h4>
-                    <p className="text-[11px] font-bold text-text-muted mt-1 uppercase">Qty: <span className="text-text-secondary">{item.qty} {item.unit}</span> &bull; Current: <span className="text-primary">{item.currentStatus}</span></p>
+                    <p className="text-xs font-bold text-text-muted mt-1 uppercase">Qty: <span className="text-text-secondary">{item.qty} {item.unit}</span> &bull; Current: <span className="text-primary">{item.currentStatus}</span></p>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-2 shrink-0">
                     <div className="flex bg-bg-secondary p-1 rounded-lg">
@@ -1204,7 +1204,7 @@ export default function DailyReport() {
                         <button
                           key={status}
                           onClick={() => updateSupplyStatus(i, status)}
-                          className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all ${
+                          className={`px-3 py-1.5 rounded-md text-xs font-bold uppercase transition-all ${
                             item.newStatus === status 
                               ? 'bg-primary text-white shadow-sm' 
                               : 'text-text-secondary hover:text-primary'
@@ -1216,7 +1216,7 @@ export default function DailyReport() {
                     </div>
                     <button 
                       onClick={() => handleRemoveSupply(i)}
-                      className="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all sm:ml-2"
+                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all sm:ml-2"
                     >
                       <X size={16} />
                     </button>
@@ -1226,7 +1226,7 @@ export default function DailyReport() {
                 {/* Cost Row */}
                 <div className="pt-3 border-t border-border-light flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
                   <div className="flex-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Planned Cost</span>
+                    <span className="text-xs font-bold text-text-muted uppercase block mb-1">Planned Cost</span>
                     <span className="text-sm font-bold text-text-primary">{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.cost || 0)}</span>
                   </div>
                   <div className="flex-1 sm:max-w-[200px]">
@@ -1258,7 +1258,7 @@ export default function DailyReport() {
                 </div>
                 {tool.assignedTo?.fullName && (
                   <div className="text-right">
-                    <span className="block text-[10px] font-bold text-text-muted uppercase">PIC</span>
+                    <span className="block text-xs font-bold text-text-muted uppercase">PIC</span>
                     <span className="text-xs font-black text-primary">{tool.assignedTo.fullName}</span>
                   </div>
                 )}
@@ -1282,7 +1282,7 @@ export default function DailyReport() {
                 className="border-none bg-transparent outline-none w-full text-base font-black text-text-primary uppercase tracking-wider"
               />
             </div>
-            <p className="mt-2 text-[10px] font-medium text-text-muted px-1">{t('dailyReport.date.hint')}</p>
+            <p className="mt-2 text-xs font-medium text-text-muted px-1">{t('dailyReport.date.hint')}</p>
           </Card>
 
           <Card className="!p-5 border-2 border-border-light">
@@ -1377,7 +1377,7 @@ export default function DailyReport() {
               onClick={() => fileInputRef.current?.click()}
             >
               <Plus size={32} />
-              <span className="text-[10px] font-black uppercase tracking-wider">{t('dailyReport.photos.add')}</span>
+              <span className="text-xs font-black uppercase tracking-wider">{t('dailyReport.photos.add')}</span>
             </button>
           )}
         </div>
@@ -1421,8 +1421,8 @@ export default function DailyReport() {
               <div>
                 <h4 className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3 border-b-2 border-border-light pb-2">Detail Laporan</h4>
                 <div className="grid grid-cols-2 gap-4 text-sm font-bold text-text-primary">
-                  <div><span className="text-text-muted block text-[10px]">TANGGAL</span>{selectedDate}</div>
-                  <div><span className="text-text-muted block text-[10px]">CUACA</span>{getWeatherLabel(formData.weather)}</div>
+                  <div><span className="text-text-muted block text-xs">TANGGAL</span>{selectedDate}</div>
+                  <div><span className="text-text-muted block text-xs">CUACA</span>{getWeatherLabel(formData.weather)}</div>
                 </div>
               </div>
 

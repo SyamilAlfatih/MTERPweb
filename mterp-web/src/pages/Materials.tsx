@@ -82,6 +82,7 @@ import {
   exportPaymentVoucherPdf,
 } from '../utils/exportProcurementPdf';
 import { getImageUrl } from '../utils/image';
+import { notify } from '../utils/feedback';
 
 type PipelineTab = 'PR' | 'PO_SOURCING' | 'MUST_PURCHASE' | 'ON_THE_WAY' | 'DELIVERED' | 'PAID' | 'ALL';
 
@@ -227,11 +228,11 @@ export default function Materials() {
   const handleReviewSubmit = async (action: 'approve' | 'reject' = 'approve') => {
     if (!reviewModalOrder) return;
     if (!reviewPassphrase || reviewPassphrase.length < 4) {
-      alert('Passphrase akun Anda wajib diisi (minimal 4 karakter)');
+      notify('Passphrase akun Anda wajib diisi (minimal 4 karakter)');
       return;
     }
     if (action === 'reject' && !reviewNotes.trim()) {
-      alert('Mohon masukkan alasan penolakan pada kolom catatan');
+      notify('Mohon masukkan alasan penolakan pada kolom catatan');
       return;
     }
 
@@ -248,7 +249,7 @@ export default function Materials() {
       setReviewPassphrase('');
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || `Gagal memproses ${action === 'reject' ? 'penolakan' : 'verifikasi'} PR`);
+      notify(err.response?.data?.msg || `Gagal memproses ${action === 'reject' ? 'penolakan' : 'verifikasi'} PR`);
     } finally {
       setReviewing(false);
     }
@@ -264,7 +265,7 @@ export default function Materials() {
       setOpsPassphrase('');
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menyetujui PR');
+      notify(err.response?.data?.msg || 'Gagal menyetujui PR');
     } finally {
       setOpsApproving(false);
     }
@@ -282,7 +283,7 @@ export default function Materials() {
       setFinancePassphrase('');
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal menyetujui PO');
+      notify(err.response?.data?.msg || 'Gagal menyetujui PO');
     } finally {
       setFinanceApproving(false);
     }
@@ -311,7 +312,7 @@ export default function Materials() {
       setDispatchForm({ driverName: '', driverPhone: '', vehiclePlate: '', eta: '', notes: '' });
       await fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.msg || 'Gagal mengonfirmasi pengiriman');
+      notify(err.response?.data?.msg || 'Gagal mengonfirmasi pengiriman');
     } finally {
       setSubmittingDispatch(false);
     }
@@ -388,49 +389,49 @@ export default function Materials() {
       case 'PR_PENDING':
       case 'Pending':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-amber-100 text-amber-950 border border-amber-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-amber-100 text-amber-950 border border-amber-400">
             <Clock size={11} className="text-amber-800 shrink-0" />
             <span>Menunggu QC Review</span>
           </span>
         );
       case 'PR_REVIEWED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-blue-100 text-blue-950 border border-blue-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-blue-100 text-blue-950 border border-blue-400">
             <UserCheck size={11} className="text-blue-800 shrink-0" />
             <span>Menunggu Ops Director</span>
           </span>
         );
       case 'PR_APPROVED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-indigo-100 text-indigo-950 border border-indigo-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-indigo-100 text-indigo-950 border border-indigo-400">
             <CheckCircle2 size={11} className="text-indigo-800 shrink-0" />
             <span>PR Disetujui (Sourcing)</span>
           </span>
         );
       case 'PO_PENDING_FINANCE':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-purple-100 text-purple-950 border border-purple-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-purple-100 text-purple-950 border border-purple-400">
             <DollarSign size={11} className="text-purple-800 shrink-0" />
             <span>Menunggu Approval Finance</span>
           </span>
         );
       case 'MUST_PURCHASE':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-950 border border-emerald-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-emerald-100 text-emerald-950 border border-emerald-400">
             <Check size={11} className="text-emerald-800 shrink-0" />
             <span>Siap Beli (PO Disetujui)</span>
           </span>
         );
       case 'ON_THE_WAY':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-sky-100 text-sky-950 border border-sky-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-sky-100 text-sky-950 border border-sky-400">
             <Truck size={11} className="text-sky-800 shrink-0" />
             <span>Dalam Pengiriman</span>
           </span>
         );
       case 'PAID':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-emerald-100 text-emerald-950 border border-emerald-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-emerald-100 text-emerald-950 border border-emerald-400">
             <CheckCircle2 size={11} className="text-emerald-800 shrink-0" />
             <span>Selesai (Lunas)</span>
           </span>
@@ -438,7 +439,7 @@ export default function Materials() {
       case 'DELIVERED':
       case 'Delivered':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-teal-100 text-teal-950 border border-teal-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-teal-100 text-teal-950 border border-teal-400">
             <CheckCircle2 size={11} className="text-teal-800 shrink-0" />
             <span>Diterima (GRN)</span>
           </span>
@@ -446,14 +447,14 @@ export default function Materials() {
       case 'PR_REJECTED':
       case 'Rejected':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-rose-100 text-rose-950 border border-rose-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-rose-100 text-rose-950 border border-rose-400">
             <XCircle size={11} className="text-rose-800 shrink-0" />
             <span>Ditolak</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black bg-slate-200 text-slate-900 border border-slate-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black bg-slate-200 text-slate-900 border border-slate-300">
             {status}
           </span>
         );
@@ -620,7 +621,7 @@ export default function Materials() {
     try {
       if (type === 'PO') {
         if (exportablePoSelected.length === 0) {
-          alert('Tidak ada Purchase Order (PO) yang dapat diunduh pada item terpilih.');
+          notify('Tidak ada Purchase Order (PO) yang dapat diunduh pada item terpilih.');
           return;
         }
         for (const ord of exportablePoSelected) {
@@ -629,7 +630,7 @@ export default function Materials() {
         }
       } else if (type === 'GRN') {
         if (exportableGrnSelected.length === 0) {
-          alert('Tidak ada Surat Penerimaan Barang (GRN) pada item terpilih.');
+          notify('Tidak ada Surat Penerimaan Barang (GRN) pada item terpilih.');
           return;
         }
         for (const ord of exportableGrnSelected) {
@@ -638,7 +639,7 @@ export default function Materials() {
         }
       } else if (type === 'PAYMENT') {
         if (exportablePaymentSelected.length === 0) {
-          alert('Tidak ada Bukti Pembayaran / Voucher Kas pada item terpilih.');
+          notify('Tidak ada Bukti Pembayaran / Voucher Kas pada item terpilih.');
           return;
         }
         for (const ord of exportablePaymentSelected) {
@@ -653,7 +654,7 @@ export default function Materials() {
       }
     } catch (err) {
       console.error('Bulk PDF export error', err);
-      alert('Terjadi kesalahan saat mengunduh dokumen batch PDF.');
+      notify('Terjadi kesalahan saat mengunduh dokumen batch PDF.');
     } finally {
       setIsExportingBulk(false);
     }
@@ -711,7 +712,7 @@ export default function Materials() {
             <h1 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight m-0 truncate">
               Pengadaan & PO (Procurement Hub)
             </h1>
-            <p className="text-[11px] text-slate-500 font-medium m-0 truncate">
+            <p className="text-xs text-slate-500 font-medium m-0 truncate">
               RAB Purchase Request ➔ Evaluasi Komparasi Supplier ➔ PO Mengikat ➔ Penerimaan Fisik Proyek
             </p>
           </div>
@@ -823,7 +824,7 @@ export default function Materials() {
             >
               <span>{tab.label}</span>
               <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-black ${
+                className={`px-1.5 py-0.2 rounded-full text-xs font-mono font-black ${
                   isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
                 }`}
               >
@@ -851,7 +852,7 @@ export default function Materials() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-900 text-white border-b border-slate-950 text-[10px] font-black uppercase tracking-wider select-none">
+                <tr className="bg-slate-900 text-white border-b border-slate-950 text-xs font-black uppercase tracking-wider select-none">
                   {/* Master Selection Checkbox */}
                   <th className="py-2 px-2.5 w-9 text-center">
                     <input
@@ -967,12 +968,12 @@ export default function Materials() {
                           </div>
                           {order.poNumber && (
                             <div className="mt-0.5">
-                              <span className="inline-flex items-center gap-1 text-[10px] font-black font-mono text-blue-950 bg-blue-100 border border-blue-400 px-1.5 py-0.2 rounded shadow-2xs">
+                              <span className="inline-flex items-center gap-1 text-xs font-black font-mono text-blue-950 bg-blue-100 border border-blue-400 px-1.5 py-0.2 rounded shadow-2xs">
                                 PO: {order.poNumber}
                               </span>
                             </div>
                           )}
-                          <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 mt-0.5">
+                          <div className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 mt-0.5">
                             <Clock size={10} className="text-slate-400 shrink-0" />
                             <span>{fmtDateStr(order.createdAt || order.dateNeeded)}</span>
                           </div>
@@ -988,12 +989,12 @@ export default function Materials() {
                           </div>
                           <div className="mt-0.5">
                             {hasRab ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-black text-indigo-950 bg-indigo-100 border border-indigo-300 px-1.5 py-0.2 rounded shadow-2xs">
+                              <span className="inline-flex items-center gap-1 text-xs font-black text-indigo-950 bg-indigo-100 border border-indigo-300 px-1.5 py-0.2 rounded shadow-2xs">
                                 <Layers size={10} className="text-indigo-800 shrink-0" />
                                 <span>RAB</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-black text-amber-950 bg-amber-100 border border-amber-300 px-1.5 py-0.2 rounded shadow-2xs">
+                              <span className="inline-flex items-center gap-1 text-xs font-black text-amber-950 bg-amber-100 border border-amber-300 px-1.5 py-0.2 rounded shadow-2xs">
                                 <Package size={10} className="text-amber-800 shrink-0" />
                                 <span>Non-RAB</span>
                               </span>
@@ -1007,7 +1008,7 @@ export default function Materials() {
                             {typeof order.requestedBy === 'object' ? (order.requestedBy?.fullName || order.requestedBy?.name) : 'User'}
                           </div>
                           <div className="mt-0.5">
-                            <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="inline-flex items-center px-1.5 py-0.2 rounded text-xs font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
                               {typeof order.requestedBy === 'object' ? (order.requestedBy?.role || 'Staff') : 'Staff'}
                             </span>
                           </div>
@@ -1016,7 +1017,7 @@ export default function Materials() {
                         {/* 4. Ringkasan Material (Left-aligned) */}
                         <td className="py-2 px-2.5 text-left max-w-[220px]">
                           <div className="flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.2 rounded bg-slate-800 text-white font-black text-[10px] shrink-0 font-mono shadow-2xs">
+                            <span className="px-1.5 py-0.2 rounded bg-slate-800 text-white font-black text-xs shrink-0 font-mono shadow-2xs">
                               {itemsList.length} Item
                             </span>
                             <span className="text-xs font-bold text-slate-950 truncate" title={itemsList[0]?.item}>
@@ -1024,7 +1025,7 @@ export default function Materials() {
                             </span>
                           </div>
                           {itemsList.length > 1 && (
-                            <div className="text-[10px] font-semibold text-slate-500 truncate mt-0.5">
+                            <div className="text-xs font-semibold text-slate-500 truncate mt-0.5">
                               +{itemsList.length - 1} item lainnya ({itemsList.slice(1).map((i) => i.item).join(', ')})
                             </div>
                           )}
@@ -1037,11 +1038,11 @@ export default function Materials() {
                           </div>
                           <div className="mt-0.5 text-right">
                             {order.poNumber ? (
-                              <span className="text-[9px] font-black text-blue-900 uppercase tracking-wider">
+                              <span className="text-xs font-black text-blue-900 uppercase tracking-wider">
                                 PO Mengikat
                               </span>
                             ) : (
-                              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">
+                              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                                 Est. Plafon
                               </span>
                             )}
@@ -1053,7 +1054,7 @@ export default function Materials() {
                           {getStatusBadge(order.status)}
                           {(order.selectedSupplier?.schemeType === 'PAYLATER' || order.selectedSupplier?.isPaylater) && (
                             <div className="mt-0.5">
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-black bg-emerald-100 text-emerald-950 border border-emerald-300">
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-xs font-black bg-emerald-100 text-emerald-950 border border-emerald-300">
                                 Paylater 0%
                               </span>
                             </div>
@@ -1074,7 +1075,7 @@ export default function Materials() {
                             <button
                               type="button"
                               onClick={() => handleOpenAssignModal(order)}
-                              className="inline-flex items-center gap-1 text-[9px] font-black text-primary hover:text-blue-950 hover:underline mt-0.5 cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-black text-primary hover:text-blue-950 hover:underline mt-0.5 cursor-pointer"
                             >
                               <SlidersHorizontal size={9} />
                               <span>Ubah</span>
@@ -1094,7 +1095,7 @@ export default function Materials() {
                                   setReviewNotes('');
                                   setReviewPassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-black text-[11px] hover:bg-blue-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-black text-xs hover:bg-blue-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Tinjau QC
                               </button>
@@ -1107,7 +1108,7 @@ export default function Materials() {
                                   setOpsApproveOrder(order);
                                   setOpsPassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-[11px] hover:bg-indigo-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-xs hover:bg-indigo-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Setujui Ops
                               </button>
@@ -1117,7 +1118,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenSourcingModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-black text-[11px] hover:bg-purple-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-black text-xs hover:bg-purple-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Komparasi PO
                               </button>
@@ -1130,7 +1131,7 @@ export default function Materials() {
                                   setFinanceApproveOrder(order);
                                   setFinancePassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[11px] hover:bg-emerald-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-black text-xs hover:bg-emerald-800 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Setujui PO
                               </button>
@@ -1140,7 +1141,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenSourcingModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950 border border-purple-400 font-black text-[11px] hover:bg-purple-200 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950 border border-purple-400 font-black text-xs hover:bg-purple-200 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Edit Sourcing
                               </button>
@@ -1154,7 +1155,7 @@ export default function Materials() {
                                   setSuratJalanFile(null);
                                   setDispatchForm({ driverName: '', driverPhone: '', vehiclePlate: '', eta: '', notes: '' });
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-[11px] hover:bg-sky-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-xs hover:bg-sky-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Kirim
                               </button>
@@ -1164,7 +1165,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenReceiveModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-black text-[11px] hover:bg-teal-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-black text-xs hover:bg-teal-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Terima Barang
                               </button>
@@ -1175,9 +1176,9 @@ export default function Materials() {
                                 type="button"
                                 onClick={() => setPaymentOrder(order)}
                                 title="Konfirmasi Pelunasan & Upload Bukti Pembayaran"
-                                className={`px-2.5 py-1 rounded-lg text-white font-black text-[11px] transition-all cursor-pointer shadow-2xs whitespace-nowrap flex items-center gap-1 ${
+                                className={`px-2.5 py-1 rounded-lg text-white font-black text-xs transition-all cursor-pointer shadow-2xs whitespace-nowrap flex items-center gap-1 ${
                                   order.selectedSupplier?.schemeType === 'PAYLATER' || order.selectedSupplier?.isPaylater
-                                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                                    ? 'bg-emerald-700 hover:bg-emerald-800'
                                     : 'bg-indigo-600 hover:bg-indigo-700'
                                 }`}
                               >
@@ -1191,7 +1192,7 @@ export default function Materials() {
                               type="button"
                               onClick={() => exportPurchaseRequestPdf(order)}
                               title="Unduh Dokumen PR PDF"
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300 font-extrabold text-[11px] shadow-2xs cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300 font-extrabold text-xs shadow-2xs cursor-pointer transition-colors"
                             >
                               <Download size={12} className="text-slate-700" />
                               <span>PR</span>
@@ -1201,7 +1202,7 @@ export default function Materials() {
                                 type="button"
                                 onClick={() => exportPurchaseOrderPdf(order)}
                                 title="Unduh Dokumen PO PDF"
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-blue-100 text-blue-950 hover:bg-blue-200 border border-blue-400 font-extrabold text-[11px] shadow-2xs cursor-pointer transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-blue-100 text-blue-950 hover:bg-blue-200 border border-blue-400 font-extrabold text-xs shadow-2xs cursor-pointer transition-colors"
                               >
                                 <FileText size={12} className="text-blue-800" />
                                 <span>PO</span>
@@ -1212,7 +1213,7 @@ export default function Materials() {
                                 type="button"
                                 onClick={() => exportGoodsReceiptPdf(order)}
                                 title="Unduh Bukti Terima Barang GRN PDF"
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-teal-100 text-teal-950 hover:bg-teal-200 border border-teal-400 font-extrabold text-[11px] shadow-2xs cursor-pointer transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-teal-100 text-teal-950 hover:bg-teal-200 border border-teal-400 font-extrabold text-xs shadow-2xs cursor-pointer transition-colors"
                               >
                                 <FileCheck size={12} className="text-teal-800" />
                                 <span>GRN</span>
@@ -1224,7 +1225,7 @@ export default function Materials() {
                                   type="button"
                                   onClick={() => setViewEvidenceOrder(order)}
                                   title="Lihat Bukti Bon Pembayaran & Transfer Bank"
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-100 text-emerald-950 hover:bg-emerald-200 border border-emerald-400 font-extrabold text-[11px] shadow-2xs cursor-pointer transition-colors"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-100 text-emerald-950 hover:bg-emerald-200 border border-emerald-400 font-extrabold text-xs shadow-2xs cursor-pointer transition-colors"
                                 >
                                   <Receipt size={12} className="text-emerald-800" />
                                   <span>Bukti Bayar</span>
@@ -1233,7 +1234,7 @@ export default function Materials() {
                                   type="button"
                                   onClick={() => exportPaymentVoucherPdf(order)}
                                   title="Unduh Voucher Pelunasan Kas PDF"
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-teal-100 text-teal-950 hover:bg-teal-200 border border-teal-400 font-extrabold text-[11px] shadow-2xs cursor-pointer transition-colors"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-teal-100 text-teal-950 hover:bg-teal-200 border border-teal-400 font-extrabold text-xs shadow-2xs cursor-pointer transition-colors"
                                 >
                                   <Download size={12} className="text-teal-800" />
                                   <span>Voucher</span>
@@ -1260,12 +1261,12 @@ export default function Materials() {
                               {/* Material Line Items Sub-Table */}
                               <div className="rounded-lg border border-slate-200/90 bg-white overflow-hidden shadow-2xs">
                                 <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-950 flex items-center justify-between">
-                                  <span className="text-[11px] font-black uppercase text-white tracking-wide flex items-center gap-1.5">
+                                  <span className="text-xs font-black uppercase text-white tracking-wide flex items-center gap-1.5">
                                     <Layers size={13} className="text-amber-400" />
                                     <span>Rincian Material & Spesifikasi ({itemsList.length} Baris)</span>
                                   </span>
                                   {order.purpose && (
-                                    <span className="text-[11px] text-slate-300 font-medium italic">
+                                    <span className="text-xs text-slate-300 font-medium italic">
                                       Keperluan: {order.purpose}
                                     </span>
                                   )}
@@ -1273,7 +1274,7 @@ export default function Materials() {
 
                                 <table className="w-full text-left text-xs border-collapse">
                                   <thead>
-                                    <tr className="bg-slate-100 border-b border-slate-200 text-[10px] font-black text-slate-900 uppercase tracking-wider">
+                                    <tr className="bg-slate-100 border-b border-slate-200 text-xs font-black text-slate-900 uppercase tracking-wider">
                                       <th className="py-1.5 px-2.5 w-9 text-center">No</th>
                                       <th className="py-1.5 px-2.5 text-left">Nama Material</th>
                                       <th className="py-1.5 px-2.5 text-left">Spesifikasi Teknis</th>
@@ -1300,20 +1301,20 @@ export default function Materials() {
                                           <td className="py-1.5 px-2.5 font-bold text-slate-950 text-left">{itm.item}</td>
                                           <td className="py-1.5 px-2.5 text-left">
                                             {itm.specifications ? (
-                                              <span className="text-slate-800 font-semibold bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded text-[10px]">
+                                              <span className="text-slate-800 font-semibold bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded text-xs">
                                                 {itm.specifications}
                                               </span>
                                             ) : (
-                                              <span className="italic text-slate-400 text-[10px]">-</span>
+                                              <span className="italic text-slate-400 text-xs">-</span>
                                             )}
                                           </td>
                                           <td className="py-1.5 px-2.5 text-left">
                                             {itm.wbsCode ? (
-                                              <span className="font-mono text-indigo-950 bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded text-[10px] font-black">
+                                              <span className="font-mono text-indigo-950 bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded text-xs font-black">
                                                 {itm.wbsCode}
                                               </span>
                                             ) : (
-                                              <span className="text-amber-950 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded text-[10px] font-black">
+                                              <span className="text-amber-950 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded text-xs font-black">
                                                 Non-RAB
                                               </span>
                                             )}
@@ -1349,10 +1350,10 @@ export default function Materials() {
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
                                 {/* 1. Approver Chain */}
                                 <div className="p-2.5 rounded-lg bg-white border border-slate-200/90 space-y-1.5 shadow-2xs">
-                                  <span className="text-[10px] font-black uppercase text-slate-900 block border-b border-slate-100 pb-1">
+                                  <span className="text-xs font-black uppercase text-slate-900 block border-b border-slate-100 pb-1">
                                     Alur & Otorisasi Personel
                                   </span>
-                                  <div className="space-y-1 text-[11px]">
+                                  <div className="space-y-1 text-xs">
                                     <div className="flex items-center justify-between">
                                       <span className="text-slate-500 font-bold">1. QC/SPV:</span>
                                       <span className="font-extrabold text-slate-950 truncate max-w-[140px]">
@@ -1377,13 +1378,13 @@ export default function Materials() {
                                 {/* 2. Supplier info */}
                                 {order.selectedSupplier && (
                                   <div className="p-2.5 rounded-lg bg-purple-50/60 border border-purple-200/80 space-y-1.5 shadow-2xs">
-                                    <span className="text-[10px] font-black uppercase text-purple-950 block border-b border-purple-200/60 pb-1">
+                                    <span className="text-xs font-black uppercase text-purple-950 block border-b border-purple-200/60 pb-1">
                                       Vendor Terpilih (PO)
                                     </span>
                                     <div className="font-black text-purple-950 text-xs truncate">
                                       {order.selectedSupplier.supplierName}
                                     </div>
-                                    <div className="text-[11px] font-semibold text-purple-900 truncate">
+                                    <div className="text-xs font-semibold text-purple-900 truncate">
                                       {order.selectedSupplier.contact ? `Kontak: ${order.selectedSupplier.contact}` : (order.selectedSupplier.location || 'Lokal')}
                                     </div>
                                     <div className="text-xs font-black text-purple-950 font-mono tabular-nums bg-purple-100/90 px-1.5 py-0.5 rounded border border-purple-200">
@@ -1395,13 +1396,13 @@ export default function Materials() {
                                 {/* 3. Dispatch info */}
                                 {order.dispatchInfo && (
                                   <div className="p-2.5 rounded-lg bg-sky-50/60 border border-sky-200/80 space-y-1.5 shadow-2xs">
-                                    <span className="text-[10px] font-black uppercase text-sky-950 block border-b border-sky-200/60 pb-1">
+                                    <span className="text-xs font-black uppercase text-sky-950 block border-b border-sky-200/60 pb-1">
                                       Status Pengiriman
                                     </span>
                                     <div className="font-black text-sky-950 text-xs truncate">
                                       Supir: {order.dispatchInfo.driverName || '-'} ({order.dispatchInfo.vehiclePlate || 'Kendaraan'})
                                     </div>
-                                    <div className="text-[11px] font-semibold text-sky-900 truncate">
+                                    <div className="text-xs font-semibold text-sky-900 truncate">
                                       Telp: {order.dispatchInfo.driverPhone || '-'} • ETA: {fmtDateStr(order.dispatchInfo.eta)}
                                     </div>
                                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -1410,7 +1411,7 @@ export default function Materials() {
                                           href={getImageUrl(order.dispatchInfo.suratJalanPhoto)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="text-[11px] font-black text-sky-950 bg-sky-100 hover:bg-sky-200 px-2 py-0.5 rounded border border-sky-300 inline-flex items-center gap-1 transition-colors"
+                                          className="text-xs font-black text-sky-950 bg-sky-100 hover:bg-sky-200 px-2 py-0.5 rounded border border-sky-300 inline-flex items-center gap-1 transition-colors"
                                         >
                                           <ExternalLink size={11} /> <span>Surat Jalan</span>
                                         </a>
@@ -1420,7 +1421,7 @@ export default function Materials() {
                                           href={getImageUrl(order.dispatchInfo.supplierNotaPhoto)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="text-[11px] font-black text-sky-950 bg-sky-100 hover:bg-sky-200 px-2 py-0.5 rounded border border-sky-300 inline-flex items-center gap-1 transition-colors"
+                                          className="text-xs font-black text-sky-950 bg-sky-100 hover:bg-sky-200 px-2 py-0.5 rounded border border-sky-300 inline-flex items-center gap-1 transition-colors"
                                         >
                                           <ExternalLink size={11} /> <span>Nota</span>
                                         </a>
@@ -1432,14 +1433,14 @@ export default function Materials() {
                                 {/* 4. Delivery Proof / GRN */}
                                 {order.deliveryProof && (
                                   <div className="p-2.5 rounded-lg bg-teal-50/60 border border-teal-200/80 space-y-1.5 shadow-2xs">
-                                    <span className="text-[10px] font-black uppercase text-teal-950 block border-b border-teal-200/60 pb-1">
+                                    <span className="text-xs font-black uppercase text-teal-950 block border-b border-teal-200/60 pb-1">
                                       Penerimaan Lapangan (GRN)
                                     </span>
                                     <div className="font-black text-teal-950 text-xs flex items-center gap-1.5">
                                       <CheckCircle2 size={13} className="text-teal-700" />
                                       <span>Kondisi: {order.deliveryProof.overallCondition || 'Good'}</span>
                                     </div>
-                                    <div className="text-[11px] font-semibold text-teal-900 truncate">
+                                    <div className="text-xs font-semibold text-teal-900 truncate">
                                       Penerima: {typeof order.deliveryProof.receivedBy === 'object' ? order.deliveryProof.receivedBy?.fullName : 'Staff Proyek'}
                                     </div>
                                     {order.deliveryProof.sitePhoto && (
@@ -1448,7 +1449,7 @@ export default function Materials() {
                                           href={getImageUrl(order.deliveryProof.sitePhoto)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="text-[11px] font-black text-teal-950 bg-teal-100 hover:bg-teal-200 px-2 py-0.5 rounded border border-teal-300 inline-flex items-center gap-1 transition-colors"
+                                          className="text-xs font-black text-teal-950 bg-teal-100 hover:bg-teal-200 px-2 py-0.5 rounded border border-teal-300 inline-flex items-center gap-1 transition-colors"
                                         >
                                           <ExternalLink size={11} /> <span>Foto Fisik</span>
                                         </a>
@@ -1461,34 +1462,34 @@ export default function Materials() {
                                 {order.paymentConfirmation && (
                                   <div className="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-200/80 space-y-1.5 shadow-2xs">
                                     <div className="flex items-center justify-between border-b border-emerald-200/60 pb-1">
-                                      <span className="text-[10px] font-black uppercase text-emerald-950">
+                                      <span className="text-xs font-black uppercase text-emerald-950">
                                         Pelunasan Kas (Lunas)
                                       </span>
                                       {order.paymentConfirmation.schemeApplied === 'PAYLATER' && (
-                                        <span className="text-[9px] font-black bg-emerald-200 text-emerald-900 px-1 py-0.2 rounded">
+                                        <span className="text-xs font-black bg-emerald-200 text-emerald-900 px-1 py-0.2 rounded">
                                           Paylater
                                         </span>
                                       )}
                                     </div>
                                     <div className="font-black text-emerald-950 text-xs flex items-center justify-between">
                                       <span>{formatRupiah(order.paymentConfirmation.amountPaid)}</span>
-                                      <span className="text-[10px] font-bold text-emerald-800">{order.paymentConfirmation.paymentMethod}</span>
+                                      <span className="text-xs font-bold text-emerald-800">{order.paymentConfirmation.paymentMethod}</span>
                                     </div>
-                                    <div className="text-[11px] font-semibold text-emerald-900 truncate">
+                                    <div className="text-xs font-semibold text-emerald-900 truncate">
                                       {typeof order.paymentConfirmation.confirmedBy === 'object' ? order.paymentConfirmation.confirmedBy?.fullName : 'Kasir'} • {fmtDateStr(order.paymentConfirmation.paymentDate)}
                                     </div>
                                     <div className="pt-1 border-t border-emerald-200/60 flex flex-wrap gap-1.5">
                                       <button
                                         type="button"
                                         onClick={() => setViewEvidenceOrder(order)}
-                                        className="text-[10px] font-black text-emerald-950 bg-emerald-100 hover:bg-emerald-200 px-2 py-0.5 rounded border border-emerald-300 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                        className="text-xs font-black text-emerald-950 bg-emerald-100 hover:bg-emerald-200 px-2 py-0.5 rounded border border-emerald-300 inline-flex items-center gap-1 transition-colors cursor-pointer"
                                       >
                                         <Receipt size={11} /> <span>Bukti Bayar</span>
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => exportPaymentVoucherPdf(order)}
-                                        className="text-[10px] font-black text-slate-900 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-300 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                        className="text-xs font-black text-slate-900 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-300 inline-flex items-center gap-1 transition-colors cursor-pointer"
                                       >
                                         <Download size={11} /> <span>Voucher</span>
                                       </button>
@@ -1575,12 +1576,12 @@ export default function Materials() {
                         {(() => {
                           const hasRab = (order.items || []).some((i) => i.isRabBased || i.wbsCode);
                           return hasRab ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">
+                            <span className="inline-flex items-center gap-1 text-xs font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">
                               <Layers size={10} />
                               <span>RAB Based</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-black text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                            <span className="inline-flex items-center gap-1 text-xs font-black text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
                               <Package size={10} />
                               <span>Non-RAB</span>
                             </span>
@@ -1602,28 +1603,28 @@ export default function Materials() {
                       </div>
 
                       {/* Configured Approvers Info Bar */}
-                      <div className="flex items-center gap-2 mt-2 pt-1 text-[11px] flex-wrap">
-                        <span className="text-[10px] uppercase font-bold text-text-muted">Alur Approver:</span>
+                      <div className="flex items-center gap-2 mt-2 pt-1 text-xs flex-wrap">
+                        <span className="text-xs uppercase font-bold text-text-muted">Alur Approver:</span>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
                           <UserCheck size={11} className="text-blue-600" />
-                          <span className="text-[10px] text-text-muted">QC:</span>
+                          <span className="text-xs text-text-muted">QC:</span>
                           <b>{typeof order.assignedReviewerId === 'object' ? (order.assignedReviewerId?.fullName || order.assignedReviewerId?.name) : (order.reviewedBy?.user?.fullName || order.reviewedBy?.user?.name || 'QC/SPV')}</b>
                         </span>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
                           <ShieldCheck size={11} className="text-indigo-600" />
-                          <span className="text-[10px] text-text-muted">Ops:</span>
+                          <span className="text-xs text-text-muted">Ops:</span>
                           <b>{typeof order.assignedOpsApproverId === 'object' ? (order.assignedOpsApproverId?.fullName || order.assignedOpsApproverId?.name) : (order.opsApprovedBy?.user?.fullName || order.opsApprovedBy?.user?.name || 'Ops Director')}</b>
                         </span>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
-                          <DollarSign size={11} className="text-emerald-600" />
-                          <span className="text-[10px] text-text-muted">Finance:</span>
+                          <DollarSign size={11} className="text-emerald-700" />
+                          <span className="text-xs text-text-muted">Finance:</span>
                           <b>{typeof order.assignedFinanceApproverId === 'object' ? (order.assignedFinanceApproverId?.fullName || order.assignedFinanceApproverId?.name) : (order.financeApprovedBy?.user?.fullName || order.financeApprovedBy?.user?.name || 'Finance Director')}</b>
                         </span>
                         {isOwner && ['PR_PENDING', 'Pending', 'PR_REVIEWED', 'PR_APPROVED'].includes(order.status) && (
                           <button
                             type="button"
                             onClick={() => handleOpenAssignModal(order)}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-all cursor-pointer text-[10px]"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-all cursor-pointer text-xs"
                             title="Ubah personel reviewer atau approver untuk transaksi ini (Owner Only)"
                           >
                             <SlidersHorizontal size={10} />
@@ -1640,7 +1641,7 @@ export default function Materials() {
                       type="button"
                       onClick={() => exportPurchaseRequestPdf(order)}
                       title="Unduh Dokumen PR PDF (Kop Surat & TTD Digital)"
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bg-secondary hover:bg-border text-text-primary text-[11px] font-bold transition-all cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bg-secondary hover:bg-border text-text-primary text-xs font-bold transition-all cursor-pointer"
                     >
                       <Download size={13} />
                       <span>PDF PR</span>
@@ -1651,7 +1652,7 @@ export default function Materials() {
                         type="button"
                         onClick={() => exportPurchaseOrderPdf(order)}
                         title="Unduh Dokumen PO PDF (Kop Surat & TTD Digital)"
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-[11px] font-bold transition-all cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-all cursor-pointer"
                       >
                         <Download size={13} />
                         <span>PDF PO</span>
@@ -1663,7 +1664,7 @@ export default function Materials() {
                         type="button"
                         onClick={() => exportGoodsReceiptPdf(order)}
                         title="Unduh Bukti Terima Barang GRN PDF"
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition-all cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-all cursor-pointer"
                       >
                         <Download size={13} />
                         <span>GRN PDF</span>
@@ -1676,7 +1677,7 @@ export default function Materials() {
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-border-light text-[11px] font-black text-text-muted uppercase">
+                      <tr className="border-b border-border-light text-xs font-black text-text-muted uppercase">
                         <th className="py-2 px-2 w-8">No</th>
                         <th className="py-2 px-2">Nama Material</th>
                         <th className="py-2 px-2 text-primary">Spesifikasi / Spec</th>
@@ -1693,11 +1694,11 @@ export default function Materials() {
                           <td className="py-2 px-2 font-bold text-text-primary">
                             {item.item}
                             {item.wbsCode || item.isRabBased ? (
-                              <span className="ml-1.5 px-1.5 py-0.2 rounded text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
+                              <span className="ml-1.5 px-1.5 py-0.2 rounded text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
                                 WBS: {item.wbsCode || 'RAB'}
                               </span>
                             ) : (
-                              <span className="ml-1.5 px-1.5 py-0.2 rounded text-[9px] bg-slate-100 text-slate-500 font-mono">
+                              <span className="ml-1.5 px-1.5 py-0.2 rounded text-xs bg-slate-100 text-slate-500 font-mono">
                                 Non-RAB
                               </span>
                             )}
@@ -1722,7 +1723,7 @@ export default function Materials() {
                     <button
                       type="button"
                       onClick={() => toggleExpandOrder(order._id!)}
-                      className="mt-2 text-[11px] font-bold text-primary flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                      className="mt-2 text-xs font-bold text-primary flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                     >
                       {isExpanded ? (
                         <>
@@ -1741,7 +1742,7 @@ export default function Materials() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4 pt-3 border-t border-border-light bg-slate-50/50 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 p-4 rounded-b-2xl">
                   <div className="flex items-center gap-4 text-xs">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-text-muted block">Total Anggaran / PO</span>
+                      <span className="text-xs uppercase font-bold text-text-muted block">Total Anggaran / PO</span>
                       <span className="text-sm font-black text-text-primary">
                         {formatRupiah(order.poTotalAmount || order.totalEstimatedBudget || order.costEstimate)}
                       </span>
@@ -1749,7 +1750,7 @@ export default function Materials() {
 
                     {order.selectedSupplier && (
                       <div>
-                        <span className="text-[10px] uppercase font-bold text-text-muted block">Vendor Terpilih</span>
+                        <span className="text-xs uppercase font-bold text-text-muted block">Vendor Terpilih</span>
                         <span className="text-xs font-bold text-text-primary">
                           {order.selectedSupplier.supplierName} ({order.selectedSupplier.location || 'Lokal'})
                         </span>
@@ -1825,7 +1826,7 @@ export default function Materials() {
                           setFinanceApproveOrder(order);
                           setFinancePassphrase('');
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 transition-all cursor-pointer shadow-xs"
                       >
                         Setujui PO (Finance & Budget)
                       </button>
@@ -1866,7 +1867,7 @@ export default function Materials() {
                         onClick={() => setPaymentOrder(order)}
                         className={`px-3 py-1.5 rounded-lg text-white font-bold text-xs transition-all cursor-pointer shadow-xs flex items-center gap-1.5 ${
                           order.selectedSupplier?.schemeType === 'PAYLATER' || order.selectedSupplier?.isPaylater
-                            ? 'bg-emerald-600 hover:bg-emerald-700'
+                            ? 'bg-emerald-700 hover:bg-emerald-800'
                             : 'bg-indigo-600 hover:bg-indigo-700'
                         }`}
                       >
@@ -1956,7 +1957,7 @@ export default function Materials() {
               </div>
               <div className="flex justify-between text-text-muted">
                 <span>Total Estimasi Anggaran:</span>
-                <span className="font-bold text-emerald-600">
+                <span className="font-bold text-emerald-700">
                   {formatRupiah(reviewModalOrder.totalEstimatedBudget || reviewModalOrder.costEstimate || 0)}
                 </span>
               </div>
@@ -1972,7 +1973,7 @@ export default function Materials() {
             <div className="mt-4">
               <label className="text-xs font-bold text-text-muted uppercase mb-1 block flex items-center justify-between">
                 <span>Catatan Hasil Reviu / Alasan Penolakan</span>
-                <span className="text-[10px] text-rose-500 font-semibold normal-case">(Wajib jika menolak)</span>
+                <span className="text-xs text-rose-600 font-semibold normal-case">(Wajib jika menolak)</span>
               </label>
               <textarea
                 value={reviewNotes}
@@ -1995,7 +1996,7 @@ export default function Materials() {
                 placeholder="Masukkan kata sandi/passphrase akun Anda..."
                 className="w-full p-2.5 text-xs rounded-xl border border-border-light bg-bg-white outline-none focus:border-primary font-medium"
               />
-              <p className="text-[10px] text-text-muted mt-1">
+              <p className="text-xs text-text-muted mt-1">
                 Passphrase keamanan diperlukan untuk memverifikasi otorisasi peninjau QC / Supervisor.
               </p>
             </div>
@@ -2133,7 +2134,7 @@ export default function Materials() {
                 type="button"
                 onClick={handleFinanceApproveSubmit}
                 disabled={financeApproving || !financePassphrase}
-                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
               >
                 {financeApproving ? 'Memverifikasi...' : 'Setujui PO (Tag Must Purchase)'}
               </button>
@@ -2240,7 +2241,7 @@ export default function Materials() {
             </div>
             <div className="hidden sm:block">
               <span className="text-xs font-black text-white">Dipilih</span>
-              <span className="text-[10px] text-slate-400 block font-medium">Bulk Action</span>
+              <span className="text-xs text-slate-400 block font-medium">Bulk Action</span>
             </div>
           </div>
 
@@ -2294,7 +2295,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('payment', pendingPaymentSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
               >
                 <CreditCard size={14} />
                 <span>Konfirmasi Bayar ({pendingPaymentSelected.length})</span>
@@ -2320,7 +2321,7 @@ export default function Materials() {
 
               {showExportMenu && (
                 <div className="absolute bottom-full mb-2 left-0 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-1.5 space-y-1 z-50 text-xs animate-in fade-in zoom-in-95">
-                  <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                  <div className="px-2 py-1 text-xs font-black uppercase tracking-wider text-slate-400 border-b border-slate-800">
                     Pilihan Ekspor Dokumen
                   </div>
 
@@ -2334,7 +2335,7 @@ export default function Materials() {
                         <FileText size={13} className="text-blue-400" />
                         <span>Purchase Order (PO)</span>
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-900/60 text-blue-300">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-blue-900/60 text-blue-300">
                         {exportablePoSelected.length}
                       </span>
                     </button>
@@ -2350,7 +2351,7 @@ export default function Materials() {
                         <FileCheck size={13} className="text-teal-400" />
                         <span>Penerimaan Barang (GRN)</span>
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-900/60 text-teal-300">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-teal-900/60 text-teal-300">
                         {exportableGrnSelected.length}
                       </span>
                     </button>
@@ -2366,7 +2367,7 @@ export default function Materials() {
                         <Receipt size={13} className="text-emerald-400" />
                         <span>Voucher Bukti Bayar / Kas</span>
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-900/60 text-emerald-300">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-900/60 text-emerald-300">
                         {exportablePaymentSelected.length}
                       </span>
                     </button>
@@ -2381,7 +2382,7 @@ export default function Materials() {
                       <FileText size={13} className="text-slate-400" />
                       <span>Purchase Request (PR)</span>
                     </span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">
+                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300">
                       {selectedOrders.length}
                     </span>
                   </button>

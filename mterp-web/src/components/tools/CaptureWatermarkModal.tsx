@@ -380,7 +380,7 @@ export default function CaptureWatermarkModal({
               <h3 className="text-sm font-bold text-white tracking-wide">
                 Kamera Bukti Fisik & Watermark ERP
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Foto wajib dilengkapi koordinat GPS dan cap waktu digital
               </p>
             </div>
@@ -399,7 +399,7 @@ export default function CaptureWatermarkModal({
             <span className="font-semibold text-slate-300">Alat:</span>
             <span className="text-cyan-300 font-bold truncate max-w-[200px]">{toolName}</span>
             <span className="text-slate-500">•</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
               {actionLabel}
             </span>
           </div>
@@ -407,15 +407,15 @@ export default function CaptureWatermarkModal({
           <div className="flex items-center gap-2">
             <MapPin size={13} className={coords ? 'text-emerald-400' : 'text-rose-400'} />
             {gpsLoading ? (
-              <span className="text-slate-400 animate-pulse text-[11px]">Mencari sinyal GPS...</span>
+              <span className="text-slate-400 animate-pulse text-xs">Mencari sinyal GPS...</span>
             ) : coords ? (
-              <span className="text-emerald-400 font-mono text-[11px] font-semibold">
+              <span className="text-emerald-400 font-mono text-xs font-semibold">
                 {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)} (±{coords.accuracy}m)
               </span>
             ) : manualOverride ? (
-              <span className="text-amber-400 font-semibold text-[11px]">Override Manual Disetujui</span>
+              <span className="text-amber-400 font-semibold text-xs">Override Manual Disetujui</span>
             ) : (
-              <span className="text-rose-400 font-semibold text-[11px]">GPS Tidak Terdeteksi</span>
+              <span className="text-rose-400 font-semibold text-xs">GPS Tidak Terdeteksi</span>
             )}
           </div>
         </div>
@@ -474,15 +474,15 @@ export default function CaptureWatermarkModal({
                   </div>
 
                   {/* Watermark preview simulation on camera */}
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-3 pt-8 text-[11px] text-slate-200 pointer-events-none">
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-3 pt-8 text-xs text-slate-200 pointer-events-none">
                     <div className="flex items-center justify-between text-cyan-400 font-bold text-xs mb-0.5">
                       <span>MTERP ASSET AUDIT</span>
-                      <span className="text-white text-[10px] font-mono">{getWIBTimeString()}</span>
+                      <span className="text-white text-xs font-mono">{getWIBTimeString()}</span>
                     </div>
                     <div className="text-slate-300 truncate">
                       <span className="font-semibold text-white">{toolName}</span> • {locationName}
                     </div>
-                    <div className="font-mono text-[10px] text-emerald-400 mt-0.5">
+                    <div className="font-mono text-xs text-emerald-400 mt-0.5">
                       {coords
                         ? `GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`
                         : manualOverride
@@ -520,9 +520,9 @@ export default function CaptureWatermarkModal({
                   type="checkbox"
                   checked={manualOverride}
                   onChange={(e) => setManualOverride(e.target.checked)}
-                  className="rounded border-slate-700 text-amber-500 focus:ring-amber-500"
+                  className="rounded border-slate-700 text-amber-700 focus:ring-amber-500"
                 />
-                <span className="text-[11px]">Override GPS (Asset Admin)</span>
+                <span className="text-xs">Override GPS (Asset Admin)</span>
               </label>
             )}
           </div>
@@ -558,7 +558,7 @@ export default function CaptureWatermarkModal({
                   type="button"
                   onClick={handleConfirm}
                   disabled={!isGpsValid}
-                  className="flex items-center gap-1.5 py-2 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-700/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="flex items-center gap-1.5 py-2 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-700/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Check size={15} />
                   <span>Gunakan Foto Ini</span>

@@ -56,13 +56,13 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   return: {
     label: 'Return / Pengembalian APD',
     bg: 'bg-emerald-500/15',
-    text: 'text-emerald-600 dark:text-emerald-400',
+    text: 'text-emerald-700 dark:text-emerald-400',
     border: 'border-emerald-500/30',
   },
   condition_check: {
     label: 'Inspeksi Kondisi Fisik',
     bg: 'bg-amber-500/15',
-    text: 'text-amber-600 dark:text-amber-400',
+    text: 'text-amber-700 dark:text-amber-400',
     border: 'border-amber-500/30',
   },
   note_added: {
@@ -164,7 +164,7 @@ export default function PPEHistoryDrawer({
           {/* Header */}
           <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                 <History className="w-6 h-6" />
               </div>
               <div>
@@ -176,11 +176,11 @@ export default function PPEHistoryDrawer({
                     Riwayat Audit & Bukti APD
                   </h2>
                   {isInUse ? (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/40">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/40">
                       Sedang Dipakai
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40">
                       Telah Dikembalikan
                     </span>
                   )}
@@ -230,19 +230,19 @@ export default function PPEHistoryDrawer({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3 text-xs">
               <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                <span className="text-slate-400 block text-[10px]">Aktivitas:</span>
+                <span className="text-slate-400 block text-xs">Aktivitas:</span>
                 <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
                   {usage.activityType}
                 </span>
               </div>
               <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                <span className="text-slate-400 block text-[10px]">Lokasi / Zona:</span>
+                <span className="text-slate-400 block text-xs">Lokasi / Zona:</span>
                 <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
                   {usage.location || usage.projectName || '-'}
                 </span>
               </div>
               <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60 col-span-2 sm:col-span-1">
-                <span className="text-slate-400 block text-[10px]">Inspektur K3:</span>
+                <span className="text-slate-400 block text-xs">Inspektur K3:</span>
                 <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
                   {usage.inspectorName || 'HSE Officer'}
                 </span>
@@ -304,7 +304,7 @@ export default function PPEHistoryDrawer({
                             ? 'border-emerald-500 text-emerald-500'
                             : isCheckOut
                             ? 'border-blue-500 text-blue-500'
-                            : 'border-amber-500 text-amber-500'
+                            : 'border-amber-500 text-amber-700'
                         }`}
                       >
                         <div
@@ -350,7 +350,7 @@ export default function PPEHistoryDrawer({
                           </div>
 
                           <div className="flex items-center gap-1.5">
-                            <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
+                            <MapPin className="w-4 h-4 text-rose-600 shrink-0" />
                             <span className="text-slate-400">Lokasi:</span>
                             <span className="font-semibold text-slate-800 dark:text-slate-100 line-clamp-1">
                               {item.location || usage.location || usage.projectName || 'Site Proyek'}
@@ -382,7 +382,7 @@ export default function PPEHistoryDrawer({
                           <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
                             <div className="flex items-center justify-between mb-2">
                               <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                <Camera className="w-3.5 h-3.5 text-amber-600" />
+                                <Camera className="w-3.5 h-3.5 text-amber-700" />
                                 Bukti Foto Fisik (Watermark GPS)
                               </span>
                               {evidence?.lat && evidence?.lng && (
@@ -390,7 +390,7 @@ export default function PPEHistoryDrawer({
                                   href={`https://maps.google.com/?q=${evidence.lat},${evidence.lng}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-0.5"
+                                  className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-0.5"
                                 >
                                   Buka di Google Maps
                                   <ExternalLink className="w-3 h-3" />
@@ -416,18 +416,18 @@ export default function PPEHistoryDrawer({
                               <div className="text-xs space-y-1.5 flex-1">
                                 {evidence?.lat && evidence?.lng ? (
                                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                                    <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                                    <MapPin className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                                     <span>
                                       GPS: <code className="font-mono bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">{evidence.lat.toFixed(6)}, {evidence.lng.toFixed(6)}</code>
                                     </span>
                                     {evidence?.accuracy && (
-                                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">
+                                      <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">
                                         ±{Math.round(evidence.accuracy)}m
                                       </span>
                                     )}
                                   </div>
                                 ) : evidence?.isManualGpsOverride ? (
-                                  <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">
+                                  <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-semibold">
                                     <AlertTriangle className="w-3 h-3" />
                                     GPS Manual Override Disahkan
                                   </div>
@@ -436,7 +436,7 @@ export default function PPEHistoryDrawer({
                                 )}
 
                                 {evidence?.capturedAt && (
-                                  <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                                  <div className="text-xs text-slate-400 flex items-center gap-1">
                                     <Clock className="w-3 h-3" />
                                     Waktu Kamera:{' '}
                                     {new Date(evidence.capturedAt).toLocaleTimeString('id-ID', {
@@ -453,7 +453,7 @@ export default function PPEHistoryDrawer({
 
                         {/* Storage rule note if purged */}
                         {isPurged && (
-                          <div className="mt-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-900/60 text-slate-500 text-[11px] flex items-center gap-1.5">
+                          <div className="mt-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-900/60 text-slate-500 text-xs flex items-center gap-1.5">
                             <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             <span>
                               Foto fisik telah diarsip/dihapus otomatis sesuai kebijakan efisiensi penyimpanan server. Metadata koordinat tetap terjaga.

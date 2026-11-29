@@ -39,7 +39,7 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   return: {
     label: 'Return / Kembali',
     bg: 'bg-emerald-500/15',
-    text: 'text-emerald-600 dark:text-emerald-400',
+    text: 'text-emerald-700 dark:text-emerald-400',
     border: 'border-emerald-500/30',
   },
   hand_over: {
@@ -57,7 +57,7 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   relocation: {
     label: 'Relokasi Bin/Rak',
     bg: 'bg-amber-500/15',
-    text: 'text-amber-600 dark:text-amber-400',
+    text: 'text-amber-700 dark:text-amber-400',
     border: 'border-amber-500/30',
   },
   maintenance_in: {
@@ -69,7 +69,7 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   maintenance_out: {
     label: 'Selesai Service',
     bg: 'bg-emerald-500/15',
-    text: 'text-emerald-600 dark:text-emerald-400',
+    text: 'text-emerald-700 dark:text-emerald-400',
     border: 'border-emerald-500/30',
   },
   condition_change: {
@@ -158,7 +158,7 @@ export default function ToolMovementsDrawer({
               <span className="text-xs">Memuat jejak audit pergerakan alat...</span>
             </div>
           ) : error ? (
-            <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-500 font-semibold text-center">
+            <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-600 font-semibold text-center">
               {error}
             </div>
           ) : movements.length === 0 ? (
@@ -196,11 +196,11 @@ export default function ToolMovementsDrawer({
                       {/* Top bar: Action tag & timestamp */}
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${badge.bg} ${badge.text} ${badge.border}`}
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${badge.bg} ${badge.text} ${badge.border}`}
                         >
                           {badge.label}
                         </span>
-                        <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
                           <Calendar size={12} />
                           <span>{formatDateTime(m.createdAt || m.evidence?.serverTime || new Date())}</span>
                         </div>
@@ -222,14 +222,14 @@ export default function ToolMovementsDrawer({
                       {/* Personnel details */}
                       <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
                         <div>
-                          <span className="text-[10px] uppercase font-bold text-slate-400 block">Operator:</span>
+                          <span className="text-xs uppercase font-bold text-slate-400 block">Operator:</span>
                           <span className="font-semibold text-slate-800 dark:text-white">
                             {m.byUserId?.fullName || 'Petugas'}
                           </span>
                         </div>
                         {m.assignedTo && (
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Penerima / Pemegang:</span>
+                            <span className="text-xs uppercase font-bold text-slate-400 block">Penerima / Pemegang:</span>
                             <span className="font-semibold text-blue-600 dark:text-blue-400">
                               {m.assignedTo.fullName}
                             </span>
@@ -237,7 +237,7 @@ export default function ToolMovementsDrawer({
                         )}
                         {m.projectId && (
                           <div className="col-span-2">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Proyek:</span>
+                            <span className="text-xs uppercase font-bold text-slate-400 block">Proyek:</span>
                             <span className="font-semibold text-slate-800 dark:text-slate-200">
                               {m.projectId.nama}
                             </span>
@@ -246,13 +246,13 @@ export default function ToolMovementsDrawer({
                       </div>
 
                       {/* GPS & Evidence */}
-                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700/60 text-[11px] flex-wrap">
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700/60 text-xs flex-wrap">
                         {hasGps ? (
                           <a
                             href={`https://maps.google.com/?q=${m.evidence.lat},${m.evidence.lng}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline font-mono font-semibold"
+                            className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:underline font-mono font-semibold"
                           >
                             <MapPin size={12} />
                             <span>
@@ -261,11 +261,11 @@ export default function ToolMovementsDrawer({
                             <ExternalLink size={10} />
                           </a>
                         ) : m.evidence?.isManualGpsOverride ? (
-                          <span className="text-amber-500 font-semibold text-[10px]">
+                          <span className="text-amber-700 font-semibold text-xs">
                             Override Manual GPS (Asset Admin)
                           </span>
                         ) : (
-                          <span className="text-slate-400 text-[10px]">GPS N/A</span>
+                          <span className="text-slate-400 text-xs">GPS N/A</span>
                         )}
 
                         {m.qty > 1 && (
@@ -292,12 +292,12 @@ export default function ToolMovementsDrawer({
                               className="w-20 h-20 rounded-lg object-cover border border-slate-300 dark:border-slate-700 shadow-sm cursor-zoom-in hover:opacity-90 transition-opacity"
                             />
                           </PhotoView>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <span className="text-xs text-slate-500 dark:text-slate-400">
                             Klik untuk memperbesar bukti watermark
                           </span>
                         </div>
                       ) : isPurged ? (
-                        <div className="flex items-center gap-2 py-1.5 px-2.5 rounded-lg bg-slate-200/50 dark:bg-slate-900/60 border border-slate-300/60 dark:border-slate-700/60 text-[10px] text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center gap-2 py-1.5 px-2.5 rounded-lg bg-slate-200/50 dark:bg-slate-900/60 border border-slate-300/60 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400">
                           <Database size={13} className="text-cyan-500 shrink-0" />
                           <span>
                             Foto fisik telah dibersihkan otomatis dari disk (Storage Optimized). Metadata audit GPS & waktu tetap permanen.

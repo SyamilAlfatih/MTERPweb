@@ -525,7 +525,7 @@ export default function MyPayments() {
                     />
                   </div>
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg w-fit mb-2.5">
-                    <span>🏗️</span>
+                    <span></span>
                     <span>{slip.projectName || slip.projectId?.nama || 'Kantor / Non-Proyek'}</span>
                   </div>
                   <div className="text-xl font-bold text-text-primary mb-2 max-sm:text-lg">{formatRp(slip.earnings.netPay)}</div>
@@ -581,7 +581,7 @@ export default function MyPayments() {
               {/* Period & Project */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85em', color: '#047857', background: '#ECFDF5', border: '1px solid #A7F3D0', padding: '8px 14px', borderRadius: 8, fontWeight: 600 }}>
-                  <span>🏗️</span>
+                  <span></span>
                   <span>Proyek: {selectedSlip.projectName || selectedSlip.projectId?.nama || 'Kantor / Non-Proyek'}</span>
                   {(selectedSlip.projectLocation || selectedSlip.projectId?.lokasi) && (
                     <span style={{ fontSize: '0.85em', opacity: 0.85 }}>({selectedSlip.projectLocation || selectedSlip.projectId?.lokasi})</span>

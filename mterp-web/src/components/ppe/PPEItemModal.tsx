@@ -307,7 +307,7 @@ export default function PPEItemModal({
         {/* Modal Header */}
         <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               <Package className="w-6 h-6" />
             </div>
             <div>
@@ -334,7 +334,7 @@ export default function PPEItemModal({
             onClick={() => setActiveTab('general')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'general'
-                ? 'border-amber-600 text-amber-600 dark:text-amber-400'
+                ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -346,7 +346,7 @@ export default function PPEItemModal({
             onClick={() => setActiveTab('regulations')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'regulations'
-                ? 'border-amber-600 text-amber-600 dark:text-amber-400'
+                ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -358,7 +358,7 @@ export default function PPEItemModal({
             onClick={() => setActiveTab('sop')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'sop'
-                ? 'border-amber-600 text-amber-600 dark:text-amber-400'
+                ? 'border-amber-600 text-amber-700 dark:text-amber-400'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
@@ -385,7 +385,7 @@ export default function PPEItemModal({
               {/* Template Picker */}
               <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
                 <label className="block text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-amber-600" />
+                  <ShieldCheck className="w-4 h-4 text-amber-700" />
                   Pilih dari Repositori Standar Regulasi K3 (Template Acuan):
                 </label>
                 <select
@@ -401,7 +401,7 @@ export default function PPEItemModal({
                     </option>
                   ))}
                 </select>
-                <p className="text-[11px] text-amber-700 dark:text-amber-300/80 mt-1.5">
+                <p className="text-xs text-amber-700 dark:text-amber-300/80 mt-1.5">
                   Memilih template otomatis mengisi pasal Permenakertrans 8/2010, standar SNI, OSHA, checklist inspeksi, dan SOP pemakaian.
                 </p>
               </div>
@@ -424,7 +424,7 @@ export default function PPEItemModal({
 
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                    Nama Item APD <span className="text-rose-500">*</span>
+                    Nama Item APD <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="modal-ppe-name"
@@ -535,7 +535,7 @@ export default function PPEItemModal({
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                    <span>Gudang Penyimpanan Terdaftar</span> <span className="text-rose-500">*</span>
+                    <span>Gudang Penyimpanan Terdaftar</span> <span className="text-rose-600">*</span>
                   </label>
                   <select
                     id="modal-ppe-warehouse"
@@ -558,14 +558,14 @@ export default function PPEItemModal({
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Lokasi APD wajib terdaftar resmi di sistem pergudangan MTERP.
                   </p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                    <Package className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                    <Package className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                     <span>Zona / Rak / Bin Spesifik (Opsional)</span>
                   </label>
                   <input
@@ -576,7 +576,7 @@ export default function PPEItemModal({
                     onChange={(e) => setBinRef(e.target.value)}
                     className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Nomor rak atau bin penyimpanan di dalam gudang terpilih.
                   </p>
                 </div>
@@ -605,7 +605,7 @@ export default function PPEItemModal({
                   ) : (
                     <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-slate-400 shrink-0">
                       <Camera className="w-6 h-6 mb-1" />
-                      <span className="text-[10px]">No Photo</span>
+                      <span className="text-xs">No Photo</span>
                     </div>
                   )}
 
@@ -624,7 +624,7 @@ export default function PPEItemModal({
                       <Upload className="w-4 h-4 text-slate-500" />
                       Unggah Foto APD
                     </label>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-xs text-slate-400 mt-1">
                       Mendukung format JPG, PNG, atau WebP (Maksimal 10MB).
                     </p>
                   </div>
@@ -773,7 +773,7 @@ export default function PPEItemModal({
                   <button
                     type="button"
                     onClick={() => handleAddListItem(setWearingSteps)}
-                    className="text-xs text-amber-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+                    className="text-xs text-amber-700 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Tambah Langkah
@@ -810,7 +810,7 @@ export default function PPEItemModal({
                   <button
                     type="button"
                     onClick={() => handleAddListItem(setPreUseInspection)}
-                    className="text-xs text-amber-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+                    className="text-xs text-amber-700 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Tambah Poin Inspeksi
@@ -847,7 +847,7 @@ export default function PPEItemModal({
                   <button
                     type="button"
                     onClick={() => handleAddListItem(setMaintenance)}
-                    className="text-xs text-amber-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+                    className="text-xs text-amber-700 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Tambah Aturan Perawatan
@@ -885,7 +885,7 @@ export default function PPEItemModal({
                     <button
                       type="button"
                       onClick={() => handleAddListItem(setDos)}
-                      className="text-[11px] text-emerald-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       <Plus className="w-3 h-3" /> Tambah
                     </button>
@@ -919,7 +919,7 @@ export default function PPEItemModal({
                     <button
                       type="button"
                       onClick={() => handleAddListItem(setDonts)}
-                      className="text-[11px] text-rose-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-xs text-rose-600 font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       <Plus className="w-3 h-3" /> Tambah
                     </button>

@@ -713,7 +713,7 @@ export default function Home() {
                 <Clock size={20} className="text-amber-300" />
               </div>
               <div>
-                <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest block leading-none">
+                <span className="text-xs font-bold text-white/60 uppercase tracking-widest block leading-none">
                   WIB Real-Time
                 </span>
                 <span className="text-lg font-black text-white tabular-nums tracking-wider leading-tight">
@@ -736,7 +736,7 @@ export default function Home() {
                   <AlertCircle size={18} className="text-slate-950 shrink-0" />
                 )}
                 <div>
-                  <span className="block text-[10px] uppercase font-bold tracking-wider leading-none text-slate-900/80">
+                  <span className="block text-xs uppercase font-bold tracking-wider leading-none text-slate-900/80">
                     {t('home.attendance.label', isWorkerRole ? 'Presensi Mandiri' : 'Pusat Presensi')}
                   </span>
                   <span className="block font-black text-slate-950 text-xs sm:text-sm leading-tight">
@@ -852,7 +852,7 @@ export default function Home() {
 
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none text-xs">
-              <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider mr-1 hidden sm:inline">
+              <span className="text-xs font-bold text-text-muted uppercase tracking-wider mr-1 hidden sm:inline">
                 Filter:
               </span>
               {[
@@ -882,7 +882,7 @@ export default function Home() {
             <section className="space-y-3">
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                  <Sparkles size={16} className="text-amber-500" />
+                  <Sparkles size={16} className="text-amber-700" />
                   <h2 className="text-xs font-black text-text-muted uppercase tracking-widest m-0">
                     Primary Key Workspaces
                   </h2>
@@ -1068,7 +1068,7 @@ export default function Home() {
                         <span className="text-xs sm:text-sm font-black text-text-primary leading-tight tracking-tight truncate w-full group-hover:text-primary transition-colors">
                           {label}
                         </span>
-                        <span className="text-[11px] text-text-muted font-medium mt-0.5 leading-tight truncate w-full">
+                        <span className="text-xs text-text-muted font-medium mt-0.5 leading-tight truncate w-full">
                           {sub}
                         </span>
                       </button>
@@ -1086,14 +1086,14 @@ export default function Home() {
           <div className="bg-bg-white rounded-2xl border border-border-light/90 p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                   <ShieldCheck size={18} />
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-text-primary m-0 leading-tight">
                     Shift & Attendance
                   </h3>
-                  <span className="text-[10px] text-text-muted font-medium">
+                  <span className="text-xs text-text-muted font-medium">
                     {user?.fullName?.split(' ')[0]}'s Record
                   </span>
                 </div>
@@ -1117,12 +1117,12 @@ export default function Home() {
             ) : todayAttendance?.checkIn?.time ? (
               <div className="space-y-3">
                 <div className="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-xl flex items-start gap-2.5">
-                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 size={18} className="text-emerald-700 shrink-0 mt-0.5" />
                   <div className="min-w-0 flex-1">
                     <span className="text-xs font-black text-emerald-900 block leading-tight">
                       Clocked In Today
                     </span>
-                    <span className="text-[11px] text-emerald-700 font-medium block mt-0.5">
+                    <span className="text-xs text-emerald-700 font-medium block mt-0.5">
                       Check-in time:{' '}
                       <strong className="font-bold">
                         {formatWIBDate(new Date(todayAttendance.checkIn.time), {
@@ -1160,12 +1160,12 @@ export default function Home() {
             ) : (
               <div className="space-y-3">
                 <div className="p-3 bg-amber-50/80 border border-amber-200 rounded-xl flex items-start gap-2.5">
-                  <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+                  <AlertCircle size={18} className="text-amber-700 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs font-black text-amber-900 block leading-tight">
                       Not Clocked In Yet
                     </span>
-                    <span className="text-[11px] text-amber-700 font-medium block mt-0.5">
+                    <span className="text-xs text-amber-700 font-medium block mt-0.5">
                       Please record your attendance for today's shift.
                     </span>
                   </div>
@@ -1192,7 +1192,7 @@ export default function Home() {
                   {t('home.updates.title', 'Site Updates')}
                 </h3>
                 {!loadingUpdates && updates.length > 0 && (
-                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">
+                  <span className="text-xs font-black px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">
                     {updates.length}
                   </span>
                 )}
@@ -1211,7 +1211,7 @@ export default function Home() {
             </div>
 
             {/* Filter Tabs for Updates */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none text-[11px]">
+            <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none text-xs">
               {[
                 { id: 'all', label: 'All' },
                 { id: 'project', label: 'Projects' },
@@ -1269,17 +1269,17 @@ export default function Home() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1 mb-0.5">
-                          <span className="text-[10px] font-black text-text-muted uppercase tracking-wider truncate">
+                          <span className="text-xs font-black text-text-muted uppercase tracking-wider truncate">
                             {update.title}
                           </span>
-                          <span className="text-[10px] text-text-muted shrink-0 font-medium">
+                          <span className="text-xs text-text-muted shrink-0 font-medium">
                             {formatTimeAgo(update.timestamp)}
                           </span>
                         </div>
                         <p className="text-xs font-bold text-text-primary m-0 truncate group-hover:text-primary transition-colors leading-snug">
                           {update.description}
                         </p>
-                        <p className="text-[11px] text-text-muted mt-0.5 mb-0 font-medium truncate leading-tight">
+                        <p className="text-xs text-text-muted mt-0.5 mb-0 font-medium truncate leading-tight">
                           {update.subtitle}
                         </p>
                       </div>
@@ -1296,7 +1296,7 @@ export default function Home() {
               <span className="text-xs font-black uppercase tracking-widest text-white/70">
                 System Quick Info
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-amber-300">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 text-amber-300">
                 WIB GMT+7
               </span>
             </div>

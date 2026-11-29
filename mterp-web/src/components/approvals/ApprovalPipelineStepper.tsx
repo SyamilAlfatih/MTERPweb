@@ -16,7 +16,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
           Alur Otorisasi
         </span>
-        <span className="text-[11px] font-medium text-slate-500">
+        <span className="text-xs font-medium text-slate-500">
           {steps.filter((s) => s.state === 'done').length} / {steps.length} tahap selesai
         </span>
       </div>
@@ -27,7 +27,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
 
           const iconClasses =
             step.state === 'done'
-              ? 'border-emerald-600 bg-emerald-600 text-white'
+              ? 'border-emerald-600 bg-emerald-700 text-white'
               : step.state === 'current'
                 ? 'border-blue-600 bg-blue-50 text-blue-700'
                 : step.state === 'rejected'
@@ -81,12 +81,12 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
               <div className="min-w-0 flex-1 pb-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-bold text-slate-900">{step.label}</p>
-                  <span className={`text-[11px] font-semibold ${statusColor}`}>
+                  <span className={`text-xs font-semibold ${statusColor}`}>
                     {statusText}
                   </span>
                 </div>
 
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
                   <span>{step.actorName || step.actorRole || 'Belum ditentukan'}</span>
                   {step.timestamp && (
                     <>
@@ -105,7 +105,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
                 </div>
 
                 {step.notes && (
-                  <p className="mt-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-600">
+                  <p className="mt-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600">
                     {step.notes}
                   </p>
                 )}

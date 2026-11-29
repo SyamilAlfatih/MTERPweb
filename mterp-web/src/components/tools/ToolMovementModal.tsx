@@ -320,7 +320,7 @@ export default function ToolMovementModal({
             {/* Action Type Selector */}
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-                Jenis Tindakan / Pergerakan Alat <span className="text-rose-500">*</span>
+                Jenis Tindakan / Pergerakan Alat <span className="text-rose-600">*</span>
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {(Object.keys(ACTION_CONFIG) as MovementAction[]).map((actKey) => {
@@ -342,7 +342,7 @@ export default function ToolMovementModal({
                   );
                 })}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 italic">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">
                 {ACTION_CONFIG[action].desc}
               </p>
             </div>
@@ -351,7 +351,7 @@ export default function ToolMovementModal({
             {(action === 'check_out' || action === 'hand_over') && (
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                  Teknisi / Penanggung Jawab Penerima <span className="text-rose-500">*</span>
+                  Teknisi / Penanggung Jawab Penerima <span className="text-rose-600">*</span>
                 </label>
                 <div className="relative">
                   <User size={16} className="absolute left-3 top-2.5 text-slate-400" />
@@ -408,7 +408,7 @@ export default function ToolMovementModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Fasilitas Gudang
                     </label>
                     <select
@@ -431,7 +431,7 @@ export default function ToolMovementModal({
 
                   {availableZones.length > 0 ? (
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                         Zona Gudang
                       </label>
                       <select
@@ -449,7 +449,7 @@ export default function ToolMovementModal({
                     </div>
                   ) : (
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                         Label / Rak / Bin Lokasi
                       </label>
                       <input
@@ -467,7 +467,7 @@ export default function ToolMovementModal({
                 {availableRacks.length > 0 && (
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                         Rak
                       </label>
                       <select
@@ -485,7 +485,7 @@ export default function ToolMovementModal({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                         Bin / Kotak
                       </label>
                       {availableBins.length > 0 ? (
@@ -569,7 +569,7 @@ export default function ToolMovementModal({
                 <span className="font-bold text-slate-800 dark:text-white">
                   Kebijakan Optimasi Penyimpanan Server (Disk Storage Saving):
                 </span>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Foto pergerakan sebelumnya akan secara otomatis dihapus dari harddisk server untuk menghemat kuota, sementara jejak audit & koordinat GPS tetap tersimpan permanen.
                 </p>
               </div>
@@ -578,7 +578,7 @@ export default function ToolMovementModal({
             {/* Photo Capture Section */}
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Bukti Foto Fisik & Watermark GPS <span className="text-rose-500">*</span>
+                Bukti Foto Fisik & Watermark GPS <span className="text-rose-600">*</span>
               </label>
 
               {capturedPhoto ? (
@@ -590,11 +590,11 @@ export default function ToolMovementModal({
                       className="w-16 h-16 rounded-lg object-cover border border-slate-300 dark:border-slate-700 shadow-sm"
                     />
                     <div className="text-xs">
-                      <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+                      <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
                         <ShieldCheck size={14} />
                         <span>Foto & Watermark Siap</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                         {capturedPhoto.lat !== null
                           ? `GPS: ${capturedPhoto.lat.toFixed(5)}, ${capturedPhoto.lng?.toFixed(5)}`
                           : 'GPS: Override Manual'}
