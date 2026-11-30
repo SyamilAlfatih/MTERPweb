@@ -8,16 +8,11 @@ interface SheetProps {
   onClose: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  /** Wider panel on desktop */
   size?: 'sm' | 'md' | 'lg';
 }
 
 const WIDTH = { sm: 'sm:max-w-[420px]', md: 'sm:max-w-[560px]', lg: 'sm:max-w-[760px]' };
 
-/**
- * Bottom sheet on phones, centered dialog on larger screens (sheets.md).
- * Grabber, Esc / scrim / close button to dismiss, focus trap, safe-area padding.
- */
 export default function Sheet({ open, title, onClose, children, footer, size = 'md' }: SheetProps) {
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, { isActive: open, onEscape: onClose });

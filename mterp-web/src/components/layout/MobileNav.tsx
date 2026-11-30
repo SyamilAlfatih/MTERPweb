@@ -29,11 +29,6 @@ const OFFICE_ROLES = [
 
 const WORKER_ROLES = ['worker', 'tukang', 'helper'];
 
-/**
- * Apple-style bottom tab bar on mobile (<1024px) with <=5 tabs (tab-bars.md):
- * Home, Absensi, Tugas, Material/Gaji (role-aware), and Lainnya (opens a Sheet).
- * Respects safe-area-inset-bottom and 44x44 touch targets.
- */
 export default function MobileNav() {
   const { t } = useTranslation();
   const location = useLocation();

@@ -439,7 +439,7 @@ export default function AttendanceRecap() {
       overtimeProjectId: (dayData as any)?.overtimeProjectId || dayData?.projectId || selectedProject || (projects[0]?._id || ''),
       dailyRate: dayData?.dailyRate || worker.dailyRate || 150000,
       notes: dayData?.manualAdjustment?.reason || dayData?.notes || dayData?.permitReason || '',
-      authMode: (user as any)?.twoFactorEnabled ? 'totp' : 'passphrase',
+      authMode: user?.twoFactorEnabled ? 'totp' : 'passphrase',
       totpCode: '',
       passphrase: '',
       errorMsg: '',

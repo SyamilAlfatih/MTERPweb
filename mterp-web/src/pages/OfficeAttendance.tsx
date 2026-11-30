@@ -42,7 +42,7 @@ import { PhotoView } from 'react-photo-view';
 import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
 import { useIsActiveTab } from '../contexts/TabsContext';
-import { Card, Button, Input, Badge, Alert, TrustBadge, Sheet } from '../components/shared';
+import { Card, Button, Input, Badge, Alert, TrustBadge, getRecordTrustTier, Sheet } from '../components/shared';
 import { formatDate as formatWIBDate, formatTime as formatWIBTime, todayWIB, wibDate } from '../utils/date';
 import { OfflineAttendanceBanner } from '../components/attendance/OfflineAttendanceBanner';
 import { useImageCompression } from '../utils/useImageCompression';
@@ -2512,25 +2512,26 @@ export default function OfficeAttendance() {
                           <span>{item.workSummary}</span>
                         </div>
                       )}
-                      {/* 4-Tier Trust Badge in Office Team Card */}
                       <div className="pt-1.5 flex items-center justify-between gap-2 border-t border-border-light/50 mt-1">
-                        {item.record?.entrySource === 'manual_override' || item.record?.trustStatus === 'manual_override' ? (
-                          <TrustBadge
-                            tier="manual_override"
-                            actor={item.record?.manualAdjustment?.adjustedByName || 'Admin'}
-                            detail={item.record?.manualAdjustment?.reason}
-                            compact
-                          />
-                        ) : item.record?.trustStatus === 'incomplete_checkout' ? (
-                          <TrustBadge tier="incomplete_checkout" compact />
-                        ) : item.checkInPhoto ? (
-                          <TrustBadge tier="verified_camera" compact />
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                            <AlertCircle size={12} aria-hidden="true" />
-                            <span>Tanpa Foto Check-In</span>
-                          </span>
-                        )}
+                        {(() => {
+                          const tier = getRecordTrustTier(item.record) ?? (item.checkInPhoto ? 'verified_camera' : null);
+                          if (tier) {
+                            return (
+                              <TrustBadge
+                                tier={tier}
+                                actor={item.record?.manualAdjustment?.adjustedByName}
+                                detail={item.record?.manualAdjustment?.reason}
+                                compact
+                              />
+                            );
+                          }
+                          return (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                              <AlertCircle size={12} aria-hidden="true" />
+                              <span>Tanpa Foto Check-In</span>
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
                   ) : item.status === 'Permit' ? (

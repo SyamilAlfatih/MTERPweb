@@ -1,4 +1,5 @@
 import { ShieldCheck, Users, AlertTriangle, UserCog, Clock, CalendarOff } from 'lucide-react';
+import type { AttendanceRecord } from '../../types';
 
 export type TrustTier =
   | 'verified_camera'
@@ -8,9 +9,22 @@ export type TrustTier =
   | 'overtime_only'
   | 'permit';
 
+export function getRecordTrustTier(record?: AttendanceRecord | null): TrustTier | null {
+  if (!record) return null;
+  if (record.entrySource === 'manual_override' || record.trustStatus === 'manual_override') {
+    return 'manual_override';
+  }
+  if (record.trustStatus === 'incomplete_checkout') return 'incomplete_checkout';
+  if (record.entrySource === 'overtime_only' || record.trustStatus === 'overtime_only') {
+    return 'overtime_only';
+  }
+  if (record.sessionId || record.trustStatus === 'verified_session') return 'verified_session';
+  if (record.checkIn?.photo) return 'verified_camera';
+  return null;
+}
+
 interface TrustBadgeProps {
   tier?: TrustTier | string | null;
-  /** Name of the person who authorised a manual override */
   actor?: string;
   detail?: string;
   compact?: boolean;
@@ -25,9 +39,6 @@ const TIERS: Record<TrustTier, { label: string; icon: typeof ShieldCheck; cls: s
   permit: { label: 'Izin / Cuti', icon: CalendarOff, cls: 'bg-slate-100 text-slate-800 border-slate-300' },
 };
 
-/**
- * Single source for the attendance trust tiers. Always icon + text, never color alone.
- */
 export default function TrustBadge({ tier, actor, detail, compact = false }: TrustBadgeProps) {
   const cfg = tier ? TIERS[tier as TrustTier] : undefined;
   if (!cfg) return null;

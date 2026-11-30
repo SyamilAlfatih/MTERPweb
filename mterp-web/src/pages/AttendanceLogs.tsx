@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { PhotoView } from 'react-photo-view';
 import api from '../api/api';
 import { useAuth } from '../contexts/AuthContext';
-import { Card, Button, EmptyState, CostInput, TrustBadge } from '../components/shared';
+import { Card, Button, EmptyState, CostInput, TrustBadge, getRecordTrustTier } from '../components/shared';
 import {
   formatDate as formatWIBDate,
   formatTime as formatWIBTime,
@@ -1551,23 +1551,11 @@ export default function AttendanceLogs() {
                                 {statusStyle.label}
                               </span>
                               <TrustBadge
-                                tier={
-                                  (record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override'
-                                    ? 'manual_override'
-                                    : (record as any).trustStatus === 'incomplete_checkout'
-                                      ? 'incomplete_checkout'
-                                      : (record as any).entrySource === 'overtime_only' || (record as any).trustStatus === 'overtime_only'
-                                        ? 'overtime_only'
-                                        : record.sessionId || (record as any).trustStatus === 'verified_session'
-                                          ? 'verified_session'
-                                          : record.checkIn?.photo
-                                            ? 'verified_camera'
-                                            : null
-                                }
-                                actor={(record as any).manualAdjustment?.adjustedByName}
+                                tier={getRecordTrustTier(record)}
+                                actor={record.manualAdjustment?.adjustedByName}
                                 detail={
-                                  (record as any).manualAdjustment?.reason
-                                    ? `Koreksi Manual oleh ${(record as any).manualAdjustment?.adjustedByName || 'Atasan'}: ${(record as any).manualAdjustment?.reason}`
+                                  record.manualAdjustment?.reason
+                                    ? `Koreksi Manual oleh ${record.manualAdjustment.adjustedByName || 'Atasan'}: ${record.manualAdjustment.reason}`
                                     : undefined
                                 }
                                 compact
@@ -1757,18 +1745,8 @@ export default function AttendanceLogs() {
                               {statusStyle.label}
                             </span>
                             <TrustBadge
-                              tier={
-                                (record as any).entrySource === 'manual_override' || (record as any).trustStatus === 'manual_override'
-                                  ? 'manual_override'
-                                  : (record as any).trustStatus === 'incomplete_checkout'
-                                    ? 'incomplete_checkout'
-                                    : record.sessionId || (record as any).trustStatus === 'verified_session'
-                                      ? 'verified_session'
-                                      : record.checkIn?.photo
-                                        ? 'verified_camera'
-                                        : null
-                              }
-                              actor={(record as any).manualAdjustment?.adjustedByName}
+                              tier={getRecordTrustTier(record)}
+                              actor={record.manualAdjustment?.adjustedByName}
                               compact
                             />
                             <span className="text-xs font-bold text-text-muted">{formatDateDisplay(record.date)}</span>

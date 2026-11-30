@@ -18,6 +18,6 @@ export { default as AriaLiveRegion } from './AriaLiveRegion';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export { default as SignaturePad } from './SignaturePad';
 export { default as Sheet } from './Sheet';
-export { default as TrustBadge } from './TrustBadge';
+export { default as TrustBadge, getRecordTrustTier } from './TrustBadge';
 export { default as FeedbackHost } from './FeedbackHost';
 export type { TrustTier } from './TrustBadge';

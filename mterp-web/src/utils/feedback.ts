@@ -1,8 +1,3 @@
-/**
- * In-app feedback (replaces window.alert / window.confirm).
- * alerts.md: "Avoid using an alert merely to provide information" and
- * "Always use 'Cancel' to title a button that cancels the alert's action".
- */
 export type ToastKind = 'success' | 'error' | 'info';
 
 export interface ToastItem {
