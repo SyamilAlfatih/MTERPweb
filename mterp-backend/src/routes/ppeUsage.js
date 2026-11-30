@@ -765,6 +765,11 @@ router.post('/', auth, upload.single('photo'), async (req, res) => {
       return res.status(400).json({ msg: 'Pekerja wajib dipilih' });
     }
 
+    if (['worker', 'tukang', 'helper'].includes(req.user.role) && String(workerId) !== String(req.user._id)) {
+      if (req.file) deletePhysicalFile(req.file.path);
+      return res.status(403).json({ msg: 'Akses ditolak. Pekerja hanya dapat mencatat pemakaian APD untuk diri sendiri.' });
+    }
+
     if (typeof ppeItems === 'string') {
       try {
         ppeItems = JSON.parse(ppeItems);
@@ -938,6 +943,11 @@ router.put('/:id/return', auth, upload.single('photo'), async (req, res) => {
     if (!usage) {
       if (req.file) deletePhysicalFile(req.file.path);
       return res.status(404).json({ msg: 'Catatan pemakaian APD tidak ditemukan' });
+    }
+
+    if (['worker', 'tukang', 'helper'].includes(req.user.role) && String(usage.workerId) !== String(req.user._id)) {
+      if (req.file) deletePhysicalFile(req.file.path);
+      return res.status(403).json({ msg: 'Akses ditolak. Pekerja hanya dapat mengembalikan APD milik sendiri.' });
     }
 
     if (usage.status === 'returned') {

@@ -98,6 +98,16 @@ router.get('/:id', auth, async (req, res) => {
       return res.status(404).json({ msg: 'Project not found' });
     }
 
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      const uid = req.user._id.toString();
+      const isCreator = (project.createdBy?._id || project.createdBy)?.toString() === uid;
+      const isAssigned = Array.isArray(project.assignedTo)
+        && project.assignedTo.some((member) => (member?._id || member)?.toString() === uid);
+      if (!isCreator && !isAssigned) {
+        return res.status(403).json({ msg: 'Access denied. Project is not assigned to you.' });
+      }
+    }
+
     // Auto-migrate legacy projects to unified WBS ProjectTask hierarchy
     await ensureProjectTasksFromLegacy(project._id);
 
@@ -1552,6 +1562,16 @@ router.get('/:id/documents', auth, async (req, res) => {
 
     if (!project) {
       return res.status(404).json({ msg: 'Project not found' });
+    }
+
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      const uid = req.user._id.toString();
+      const isCreator = (project.createdBy?._id || project.createdBy)?.toString() === uid;
+      const isAssigned = Array.isArray(project.assignedTo)
+        && project.assignedTo.some((member) => (member?._id || member)?.toString() === uid);
+      if (!isCreator && !isAssigned) {
+        return res.status(403).json({ msg: 'Access denied. Project is not assigned to you.' });
+      }
     }
 
     let docs = project.documentFiles || [];

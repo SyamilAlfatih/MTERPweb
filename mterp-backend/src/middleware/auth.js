@@ -63,7 +63,7 @@ const auth = async (req, res, next) => {
 
 // Role-based access control middleware
 const roleHierarchy = {
-  owner: ['owner', 'director', 'president_director', 'operational_director', 'admin', 'admin_project', 'supervisor', 'site_manager'],
+  owner: ['owner'],
   director: ['director', 'president_director', 'operational_director', 'owner'],
   project_manager: ['project_manager', 'site_manager', 'director', 'operational_director', 'president_director', 'owner'],
   supervisor: ['supervisor', 'site_manager', 'admin_project', 'foreman', 'owner'],

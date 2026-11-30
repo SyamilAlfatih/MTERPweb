@@ -172,6 +172,13 @@ router.get('/:id', auth, async (req, res) => {
       return res.status(404).json({ msg: 'Request not found' });
     }
 
+    if (['worker', 'tukang', 'helper'].includes(req.user.role)) {
+      const requesterId = (request.requestedBy?._id || request.requestedBy)?.toString();
+      if (requesterId !== req.user._id.toString()) {
+        return res.status(403).json({ msg: 'Access denied. You can only view your own requests.' });
+      }
+    }
+
     res.json(request);
   } catch (error) {
     console.error('Get request error:', error);

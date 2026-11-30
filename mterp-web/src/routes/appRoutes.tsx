@@ -138,15 +138,7 @@ export function getRouteMetadata(pathname: string, translate?: (key: string, def
   return { title: 'MTERP', icon: Briefcase };
 }
 
-const USERS_ALLOWED_ROLES = [
-  'owner',
-  'director',
-  'president_director',
-  'operational_director',
-  'admin_project',
-  'supervisor',
-  'site_manager',
-] as const;
+const USERS_ALLOWED_ROLES = ['owner'] as const;
 
 const FIELD_WORKER_ROLES = ['worker', 'tukang', 'helper'] as const;
 
@@ -264,7 +256,7 @@ export function renderProtectedRoutes() {
       <Route
         path="/approval-config"
         element={
-          <RoleRoute allowedRoles={EXECUTIVE_ROLES}>
+          <RoleRoute allowedRoles={['owner']}>
             <ApprovalConfig />
           </RoleRoute>
         }
