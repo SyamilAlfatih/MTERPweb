@@ -33,7 +33,7 @@ export default function Badge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1 font-bold uppercase tracking-[0.4px] rounded-full border ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 font-semibold tabular-nums rounded-full border ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
       style={style}
     >
       {Icon && <Icon size={size === 'small' ? 12 : 14} aria-hidden="true" />}

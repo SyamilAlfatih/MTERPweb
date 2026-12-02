@@ -138,7 +138,7 @@ export default function CostInput({
           name={name}
           type="text"
           inputMode="numeric"
-          className={`w-full font-mono tabular-nums border outline-none transition-all ${
+          className={`w-full font-mono tabular-nums border outline-none transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)] ${
             align === 'right' ? 'text-right' : 'text-left'
           } ${
             compact

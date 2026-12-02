@@ -20,4 +20,6 @@ export { default as SignaturePad } from './SignaturePad';
 export { default as Sheet } from './Sheet';
 export { default as TrustBadge, getRecordTrustTier } from './TrustBadge';
 export { default as FeedbackHost } from './FeedbackHost';
+export { default as AnimatedIcon, ANIMATED_ICONS } from './AnimatedIcon';
 export type { TrustTier } from './TrustBadge';
+export type { AnimatedIconName, AnimatedIconHandle, AnimatedIconComponent } from './AnimatedIcon';
