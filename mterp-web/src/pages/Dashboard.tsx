@@ -269,7 +269,7 @@ export default function Dashboard() {
     return (
         <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6 animate-in fade-in duration-200">
             {/* ─── 1. EXECUTIVE COMMAND HEADER ────────────────────────────────────────── */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs relative overflow-hidden transition-all">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs relative overflow-hidden transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 {/* Background ambient accent */}
                 <div className="absolute -right-20 -top-20 w-80 h-80 bg-primary/5 dark:bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -301,7 +301,7 @@ export default function Dashboard() {
                             <button
                                 type="button"
                                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs ${
+                                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs ${
                                     dropdownOpen || selectedProject
                                         ? 'bg-primary text-white border-primary shadow-primary/20'
                                         : 'bg-slate-50 dark:bg-slate-800/80 text-text-primary border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -391,7 +391,7 @@ export default function Dashboard() {
                             type="button"
                             onClick={() => fetchDashboard(true)}
                             disabled={refreshing}
-                            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-text-secondary hover:text-text-primary hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-text-secondary hover:text-text-primary hover:bg-slate-100 dark:hover:bg-slate-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer active:scale-95 disabled:opacity-50"
                             title="Segarkan Data"
                         >
                             <RefreshCw size={16} className={refreshing ? 'animate-spin text-primary' : ''} />
@@ -403,7 +403,7 @@ export default function Dashboard() {
             {/* ─── 2. HIGH-IMPACT EXECUTIVE KPI BENTO GRID ───────────────────────────── */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Portofolio Proyek */}
-                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
+                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Portofolio Proyek</span>
                         <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
@@ -440,7 +440,7 @@ export default function Dashboard() {
                 </Card>
 
                 {/* Realisasi Anggaran & Biaya */}
-                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
+                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Realisasi Biaya Lapangan</span>
                         <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-100 dark:border-amber-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
@@ -456,7 +456,7 @@ export default function Dashboard() {
                         <div className="mt-3.5 space-y-1.5">
                             <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                 <div
-                                    className={`h-full rounded-full transition-all duration-700 ease-out ${
+                                    className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-700 ease-out ${
                                         budgetPercent > 90 ? 'bg-rose-500' : budgetPercent > 75 ? 'bg-amber-500' : 'bg-primary'
                                     }`}
                                     style={{ width: `${Math.min(budgetPercent, 100)}%` }}
@@ -479,7 +479,7 @@ export default function Dashboard() {
                 </Card>
 
                 {/* Rata-Rata Progres Fisik */}
-                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
+                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Rata-Rata Progres Fisik</span>
                         <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
@@ -499,7 +499,7 @@ export default function Dashboard() {
                         <div className="mt-3.5 space-y-1.5">
                             <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                 <div
-                                    className="h-full bg-emerald-500 rounded-full transition-all duration-700 ease-out"
+                                    className="h-full bg-emerald-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-700 ease-out"
                                     style={{ width: `${Math.min(data.avgProgress, 100)}%` }}
                                 />
                             </div>
@@ -520,7 +520,7 @@ export default function Dashboard() {
                 </Card>
 
                 {/* Status Tugas & Eksekusi */}
-                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-all shadow-xs group">
+                <Card className="!p-5 flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 hover:border-primary/40 dark:hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs group">
                     <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Status Tugas Proyek</span>
                         <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/40 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
@@ -857,12 +857,12 @@ export default function Dashboard() {
                                 {data.wageSummary.totalWages > 0 ? (
                                     <>
                                         <div 
-                                            className="h-full bg-emerald-500 transition-all duration-500" 
+                                            className="h-full bg-emerald-500 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500" 
                                             style={{ width: `${Math.round((data.wageSummary.totalPaid / data.wageSummary.totalWages) * 100)}%` }}
                                             title="Terbayar"
                                         />
                                         <div 
-                                            className="h-full bg-rose-500 transition-all duration-500" 
+                                            className="h-full bg-rose-500 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500" 
                                             style={{ width: `${Math.round((data.wageSummary.totalUnpaid / data.wageSummary.totalWages) * 100)}%` }}
                                             title="Belum Terbayar"
                                         />
@@ -986,7 +986,7 @@ export default function Dashboard() {
                                     key={f.key}
                                     type="button"
                                     onClick={() => setWorkerStatusFilter(f.key)}
-                                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                                         workerStatusFilter === f.key
                                             ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
                                             : 'bg-slate-100 dark:bg-slate-800 text-text-secondary hover:text-text-primary'
@@ -1125,7 +1125,7 @@ export default function Dashboard() {
                                     <div
                                         key={idx}
                                         onClick={() => handleNavigate(navItem.route)}
-                                        className="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center justify-between gap-3 group shadow-2xs"
+                                        className="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center justify-between gap-3 group shadow-2xs"
                                     >
                                         <div className="flex items-center gap-3 min-w-0">
                                             <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${navItem.color}`}>
@@ -1140,7 +1140,7 @@ export default function Dashboard() {
                                                 </p>
                                             </div>
                                         </div>
-                                        <ArrowRight size={14} className="text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
+                                        <ArrowRight size={14} className="text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-[transform,background-color,border-color,color,opacity,box-shadow] shrink-0" />
                                     </div>
                                 );
                             })}

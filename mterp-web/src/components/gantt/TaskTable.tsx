@@ -438,7 +438,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                   <span className="text-xs">{task.percentComplete || 0}%</span>
                                   <div className="w-10 h-2 bg-slate-200 rounded-full overflow-hidden shadow-inner">
                                     <div
-                                      className={`h-full rounded-full transition-all ${task.percentComplete === 100 ? 'bg-emerald-500' : 'bg-blue-600'}`}
+                                      className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] ${task.percentComplete === 100 ? 'bg-emerald-500' : 'bg-blue-600'}`}
                                       style={{ width: `${task.percentComplete || 0}%` }}
                                     />
                                   </div>

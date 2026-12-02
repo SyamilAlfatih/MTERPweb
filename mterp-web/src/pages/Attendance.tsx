@@ -721,7 +721,7 @@ export default function Attendance() {
             <div className="flex items-start gap-0">
               {/* Step 1: Check In */}
               <div className={`flex items-center gap-2 flex-1 ${hasCheckedIn ? 'completed' : isPermit ? 'skipped' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedIn ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : isPermit ? 'bg-purple-100 text-purple-600' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedIn ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : isPermit ? 'bg-purple-100 text-purple-600' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
                   {hasCheckedIn ? <Check size={14} /> : isPermit ? <CalendarOff size={14} /> : <span>1</span>}
                 </div>
                 <div className="flex flex-col">
@@ -736,7 +736,7 @@ export default function Attendance() {
 
               {/* Step 2: Working */}
               <div className={`flex items-center gap-2 flex-1 ${(hasCheckedIn && !hasCheckedOut) ? 'active' : hasCheckedOut ? 'completed' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : (hasCheckedIn && !hasCheckedOut) ? 'bg-gradient-to-br from-primary to-primary-light text-white shadow-[0_2px_8px_rgba(99,102,241,0.3)] animate-[pulse-ring_2s_ease_infinite]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : (hasCheckedIn && !hasCheckedOut) ? 'bg-gradient-to-br from-primary to-primary-light text-white shadow-[0_2px_8px_rgba(99,102,241,0.3)] animate-[pulse-ring_2s_ease_infinite]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
                   {hasCheckedIn && !hasCheckedOut ? (
                     <Timer size={14} />
                   ) : hasCheckedOut ? (
@@ -757,7 +757,7 @@ export default function Attendance() {
 
               {/* Step 3: Check Out */}
               <div className={`flex items-center gap-2 flex-1 ${hasCheckedOut ? 'completed' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
                   {hasCheckedOut ? <Check size={14} /> : <span>3</span>}
                 </div>
                 <div className="flex flex-col">
@@ -822,7 +822,7 @@ export default function Attendance() {
                   <button
                     key={p._id}
                     onClick={() => setSelectedProjectId(p._id)}
-                    className={`flex items-center gap-4 p-3.5 rounded-xl border transition-all text-left cursor-pointer active:scale-[0.99] ${
+                    className={`flex items-center gap-4 p-3.5 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left cursor-pointer active:scale-[0.99] ${
                       selectedProjectId === p._id
                         ? 'border-primary bg-primary-bg shadow-xs ring-1 ring-primary/30'
                         : 'border-border-light bg-bg-white hover:border-primary/50'
@@ -902,7 +902,7 @@ export default function Attendance() {
           </div>
 
           <button
-            className={`w-full flex items-center justify-center gap-2 p-4 border-none rounded-lg text-base font-bold cursor-pointer transition-all duration-150 text-white bg-gradient-to-br from-emerald-600 to-emerald-500 shadow-[0_4px_14px_rgba(5,150,105,0.35)] hover:not(:disabled):-translate-y-[1px] hover:not(:disabled):shadow-[0_6px_20px_rgba(5,150,105,0.45)] ${checkInDisabled || loading || !checkInPhoto || !selectedProjectId ? 'opacity-50 cursor-not-allowed hover:-translate-y-0 hover:shadow-none' : ''}`}
+            className={`w-full flex items-center justify-center gap-2 p-4 border-none rounded-lg text-base font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 text-white bg-gradient-to-br from-emerald-600 to-emerald-500 shadow-[0_4px_14px_rgba(5,150,105,0.35)] hover:not(:disabled):-translate-y-[1px] hover:not(:disabled):shadow-[0_6px_20px_rgba(5,150,105,0.45)] ${checkInDisabled || loading || !checkInPhoto || !selectedProjectId ? 'opacity-50 cursor-not-allowed hover:-translate-y-0 hover:shadow-none' : ''}`}
             onClick={handleCheckIn}
             disabled={loading || checkInDisabled || !selectedProjectId || !checkInPhoto}
           >
@@ -976,7 +976,7 @@ export default function Attendance() {
           </div>
 
           <button
-            className={`w-full flex items-center justify-center gap-2 p-4 border-none rounded-lg text-base font-bold cursor-pointer transition-all duration-150 text-white bg-gradient-to-br from-red-600 to-red-500 shadow-[0_4px_14px_rgba(220,38,38,0.35)] hover:not(:disabled):-translate-y-[1px] hover:not(:disabled):shadow-[0_6px_20px_rgba(220,38,38,0.45)] ${!photo || loading ? 'opacity-50 cursor-not-allowed hover:-translate-y-0 hover:shadow-none' : ''}`}
+            className={`w-full flex items-center justify-center gap-2 p-4 border-none rounded-lg text-base font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 text-white bg-gradient-to-br from-red-600 to-red-500 shadow-[0_4px_14px_rgba(220,38,38,0.35)] hover:not(:disabled):-translate-y-[1px] hover:not(:disabled):shadow-[0_6px_20px_rgba(220,38,38,0.45)] ${!photo || loading ? 'opacity-50 cursor-not-allowed hover:-translate-y-0 hover:shadow-none' : ''}`}
             onClick={handleCheckOut}
             disabled={loading || !photo}
           >
@@ -1018,7 +1018,7 @@ export default function Attendance() {
 
       {/* Quick Actions */}
       <div className="flex flex-col gap-2 mb-6">
-        <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-all duration-150 hover:border-primary hover:shadow-sm group" onClick={() => setKasbonOpen(true)}>
+        <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:border-primary hover:shadow-sm group" onClick={() => setKasbonOpen(true)}>
           <div className="w-[36px] h-[36px] rounded-md flex items-center justify-center shrink-0 bg-amber-100 group-hover:bg-amber-200 transition-colors">
             <DollarSign size={18} color="#D97706" />
           </div>
@@ -1028,7 +1028,7 @@ export default function Attendance() {
 
         {isSupervisor && (
           <>
-            <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-all duration-150 hover:border-primary hover:shadow-sm group" onClick={() => navigate('/attendance-logs')}>
+            <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:border-primary hover:shadow-sm group" onClick={() => navigate('/attendance-logs')}>
               <div className="w-[36px] h-[36px] rounded-md flex items-center justify-center shrink-0 bg-indigo-50 group-hover:bg-indigo-100 transition-colors">
                 <FileText size={18} color="#6366F1" />
               </div>
@@ -1036,7 +1036,7 @@ export default function Attendance() {
               <ChevronRight size={16} color="var(--text-muted)" />
             </button>
 
-            <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-all duration-150 hover:border-primary hover:shadow-sm group" onClick={() => navigate('/attendance-recap')}>
+            <button className="flex items-center gap-3 p-3 bg-bg-white border border-border rounded-lg cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:border-primary hover:shadow-sm group" onClick={() => navigate('/attendance-recap')}>
               <div className="w-[36px] h-[36px] rounded-md flex items-center justify-center shrink-0 bg-emerald-50 group-hover:bg-emerald-100 transition-colors">
                 <Users size={18} color="#059669" />
               </div>

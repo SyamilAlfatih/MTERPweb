@@ -112,7 +112,7 @@ export const ViewSidebar: React.FC<ViewSidebarProps> = ({
               type="button"
               onClick={() => onSelectView(item.id)}
               title={isCollapsed ? `${item.label} - ${item.description}` : item.description}
-              className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs transition-all duration-150 relative cursor-pointer ${
+              className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 relative cursor-pointer ${
                 isActive
                   ? 'bg-blue-600 text-white font-semibold shadow-xs'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 hover:translate-x-0.5'

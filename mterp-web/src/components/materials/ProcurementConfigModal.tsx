@@ -198,7 +198,7 @@ export function ProcurementConfigModal({
               type="button"
               onClick={handleSaveGlobalConfig}
               disabled={savingGlobalConfig}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-all cursor-pointer shadow-xs disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Save size={14} />
               <span>{savingGlobalConfig ? 'Menyimpan...' : 'Simpan Kebijakan Global untuk Seluruh PR'}</span>

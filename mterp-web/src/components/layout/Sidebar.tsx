@@ -134,7 +134,7 @@ export default function Sidebar() {
 
       {/* Brand Header */}
       <div
-        className={`flex items-center gap-3 pb-5 border-b border-border-light mb-2 transition-all duration-200 ${
+        className={`flex items-center gap-3 pb-5 border-b border-border-light mb-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 ${
           isCollapsed ? 'justify-center' : 'justify-start'
         }`}
       >

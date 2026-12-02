@@ -726,7 +726,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => navigate(attendanceRoute)}
-              className="group bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-between sm:justify-center gap-3 cursor-pointer active:scale-[0.98]"
+              className="group bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-md hover:shadow-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 flex items-center justify-between sm:justify-center gap-3 cursor-pointer active:scale-[0.98]"
               style={{ touchAction: 'manipulation' }}
             >
               <div className="flex items-center gap-2 text-left">
@@ -780,14 +780,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleSelectAll}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold text-text-secondary hover:text-text-primary bg-bg-white border border-border-light hover:border-primary/40 transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold text-text-secondary hover:text-text-primary bg-bg-white border border-border-light hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs active:scale-95"
               >
                 Select All
               </button>
               <button
                 type="button"
                 onClick={handleResetCards}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-text-muted hover:text-text-primary bg-bg-white border border-border-light hover:border-primary/40 transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-text-muted hover:text-text-primary bg-bg-white border border-border-light hover:border-primary/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs active:scale-95"
               >
                 <RotateCcw size={13} />
                 <span>Reset Defaults</span>
@@ -795,7 +795,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setIsCustomizing(false)}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary-light transition-all shadow-sm cursor-pointer active:scale-95"
+                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary-light transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm cursor-pointer active:scale-95"
               >
                 <Check size={14} />
                 <span>Done</span>
@@ -823,7 +823,7 @@ export default function Home() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search tools, modules, actions..."
-                  className="w-full pl-10 pr-9 py-2 rounded-xl text-sm bg-bg-secondary/40 border border-border-light focus:outline-hidden focus:border-primary focus:bg-bg-white transition-all text-text-primary placeholder:text-text-muted/70"
+                  className="w-full pl-10 pr-9 py-2 rounded-xl text-sm bg-bg-secondary/40 border border-border-light focus:outline-hidden focus:border-primary focus:bg-bg-white transition-[transform,background-color,border-color,color,opacity,box-shadow] text-text-primary placeholder:text-text-muted/70"
                 />
                 {searchQuery && (
                   <button
@@ -841,7 +841,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setIsCustomizing(true)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-text-secondary hover:text-primary bg-bg-secondary/40 hover:bg-primary/10 border border-border-light hover:border-primary/30 transition-all cursor-pointer shrink-0"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-text-secondary hover:text-primary bg-bg-secondary/40 hover:bg-primary/10 border border-border-light hover:border-primary/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                   title="Customize card layout"
                 >
                   <SlidersHorizontal size={14} />
@@ -865,7 +865,7 @@ export default function Home() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveCategory(tab.id as 'all' | CardCategory)}
-                  className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all duration-150 cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 cursor-pointer border ${
                     activeCategory === tab.id
                       ? 'bg-primary text-white border-primary shadow-xs'
                       : 'bg-bg-secondary/50 text-text-secondary border-border-light/60 hover:bg-bg-secondary hover:text-text-primary'
@@ -914,12 +914,12 @@ export default function Home() {
                             navigate(getCardRoute(card));
                           }
                         }}
-                        className={`group w-full h-full p-5 bg-bg-white rounded-2xl border-2 transition-all duration-200 cursor-pointer text-left flex flex-col justify-between ${
+                        className={`group w-full h-full p-5 bg-bg-white rounded-2xl border transition-[transform,border-color,box-shadow] duration-150 ease-[var(--ease-out)] cursor-pointer text-left flex flex-col justify-between ${
                           isCustomizing
                             ? isVisible
                               ? 'border-emerald-500/70 ring-2 ring-emerald-500/20 shadow-sm'
                               : 'opacity-40 border-dashed border-border-medium hover:opacity-70'
-                            : 'border-border-light/80 hover:border-primary/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98]'
+                            : 'border-border-light shadow-xs [@media(hover:hover)_and_(pointer:fine)]:hover:border-border-medium [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md active:scale-[0.98]'
                         }`}
                         style={{ touchAction: 'manipulation', minHeight: '140px' }}
                       >
@@ -937,7 +937,7 @@ export default function Home() {
 
                           {isCustomizing ? (
                             <div
-                              className={`w-7 h-7 rounded-full flex items-center justify-center text-white transition-all shadow-2xs ${
+                              className={`w-7 h-7 rounded-full flex items-center justify-center text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs ${
                                 isVisible ? 'bg-emerald-500' : 'bg-slate-400'
                               }`}
                             >
@@ -999,7 +999,7 @@ export default function Home() {
                     setActiveCategory('all');
                     setIsCustomizing(true);
                   }}
-                  className="mt-3 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-xs hover:bg-primary-light transition-all cursor-pointer"
+                  className="mt-3 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-xs hover:bg-primary-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                 >
                   Adjust Workspace Cards
                 </button>
@@ -1029,19 +1029,19 @@ export default function Home() {
                             navigate(getCardRoute(card));
                           }
                         }}
-                        className={`group flex flex-col items-start p-3.5 sm:p-4 bg-bg-white rounded-2xl border-2 transition-all duration-200 cursor-pointer text-left w-full relative ${
+                        className={`group flex flex-col items-start p-3.5 sm:p-4 bg-bg-white rounded-2xl border transition-[transform,border-color,box-shadow] duration-150 ease-[var(--ease-out)] cursor-pointer text-left w-full relative ${
                           isCustomizing
                             ? isVisible
                               ? 'border-emerald-500/70 ring-2 ring-emerald-500/20 shadow-sm'
                               : 'opacity-40 border-dashed border-border-medium hover:opacity-70'
-                            : 'border-border-light/80 hover:border-primary/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:scale-[0.97]'
+                            : 'border-border-light shadow-xs [@media(hover:hover)_and_(pointer:fine)]:hover:border-border-medium [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md active:scale-[0.97]'
                         }`}
                         style={{ touchAction: 'manipulation', minHeight: '118px' }}
                       >
                         {/* Customization corner badge */}
                         {isCustomizing && (
                           <div
-                            className={`absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center text-white shadow-2xs transition-all ${
+                            className={`absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center text-white shadow-2xs transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                               isVisible ? 'bg-emerald-500' : 'bg-slate-400'
                             }`}
                           >
@@ -1060,7 +1060,7 @@ export default function Home() {
                           {!isCustomizing && (
                             <ChevronRight
                               size={15}
-                              className="text-text-muted/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+                              className="text-text-muted/50 group-hover:text-primary group-hover:translate-x-0.5 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                             />
                           )}
                         </div>
@@ -1174,7 +1174,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => navigate(attendanceRoute)}
-                  className="w-full py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-light text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
+                  className="w-full py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-light text-white font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
                 >
                   <Clock size={14} />
                   <span>{t('home.attendance.action', isWorkerRole ? 'Catat Presensi Sekarang' : 'Buka Menu Presensi')}</span>
@@ -1224,7 +1224,7 @@ export default function Home() {
                   onClick={() =>
                     setActiveUpdateFilter(t.id as 'all' | 'project' | 'attendance' | 'report')
                   }
-                  className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     activeUpdateFilter === t.id
                       ? 'bg-slate-800 text-white'
                       : 'bg-bg-secondary/40 text-text-muted hover:text-text-primary hover:bg-bg-secondary'
@@ -1258,7 +1258,7 @@ export default function Home() {
                       key={update._id}
                       type="button"
                       onClick={() => handleUpdateClick(update)}
-                      className="group w-full flex items-start gap-3 p-3 bg-bg-white hover:bg-bg-secondary/30 rounded-xl border border-border-light/70 hover:border-primary/30 transition-all text-left cursor-pointer shadow-2xs"
+                      className="group w-full flex items-start gap-3 p-3 bg-bg-white hover:bg-bg-secondary/30 rounded-xl border border-border-light/70 hover:border-primary/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left cursor-pointer shadow-2xs"
                     >
                       <div
                         className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform mt-0.5"

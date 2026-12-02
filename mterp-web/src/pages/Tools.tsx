@@ -776,7 +776,7 @@ export default function Tools() {
             <button
               type="button"
               onClick={() => setWarehouseModalOpen(true)}
-              className="flex items-center gap-1.5 py-2 px-3 bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+              className="flex items-center gap-1.5 py-2 px-3 bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
               title="Kelola Fasilitas Gudang & Lokasi Bin"
             >
               <WarehouseIcon size={15} />
@@ -788,7 +788,7 @@ export default function Tools() {
             <button
               type="button"
               onClick={() => setShowImportModal(true)}
-              className="flex items-center gap-1.5 py-2 px-3 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-white rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+              className="flex items-center gap-1.5 py-2 px-3 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
               title="Impor Alat dari Excel (.xlsx / .csv)"
             >
               <UploadCloud size={15} />
@@ -803,7 +803,7 @@ export default function Tools() {
               setShowExportModal(true);
             }}
             disabled={tools.length === 0 || isExporting}
-            className="flex items-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+            className="flex items-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
             title={t('tools.actions.exportExcel')}
           >
             {isExporting ? (
@@ -818,7 +818,7 @@ export default function Tools() {
             <button
               type="button"
               onClick={openAddModal}
-              className="flex items-center gap-1.5 py-2 px-3.5 bg-primary hover:bg-primary-dark active:bg-primary text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+              className="flex items-center gap-1.5 py-2 px-3.5 bg-primary hover:bg-primary-dark active:bg-primary text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm active:scale-95 cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
             >
               <Plus size={15} />
               <span>{t('tools.actions.add')}</span>
@@ -832,7 +832,7 @@ export default function Tools() {
         <button
           type="button"
           onClick={() => setActiveTab('inventory')}
-          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
+          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
             activeTab === 'inventory'
               ? 'bg-primary text-white shadow-xs'
               : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
@@ -852,7 +852,7 @@ export default function Tools() {
         <button
           type="button"
           onClick={() => setActiveTab('my_tools')}
-          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
+          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
             activeTab === 'my_tools'
               ? 'bg-primary text-white shadow-xs'
               : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
@@ -878,7 +878,7 @@ export default function Tools() {
         <button
           type="button"
           onClick={() => setActiveTab('map')}
-          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
+          className={`flex items-center gap-2 py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap min-h-[42px] active:scale-95 shrink-0 ${
             activeTab === 'map'
               ? 'bg-primary text-white shadow-xs'
               : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
@@ -937,7 +937,7 @@ export default function Tools() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {myTools.map((tool) => (
-                <Card key={tool._id} className="p-4 flex flex-col justify-between gap-3 border border-border-light shadow-xs hover:border-cyan-500/40 transition-all">
+                <Card key={tool._id} className="p-4 flex flex-col justify-between gap-3 border border-border-light shadow-xs hover:border-cyan-500/40 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                   <div className="flex items-start gap-3">
                     <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-bg-secondary border border-border-light flex items-center justify-center">
                       {tool.photo ? (
@@ -972,7 +972,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => openMovementModal(tool, 'return')}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer"
                     >
                       <Camera size={14} />
                       <span>Kembalikan (Return)</span>
@@ -980,7 +980,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => openMovementModal(tool, 'hand_over')}
-                      className="flex items-center justify-center gap-1.5 py-2 px-3 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                      className="flex items-center justify-center gap-1.5 py-2 px-3 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer"
                       title="Oper Alih ke Rekan Teknisi"
                     >
                       <ArrowRightLeft size={14} />
@@ -1008,7 +1008,7 @@ export default function Tools() {
           {/* KPI Cards */}
       {stats && (
         <div className="grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-sm:grid-cols-2 max-sm:gap-2">
-          <Card className="flex items-center gap-2.5 p-3 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-xs">
+          <Card className="flex items-center gap-2.5 p-3 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-xs">
             <div className="w-11 h-11 rounded-md flex items-center justify-center shrink-0 max-sm:w-9 max-sm:h-9" style={{ backgroundColor: '#EDE9FE' }}>
               <Package size={20} color="#7C3AED" />
             </div>
@@ -1018,7 +1018,7 @@ export default function Tools() {
             </div>
           </Card>
 
-          <Card className="flex items-center gap-3 p-4 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
+          <Card className="flex items-center gap-3 p-4 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
             <div className="w-11 h-11 rounded-md flex items-center justify-center shrink-0 max-sm:w-9 max-sm:h-9" style={{ backgroundColor: '#D1FAE5' }}>
               <CheckCircle2 size={20} color="#059669" />
             </div>
@@ -1028,7 +1028,7 @@ export default function Tools() {
             </div>
           </Card>
 
-          <Card className="flex items-center gap-3 p-4 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
+          <Card className="flex items-center gap-3 p-4 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
             <div className="w-11 h-11 rounded-md flex items-center justify-center shrink-0 max-sm:w-9 max-sm:h-9" style={{ backgroundColor: '#DBEAFE' }}>
               <User size={20} color="#2563EB" />
             </div>
@@ -1038,7 +1038,7 @@ export default function Tools() {
             </div>
           </Card>
 
-          <Card className="flex items-center gap-3 p-4 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
+          <Card className="flex items-center gap-3 p-4 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-lg max-sm:p-3 max-sm:gap-2">
             <div className="w-11 h-11 rounded-md flex items-center justify-center shrink-0 max-sm:w-9 max-sm:h-9" style={{ backgroundColor: '#FEF3C7' }}>
               <AlertTriangle size={20} color="#D97706" />
             </div>
@@ -1115,7 +1115,7 @@ export default function Tools() {
               <button
                 type="button"
                 onClick={expandAllGroups}
-                className="flex-1 sm:flex-initial py-1.5 px-3 min-h-[34px] text-xs font-bold rounded-xl border border-border-light bg-bg-secondary text-text-secondary hover:text-text-primary cursor-pointer active:scale-95 text-center transition-all"
+                className="flex-1 sm:flex-initial py-1.5 px-3 min-h-[34px] text-xs font-bold rounded-xl border border-border-light bg-bg-secondary text-text-secondary hover:text-text-primary cursor-pointer active:scale-95 text-center transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                 title="Buka semua grup"
               >
                 Buka Semua
@@ -1123,7 +1123,7 @@ export default function Tools() {
               <button
                 type="button"
                 onClick={collapseAllGroups}
-                className="flex-1 sm:flex-initial py-1.5 px-3 min-h-[34px] text-xs font-bold rounded-xl border border-border-light bg-bg-secondary text-text-secondary hover:text-text-primary cursor-pointer active:scale-95 text-center transition-all"
+                className="flex-1 sm:flex-initial py-1.5 px-3 min-h-[34px] text-xs font-bold rounded-xl border border-border-light bg-bg-secondary text-text-secondary hover:text-text-primary cursor-pointer active:scale-95 text-center transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                 title="Tutup semua grup"
               >
                 Tutup Semua
@@ -1147,7 +1147,7 @@ export default function Tools() {
               return (
                 <button
                   key={f.key}
-                  className={`flex items-center gap-1.5 py-2 px-3 border border-border-light rounded-xl bg-bg-secondary/60 text-text-secondary text-xs font-bold cursor-pointer whitespace-nowrap transition-all min-h-[38px] active:scale-95 shrink-0 ${filter === f.key ? '!bg-primary !text-white !border-primary shadow-xs' : 'hover:border-primary-light hover:text-primary'}`}
+                  className={`flex items-center gap-1.5 py-2 px-3 border border-border-light rounded-xl bg-bg-secondary/60 text-text-secondary text-xs font-bold cursor-pointer whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] min-h-[38px] active:scale-95 shrink-0 ${filter === f.key ? '!bg-primary !text-white !border-primary shadow-xs' : 'hover:border-primary-light hover:text-primary'}`}
                   onClick={() => setFilter(f.key)}
                 >
                   <Icon size={13} />
@@ -1176,7 +1176,7 @@ export default function Tools() {
             <div className="flex items-center gap-1 bg-bg-secondary p-1 rounded-xl border border-border-light">
               <button
                 onClick={() => handleSetViewMode('table')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-lg text-xs font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   viewMode === 'table'
                     ? 'bg-bg-white text-primary shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -1187,7 +1187,7 @@ export default function Tools() {
               </button>
               <button
                 onClick={() => handleSetViewMode('card')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-lg text-xs font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   viewMode === 'card'
                     ? 'bg-bg-white text-primary shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -1205,7 +1205,7 @@ export default function Tools() {
                     <button
                       key={density}
                       onClick={() => setTableDensity(density)}
-                      className={`px-2 py-1 text-xs font-medium rounded-lg border transition-all ${
+                      className={`px-2 py-1 text-xs font-medium rounded-lg border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                         tableDensity === density
                           ? 'border-primary bg-primary/10 text-primary font-bold'
                           : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary'
@@ -1221,7 +1221,7 @@ export default function Tools() {
                   <button
                     type="button"
                     onClick={() => setIsColumnDropdownOpen(prev => !prev)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       isColumnDropdownOpen 
                         ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-700 dark:border-slate-700' 
                         : 'bg-white dark:bg-slate-900 text-text-primary border-border-light hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -1951,7 +1951,7 @@ export default function Tools() {
                             return (
                               <Card
                                 key={tool._id}
-                                className={`group p-3 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-xs relative ${
+                                className={`group p-3 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-xs relative ${
                                   selectedToolIds.includes(tool._id)
                                     ? 'ring-2 ring-primary bg-primary/[0.02]'
                                     : ''
@@ -2048,7 +2048,7 @@ export default function Tools() {
                                     <button
                                       type="button"
                                       onClick={() => openMovementModal(tool)}
-                                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold transition-all shadow-xs min-h-[38px] active:scale-95 cursor-pointer"
+                                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs min-h-[38px] active:scale-95 cursor-pointer"
                                       title="Gerakkan / Pindahkan Alat (Watermark Foto)"
                                     >
                                       <Camera size={14} />
@@ -2175,7 +2175,7 @@ export default function Tools() {
                       <button
                         type="button"
                         onClick={() => setIsAddToolCameraOpen(true)}
-                        className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold text-slate-800 dark:text-white transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold text-slate-800 dark:text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                         title="Ambil foto ulang menggunakan kamera watermark"
                       >
                         <RefreshCw size={13} />
@@ -2184,7 +2184,7 @@ export default function Tools() {
                       <button
                         type="button"
                         onClick={() => document.getElementById('tool-photo-input')?.click()}
-                        className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-bold transition-all cursor-pointer"
+                        className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                         title="Pilih file lain dari perangkat"
                       >
                         <UploadCloud size={14} />
@@ -2196,7 +2196,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => setIsAddToolCameraOpen(true)}
-                      className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 border-dashed border-cyan-500/60 hover:border-cyan-500 bg-cyan-500/5 hover:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition-all shadow-xs cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 border-dashed border-cyan-500/60 hover:border-cyan-500 bg-cyan-500/5 hover:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer"
                     >
                       <Camera size={18} />
                       <span>Nyalakan Kamera & Ambil Foto Bukti Watermark</span>
@@ -2342,7 +2342,7 @@ export default function Tools() {
                       <button
                         key={k}
                         type="button"
-                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           isActive
                             ? 'shadow-xs ring-2 ring-cyan-500/30'
                             : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -2400,7 +2400,7 @@ export default function Tools() {
                 type="button"
                 onClick={handleSave}
                 disabled={submitting || !formData.nama.trim() || (!editingTool && !photo)}
-                className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -2491,7 +2491,7 @@ export default function Tools() {
                     <button
                       type="button"
                       onClick={() => setExportScope('selected')}
-                      className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-all cursor-pointer ${
+                      className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         exportScope === 'selected'
                           ? 'border-emerald-500 bg-emerald-50/60 text-text-primary ring-1 ring-emerald-500 shadow-xs'
                           : 'border-border-light bg-bg-white text-text-secondary hover:border-slate-300'
@@ -2512,7 +2512,7 @@ export default function Tools() {
                   <button
                     type="button"
                     onClick={() => setExportScope('current')}
-                    className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-all cursor-pointer ${
+                    className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       exportScope === 'current'
                         ? 'border-emerald-500 bg-emerald-50/60 text-text-primary ring-1 ring-emerald-500 shadow-xs'
                         : 'border-border-light bg-bg-white text-text-secondary hover:border-slate-300'
@@ -2534,7 +2534,7 @@ export default function Tools() {
                   <button
                     type="button"
                     onClick={() => setExportScope('all')}
-                    className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-all cursor-pointer ${
+                    className={`flex flex-col text-left p-3 rounded-lg border text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       exportScope === 'all'
                         ? 'border-emerald-500 bg-emerald-50/60 text-text-primary ring-1 ring-emerald-500 shadow-xs'
                         : 'border-border-light bg-bg-white text-text-secondary hover:border-slate-300'
@@ -2592,7 +2592,7 @@ export default function Tools() {
                     return (
                       <label
                         key={col.key}
-                        className={`flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold cursor-pointer transition-all border ${
+                        className={`flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border ${
                           isChecked
                             ? 'bg-bg-white border-emerald-300 text-text-primary shadow-xs'
                             : 'bg-transparent border-transparent text-text-muted hover:bg-white/60'
@@ -2639,7 +2639,7 @@ export default function Tools() {
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="py-2.5 px-4 rounded-lg text-xs font-bold text-text-secondary hover:bg-bg-secondary border border-border-light transition-all cursor-pointer"
+                className="py-2.5 px-4 rounded-lg text-xs font-bold text-text-secondary hover:bg-bg-secondary border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
               >
                 {t('tools.actions.cancel')}
               </button>
@@ -2683,7 +2683,7 @@ export default function Tools() {
                   }
                 }}
                 disabled={isExporting || selectedExportColumns.length === 0}
-                className="flex items-center gap-2 py-2.5 px-5 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-emerald-700/20 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+                className="flex items-center gap-2 py-2.5 px-5 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-md shadow-emerald-700/20 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
               >
                 {isExporting ? (
                   <>
@@ -2795,7 +2795,7 @@ export default function Tools() {
             <button
               type="button"
               onClick={() => setBulkActionModal({ isOpen: true, type: 'condition' })}
-              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95 cursor-pointer whitespace-nowrap"
             >
               <Settings size={14} />
               <span>Kondisi</span>
@@ -2805,7 +2805,7 @@ export default function Tools() {
             <button
               type="button"
               onClick={() => setBulkActionModal({ isOpen: true, type: 'relocate' })}
-              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95 cursor-pointer whitespace-nowrap"
             >
               <ArrowRightLeft size={14} />
               <span>Relokasi</span>
@@ -2816,7 +2816,7 @@ export default function Tools() {
               type="button"
               onClick={handleBulkExportSelected}
               disabled={isExporting}
-              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer whitespace-nowrap disabled:opacity-50"
+              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95 cursor-pointer whitespace-nowrap disabled:opacity-50"
             >
               <FileSpreadsheet size={14} />
               <span>{isExporting ? 'Ekspor...' : 'Ekspor Excel'}</span>
@@ -2827,7 +2827,7 @@ export default function Tools() {
               <button
                 type="button"
                 onClick={() => setBulkActionModal({ isOpen: true, type: 'delete' })}
-                className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                className="flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <Trash2 size={14} />
                 <span>Hapus</span>
@@ -2909,7 +2909,7 @@ export default function Tools() {
                             key={kondisi}
                             type="button"
                             onClick={() => setBulkCondition(kondisi)}
-                            className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
+                            className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                               isSelected
                                 ? 'border-primary ring-2 ring-primary/20 bg-primary/5 font-bold text-text-primary'
                                 : 'border-border-light hover:border-slate-300 bg-bg-secondary/40 text-text-secondary'
@@ -3022,7 +3022,7 @@ export default function Tools() {
                 type="button"
                 disabled={bulkSubmitting}
                 onClick={() => setBulkActionModal({ isOpen: false, type: null })}
-                className="py-2 px-3.5 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary border border-border-light transition-all cursor-pointer"
+                className="py-2 px-3.5 rounded-xl text-xs font-bold text-text-secondary hover:bg-bg-secondary border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
               >
                 Batal
               </button>
@@ -3032,7 +3032,7 @@ export default function Tools() {
                   type="button"
                   disabled={bulkSubmitting}
                   onClick={handleBulkExecuteCondition}
-                  className="py-2 px-4 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="py-2 px-4 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer flex items-center gap-1.5"
                 >
                   {bulkSubmitting ? 'Memproses...' : `Perbarui ${selectedToolIds.length} Alat`}
                 </button>
@@ -3043,7 +3043,7 @@ export default function Tools() {
                   type="button"
                   disabled={bulkSubmitting}
                   onClick={handleBulkExecuteRelocate}
-                  className="py-2 px-4 rounded-xl text-xs font-bold bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="py-2 px-4 rounded-xl text-xs font-bold bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800 text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer flex items-center gap-1.5"
                 >
                   {bulkSubmitting ? 'Memproses...' : `Pindahkan ${selectedToolIds.length} Alat`}
                 </button>
@@ -3054,7 +3054,7 @@ export default function Tools() {
                   type="button"
                   disabled={bulkSubmitting}
                   onClick={handleBulkExecuteDelete}
-                  className="py-2 px-4 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="py-2 px-4 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer flex items-center gap-1.5"
                 >
                   {bulkSubmitting ? 'Menghapus...' : `Hapus Permanen (${selectedToolIds.length})`}
                 </button>

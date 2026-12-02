@@ -723,7 +723,7 @@ export default function Materials() {
             <button
               type="button"
               onClick={() => navigate('/approval-config')}
-              className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all cursor-pointer shadow-2xs shrink-0 border border-slate-800"
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs shrink-0 border border-slate-800"
               title="Pusat Kebijakan & Otorisasi Approver Global (Owner Only)"
             >
               <ShieldCheck size={14} className="text-amber-400" />
@@ -734,7 +734,7 @@ export default function Materials() {
           <button
             type="button"
             onClick={handleOpenAddPrModal}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-white font-bold text-xs hover:bg-primary-dark transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0"
+            className="flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-white font-bold text-xs hover:bg-primary-dark transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs active:scale-95 shrink-0"
           >
             <Plus size={15} />
             <span>Buat PR Baru</span>
@@ -773,7 +773,7 @@ export default function Materials() {
           <button
             type="button"
             onClick={() => setViewMode('table')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
               viewMode === 'table'
                 ? 'bg-primary text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
@@ -786,7 +786,7 @@ export default function Materials() {
           <button
             type="button"
             onClick={() => setViewMode('card')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
               viewMode === 'card'
                 ? 'bg-primary text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
@@ -816,7 +816,7 @@ export default function Materials() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as PipelineTab)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'bg-slate-900 text-white shadow-2xs'
                   : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/80 border border-slate-200/60'
@@ -950,7 +950,7 @@ export default function Materials() {
                           <button
                             type="button"
                             onClick={() => toggleExpandOrder(order._id!)}
-                            className={`w-6 h-6 mx-auto rounded-md flex items-center justify-center transition-all cursor-pointer border ${
+                            className={`w-6 h-6 mx-auto rounded-md flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border ${
                               isExpanded
                                 ? 'bg-primary text-white border-primary shadow-2xs'
                                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-primary hover:border-primary/50'
@@ -1095,7 +1095,7 @@ export default function Materials() {
                                   setReviewNotes('');
                                   setReviewPassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-black text-xs hover:bg-blue-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-black text-xs hover:bg-blue-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Tinjau QC
                               </button>
@@ -1108,7 +1108,7 @@ export default function Materials() {
                                   setOpsApproveOrder(order);
                                   setOpsPassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-xs hover:bg-indigo-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-black text-xs hover:bg-indigo-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Setujui Ops
                               </button>
@@ -1118,7 +1118,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenSourcingModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-black text-xs hover:bg-purple-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-black text-xs hover:bg-purple-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Komparasi PO
                               </button>
@@ -1131,7 +1131,7 @@ export default function Materials() {
                                   setFinanceApproveOrder(order);
                                   setFinancePassphrase('');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-black text-xs hover:bg-emerald-800 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-black text-xs hover:bg-emerald-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Setujui PO
                               </button>
@@ -1141,7 +1141,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenSourcingModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950 border border-purple-400 font-black text-xs hover:bg-purple-200 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950 border border-purple-400 font-black text-xs hover:bg-purple-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Edit Sourcing
                               </button>
@@ -1155,7 +1155,7 @@ export default function Materials() {
                                   setSuratJalanFile(null);
                                   setDispatchForm({ driverName: '', driverPhone: '', vehiclePlate: '', eta: '', notes: '' });
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-xs hover:bg-sky-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-xs hover:bg-sky-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Kirim
                               </button>
@@ -1165,7 +1165,7 @@ export default function Materials() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenReceiveModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-black text-xs hover:bg-teal-700 transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                                className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-black text-xs hover:bg-teal-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap"
                               >
                                 Terima Barang
                               </button>
@@ -1176,7 +1176,7 @@ export default function Materials() {
                                 type="button"
                                 onClick={() => setPaymentOrder(order)}
                                 title="Konfirmasi Pelunasan & Upload Bukti Pembayaran"
-                                className={`px-2.5 py-1 rounded-lg text-white font-black text-xs transition-all cursor-pointer shadow-2xs whitespace-nowrap flex items-center gap-1 ${
+                                className={`px-2.5 py-1 rounded-lg text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-2xs whitespace-nowrap flex items-center gap-1 ${
                                   order.selectedSupplier?.schemeType === 'PAYLATER' || order.selectedSupplier?.isPaylater
                                     ? 'bg-emerald-700 hover:bg-emerald-800'
                                     : 'bg-indigo-600 hover:bg-indigo-700'
@@ -1543,7 +1543,7 @@ export default function Materials() {
             return (
               <div
                 key={order._id}
-                className={`bg-bg-white border rounded-2xl p-4 sm:p-5 shadow-xs transition-all ${
+                className={`bg-bg-white border rounded-2xl p-4 sm:p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   isCardSelected
                     ? 'border-blue-500 ring-2 ring-blue-500/20 bg-blue-50/20'
                     : 'border-border-light hover:border-primary/30'
@@ -1624,7 +1624,7 @@ export default function Materials() {
                           <button
                             type="button"
                             onClick={() => handleOpenAssignModal(order)}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-all cursor-pointer text-xs"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer text-xs"
                             title="Ubah personel reviewer atau approver untuk transaksi ini (Owner Only)"
                           >
                             <SlidersHorizontal size={10} />
@@ -1641,7 +1641,7 @@ export default function Materials() {
                       type="button"
                       onClick={() => exportPurchaseRequestPdf(order)}
                       title="Unduh Dokumen PR PDF (Kop Surat & TTD Digital)"
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bg-secondary hover:bg-border text-text-primary text-xs font-bold transition-all cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bg-secondary hover:bg-border text-text-primary text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                     >
                       <Download size={13} />
                       <span>PDF PR</span>
@@ -1652,7 +1652,7 @@ export default function Materials() {
                         type="button"
                         onClick={() => exportPurchaseOrderPdf(order)}
                         title="Unduh Dokumen PO PDF (Kop Surat & TTD Digital)"
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-all cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                       >
                         <Download size={13} />
                         <span>PDF PO</span>
@@ -1664,7 +1664,7 @@ export default function Materials() {
                         type="button"
                         onClick={() => exportGoodsReceiptPdf(order)}
                         title="Unduh Bukti Terima Barang GRN PDF"
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-all cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                       >
                         <Download size={13} />
                         <span>GRN PDF</span>
@@ -1776,7 +1776,7 @@ export default function Materials() {
                           setReviewNotes('');
                           setReviewPassphrase('');
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
                       >
                         Tinjau QC / SPV
                       </button>
@@ -1790,7 +1790,7 @@ export default function Materials() {
                           setOpsApproveOrder(order);
                           setOpsPassphrase('');
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
                       >
                         Setujui Ops Director
                       </button>
@@ -1801,7 +1801,7 @@ export default function Materials() {
                       <button
                         type="button"
                         onClick={() => handleOpenSourcingModal(order)}
-                        className="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs flex items-center gap-1.5"
                       >
                         <DollarSign size={14} />
                         <span>Input Komparasi Supplier (Multi-Item)</span>
@@ -1812,7 +1812,7 @@ export default function Materials() {
                       <button
                         type="button"
                         onClick={() => handleOpenSourcingModal(order)}
-                        className="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 font-bold text-xs hover:bg-purple-100 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 font-bold text-xs hover:bg-purple-100 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
                       >
                         Lihat / Edit Komparasi
                       </button>
@@ -1826,7 +1826,7 @@ export default function Materials() {
                           setFinanceApproveOrder(order);
                           setFinancePassphrase('');
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
                       >
                         Setujui PO (Finance & Budget)
                       </button>
@@ -1841,7 +1841,7 @@ export default function Materials() {
                           setSuratJalanFile(null);
                           setDispatchForm({ driverName: '', driverPhone: '', vehiclePlate: '', eta: '', notes: '' });
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-bold text-xs hover:bg-sky-700 transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-bold text-xs hover:bg-sky-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs flex items-center gap-1.5"
                       >
                         <Truck size={14} />
                         <span>Kirim (Input Surat Jalan)</span>
@@ -1853,7 +1853,7 @@ export default function Materials() {
                       <button
                         type="button"
                         onClick={() => handleOpenReceiveModal(order)}
-                        className="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs flex items-center gap-1.5"
                       >
                         <Camera size={14} />
                         <span>Terima Barang di Proyek</span>
@@ -1865,7 +1865,7 @@ export default function Materials() {
                       <button
                         type="button"
                         onClick={() => setPaymentOrder(order)}
-                        className={`px-3 py-1.5 rounded-lg text-white font-bold text-xs transition-all cursor-pointer shadow-xs flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-lg text-white font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs flex items-center gap-1.5 ${
                           order.selectedSupplier?.schemeType === 'PAYLATER' || order.selectedSupplier?.isPaylater
                             ? 'bg-emerald-700 hover:bg-emerald-800'
                             : 'bg-indigo-600 hover:bg-indigo-700'
@@ -1881,7 +1881,7 @@ export default function Materials() {
                         <button
                           type="button"
                           onClick={() => setViewEvidenceOrder(order)}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold text-xs transition-all cursor-pointer flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center gap-1.5"
                         >
                           <Receipt size={14} className="text-emerald-800" />
                           <span>Bukti Bayar</span>
@@ -1889,7 +1889,7 @@ export default function Materials() {
                         <button
                           type="button"
                           onClick={() => exportPaymentVoucherPdf(order)}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all cursor-pointer flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center gap-1"
                         >
                           <Download size={13} />
                           <span>Voucher</span>
@@ -2020,7 +2020,7 @@ export default function Materials() {
                   type="button"
                   onClick={() => handleReviewSubmit('reject')}
                   disabled={reviewing || !reviewPassphrase}
-                  className="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   title="Tolak pengajuan PR ini dengan alasan yang diisi di atas"
                 >
                   <XCircle size={14} />
@@ -2030,7 +2030,7 @@ export default function Materials() {
                   type="button"
                   onClick={() => handleReviewSubmit('approve')}
                   disabled={reviewing || !reviewPassphrase}
-                  className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   title="Verifikasi dan loloskan PR ke tahap otorisasi Direktur Operasional"
                 >
                   <CheckCircle2 size={14} />
@@ -2251,7 +2251,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('review', pendingReviewSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
               >
                 <UserCheck size={14} />
                 <span>Review QC ({pendingReviewSelected.length})</span>
@@ -2262,7 +2262,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('ops', pendingOpsSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
               >
                 <ShieldCheck size={14} />
                 <span>Approve Ops ({pendingOpsSelected.length})</span>
@@ -2273,7 +2273,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('finance', pendingFinanceSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
               >
                 <DollarSign size={14} />
                 <span>Approve Finance ({pendingFinanceSelected.length})</span>
@@ -2284,7 +2284,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('receive', pendingReceiveSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
               >
                 <Truck size={14} />
                 <span>Terima Barang ({pendingReceiveSelected.length})</span>
@@ -2295,7 +2295,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('payment', pendingPaymentSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
               >
                 <CreditCard size={14} />
                 <span>Konfirmasi Bayar ({pendingPaymentSelected.length})</span>
@@ -2308,7 +2308,7 @@ export default function Materials() {
                 type="button"
                 disabled={isExportingBulk}
                 onClick={() => setShowExportMenu(!showExportMenu)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition-all shadow-xs border border-slate-700 cursor-pointer active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs border border-slate-700 cursor-pointer active:scale-95 disabled:opacity-50"
               >
                 {isExportingBulk ? (
                   <Loader2 size={14} className="animate-spin text-amber-400" />
@@ -2395,7 +2395,7 @@ export default function Materials() {
               <button
                 type="button"
                 onClick={() => handleOpenBulkModal('delete', deletableSelected)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer active:scale-95"
                 title="Hapus permanen draft PR atau pengajuan ditolak"
               >
                 <Trash2 size={14} />

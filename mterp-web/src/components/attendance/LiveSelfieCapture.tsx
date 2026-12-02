@@ -274,7 +274,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
         type="button"
         disabled={startingCamera || verifyingFace}
         onClick={() => void startLiveCamera()}
-        className={`flex flex-col items-center justify-center gap-2.5 w-full max-w-[280px] h-[180px] border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-150 mx-auto group ${borderAccent}`}
+        className={`flex flex-col items-center justify-center gap-2.5 w-full max-w-[280px] h-[180px] border-2 border-dashed rounded-2xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 mx-auto group ${borderAccent}`}
       >
         <div
           className={`w-12 h-12 rounded-full bg-white shadow-xs border flex items-center justify-center group-hover:scale-105 transition-transform ${iconAccent}`}

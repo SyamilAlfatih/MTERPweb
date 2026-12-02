@@ -165,7 +165,7 @@ export const Breadcrumbs: React.FC = () => {
           onClick={handleBack}
           aria-label="Kembali ke halaman sebelumnya"
           title="Kembali"
-          className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-bg-secondary hover:bg-border/60 text-text-primary hover:text-primary transition-all duration-150 border border-border-light shrink-0 cursor-pointer active:scale-95 mr-0.5"
+          className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-bg-secondary hover:bg-border/60 text-text-primary hover:text-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 border border-border-light shrink-0 cursor-pointer active:scale-95 mr-0.5"
         >
           <ArrowLeft size={14} className="sm:w-4 sm:h-4" />
         </button>

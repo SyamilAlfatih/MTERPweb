@@ -167,7 +167,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     key={day.id}
                     type="button"
                     onClick={() => toggleDay(day.id)}
-                    className={`py-2 px-1 text-center rounded border transition-all ${
+                    className={`py-2 px-1 text-center rounded border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       isWork
                         ? 'bg-blue-50 border-blue-500 text-blue-800 font-bold shadow-xs'
                         : 'bg-slate-100 border-slate-200 text-slate-400'

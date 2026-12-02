@@ -165,7 +165,7 @@ export const OfflineAttendanceBanner: React.FC<OfflineAttendanceBannerProps> = (
   return (
     <>
       <div
-        className={`mb-4 p-3.5 rounded-xl border transition-all duration-200 shadow-sm ${
+        className={`mb-4 p-3.5 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 shadow-sm ${
           !isOnline
             ? 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
             : pendingCount > 0
@@ -297,7 +297,7 @@ export const OfflineAttendanceBanner: React.FC<OfflineAttendanceBannerProps> = (
                   return (
                     <div
                       key={record.id || record.localUuid}
-                      className="p-3 rounded-xl border border-border bg-bg-surface hover:border-border-focus transition-all flex flex-col gap-2"
+                      className="p-3 rounded-xl border border-border bg-bg-surface hover:border-border-focus transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col gap-2"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">

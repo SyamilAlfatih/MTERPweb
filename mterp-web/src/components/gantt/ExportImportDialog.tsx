@@ -168,7 +168,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 <button
                   type="button"
                   onClick={() => setFileType('excel')}
-                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     fileType === 'excel'
                       ? 'border-emerald-600 bg-emerald-50/50 ring-2 ring-emerald-600/20'
                       : 'border-slate-200 hover:border-slate-300'
@@ -186,7 +186,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 <button
                   type="button"
                   onClick={() => setFileType('xml')}
-                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     fileType === 'xml'
                       ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-600/20'
                       : 'border-slate-200 hover:border-slate-300'

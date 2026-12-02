@@ -1289,7 +1289,7 @@ export default function OvertimeSPKL() {
           <div className="grid grid-cols-3 sm:flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 w-full sm:w-auto shrink-0 shadow-inner">
             <button
               onClick={() => setActiveTab('list')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'list'
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1301,7 +1301,7 @@ export default function OvertimeSPKL() {
             </button>
             <button
               onClick={() => setActiveTab('create')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'create'
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1313,7 +1313,7 @@ export default function OvertimeSPKL() {
             </button>
             <button
               onClick={() => setActiveTab('approvals')}
-              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
+              className={`min-h-[44px] px-2 sm:px-3.5 py-2 text-xs sm:text-xs font-bold rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer relative ${
                 activeTab === 'approvals'
                   ? 'bg-amber-600 text-white shadow-md'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -1330,7 +1330,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => navigate('/approval-config')}
-                className="min-h-[44px] px-2.5 sm:px-3 py-2 text-xs sm:text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-xs border border-amber-300"
+                className="min-h-[44px] px-2.5 sm:px-3 py-2 text-xs sm:text-xs font-black rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-xs border border-amber-300"
                 title="Pusat Kebijakan & Otorisasi Approver Global (Owner Only)"
               >
                 <SlidersHorizontal className="w-4 h-4 shrink-0 text-slate-950" />
@@ -1598,7 +1598,7 @@ export default function OvertimeSPKL() {
                 {records.map(rec => (
                   <div
                     key={rec._id}
-                    className="p-3.5 bg-white border border-border-light rounded-2xl shadow-xs space-y-2.5 hover:border-blue-300 transition-all"
+                    className="p-3.5 bg-white border border-border-light rounded-2xl shadow-xs space-y-2.5 hover:border-blue-300 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   >
                     <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
                       <div>
@@ -1804,7 +1804,7 @@ export default function OvertimeSPKL() {
                 <button
                   type="button"
                   onClick={() => setEntryMode('individual')}
-                  className={`min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center justify-center gap-1.5 ${
                     entryMode === 'individual'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-text-secondary hover:text-text-primary'
@@ -1817,7 +1817,7 @@ export default function OvertimeSPKL() {
                 <button
                   type="button"
                   onClick={() => setEntryMode('bulk')}
-                  className={`min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center justify-center gap-1.5 ${
                     entryMode === 'bulk'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-text-secondary hover:text-text-primary'
@@ -1837,13 +1837,13 @@ export default function OvertimeSPKL() {
                 <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-bold">
                   <button
                     onClick={() => setMobileFormView('form')}
-                    className={`px-3 py-1 rounded-md transition-all ${mobileFormView === 'form' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
+                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'form' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
                   >
                     📝 Formulir
                   </button>
                   <button
                     onClick={() => setMobileFormView('preview')}
-                    className={`px-3 py-1 rounded-md transition-all ${mobileFormView === 'preview' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
+                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'preview' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
                   >
                     📄 Pratinjau A4
                   </button>
@@ -2215,7 +2215,7 @@ export default function OvertimeSPKL() {
                             key={task.id}
                             type="button"
                             onClick={() => handleAddWbsItem(task)}
-                            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white hover:bg-blue-600 hover:text-white text-slate-700 transition-all cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
+                            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white hover:bg-blue-600 hover:text-white text-slate-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
                             title={`Tambah baris: ${task.name}`}
                           >
                             <Plus className="w-3 h-3 text-blue-600 group-hover:text-white flex-shrink-0" />
@@ -2485,7 +2485,7 @@ export default function OvertimeSPKL() {
                         <button
                           type="button"
                           onClick={() => openAllocationModal()}
-                          className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer hover:shadow"
+                          className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm flex items-center gap-1.5 cursor-pointer hover:shadow"
                         >
                           <SlidersHorizontal className="w-3.5 h-3.5" />
                           Alokasi Verifikator
@@ -2915,7 +2915,7 @@ export default function OvertimeSPKL() {
                           key={r}
                           type="button"
                           onClick={() => setBulkRoleFilter(r)}
-                          className={`px-2.5 py-1.5 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer shrink-0 ${
+                          className={`px-2.5 py-1.5 text-xs font-bold rounded-lg uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 ${
                             bulkRoleFilter === r
                               ? 'bg-blue-600 text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -2968,7 +2968,7 @@ export default function OvertimeSPKL() {
                         key={w._id}
                         type="button"
                         onClick={() => toggleWorkerInBulk(w)}
-                        className={`p-2.5 rounded-xl text-left text-xs border transition-all cursor-pointer min-h-[44px] ${
+                        className={`p-2.5 rounded-xl text-left text-xs border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer min-h-[44px] ${
                           isSelected
                             ? 'bg-blue-600 text-white border-blue-700 shadow-sm'
                             : 'bg-white text-text-primary border-slate-200 hover:border-blue-300'
@@ -3181,7 +3181,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => openAllocationModal()}
-                            className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm flex items-center gap-1.5 cursor-pointer"
                           >
                             <SlidersHorizontal className="w-3.5 h-3.5" />
                             Alokasi Verifikator
@@ -3370,7 +3370,7 @@ export default function OvertimeSPKL() {
                   return (
                     <div
                       key={rec._id}
-                      className={`p-3.5 bg-white border rounded-2xl shadow-xs space-y-2.5 transition-all ${
+                      className={`p-3.5 bg-white border rounded-2xl shadow-xs space-y-2.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                         isChecked ? 'border-amber-400 bg-amber-50/20' : 'border-border-light hover:border-amber-300'
                       }`}
                     >

@@ -201,7 +201,7 @@ export default function ProjectDocuments() {
       {/* KPI Stats */}
       {totalDocs > 0 && (
         <div className="grid grid-cols-3 gap-4 mb-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-indigo-100 text-indigo-700">
               <FolderOpen size={20} />
             </div>
@@ -210,7 +210,7 @@ export default function ProjectDocuments() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">Total Files</span>
             </div>
           </div>
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-emerald-100 text-emerald-700">
               <HardDrive size={20} />
             </div>
@@ -219,7 +219,7 @@ export default function ProjectDocuments() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">Total Size</span>
             </div>
           </div>
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-violet-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-violet-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-violet-100 text-violet-700">
               <Filter size={20} />
             </div>
@@ -243,7 +243,7 @@ export default function ProjectDocuments() {
             return (
               <button
                 key={cat.key}
-                className={`flex items-center gap-2 py-2 px-4 rounded-full text-xs font-bold border cursor-pointer transition-all whitespace-nowrap shrink-0 active:scale-[0.97] ${
+                className={`flex items-center gap-2 py-2 px-4 rounded-full text-xs font-bold border cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] whitespace-nowrap shrink-0 active:scale-[0.97] ${
                   isActive
                     ? 'text-white border-transparent shadow-sm'
                     : 'bg-bg-white text-text-secondary border-border-light hover:border-border hover:bg-bg-secondary'
@@ -298,7 +298,7 @@ export default function ProjectDocuments() {
             return (
               <Card
                 key={doc._id}
-                className="relative overflow-hidden !p-0 animate-[fade-in-up_0.35s_ease_both] transition-all duration-150 hover:-translate-y-[2px] hover:shadow-lg"
+                className="relative overflow-hidden !p-0 animate-[fade-in-up_0.35s_ease_both] transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-[2px] hover:shadow-lg"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 {/* Category color strip */}
@@ -471,7 +471,7 @@ export default function ProjectDocuments() {
                         <span className="flex-1 text-sm text-text-primary font-medium truncate">{file.name}</span>
                         <span className="text-xs text-text-muted shrink-0">{formatSize(file.size)}</span>
                         <button
-                          className="w-7 h-7 rounded-full flex items-center justify-center bg-transparent text-text-muted cursor-pointer transition-all border-none hover:bg-rose-50 hover:text-rose-500"
+                          className="w-7 h-7 rounded-full flex items-center justify-center bg-transparent text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border-none hover:bg-rose-50 hover:text-rose-500"
                           onClick={() => removeUploadFile(idx)}
                         >
                           <X size={14} />

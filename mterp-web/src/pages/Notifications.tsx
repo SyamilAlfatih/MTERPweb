@@ -60,7 +60,7 @@ function NotificationCard({
 
   return (
     <div
-      className={`group flex gap-3 p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer ${
+      className={`group flex gap-3 p-4 rounded-2xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 cursor-pointer ${
         notification.isRead
           ? 'bg-bg-white border-border-light opacity-70 hover:opacity-100'
           : 'bg-bg-white border-primary/20 shadow-sm hover:shadow-md hover:border-primary/40'
@@ -100,7 +100,7 @@ function NotificationCard({
 
       {/* Delete button */}
       <button
-        className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center bg-bg-secondary hover:bg-red-50 hover:text-red-500 text-text-muted transition-all duration-200 shrink-0 self-center cursor-pointer border-none"
+        className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center bg-bg-secondary hover:bg-red-50 hover:text-red-500 text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 shrink-0 self-center cursor-pointer border-none"
         onClick={(e) => {
           e.stopPropagation();
           onDelete(notification._id);
@@ -217,7 +217,7 @@ export default function Notifications() {
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer border-none ${
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 cursor-pointer border-none ${
               filter === tab
                 ? 'bg-bg-white text-text-primary shadow-sm'
                 : 'bg-transparent text-text-muted hover:text-text-secondary'

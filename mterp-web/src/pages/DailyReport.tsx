@@ -1057,7 +1057,7 @@ export default function DailyReport() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0 mb-8">
         <div className="flex items-center gap-3">
           <button 
-            className="w-12 h-12 rounded-xl bg-bg-secondary flex items-center justify-center cursor-pointer transition-all border-none text-text-primary hover:bg-border active:scale-95 shrink-0" 
+            className="w-12 h-12 rounded-xl bg-bg-secondary flex items-center justify-center cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border-none text-text-primary hover:bg-border active:scale-95 shrink-0" 
             onClick={() => navigate(-1)}
           >
             <ArrowLeft size={24} />
@@ -1075,7 +1075,7 @@ export default function DailyReport() {
       <Section title={t('dailyReport.projectSelector.title')} icon={Layers}>
         <div className="relative">
           <select
-            className="w-full py-4 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary text-lg font-bold cursor-pointer appearance-none transition-all outline-none focus:border-primary shadow-sm"
+            className="w-full py-4 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary text-lg font-bold cursor-pointer appearance-none transition-[transform,background-color,border-color,color,opacity,box-shadow] outline-none focus:border-primary shadow-sm"
             value={selectedProjectId}
             onChange={(e) => setSelectedProjectId(e.target.value)}
           >
@@ -1115,7 +1115,7 @@ export default function DailyReport() {
         <Section title="Pekerjaan / Work Items" icon={Layers}>
           <div className="mb-4 relative">
             <select
-              className="w-full py-3 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary font-bold cursor-pointer transition-all outline-none focus:border-primary shadow-sm appearance-none"
+              className="w-full py-3 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] outline-none focus:border-primary shadow-sm appearance-none"
               value=""
               onChange={(e) => handleAddWorkItem(e.target.value)}
             >
@@ -1129,7 +1129,7 @@ export default function DailyReport() {
 
           <div className="space-y-3">
             {workItemUpdates.map((item, i) => (
-              <div key={item.workItemId} className="flex flex-col gap-3 p-4 bg-bg-white border-2 border-border-light rounded-xl shadow-sm hover:border-primary transition-all">
+              <div key={item.workItemId} className="flex flex-col gap-3 p-4 bg-bg-white border-2 border-border-light rounded-xl shadow-sm hover:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1">
                     <h4 className="text-base font-bold text-text-primary m-0 leading-tight">{item.name}</h4>
@@ -1146,7 +1146,7 @@ export default function DailyReport() {
                     <span className="text-xs font-bold text-text-muted w-8">{item.unit}</span>
                     <button 
                       onClick={() => handleRemoveWorkItem(i)}
-                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all ml-2"
+                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] ml-2"
                     >
                       <X size={16} />
                     </button>
@@ -1178,7 +1178,7 @@ export default function DailyReport() {
         <Section title="Material & Logistik / Supplies" icon={Truck}>
           <div className="mb-4 relative">
             <select
-              className="w-full py-3 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary font-bold cursor-pointer transition-all outline-none focus:border-primary shadow-sm appearance-none"
+              className="w-full py-3 pr-10 pl-4 border-2 border-border-light rounded-xl bg-bg-white text-text-primary font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] outline-none focus:border-primary shadow-sm appearance-none"
               value=""
               onChange={(e) => handleAddSupply(e.target.value)}
             >
@@ -1192,7 +1192,7 @@ export default function DailyReport() {
 
           <div className="space-y-3">
             {supplyUpdates.map((item, i) => (
-              <div key={item.supplyId} className="flex flex-col gap-3 p-4 bg-bg-white border-2 border-border-light rounded-xl shadow-sm hover:border-primary transition-all">
+              <div key={item.supplyId} className="flex flex-col gap-3 p-4 bg-bg-white border-2 border-border-light rounded-xl shadow-sm hover:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1">
                     <h4 className="text-base font-bold text-text-primary m-0 leading-tight">{item.item}</h4>
@@ -1204,7 +1204,7 @@ export default function DailyReport() {
                         <button
                           key={status}
                           onClick={() => updateSupplyStatus(i, status)}
-                          className={`px-3 py-1.5 rounded-md text-xs font-bold uppercase transition-all ${
+                          className={`px-3 py-1.5 rounded-md text-xs font-bold uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                             item.newStatus === status 
                               ? 'bg-primary text-white shadow-sm' 
                               : 'text-text-secondary hover:text-primary'
@@ -1216,7 +1216,7 @@ export default function DailyReport() {
                     </div>
                     <button 
                       onClick={() => handleRemoveSupply(i)}
-                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-all sm:ml-2"
+                      className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 hover:bg-red-500 hover:text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] sm:ml-2"
                     >
                       <X size={16} />
                     </button>
@@ -1273,7 +1273,7 @@ export default function DailyReport() {
         <div className="space-y-6">
           <Card className="!p-5 border-2 border-border-light">
             <label className="block text-xs font-bold text-text-muted uppercase mb-3">{t('dailyReport.date.title')}</label>
-            <div className="flex items-center bg-bg-secondary rounded-xl px-4 py-3 border-2 border-transparent focus-within:border-primary transition-all">
+            <div className="flex items-center bg-bg-secondary rounded-xl px-4 py-3 border-2 border-transparent focus-within:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
               <Calendar size={20} className="text-text-muted mr-3" />
               <input
                 type="date"
@@ -1291,7 +1291,7 @@ export default function DailyReport() {
               {['Cerah', 'Berawan', 'Hujan'].map((w) => (
                 <button
                   key={w}
-                  className={`py-4 border-2 rounded-xl text-xs font-black uppercase transition-all flex flex-col items-center gap-2 ${
+                  className={`py-4 border-2 rounded-xl text-xs font-black uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col items-center gap-2 ${
                     formData.weather === w 
                       ? 'bg-primary border-primary text-white shadow-md' 
                       : 'border-border-light bg-bg-white text-text-secondary hover:border-primary/50'
@@ -1373,7 +1373,7 @@ export default function DailyReport() {
           ))}
           {photos.length < MAX_PHOTOS && (
             <button 
-              className="aspect-square border-2 border-dashed border-border-light rounded-xl bg-bg-secondary text-text-muted flex flex-col items-center justify-center gap-2 hover:border-primary hover:text-primary transition-all active:scale-95" 
+              className="aspect-square border-2 border-dashed border-border-light rounded-xl bg-bg-secondary text-text-muted flex flex-col items-center justify-center gap-2 hover:border-primary hover:text-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95" 
               onClick={() => fileInputRef.current?.click()}
             >
               <Plus size={32} />
@@ -1395,7 +1395,7 @@ export default function DailyReport() {
             disabled={loading || !selectedProjectId}
           />
           <Button
-            className="!w-16 !h-16 !rounded-xl p-0 flex items-center justify-center border-2 border-border-light bg-bg-white text-text-primary hover:border-primary transition-all active:scale-95"
+            className="!w-16 !h-16 !rounded-xl p-0 flex items-center justify-center border-2 border-border-light bg-bg-white text-text-primary hover:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
             variant="secondary"
             title=""
             icon={FileDown}
@@ -1412,7 +1412,7 @@ export default function DailyReport() {
           <div className="bg-bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border-2 border-border-light shadow-2xl flex flex-col">
             <div className="p-6 border-b-2 border-border-light flex justify-between items-center sticky top-0 bg-bg-white z-10">
               <h2 className="text-xl font-black text-text-primary uppercase tracking-tight m-0">Report Summary Preview</h2>
-              <button onClick={() => setShowSummaryModal(false)} className="text-text-muted hover:text-red-500 transition-all">
+              <button onClick={() => setShowSummaryModal(false)} className="text-text-muted hover:text-red-500 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 <X size={24} />
               </button>
             </div>

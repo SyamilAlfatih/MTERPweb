@@ -126,7 +126,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
     <>
       {/* Trigger Buttons */}
       <button 
-        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all active:scale-95"
+        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
         onClick={() => setIsExportModalOpen(true)}
         title="Ekspor ke Excel atau CSV"
       >
@@ -135,7 +135,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
       </button>
 
       <button 
-        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all active:scale-95"
+        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
         onClick={() => {
           setImportResult(null);
           setImportFile(null);
@@ -230,7 +230,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                     return (
                       <label 
                         key={col.key} 
-                        className={`flex items-center gap-2 p-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                        className={`flex items-center gap-2 p-2 rounded-lg text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           isChecked ? 'bg-white text-text-primary shadow-xs border border-primary/30' : 'text-text-muted hover:bg-white/60'
                         }`}
                       >
@@ -253,7 +253,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                   type="button"
                   disabled={isExporting}
                   onClick={() => handleExport('excel')}
-                  className="flex items-center justify-center gap-2 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-800/20 active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-md shadow-emerald-800/20 active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <FileSpreadsheet size={16} />
                   <span>Ekspor Excel (.xlsx)</span>
@@ -262,7 +262,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                   type="button"
                   disabled={isExporting}
                   onClick={() => handleExport('csv')}
-                  className="flex items-center justify-center gap-2 py-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-slate-900/20 active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 py-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-md shadow-slate-900/20 active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <FileText size={16} />
                   <span>Ekspor CSV (.csv)</span>

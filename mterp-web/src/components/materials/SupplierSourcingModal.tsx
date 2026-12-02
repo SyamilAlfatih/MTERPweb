@@ -305,7 +305,7 @@ export function SupplierSourcingModal({
               <button
                 type="button"
                 onClick={() => setSourcingViewMode('form')}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   sourcingViewMode === 'form'
                     ? 'bg-white text-purple-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -316,7 +316,7 @@ export function SupplierSourcingModal({
               <button
                 type="button"
                 onClick={() => setSourcingViewMode('matrix')}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   sourcingViewMode === 'matrix'
                     ? 'bg-white text-purple-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -348,7 +348,7 @@ export function SupplierSourcingModal({
                     key={sIdx}
                     type="button"
                     onClick={() => setActiveVendorIndex(sIdx)}
-                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                       isActive
                         ? 'bg-purple-600 text-white shadow-xs'
                         : 'bg-slate-100 text-text-secondary hover:bg-slate-200'
@@ -373,7 +373,7 @@ export function SupplierSourcingModal({
               <button
                 type="button"
                 onClick={handleAddCandidateSupplier}
-                className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
               >
                 <Plus size={14} />
                 <span>Tambah Alternatif Vendor</span>
@@ -476,7 +476,7 @@ export function SupplierSourcingModal({
                                 settlementTerms: newIsPaylater ? 'Tempo Setelah GRN Tanpa Bunga' : '',
                               });
                             }}
-                            className={`px-2 py-0.5 rounded-full text-xs font-extrabold transition-all cursor-pointer border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-extrabold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border ${
                               currentSupp.isPaylater
                                 ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
                                 : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
@@ -795,7 +795,7 @@ export function SupplierSourcingModal({
                         <button
                           type="button"
                           onClick={() => handleSelectRecommendedSupplier(sIdx)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             supp.isRecommended
                               ? 'bg-amber-500 text-white shadow-xs'
                               : 'bg-slate-100 hover:bg-slate-200 text-text-secondary'

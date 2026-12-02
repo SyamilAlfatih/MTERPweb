@@ -209,7 +209,7 @@ export const NearDeadlineFloatingWidget: React.FC<NearDeadlineFloatingWidgetProp
             <button
               type="button"
               onClick={() => onOpenCompleteModal(currentTask)}
-              className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/40 transition-all cursor-pointer active:scale-98"
+              className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/40 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer active:scale-98"
             >
               <Camera size={14} />
               <span>Unggah Bukti & Selesaikan</span>

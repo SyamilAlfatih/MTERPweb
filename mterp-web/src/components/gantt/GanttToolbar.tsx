@@ -181,7 +181,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id as RibbonTab)}
-                className={`px-3.5 py-1.5 font-bold tracking-wider text-xs transition-all rounded-t-md ${
+                className={`px-3.5 py-1.5 font-bold tracking-wider text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] rounded-t-md ${
                   activeTab === tab.id
                     ? 'bg-white text-slate-900 border-t-2 border-blue-500 shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/10'
@@ -217,7 +217,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               <button
                 type="button"
                 onClick={onAddTask}
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded hover:shadow-xs transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded hover:shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Plus className="w-4 h-4 text-blue-600 mb-0.5" />
                 <span>Task</span>
@@ -225,7 +225,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               <button
                 type="button"
                 onClick={onAddMilestone}
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded hover:shadow-xs transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded hover:shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Diamond className="w-4 h-4 text-amber-700 fill-amber-500 mb-0.5" />
                 <span>Milestone</span>
@@ -239,7 +239,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!canOutdent}
                 onClick={onOutdent}
                 title="Outdent (Alt+Shift+Left)"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Outdent className="w-4 h-4 text-slate-700 mb-0.5" />
                 <span>Outdent</span>
@@ -249,7 +249,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!canIndent}
                 onClick={onIndent}
                 title="Indent (Alt+Shift+Right)"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Indent className="w-4 h-4 text-slate-700 mb-0.5" />
                 <span>Indent</span>
@@ -259,7 +259,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!hasSelection}
                 onClick={onMoveUp}
                 title="Move Task Up"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <ArrowUp className="w-4 h-4 text-slate-700 mb-0.5" />
                 <span>Up</span>
@@ -269,7 +269,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!hasSelection}
                 onClick={onMoveDown}
                 title="Move Task Down"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <ArrowDown className="w-4 h-4 text-slate-700 mb-0.5" />
                 <span>Down</span>
@@ -283,7 +283,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!canLink}
                 onClick={onLinkTasks}
                 title="Link Selected Tasks (Finish-to-Start)"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Link className="w-4 h-4 text-indigo-600 mb-0.5" />
                 <span>Link</span>
@@ -293,7 +293,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!hasSelection}
                 onClick={onUnlinkTasks}
                 title="Unlink Selected Tasks"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Unlink className="w-4 h-4 text-slate-600 mb-0.5" />
                 <span>Unlink</span>
@@ -309,7 +309,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                   type="button"
                   disabled={!hasSelection}
                   onClick={() => onSetPercent(pct)}
-                  className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-xs font-mono hover:bg-blue-50 hover:border-blue-500 disabled:opacity-35 transition-all"
+                  className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-xs font-mono hover:bg-blue-50 hover:border-blue-500 disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                 >
                   {pct}%
                 </button>
@@ -323,7 +323,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!hasSelection}
                 onClick={onOpenDetails}
                 title="Task Information"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-white rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Info className="w-4 h-4 text-blue-600 mb-0.5" />
                 <span>Information</span>
@@ -333,7 +333,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                 disabled={!hasSelection}
                 onClick={onDeleteSelected}
                 title="Delete Selected Task"
-                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-rose-50 text-rose-600 rounded disabled:opacity-35 transition-all text-xs"
+                className="flex flex-col items-center justify-center px-2 py-1 hover:bg-rose-50 text-rose-600 rounded disabled:opacity-35 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs"
               >
                 <Trash2 className="w-4 h-4 mb-0.5" />
                 <span>Delete</span>
@@ -371,7 +371,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
                     key={z}
                     type="button"
                     onClick={() => onSetZoom(z)}
-                    className={`px-2.5 py-1 text-xs uppercase font-bold rounded-md transition-all ${
+                    className={`px-2.5 py-1 text-xs uppercase font-bold rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       zoomLevel === z
                         ? 'bg-white text-blue-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -388,7 +388,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               <button
                 type="button"
                 onClick={onToggleCriticalPath}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   showCriticalPath
                     ? 'bg-rose-50 border-rose-400 text-rose-700 shadow-xs'
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -401,7 +401,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               <button
                 type="button"
                 onClick={onToggleBaseline}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   showBaseline
                     ? 'bg-slate-100 border-slate-400 text-slate-800 shadow-xs'
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -414,7 +414,7 @@ export const GanttToolbar: React.FC<GanttToolbarProps> = ({
               <button
                 type="button"
                 onClick={onToggleDependencies}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md border text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   showDependencies
                     ? 'bg-blue-50 border-blue-400 text-blue-700 shadow-xs'
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'

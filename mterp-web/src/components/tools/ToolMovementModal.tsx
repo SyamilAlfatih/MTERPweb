@@ -331,7 +331,7 @@ export default function ToolMovementModal({
                       key={actKey}
                       type="button"
                       onClick={() => setAction(actKey)}
-                      className={`flex flex-col items-start text-left p-2.5 rounded-xl border transition-all text-xs cursor-pointer ${
+                      className={`flex flex-col items-start text-left p-2.5 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] text-xs cursor-pointer ${
                         isSelected
                           ? 'border-cyan-500 bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 shadow-sm font-bold ring-2 ring-cyan-500/30'
                           : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -604,7 +604,7 @@ export default function ToolMovementModal({
                   <button
                     type="button"
                     onClick={() => setIsCameraOpen(true)}
-                    className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold text-slate-800 dark:text-white transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold text-slate-800 dark:text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                   >
                     <RefreshCw size={13} />
                     <span>Ambil Ulang</span>
@@ -614,7 +614,7 @@ export default function ToolMovementModal({
                 <button
                   type="button"
                   onClick={() => setIsCameraOpen(true)}
-                  className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 border-dashed border-cyan-500/60 hover:border-cyan-500 bg-cyan-500/5 hover:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition-all shadow-xs cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 border-dashed border-cyan-500/60 hover:border-cyan-500 bg-cyan-500/5 hover:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer"
                 >
                   <Camera size={18} />
                   <span>Nyalakan Kamera & Ambil Foto Bukti Watermark</span>
@@ -637,7 +637,7 @@ export default function ToolMovementModal({
               type="button"
               onClick={handleSubmit}
               disabled={submitting || !capturedPhoto}
-              className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {submitting ? (
                 <>

@@ -495,7 +495,7 @@ export default function PPEUsages() {
           <button
             onClick={handleExportExcel}
             disabled={isExporting}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold text-sm shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:opacity-50 cursor-pointer"
           >
             <FileSpreadsheet className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 ${isExporting ? 'animate-bounce' : ''}`} />
             <span>{isExporting ? 'Mengekspor...' : 'Ekspor Excel (.xlsx)'}</span>
@@ -508,7 +508,7 @@ export default function PPEUsages() {
                 setItemToEdit(null);
                 setShowPPEItemModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-blue-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-blue-600/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               Tambah Item APD
@@ -519,7 +519,7 @@ export default function PPEUsages() {
                 setItemToEdit(null);
                 setShowPPEItemModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-indigo-600/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               Kustomisasi SOP APD
@@ -527,7 +527,7 @@ export default function PPEUsages() {
           ) : (
             <button
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-amber-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-semibold text-sm shadow-md hover:shadow-lg shadow-amber-600/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               Catat Pemakaian APD
@@ -1096,7 +1096,7 @@ export default function PPEUsages() {
                 return (
                   <div
                     key={item._id}
-                    className="bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                    className="bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-sm hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col justify-between overflow-hidden group"
                   >
                     <div>
                       {/* Card Top: Photo & Badges */}
@@ -1288,7 +1288,7 @@ export default function PPEUsages() {
                   type="button"
                   id="tab-guide-standard"
                   onClick={() => setSelectedGuideType('template')}
-                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     selectedGuideType === 'template'
                       ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -1305,7 +1305,7 @@ export default function PPEUsages() {
                       setSelectedCustomItemId(ppeItemsList[0]._id);
                     }
                   }}
-                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     selectedGuideType === 'custom'
                       ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -1325,7 +1325,7 @@ export default function PPEUsages() {
                         <button
                           key={tmpl.templateId}
                           onClick={() => setSelectedTemplateKey(tmpl.templateId)}
-                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
+                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
                               ? 'bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 text-indigo-900 dark:text-indigo-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-700/40 text-slate-700 dark:text-slate-300'
@@ -1361,7 +1361,7 @@ export default function PPEUsages() {
                         <button
                           key={key}
                           onClick={() => setSelectedGuideId(key)}
-                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
+                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
                               ? 'bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-500 text-amber-900 dark:text-amber-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-700/40 text-slate-700 dark:text-slate-300'
@@ -1391,7 +1391,7 @@ export default function PPEUsages() {
                         <button
                           key={item._id}
                           onClick={() => setSelectedCustomItemId(item._id)}
-                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
+                          className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
                               ? 'bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-500 text-blue-900 dark:text-blue-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-700/40 text-slate-700 dark:text-slate-300'

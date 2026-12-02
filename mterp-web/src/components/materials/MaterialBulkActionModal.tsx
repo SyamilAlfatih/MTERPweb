@@ -418,7 +418,7 @@ export function MaterialBulkActionModal({
                 <button
                   type="button"
                   onClick={() => setReviewDecision('approve')}
-                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                     reviewDecision === 'approve'
                       ? 'bg-emerald-700 text-white shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
@@ -430,7 +430,7 @@ export function MaterialBulkActionModal({
                 <button
                   type="button"
                   onClick={() => setReviewDecision('reject')}
-                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                     reviewDecision === 'reject'
                       ? 'bg-rose-600 text-white shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
@@ -527,7 +527,7 @@ export function MaterialBulkActionModal({
                         key={opt.val}
                         type="button"
                         onClick={() => setOverallCondition(opt.val as any)}
-                        className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-all cursor-pointer text-center ${
+                        className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer text-center ${
                           overallCondition === opt.val
                             ? `${opt.color} ring-2 ring-primary font-black shadow-2xs`
                             : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
@@ -675,7 +675,7 @@ export function MaterialBulkActionModal({
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Masukkan passphrase akun Anda..."
                   disabled={processing}
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:bg-slate-100"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-slate-100"
                 />
                 <button
                   type="button"
@@ -716,7 +716,7 @@ export function MaterialBulkActionModal({
                     : 'Catatan pertimbangan persetujuan / penerimaan / pelunasan...'
                 }
                 disabled={processing}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:bg-slate-100"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-slate-100"
               />
             </div>
 
@@ -734,7 +734,7 @@ export function MaterialBulkActionModal({
                 </div>
                 <div className="w-full bg-blue-200/60 rounded-full h-2 overflow-hidden">
                   <div
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                    className="bg-blue-600 h-2 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300"
                     style={{
                       width: `${Math.round((currentProgress / orders.length) * 100)}%`,
                     }}
@@ -756,7 +756,7 @@ export function MaterialBulkActionModal({
               <button
                 type="submit"
                 disabled={processing || !passphrase || passphrase.length < 4}
-                className={`px-5 py-2.5 rounded-xl font-black text-xs text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                className={`px-5 py-2.5 rounded-xl font-black text-xs text-white shadow-sm flex items-center gap-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                   actionType === 'delete' || (actionType === 'review' && reviewDecision === 'reject')
                     ? 'bg-rose-600 hover:bg-rose-700'
                     : actionType === 'receive'

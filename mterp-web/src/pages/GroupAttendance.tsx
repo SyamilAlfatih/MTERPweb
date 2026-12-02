@@ -1911,7 +1911,7 @@ export default function GroupAttendance() {
                 const el = document.getElementById('group-attendance-form-section');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="ml-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-dark transition-all shadow-sm"
+              className="ml-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-dark transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm"
             >
               <PlusCircle size={14} />
               <span>Buat Sesi Absensi Baru</span>
@@ -2023,7 +2023,7 @@ export default function GroupAttendance() {
               <button
                 type="button"
                 onClick={() => setSessionDateMode('unclosed')}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-amber-950 bg-amber-200/90 hover:bg-amber-300 border border-amber-400/60 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-xs"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-amber-950 bg-amber-200/90 hover:bg-amber-300 border border-amber-400/60 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-xs"
               >
                 <span>Tinjau & Clock-Out ({unclosedSessions.length})</span>
                 <ChevronRight size={14} />
@@ -2032,7 +2032,7 @@ export default function GroupAttendance() {
           )}
 
           {!loadingTodaySessions && !result && (
-            <div className={`rounded-2xl border-2 p-5 shadow-sm transition-all ${
+            <div className={`rounded-2xl border-2 p-5 shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
               sessionDateMode === 'unclosed'
                 ? 'border-amber-300 bg-gradient-to-br from-amber-50/90 via-amber-50/40 to-bg-white'
                 : 'border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-emerald-50/40 to-bg-white'
@@ -2094,7 +2094,7 @@ export default function GroupAttendance() {
                 <button
                   type="button"
                   onClick={() => setSessionDateMode('today')}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     sessionDateMode === 'today'
                       ? 'bg-bg-white text-emerald-950 shadow-sm'
                       : 'text-emerald-800/80 hover:text-emerald-950'
@@ -2105,7 +2105,7 @@ export default function GroupAttendance() {
                 <button
                   type="button"
                   onClick={() => setSessionDateMode('yesterday')}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     sessionDateMode === 'yesterday'
                       ? 'bg-bg-white text-emerald-950 shadow-sm'
                       : 'text-emerald-800/80 hover:text-emerald-950'
@@ -2116,7 +2116,7 @@ export default function GroupAttendance() {
                 <button
                   type="button"
                   onClick={() => setSessionDateMode('unclosed')}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center gap-1.5 ${
                     sessionDateMode === 'unclosed'
                       ? 'bg-amber-500 text-white shadow-sm'
                       : unclosedSessions.length > 0
@@ -2138,7 +2138,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionDateMode('custom')}
-                    className={`py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`py-1.5 px-2.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center gap-1.5 ${
                       sessionDateMode === 'custom'
                         ? 'bg-bg-white text-emerald-950 shadow-sm'
                         : 'text-emerald-800/80 hover:text-emerald-950'
@@ -2171,7 +2171,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionFilter('all')}
-                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       sessionFilter === 'all'
                         ? 'bg-bg-white text-emerald-950 shadow-sm'
                         : 'text-emerald-800/80 hover:text-emerald-950'
@@ -2182,7 +2182,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionFilter('mine')}
-                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       sessionFilter === 'mine'
                         ? 'bg-bg-white text-emerald-950 shadow-sm'
                         : 'text-emerald-800/80 hover:text-emerald-950'
@@ -2197,7 +2197,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionStatusFilter('all')}
-                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       sessionStatusFilter === 'all'
                         ? 'bg-bg-white text-text-primary shadow-sm'
                         : 'text-text-muted hover:text-text-primary'
@@ -2208,7 +2208,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionStatusFilter('active')}
-                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       sessionStatusFilter === 'active'
                         ? 'bg-emerald-700 text-white shadow-sm'
                         : 'text-emerald-700 hover:text-emerald-900'
@@ -2219,7 +2219,7 @@ export default function GroupAttendance() {
                   <button
                     type="button"
                     onClick={() => setSessionStatusFilter('closed')}
-                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`py-1 px-2.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       sessionStatusFilter === 'closed'
                         ? 'bg-slate-700 text-white shadow-sm'
                         : 'text-text-muted hover:text-text-primary'
@@ -2273,7 +2273,7 @@ export default function GroupAttendance() {
                     return (
                       <div
                         key={session._id}
-                        className={`p-4 rounded-xl border transition-all ${
+                        className={`p-4 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           isClosed
                             ? 'bg-slate-50/70 border-slate-200/90 hover:border-slate-300 opacity-95'
                             : isPastDate
@@ -2404,7 +2404,7 @@ export default function GroupAttendance() {
                               <button
                                 onClick={() => handleResumeSession(session)}
                                 disabled={resumingSessionId !== null}
-                                className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                                className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm disabled:opacity-50"
                               >
                                 {isResumingThis ? (
                                   <>
@@ -2423,7 +2423,7 @@ export default function GroupAttendance() {
                               <button
                                 onClick={() => handleResumeSession(session)}
                                 disabled={resumingSessionId !== null}
-                                className={`flex items-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-all ${
+                                className={`flex items-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                   isResumingThis
                                     ? isPastDate ? 'bg-amber-400 cursor-not-allowed' : 'bg-emerald-400 cursor-not-allowed'
                                     : isPastDate
@@ -2455,7 +2455,7 @@ export default function GroupAttendance() {
                                   setSessionToDelete(session);
                                 }}
                                 title="Eliminasi / Hapus Sesi (Jika Clock-In Ganda)"
-                                className="p-2.5 rounded-xl text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center min-h-[40px] min-w-[40px]"
+                                className="p-2.5 rounded-xl text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs active:scale-95 flex items-center justify-center min-h-[40px] min-w-[40px]"
                               >
                                 <Trash2 size={16} />
                               </button>
@@ -2531,7 +2531,7 @@ export default function GroupAttendance() {
                     <button
                       type="button"
                       onClick={() => setSessionToDelete(currentActiveSession || (result as any)?.session)}
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95 min-h-[40px]"
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95 min-h-[40px]"
                       title="Eliminasi / batalkan sesi ini jika terjadi clock-in ganda"
                     >
                       <Trash2 size={14} />
@@ -2542,7 +2542,7 @@ export default function GroupAttendance() {
                   <button
                     id="back-to-sessions-btn"
                     onClick={handleBackToSessions}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold text-text-primary bg-bg-secondary hover:bg-border-light border border-border-light transition-all flex items-center gap-1.5 cursor-pointer shadow-sm min-h-[40px]"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold text-text-primary bg-bg-secondary hover:bg-border-light border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer shadow-sm min-h-[40px]"
                     title="Kembali ke daftar sesi hari ini"
                   >
                     <ChevronLeft size={14} />
@@ -2749,7 +2749,7 @@ export default function GroupAttendance() {
                         }
                         setShowCloseModal(true);
                       }}
-                      className={`px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm cursor-pointer whitespace-nowrap transition-all flex items-center justify-center gap-2 shrink-0 ${
+                      className={`px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm cursor-pointer whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-2 shrink-0 ${
                         isCurrentSessionPast
                           ? 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600'
                           : 'bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600'
@@ -2791,7 +2791,7 @@ export default function GroupAttendance() {
                           id="late-add-btn"
                           onClick={handleLateAdd}
                           disabled={!lateWorkerId || addingLate}
-                          className={`px-5 py-3 rounded-xl border-none text-sm font-bold text-white bg-gradient-to-br from-amber-500 to-amber-400 transition-all cursor-pointer ${
+                          className={`px-5 py-3 rounded-xl border-none text-sm font-bold text-white bg-gradient-to-br from-amber-500 to-amber-400 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             !lateWorkerId || addingLate ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-[1px]'
                           }`}
                         >
@@ -2824,7 +2824,7 @@ export default function GroupAttendance() {
                       <button
                         id="leave-mode-individual"
                         onClick={() => setLeaveMode('individual')}
-                        className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           leaveMode === 'individual'
                             ? 'bg-bg-white text-text-primary shadow-sm'
                             : 'text-text-muted hover:text-text-primary'
@@ -2835,7 +2835,7 @@ export default function GroupAttendance() {
                       <button
                         id="leave-mode-bulk"
                         onClick={() => setLeaveMode('bulk')}
-                        className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           leaveMode === 'bulk'
                             ? 'bg-bg-white text-text-primary shadow-sm'
                             : 'text-text-muted hover:text-text-primary'
@@ -2926,11 +2926,11 @@ export default function GroupAttendance() {
                                 key={w._id}
                                 id={`bulk-leave-worker-${w._id}`}
                                 onClick={() => toggleBulkLeaveWorker(w._id)}
-                                className={`flex items-center gap-3 p-3 text-left transition-all min-h-[48px] border-b border-border-light last:border-0 cursor-pointer ${
+                                className={`flex items-center gap-3 p-3 text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] min-h-[48px] border-b border-border-light last:border-0 cursor-pointer ${
                                   checked ? 'bg-red-50' : 'bg-bg-white hover:bg-bg-secondary'
                                 }`}
                               >
-                                <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 transition-all ${
+                                <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                   checked ? 'bg-red-500 text-white' : 'border-2 border-border bg-bg-white'
                                 }`}>
                                   {checked && <Check size={12} />}
@@ -3062,7 +3062,7 @@ export default function GroupAttendance() {
                   ].map((s) => (
                     <div key={s.num} className="flex items-center flex-1 last:flex-none">
                       <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-all ${
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           step > s.num
                             ? 'bg-emerald-500 text-white'
                             : step === s.num
@@ -3116,7 +3116,7 @@ export default function GroupAttendance() {
                           key={p._id}
                           id={`project-${p._id}`}
                           onClick={() => setSelectedProjectId(p._id)}
-                          className={`flex items-start gap-3 p-3.5 rounded-xl border-2 transition-all text-left cursor-pointer ${
+                          className={`flex items-start gap-3 p-3.5 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left cursor-pointer ${
                             selectedProjectId === p._id
                               ? 'border-primary bg-primary-bg shadow-sm'
                               : 'border-border-light bg-bg-white hover:border-primary/50'
@@ -3233,7 +3233,7 @@ export default function GroupAttendance() {
                   ) : (
                     <label
                       id="photo-capture-label"
-                      className={`flex flex-col items-center justify-center gap-3 w-full h-[190px] border-2 border-dashed rounded-2xl cursor-pointer transition-all mb-5 ${
+                      className={`flex flex-col items-center justify-center gap-3 w-full h-[190px] border-2 border-dashed rounded-2xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] mb-5 ${
                         compressing
                           ? 'border-primary bg-primary-bg'
                           : 'border-border-light hover:border-primary hover:bg-primary-bg/50 bg-bg-secondary/40'
@@ -3273,7 +3273,7 @@ export default function GroupAttendance() {
                       type="button"
                       onClick={() => setStep(2)}
                       disabled={!selectedProjectId}
-                      className={`flex-1 flex items-center justify-center gap-1.5 p-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                      className={`flex-1 flex items-center justify-center gap-1.5 p-3.5 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border ${
                         !selectedProjectId
                           ? 'border-border-light text-text-muted/50 cursor-not-allowed bg-bg-secondary/40'
                           : 'border-primary/40 text-primary bg-primary/5 hover:bg-primary/10'
@@ -3286,7 +3286,7 @@ export default function GroupAttendance() {
 
                     <button
                       id="step1-next-btn"
-                      className={`flex-[2] flex items-center justify-center gap-2 p-3.5 rounded-xl text-sm font-bold text-white bg-primary transition-all cursor-pointer ${
+                      className={`flex-[2] flex items-center justify-center gap-2 p-3.5 rounded-xl text-sm font-bold text-white bg-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         !selectedProjectId || !photo
                           ? 'opacity-50 cursor-not-allowed'
                           : 'hover:bg-primary-dark shadow-sm'
@@ -3388,7 +3388,7 @@ export default function GroupAttendance() {
                         type="button"
                         id="add-worker-offline-btn"
                         onClick={() => setShowAddWorkerModal(true)}
-                        className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary-dark transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary-dark transition-[transform,background-color,border-color,color,opacity,box-shadow] inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <UserPlus size={15} />
                         <span>+ Tambah Nama Pekerja (Offline)</span>
@@ -3406,13 +3406,13 @@ export default function GroupAttendance() {
                             key={w._id}
                             id={`worker-row-${w._id}`}
                             onClick={() => toggleWorker(w._id)}
-                            className={`flex items-center gap-3 p-3.5 min-h-[48px] text-left transition-all rounded-xl border cursor-pointer active:scale-[0.99] ${
+                            className={`flex items-center gap-3 p-3.5 min-h-[48px] text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] rounded-xl border cursor-pointer active:scale-[0.99] ${
                               isSelected
                                 ? 'bg-emerald-50 border-emerald-400 shadow-xs ring-1 ring-emerald-300'
                                 : 'bg-bg-white border-border-light hover:bg-bg-secondary hover:border-slate-300'
                             }`}
                           >
-                            <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-all ${
+                            <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                               isSelected
                                 ? 'bg-emerald-700 text-white shadow-xs'
                                 : 'border-2 border-slate-300 bg-bg-white'
@@ -3434,14 +3434,14 @@ export default function GroupAttendance() {
                     <button
                       id="step2-back-btn"
                       onClick={() => setStep(1)}
-                      className="flex-1 flex items-center justify-center gap-1.5 p-3 rounded-xl border border-border-light text-xs font-bold text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-all cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 p-3 rounded-xl border border-border-light text-xs font-bold text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                     >
                       <ChevronLeft size={16} />
                       <span>Kembali</span>
                     </button>
                     <button
                       id="step2-next-btn"
-                      className={`flex-[2] flex items-center justify-center gap-1.5 p-3 rounded-xl text-xs font-bold text-white bg-primary transition-all cursor-pointer ${
+                      className={`flex-[2] flex items-center justify-center gap-1.5 p-3 rounded-xl text-xs font-bold text-white bg-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         selectedWorkerIds.size === 0
                           ? 'opacity-50 cursor-not-allowed'
                           : 'hover:bg-primary-dark shadow-sm'
@@ -3517,7 +3517,7 @@ export default function GroupAttendance() {
                     <button
                       id="step3-back-btn"
                       onClick={() => setStep(2)}
-                      className="flex-1 flex items-center justify-center gap-1.5 p-3 rounded-xl border border-border-light text-xs font-bold text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-all cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 p-3 rounded-xl border border-border-light text-xs font-bold text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                     >
                       <ChevronLeft size={16} />
                       <span>Kembali</span>
@@ -3666,7 +3666,7 @@ export default function GroupAttendance() {
                     <button
                       onClick={handleSelfCheckIn}
                       disabled={selfSubmitting || !selfProjectId || !selfPhoto}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
                     >
                       {selfSubmitting ? (
                         <Loader size={14} className="animate-spin" />
@@ -3738,7 +3738,7 @@ export default function GroupAttendance() {
                     <button
                       onClick={handleSelfCheckOut}
                       disabled={selfSubmitting || !selfPhoto}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
                     >
                       {selfSubmitting ? (
                         <Loader size={14} className="animate-spin" />
@@ -3771,7 +3771,7 @@ export default function GroupAttendance() {
 
             <button
               onClick={() => setKasbonOpen(true)}
-              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-amber-50/60 hover:border-amber-200 transition-all flex items-center gap-3 text-left cursor-pointer group"
+              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-amber-50/60 hover:border-amber-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-3 text-left cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                 <DollarSign size={18} />
@@ -3785,7 +3785,7 @@ export default function GroupAttendance() {
 
             <button
               onClick={() => setPermitModal(true)}
-              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-purple-50/60 hover:border-purple-200 transition-all flex items-center gap-3 text-left cursor-pointer group"
+              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-purple-50/60 hover:border-purple-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-3 text-left cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
                 <CalendarOff size={18} />
@@ -3799,7 +3799,7 @@ export default function GroupAttendance() {
 
             <button
               onClick={() => navigate('/attendance-logs')}
-              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-indigo-50/60 hover:border-indigo-200 transition-all flex items-center gap-3 text-left cursor-pointer group"
+              className="w-full p-3 rounded-xl border border-border-light bg-bg-white hover:bg-indigo-50/60 hover:border-indigo-200 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-3 text-left cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
                 <FileText size={18} />
@@ -4160,7 +4160,7 @@ export default function GroupAttendance() {
                 type="button"
                 disabled={deletingSession}
                 onClick={() => setSessionToDelete(null)}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold text-text-primary bg-bg-secondary hover:bg-border-light border border-border-light transition-all cursor-pointer min-h-[44px]"
+                className="px-4 py-2.5 rounded-xl text-xs font-bold text-text-primary bg-bg-secondary hover:bg-border-light border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer min-h-[44px]"
               >
                 Batal
               </button>
@@ -4168,7 +4168,7 @@ export default function GroupAttendance() {
                 type="button"
                 disabled={deletingSession}
                 onClick={handleConfirmDeleteSession}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 transition-all flex items-center gap-2 cursor-pointer shadow-sm min-h-[44px] disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-2 cursor-pointer shadow-sm min-h-[44px] disabled:opacity-50"
               >
                 {deletingSession ? (
                   <>

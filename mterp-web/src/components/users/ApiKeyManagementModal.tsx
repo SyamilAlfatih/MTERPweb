@@ -137,14 +137,14 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsCreateKeyModalOpen(true)}
-              className="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95 cursor-pointer"
             >
               <Plus size={15} strokeWidth={3} />
               <span>Buat API Key</span>
             </button>
             <button 
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white/10 border-none flex items-center justify-center text-white hover:bg-white/20 transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/10 border-none flex items-center justify-center text-white hover:bg-white/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -226,7 +226,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                   <div className="flex items-center gap-2 self-end sm:self-center">
                     <button
                       onClick={() => handleToggleKeyActive(key)}
-                      className={`text-xs font-black px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                      className={`text-xs font-black px-3 py-1.5 rounded-lg border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         key.isActive 
                           ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' 
                           : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
@@ -236,7 +236,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                     </button>
                     <button
                       onClick={() => handleDeleteApiKey(key._id)}
-                      className="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-all"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                       title="Hapus Key"
                     >
                       <Trash2 size={16} />
@@ -349,7 +349,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
               <button
                 type="button"
                 onClick={() => setCreatedKeyData(null)}
-                className="w-full py-3.5 bg-slate-900 text-white font-black text-xs uppercase tracking-wider rounded-xl hover:bg-slate-800 transition-all cursor-pointer mt-2"
+                className="w-full py-3.5 bg-slate-900 text-white font-black text-xs uppercase tracking-wider rounded-xl hover:bg-slate-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer mt-2"
               >
                 Saya Sudah Menyimpan Kunci Ini
               </button>

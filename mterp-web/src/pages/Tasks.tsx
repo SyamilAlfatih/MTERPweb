@@ -777,7 +777,7 @@ export default function Tasks() {
         {/* 1: Total */}
         <div 
           onClick={() => { setScopeFilter('all'); setStatusFilter('all'); setUrgencyFilter('all'); }}
-          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
             scopeFilter === 'all' && statusFilter === 'all' && urgencyFilter === 'all'
               ? 'border-primary ring-2 ring-primary/20 bg-primary/[0.02]' 
               : 'border-border-light hover:border-border-medium'
@@ -799,7 +799,7 @@ export default function Tasks() {
         {/* 2: Tugas Saya (Focus High-Contrast) */}
         <div 
           onClick={() => { setScopeFilter('my'); setStatusFilter('all'); setUrgencyFilter('all'); }}
-          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
             scopeFilter === 'my'
               ? 'border-indigo-600 ring-2 ring-indigo-500/30 bg-indigo-50/40' 
               : 'border-indigo-200 bg-indigo-50/20 hover:border-indigo-400'
@@ -826,7 +826,7 @@ export default function Tasks() {
         {/* 3: In Progress */}
         <div 
           onClick={() => { setStatusFilter('in_progress'); setUrgencyFilter('all'); }}
-          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
             statusFilter === 'in_progress'
               ? 'border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/30' 
               : 'border-border-light hover:border-border-medium'
@@ -848,7 +848,7 @@ export default function Tasks() {
         {/* 4: Selesai */}
         <div 
           onClick={() => { setStatusFilter('completed'); setUrgencyFilter('all'); }}
-          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
             statusFilter === 'completed'
               ? 'border-emerald-500 ring-2 ring-emerald-400/25 bg-emerald-50/30' 
               : 'border-border-light hover:border-border-medium'
@@ -875,7 +875,7 @@ export default function Tasks() {
         {/* 5: Urgent / Overdue */}
         <div 
           onClick={() => { setUrgencyFilter(urgencyFilter === 'overdue' ? 'all' : 'overdue'); setStatusFilter('all'); }}
-          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+          className={`bg-bg-white border rounded-xl p-3.5 flex justify-between items-center shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md ${
             urgencyFilter === 'overdue'
               ? 'border-rose-600 ring-2 ring-rose-500/30 bg-rose-50/40' 
               : (stats.overdue + stats.nearDeadline > 0 ? 'border-rose-200 bg-rose-50/15 hover:border-rose-400' : 'border-border-light')
@@ -913,7 +913,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => setScopeFilter('all')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'all'
                   ? 'bg-white text-text-primary shadow-xs'
                   : 'text-text-secondary hover:text-text-primary'
@@ -929,7 +929,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => setScopeFilter('my')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'my'
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'text-indigo-900 hover:bg-indigo-50/80'
@@ -945,7 +945,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => setScopeFilter('office')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'office'
                   ? 'bg-slate-800 text-white shadow-xs'
                   : 'text-text-secondary hover:text-text-primary'
@@ -961,7 +961,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => setScopeFilter('project')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'project'
                   ? 'bg-emerald-700 text-white shadow-xs'
                   : 'text-text-secondary hover:text-text-primary'
@@ -983,7 +983,7 @@ export default function Tasks() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari tugas, deskripsi, pelaksana, kode proyek..."
-              className="w-full pl-9 pr-8 py-2 text-xs font-medium text-text-primary bg-slate-50 border border-border-medium rounded-lg focus:outline-none focus:border-primary focus:bg-white transition-all shadow-2xs"
+              className="w-full pl-9 pr-8 py-2 text-xs font-medium text-text-primary bg-slate-50 border border-border-medium rounded-lg focus:outline-none focus:border-primary focus:bg-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -1220,7 +1220,7 @@ export default function Tasks() {
               <button
                 type="button"
                 onClick={() => { setTableDensity('compact'); localStorage.setItem('mterp_tasks_density', 'compact'); }}
-                className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   tableDensity === 'compact' ? 'bg-primary text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                 }`}
                 title="Kepadatan Rapat (Compact ERP)"
@@ -1230,7 +1230,7 @@ export default function Tasks() {
               <button
                 type="button"
                 onClick={() => { setTableDensity('normal'); localStorage.setItem('mterp_tasks_density', 'normal'); }}
-                className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   tableDensity === 'normal' ? 'bg-primary text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                 }`}
                 title="Kepadatan Standar"
@@ -1240,7 +1240,7 @@ export default function Tasks() {
               <button
                 type="button"
                 onClick={() => { setTableDensity('comfortable'); localStorage.setItem('mterp_tasks_density', 'comfortable'); }}
-                className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   tableDensity === 'comfortable' ? 'bg-primary text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                 }`}
                 title="Kepadatan Lapang"
@@ -1255,7 +1255,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => { setViewMode('table'); localStorage.setItem('mterp_tasks_view_mode', 'table'); }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 viewMode === 'table' ? 'bg-primary text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
               }`}
               title="Tampilan Tabel ERP Fiori"
@@ -1266,7 +1266,7 @@ export default function Tasks() {
             <button
               type="button"
               onClick={() => { setViewMode('cards'); localStorage.setItem('mterp_tasks_view_mode', 'cards'); }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 viewMode === 'cards' ? 'bg-primary text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
               }`}
               title="Tampilan Kartu / Kanban"
@@ -1416,7 +1416,7 @@ export default function Tasks() {
                     <tr
                       key={task._id}
                       {...getRowProps(rowIndex)}
-                      className={`hover:bg-slate-50/90 transition-all ${
+                      className={`hover:bg-slate-50/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                         isMyTask 
                           ? 'border-l-[6px] border-l-primary bg-primary/[0.035]' 
                           : 'border-l-[6px] border-l-transparent'
@@ -1506,7 +1506,7 @@ export default function Tasks() {
                           {subtasksTotal > 0 && (
                             <div className="w-full max-w-[180px] bg-slate-100 rounded-full h-1.5 overflow-hidden mt-0.5">
                               <div 
-                                className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                                className="bg-emerald-500 h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300"
                                 style={{ width: `${Math.round((subtasksDone / subtasksTotal) * 100)}%` }}
                               />
                             </div>
@@ -1776,7 +1776,7 @@ export default function Tasks() {
             return (
               <Card 
                 key={task._id} 
-                className={`flex items-start gap-4 p-4.5 cursor-default transition-all duration-200 hover:shadow-md max-sm:flex-col max-sm:gap-3 rounded-xl border ${
+                className={`flex items-start gap-4 p-4.5 cursor-default transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 hover:shadow-md max-sm:flex-col max-sm:gap-3 rounded-xl border ${
                   isMyTask 
                     ? 'border-l-[6px] border-l-primary ring-2 ring-primary/25 bg-gradient-to-r from-primary/[0.04] to-bg-white shadow-sm' 
                     : 'border-l-[6px] border-l-transparent border-border-light'
@@ -1869,7 +1869,7 @@ export default function Tasks() {
                       </div>
                       <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                         <div 
-                          className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                          className="bg-emerald-500 h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300"
                           style={{ width: `${Math.round((subtasksDone / subtasksTotal) * 100)}%` }}
                         />
                       </div>
@@ -1877,7 +1877,7 @@ export default function Tasks() {
                         {task.subtasks!.map((st, idx) => (
                           <label 
                             key={idx} 
-                            className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-white cursor-pointer transition-all border border-transparent hover:border-border-light"
+                            className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-white cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-transparent hover:border-border-light"
                           >
                             <input
                               type="checkbox"
@@ -2045,7 +2045,7 @@ export default function Tasks() {
                       <button 
                         type="button"
                         onClick={() => setFormData(prev => ({ ...prev, scope: 'office' }))}
-                        className={`py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        className={`py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           formData.scope === 'office' ? 'bg-indigo-600 text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                         }`}
                       >
@@ -2055,7 +2055,7 @@ export default function Tasks() {
                       <button 
                         type="button"
                         onClick={() => setFormData(prev => ({ ...prev, scope: 'project' }))}
-                        className={`py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        className={`py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           formData.scope === 'project' ? 'bg-emerald-700 text-white shadow-xs' : 'text-text-secondary hover:text-text-primary'
                         }`}
                       >

@@ -445,7 +445,7 @@ export default function CaptureWatermarkModal({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex items-center gap-2 py-2 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-lg transition-all"
+                    className="flex items-center gap-2 py-2 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-lg transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   >
                     <Upload size={15} />
                     <span>Pilih File Gambar / Kamera Native</span>
@@ -466,7 +466,7 @@ export default function CaptureWatermarkModal({
                     <button
                       type="button"
                       onClick={toggleCameraFacing}
-                      className="p-2 rounded-full bg-black/60 backdrop-blur-md text-white hover:bg-black/90 transition-all border border-white/20 shadow-lg cursor-pointer"
+                      className="p-2 rounded-full bg-black/60 backdrop-blur-md text-white hover:bg-black/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-white/20 shadow-lg cursor-pointer"
                       title="Ganti Kamera (Depan / Belakang)"
                     >
                       <SwitchCamera size={16} />
@@ -535,7 +535,7 @@ export default function CaptureWatermarkModal({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all border border-slate-700"
+                className="flex items-center gap-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-slate-700"
               >
                 <Upload size={14} />
                 <span>Upload File</span>
@@ -549,7 +549,7 @@ export default function CaptureWatermarkModal({
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all"
+                  className="flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                 >
                   <RefreshCw size={14} />
                   <span>Ulangi Foto</span>
@@ -558,7 +558,7 @@ export default function CaptureWatermarkModal({
                   type="button"
                   onClick={handleConfirm}
                   disabled={!isGpsValid}
-                  className="flex items-center gap-1.5 py-2 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-700/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="flex items-center gap-1.5 py-2 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-emerald-700/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Check size={15} />
                   <span>Gunakan Foto Ini</span>
@@ -569,7 +569,7 @@ export default function CaptureWatermarkModal({
                 type="button"
                 onClick={captureFromVideo}
                 disabled={cameraError !== null}
-                className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-cyan-600/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-cyan-600/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Camera size={16} />
                 <span>Ambil Foto</span>

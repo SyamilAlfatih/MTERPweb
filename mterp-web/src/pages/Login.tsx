@@ -157,23 +157,23 @@ export default function Login() {
   const showOfflineBanner = !isOnline || serverDown;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#F8F9FA] to-[#E9ECEF] relative overflow-hidden py-10">
-      <div className="absolute -top-[100px] -right-[100px] w-[300px] h-[300px] rounded-full bg-[#312e59]/5"></div>
-      
-      <div className="p-8 z-10 w-full max-w-[460px] max-sm:px-4 max-sm:py-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-bg-primary relative overflow-hidden py-10 px-4">
+      <div className="absolute -top-[120px] -right-[120px] w-[340px] h-[340px] rounded-full bg-primary/8 pointer-events-none" />
+
+      <div className="p-6 sm:p-8 z-10 w-full max-w-[440px] bg-bg-white rounded-3xl border border-border-light shadow-lg">
         <div className="mb-6 max-sm:mb-5">
-          <div className="w-16 h-16 rounded-[18px] bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mb-4 -rotate-6 shadow-hypr">
-            <HardHat color="white" size={32} />
+          <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-sm">
+            <HardHat color="white" size={28} />
           </div>
-          <h1 className="text-[36px] font-black text-primary tracking-tight m-0 max-sm:text-[28px]">mterp<span className="text-primary">.</span></h1>
-          <p className="text-base text-text-muted font-medium m-0 max-sm:text-sm">{t('auth.login.subtitle')}</p>
+          <h1 className="text-[32px] font-bold text-text-primary tracking-tight m-0 max-sm:text-[26px]">mterp<span className="text-primary">.</span></h1>
+          <p className="text-sm text-text-secondary font-medium m-0 mt-1">{t('auth.login.subtitle')}</p>
         </div>
 
         {/* ══════════════ OFFLINE & SERVER DOWN BANNER ══════════════ */}
         {showOfflineBanner && (
-          <div className="mb-6 rounded-2xl border border-amber-300/80 bg-amber-50/95 p-4 shadow-sm text-left animate-fade-in">
+          <div className="mb-6 rounded-2xl border border-semantic-warning/30 bg-semantic-warning-bg p-4 text-left animate-fade-in">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0 border border-amber-500/20">
+              <div className="w-9 h-9 rounded-xl bg-semantic-warning/15 text-semantic-warning flex items-center justify-center shrink-0">
                 <WifiOff size={18} />
               </div>
               <div className="flex-1 min-w-0">
@@ -213,7 +213,7 @@ export default function Login() {
                       type="button"
                       id="login-offline-btn"
                       onClick={handleOfflineEnter}
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white font-bold text-xs shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <UserCheck size={15} />
                       <span>Lanjut Mode Offline ({cachedUser.fullName || cachedUser.username})</span>

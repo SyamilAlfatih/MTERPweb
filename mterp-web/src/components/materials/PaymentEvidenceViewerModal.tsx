@@ -121,7 +121,7 @@ export function PaymentEvidenceViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab('bon')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 activeTab === 'bon'
                   ? 'bg-primary text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -134,7 +134,7 @@ export function PaymentEvidenceViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab('transfer')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 activeTab === 'transfer'
                   ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -148,7 +148,7 @@ export function PaymentEvidenceViewerModal({
               <button
                 type="button"
                 onClick={() => setActiveTab('invoice')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   activeTab === 'invoice'
                     ? 'bg-slate-800 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'

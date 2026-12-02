@@ -501,7 +501,7 @@ export function MaterialPaymentConfirmationModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-800 transition-all cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-2"
             >
               {submitting ? (
                 <span>Menyimpan Konfirmasi...</span>

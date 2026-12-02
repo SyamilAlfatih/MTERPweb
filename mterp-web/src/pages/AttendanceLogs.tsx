@@ -792,7 +792,7 @@ export default function AttendanceLogs() {
           <div className="flex items-start gap-3.5">
             <button
               onClick={() => navigate(-1)}
-              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-all cursor-pointer shrink-0 mt-1"
+              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 mt-1"
               title="Kembali"
               aria-label="Kembali"
             >
@@ -864,7 +864,7 @@ export default function AttendanceLogs() {
           <div className="flex items-center gap-2 bg-bg-secondary p-1 rounded-xl border border-border-light">
             <button
               onClick={() => setViewMode('attendance')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 viewMode === 'attendance'
                   ? 'bg-bg-white text-primary shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -875,7 +875,7 @@ export default function AttendanceLogs() {
             </button>
             <button
               onClick={() => setViewMode('permits')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 viewMode === 'permits'
                   ? 'bg-bg-white text-primary shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -891,7 +891,7 @@ export default function AttendanceLogs() {
               <span className="text-xs font-bold text-text-muted px-2 uppercase">Layout:</span>
               <button
                 onClick={() => setLayoutMode('table')}
-                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`p-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   layoutMode === 'table'
                     ? 'bg-bg-white text-primary shadow-sm'
                     : 'text-text-muted hover:text-text-primary'
@@ -902,7 +902,7 @@ export default function AttendanceLogs() {
               </button>
               <button
                 onClick={() => setLayoutMode('cards')}
-                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`p-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   layoutMode === 'cards'
                     ? 'bg-bg-white text-primary shadow-sm'
                     : 'text-text-muted hover:text-text-primary'
@@ -988,20 +988,20 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(-1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceCategory === 'office' || dateRange === 'month' ? 'Bulan Sebelumnya' : 'Siklus Minggu Sebelumnya'}
                 aria-label={workforceCategory === 'office' || dateRange === 'month' ? 'Bulan Sebelumnya' : 'Siklus Minggu Sebelumnya'}
               >
                 <ChevronLeft size={16} strokeWidth={2.2} />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 {/* Start Date Pill with Pen Logo (No Text) */}
                 <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenStartDatePicker}
-                    className="p-1 rounded text-teal-700 hover:bg-teal-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-teal-700 hover:bg-teal-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Mulai"
                     aria-label="Pilih Tanggal Mulai"
                   >
@@ -1025,7 +1025,7 @@ export default function AttendanceLogs() {
                   <button
                     type="button"
                     onClick={handleOpenEndDatePicker}
-                    className="p-1 rounded text-teal-700 hover:bg-teal-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-teal-700 hover:bg-teal-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Akhir"
                     aria-label="Pilih Tanggal Akhir"
                   >
@@ -1046,7 +1046,7 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceCategory === 'office' || dateRange === 'month' ? 'Bulan Berikutnya' : 'Siklus Minggu Berikutnya'}
                 aria-label={workforceCategory === 'office' || dateRange === 'month' ? 'Bulan Berikutnya' : 'Siklus Minggu Berikutnya'}
               >
@@ -1059,7 +1059,7 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => handleDateRangeChange('week')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   dateRange === 'week'
                     ? 'bg-bg-white text-teal-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -1070,7 +1070,7 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => handleDateRangeChange('month')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   dateRange === 'month'
                     ? 'bg-bg-white text-teal-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -1081,7 +1081,7 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => handleDateRangeChange('custom')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   dateRange === 'custom'
                     ? 'bg-bg-white text-teal-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
@@ -1178,7 +1178,7 @@ export default function AttendanceLogs() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               onClick={() => handleWorkforceCategoryChange('all')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border cursor-pointer ${
                 workforceCategory === 'all'
                   ? 'bg-primary text-white border-primary shadow-sm'
                   : 'bg-bg-secondary text-text-muted border-border-light hover:text-text-primary'
@@ -1189,7 +1189,7 @@ export default function AttendanceLogs() {
             </button>
             <button
               onClick={() => handleWorkforceCategoryChange('office')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border cursor-pointer ${
                 workforceCategory === 'office'
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                   : 'bg-bg-secondary text-text-muted border-border-light hover:text-text-primary'
@@ -1200,7 +1200,7 @@ export default function AttendanceLogs() {
             </button>
             <button
               onClick={() => handleWorkforceCategoryChange('field')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border cursor-pointer ${
                 workforceCategory === 'field'
                   ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                   : 'bg-bg-secondary text-text-muted border-border-light hover:text-text-primary'
@@ -1221,7 +1221,7 @@ export default function AttendanceLogs() {
                 <button
                   key={wt}
                   onClick={() => setWorkTypeFilter(wt)}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border cursor-pointer ${
                     workTypeFilter === wt
                       ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                       : 'bg-bg-white text-text-muted border-border-light hover:text-text-primary'
@@ -1235,7 +1235,7 @@ export default function AttendanceLogs() {
               <button
                 type="button"
                 onClick={() => setGeofenceFilter(prev => prev === 'out_of_range' ? 'all' : 'out_of_range')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all border cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border cursor-pointer flex items-center gap-1.5 ${
                   geofenceFilter === 'out_of_range'
                     ? 'bg-amber-100 text-amber-900 border-amber-300 shadow-sm'
                     : 'bg-bg-white text-text-muted border-border-light hover:text-text-primary'
@@ -1331,7 +1331,7 @@ export default function AttendanceLogs() {
           <div className="flex flex-col justify-end">
             <button
               onClick={() => setPhotoOnly(prev => !prev)}
-              className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center justify-center gap-1.5 ${
+              className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border flex items-center justify-center gap-1.5 ${
                 photoOnly
                   ? 'bg-purple-100 text-purple-800 border-purple-300 shadow-xs'
                   : 'bg-bg-white text-text-muted border-border-light hover:text-text-primary'
@@ -1422,7 +1422,7 @@ export default function AttendanceLogs() {
                               {workerPhoto ? (
                                 <PhotoView src={workerPhoto.url}>
                                   <div
-                                    className="relative w-10 h-10 rounded-xl overflow-hidden border border-border-light cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-all shrink-0 bg-bg-secondary group"
+                                    className="relative w-10 h-10 rounded-xl overflow-hidden border border-border-light cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] shrink-0 bg-bg-secondary group"
                                     title={`Klik untuk Quick Preview Foto ${record.userId?.fullName || 'Pekerja'} (${workerPhoto.label})`}
                                   >
                                     <img
@@ -1572,7 +1572,7 @@ export default function AttendanceLogs() {
                                     <div key={idx} className="relative group shrink-0">
                                       <PhotoView src={item.url}>
                                         <div
-                                          className={`relative w-10 h-10 rounded-xl overflow-hidden border cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-all bg-bg-secondary group ${
+                                          className={`relative w-10 h-10 rounded-xl overflow-hidden border cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] bg-bg-secondary group ${
                                             item.isGroupSession ? 'border-primary/60 ring-1 ring-primary/20' : 'border-border-light'
                                           }`}
                                           title={`${item.label} (Klik untuk Zoom Preview)`}
@@ -1686,7 +1686,7 @@ export default function AttendanceLogs() {
                 const photos = getRecordPhotos(record);
 
                 return (
-                  <Card key={record._id} className="p-5 border border-border-light hover:border-primary/50 transition-all shadow-sm">
+                  <Card key={record._id} className="p-5 border border-border-light hover:border-primary/50 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm">
                     {/* Top Row with Worker Photo Quick Preview */}
                     {(() => {
                       const workerPhoto = getWorkerDisplayPhoto(record);
@@ -1696,7 +1696,7 @@ export default function AttendanceLogs() {
                             {workerPhoto ? (
                               <PhotoView src={workerPhoto.url}>
                                 <div
-                                  className="relative w-12 h-12 rounded-xl overflow-hidden border border-border-light cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-all shrink-0 bg-bg-secondary group"
+                                  className="relative w-12 h-12 rounded-xl overflow-hidden border border-border-light cursor-pointer shadow-xs hover:ring-2 hover:ring-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] shrink-0 bg-bg-secondary group"
                                   title={`Klik untuk Quick Preview Foto ${record.userId?.fullName || 'Pekerja'} (${workerPhoto.label})`}
                                 >
                                   <img
@@ -2127,7 +2127,7 @@ export default function AttendanceLogs() {
                   {WAGE_OPTIONS.map(opt => (
                     <button
                       key={opt.value}
-                      className={`p-3 border-2 rounded-xl cursor-pointer transition-all text-left ${
+                      className={`p-3 border-2 rounded-xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left ${
                         newWageType === opt.value
                           ? 'border-primary bg-primary text-white shadow-sm'
                           : 'border-border-light bg-bg-white text-text-primary hover:border-primary/50'
@@ -2259,7 +2259,7 @@ export default function AttendanceLogs() {
                 <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">Ubah Status Menjadi:</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
-                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-all ${
+                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       invalidateStatus === 'Absent'
                         ? 'border-red-500 bg-red-50 text-red-700 shadow-sm'
                         : 'border-border-light bg-bg-white text-text-muted hover:border-red-200'
@@ -2270,7 +2270,7 @@ export default function AttendanceLogs() {
                     <span>Tidak Hadir (Absent)</span>
                   </button>
                   <button
-                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-all ${
+                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       invalidateStatus === 'Permit'
                         ? 'border-purple-500 bg-purple-50 text-purple-700 shadow-sm'
                         : 'border-border-light bg-bg-white text-text-muted hover:border-purple-200'
@@ -2674,7 +2674,7 @@ export default function AttendanceLogs() {
                       key={preset.day}
                       type="button"
                       onClick={() => setEditMgmtCutoffDay(preset.day)}
-                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                      className={`p-2 rounded-xl border text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         editMgmtCutoffDay === preset.day
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold'
                           : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary'

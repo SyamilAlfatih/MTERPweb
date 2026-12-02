@@ -810,21 +810,21 @@ export const ProjectPlan: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleAddTask}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all hover:shadow"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:shadow"
                   >
                     + Add First Task
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsImportOpen(true)}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all hover:shadow"
+                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:shadow"
                   >
                     Import File (.xlsx / .xml)
                   </button>
                   <button
                     type="button"
                     onClick={handleImportWorkItems}
-                    className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-all hover:shadow"
+                    className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:shadow"
                   >
                     Import Work Items
                   </button>
@@ -983,7 +983,7 @@ export const ProjectPlan: React.FC = () => {
               <span className="flex items-center gap-1.5">
                 Progress: <strong className="text-white">{summary.overallPercentComplete}%</strong>
                 <div className="w-16 h-1.5 bg-slate-700 rounded-full overflow-hidden inline-block align-middle">
-                  <div className="h-full bg-blue-400 rounded-full transition-all" style={{ width: `${summary.overallPercentComplete}%` }} />
+                  <div className="h-full bg-blue-400 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow]" style={{ width: `${summary.overallPercentComplete}%` }} />
                 </div>
               </span>
               <span>

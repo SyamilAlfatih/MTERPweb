@@ -282,7 +282,7 @@ export function MaterialRequestCreateModal({
             <button
               type="button"
               onClick={() => handlePrModeChange('RAB')}
-              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 prMode === 'RAB'
                   ? 'border-primary bg-primary/5 ring-2 ring-primary/20 shadow-xs'
                   : 'border-border-light bg-bg-white hover:border-slate-300'
@@ -315,7 +315,7 @@ export function MaterialRequestCreateModal({
             <button
               type="button"
               onClick={() => handlePrModeChange('NON_RAB')}
-              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 prMode === 'NON_RAB'
                   ? 'border-amber-500 bg-amber-500/5 ring-2 ring-amber-500/20 shadow-xs'
                   : 'border-border-light bg-bg-white hover:border-slate-300'
@@ -566,7 +566,7 @@ export function MaterialRequestCreateModal({
               <button
                 type="button"
                 onClick={handleAddPrItem}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary font-bold text-xs hover:bg-primary/20 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary font-bold text-xs hover:bg-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Tambah Baris Material</span>
@@ -603,7 +603,7 @@ export function MaterialRequestCreateModal({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleItemRabType(idx, true)}
-                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-all ${
+                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                     isRabRow
                                       ? 'bg-primary text-white shadow-2xs'
                                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -614,7 +614,7 @@ export function MaterialRequestCreateModal({
                                 <button
                                   type="button"
                                   onClick={() => handleToggleItemRabType(idx, false)}
-                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-all ${
+                                  className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                     !isRabRow
                                       ? 'bg-amber-600 text-white shadow-2xs'
                                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

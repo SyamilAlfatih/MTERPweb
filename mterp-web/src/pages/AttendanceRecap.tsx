@@ -817,7 +817,7 @@ export default function AttendanceRecap() {
           <div className="flex items-start gap-3.5">
             <button
               onClick={() => navigate(-1)}
-              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-all cursor-pointer shrink-0 mt-1"
+              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 mt-1"
               title="Kembali"
               aria-label="Kembali"
             >
@@ -887,20 +887,20 @@ export default function AttendanceRecap() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(-1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceFilter === 'office' ? "Bulan Sebelumnya" : "Siklus Minggu Sebelumnya"}
                 aria-label={workforceFilter === 'office' ? "Bulan Sebelumnya" : "Siklus Minggu Sebelumnya"}
               >
                 <ChevronLeft size={16} strokeWidth={2.2} />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 {/* Start Date Pill with Pen Logo (No Text) */}
                 <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenStartDatePicker}
-                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Mulai"
                     aria-label="Pilih Tanggal Mulai"
                   >
@@ -924,7 +924,7 @@ export default function AttendanceRecap() {
                   <button
                     type="button"
                     onClick={handleOpenEndDatePicker}
-                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Akhir"
                     aria-label="Pilih Tanggal Akhir"
                   >
@@ -945,7 +945,7 @@ export default function AttendanceRecap() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceFilter === 'office' ? "Bulan Berikutnya" : "Siklus Minggu Berikutnya"}
                 aria-label={workforceFilter === 'office' ? "Bulan Berikutnya" : "Siklus Minggu Berikutnya"}
               >
@@ -1028,7 +1028,7 @@ export default function AttendanceRecap() {
           <div className="flex items-center gap-1.5 bg-bg-secondary p-1 rounded-xl border border-border-light self-start sm:self-auto">
             <button
               onClick={() => handleWorkforceFilterChange('all')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'all'
                   ? 'bg-primary text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1039,7 +1039,7 @@ export default function AttendanceRecap() {
             </button>
             <button
               onClick={() => handleWorkforceFilterChange('office')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'office'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1050,7 +1050,7 @@ export default function AttendanceRecap() {
             </button>
             <button
               onClick={() => handleWorkforceFilterChange('field')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'field'
                   ? 'bg-amber-600 text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1070,7 +1070,7 @@ export default function AttendanceRecap() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama pekerja, jabatan..."
-              className="w-full pl-9 pr-14 py-2 border border-border rounded-xl bg-bg-white text-xs font-semibold text-text-primary outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(30,58,138,0.08)] placeholder:text-text-muted"
+              className="w-full pl-9 pr-14 py-2 border border-border rounded-xl bg-bg-white text-xs font-semibold text-text-primary outline-none transition-[transform,background-color,border-color,color,opacity,box-shadow] focus:border-primary focus:shadow-[0_0_0_3px_rgba(30,58,138,0.08)] placeholder:text-text-muted"
             />
             <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {search ? (
@@ -1381,7 +1381,7 @@ export default function AttendanceRecap() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-all"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow]"
             >
               <ChevronLeft size={18} />
             </button>
@@ -1395,7 +1395,7 @@ export default function AttendanceRecap() {
                 <button
                   key={p}
                   onClick={() => setPage(p)}
-                  className={`w-10 h-10 rounded-xl text-sm font-heavy transition-all ${
+                  className={`w-10 h-10 rounded-xl text-sm font-heavy transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     page === p
                       ? 'bg-primary text-white shadow-md shadow-primary/20 scale-105'
                       : 'bg-bg-white border-2 border-border-light text-text-secondary hover:border-primary/50'
@@ -1408,7 +1408,7 @@ export default function AttendanceRecap() {
             <button
               onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
               disabled={page === pagination.totalPages}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-all"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow]"
             >
               <ChevronRight size={18} />
             </button>
@@ -1616,7 +1616,7 @@ export default function AttendanceRecap() {
                             checkOutTime: nextOut,
                           });
                         }}
-                        className={`p-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`p-2 rounded-xl text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] text-center cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           isSelected
                             ? 'bg-primary text-white border-primary shadow-sm ring-2 ring-primary/20'
                             : 'bg-bg-secondary text-text-secondary border-border-light hover:bg-slate-100'
@@ -2131,7 +2131,7 @@ export default function AttendanceRecap() {
                       key={preset.day}
                       type="button"
                       onClick={() => setEditMgmtCutoffDay(preset.day)}
-                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                      className={`p-2 rounded-xl border text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         editMgmtCutoffDay === preset.day
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold'
                           : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary'

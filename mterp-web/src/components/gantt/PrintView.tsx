@@ -52,7 +52,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
             <button
               type="button"
               onClick={() => setPaperSize('A3')}
-              className={`px-3 py-1 rounded font-bold transition-all ${
+              className={`px-3 py-1 rounded font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                 paperSize === 'A3' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -61,7 +61,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
             <button
               type="button"
               onClick={() => setPaperSize('A4')}
-              className={`px-3 py-1 rounded font-bold transition-all ${
+              className={`px-3 py-1 rounded font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                 paperSize === 'A4' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >

@@ -256,7 +256,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
               <button
                 type="button"
                 onClick={() => setMode('progress')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   mode === 'progress'
                     ? 'bg-white text-blue-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -268,7 +268,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
               <button
                 type="button"
                 onClick={() => setMode('cost')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   mode === 'cost'
                     ? 'bg-white text-blue-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'

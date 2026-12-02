@@ -364,7 +364,7 @@ export default function Projects() {
         <div className="flex items-center gap-2.5 flex-wrap">
           {/* API Keys Toggle */}
           <button 
-            className={`flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-all border ${
+            className={`flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border ${
               isApiKeysOpen 
                 ? 'bg-slate-900 text-amber-400 border-slate-900 shadow-sm' 
                 : 'bg-bg-white hover:bg-bg-secondary text-text-secondary border-border-light'
@@ -382,7 +382,7 @@ export default function Projects() {
           {userRole === 'owner' && (
             <button
               onClick={() => navigate('/add-project')}
-              className="px-4 py-2 bg-gradient-to-r from-primary to-primary-hover text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all cursor-pointer active:scale-95"
+              className="px-4 py-2 bg-gradient-to-r from-primary to-primary-hover text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer active:scale-95"
             >
               <Plus size={16} />
               <span>{t('projects.add') || 'Tambah Proyek Baru'}</span>
@@ -422,7 +422,7 @@ export default function Projects() {
           </div>
           <div className="mt-2 w-full h-1.5 bg-bg-secondary rounded-full overflow-hidden border border-border-light">
             <div
-              className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+              className="h-full bg-emerald-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500"
               style={{ width: `${Math.min(100, Math.max(0, avgProgress))}%` }}
             />
           </div>
@@ -477,7 +477,7 @@ export default function Projects() {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id as any)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer ${
                 statusFilter === tab.id
                   ? 'bg-primary text-white shadow-xs font-bold'
                   : 'bg-bg-white text-text-secondary hover:bg-bg-secondary border border-border-light'
@@ -534,7 +534,7 @@ export default function Projects() {
           <div className="flex items-center bg-bg-white rounded-lg border border-border-light p-0.5 shrink-0">
             <button
               onClick={() => setViewMode('table')}
-              className={`p-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`p-1.5 rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1 cursor-pointer ${
                 viewMode === 'table'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-text-muted hover:text-text-primary'
@@ -546,7 +546,7 @@ export default function Projects() {
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`p-1.5 rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1 cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-primary text-white shadow-xs'
                   : 'text-text-muted hover:text-text-primary'
@@ -655,7 +655,7 @@ export default function Projects() {
                           </div>
                           <div className="w-full h-2 bg-bg-secondary rounded-full overflow-hidden border border-border-light">
                             <div
-                              className={`h-full rounded-full transition-all duration-500 ${
+                              className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500 ${
                                 prog >= 100 ? 'bg-emerald-500' : prog >= 50 ? 'bg-primary' : 'bg-amber-500'
                               }`}
                               style={{ width: `${Math.min(100, Math.max(0, prog))}%` }}
@@ -682,7 +682,7 @@ export default function Projects() {
                               e.stopPropagation();
                               navigate(`/project/${project._id}`);
                             }}
-                            className="p-1.5 rounded-lg bg-bg-secondary hover:bg-primary hover:text-white text-text-secondary transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg bg-bg-secondary hover:bg-primary hover:text-white text-text-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                             title="Buka Detail Proyek"
                           >
                             <ArrowUpRight size={15} />
@@ -693,7 +693,7 @@ export default function Projects() {
                               e.stopPropagation();
                               navigate(`/project/${project._id}/swakelola`);
                             }}
-                            className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                             title="Buka Supply Chain Swakelola (RAB & UMK)"
                           >
                             <ShoppingCart size={15} />
@@ -704,7 +704,7 @@ export default function Projects() {
                               e.stopPropagation();
                               navigate(`/tasks?projectId=${project._id}`);
                             }}
-                            className="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-600 transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-600 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                             title="Lihat Tugas Proyek"
                           >
                             <ClipboardList size={15} />
@@ -717,7 +717,7 @@ export default function Projects() {
                               setProgressInput(String(project.progress || 0));
                               setModalOpen(true);
                             }}
-                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                             title="Perbarui Progres Fisik"
                           >
                             <TrendingUp size={15} />
@@ -729,7 +729,7 @@ export default function Projects() {
                                 e.stopPropagation();
                                 openDuplicateWizard(project);
                               }}
-                              className="p-1.5 rounded-lg bg-bg-secondary hover:bg-border-light text-text-secondary transition-all cursor-pointer"
+                              className="p-1.5 rounded-lg bg-bg-secondary hover:bg-border-light text-text-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                               title="Duplikasi Proyek"
                             >
                               <Copy size={15} />
@@ -742,7 +742,7 @@ export default function Projects() {
                                 e.stopPropagation();
                                 handleDelete(project._id!);
                               }}
-                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 transition-all cursor-pointer"
+                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                               title="Hapus Proyek"
                             >
                               <Trash2 size={15} />
@@ -769,7 +769,7 @@ export default function Projects() {
               <div
                 key={project._id}
                 onClick={() => navigate(`/project/${project._id}`)}
-                className="bg-bg-white border border-border-light hover:border-primary/40 rounded-xl p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between group space-y-4"
+                className="bg-bg-white border border-border-light hover:border-primary/40 rounded-xl p-5 shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 cursor-pointer flex flex-col justify-between group space-y-4"
               >
                 {/* Card Header */}
                 <div>
@@ -809,7 +809,7 @@ export default function Projects() {
                   </div>
                   <div className="w-full h-2 bg-bg-secondary rounded-full overflow-hidden border border-border-light/60">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${
+                      className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500 ${
                         prog >= 100 ? 'bg-emerald-500' : prog >= 50 ? 'bg-primary' : 'bg-amber-500'
                       }`}
                       style={{ width: `${Math.min(100, Math.max(0, prog))}%` }}
@@ -948,7 +948,7 @@ export default function Projects() {
                 e.stopPropagation();
                 setIsCreateKeyModalOpen(true);
               }}
-              className="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all active:scale-95"
+              className="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
             >
               <Plus size={15} strokeWidth={3} />
               <span>Buat API Key</span>
@@ -1032,7 +1032,7 @@ export default function Projects() {
                     <div className="flex items-center gap-2 self-end sm:self-center">
                       <button
                         onClick={() => handleToggleKeyActive(key)}
-                        className={`text-xs font-black px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                        className={`text-xs font-black px-3 py-1.5 rounded-lg border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                           key.isActive 
                             ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100' 
                             : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
@@ -1042,7 +1042,7 @@ export default function Projects() {
                       </button>
                       <button
                         onClick={() => handleDeleteApiKey(key._id)}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-all"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                         title="Hapus Key"
                       >
                         <Trash2 size={16} />
@@ -1107,7 +1107,7 @@ export default function Projects() {
               <div className="flex items-center gap-2 px-1">
                 {[0, 1, 2].map(step => (
                   <div key={step} className="flex-1 flex flex-col gap-1.5">
-                    <div className={`h-1.5 rounded-full transition-all duration-300 ${wizardStep >= step ? 'bg-primary' : 'bg-border'}`} />
+                    <div className={`h-1.5 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 ${wizardStep >= step ? 'bg-primary' : 'bg-border'}`} />
                     <span className={`text-xs font-bold uppercase tracking-wider ${wizardStep === step ? 'text-primary' : 'text-text-muted'}`}>
                       {step === 0 ? 'Name' : step === 1 ? 'Options' : 'Confirm'}
                     </span>
@@ -1154,7 +1154,7 @@ export default function Projects() {
                     ].map(opt => (
                       <label 
                         key={opt.id} 
-                        className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer hover:bg-bg-secondary group ${
+                        className={`flex items-start gap-3 p-3 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer hover:bg-bg-secondary group ${
                           (cloneOptions as any)[opt.id] ? 'border-primary/40 bg-primary/5' : 'border-border'
                         }`}
                       >
@@ -1335,7 +1335,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => setCreatedKeyData(null)}
-              className="w-full py-3.5 bg-slate-900 text-white font-black text-xs uppercase tracking-wider rounded-xl hover:bg-slate-800 transition-all cursor-pointer mt-2"
+              className="w-full py-3.5 bg-slate-900 text-white font-black text-xs uppercase tracking-wider rounded-xl hover:bg-slate-800 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer mt-2"
             >
               Saya Sudah Menyimpan Kunci Ini
             </button>

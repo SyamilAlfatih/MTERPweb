@@ -232,7 +232,7 @@ export default function ProjectAssign() {
                     <button
                       key={p._id}
                       onClick={() => handleSelectProject(p)}
-                      className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 group ${
+                      className={`w-full text-left p-4 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-start gap-3 group ${
                         isActive
                           ? 'border-primary bg-primary/5 shadow-sm'
                           : 'border-border-light bg-bg-white hover:border-primary/40 hover:shadow-sm'
@@ -303,7 +303,7 @@ export default function ProjectAssign() {
                     <button
                       onClick={handleSave}
                       disabled={saving}
-                      className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold border-none cursor-pointer transition-all ${
+                      className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold border-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                         saved
                           ? 'bg-emerald-100 text-emerald-700'
                           : 'bg-primary text-white shadow-[0_4px_12px_rgba(37,99,235,0.25)] hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(37,99,235,0.35)]'
@@ -383,7 +383,7 @@ export default function ProjectAssign() {
                         key={w._id}
                         onClick={() => toggle(w._id)}
                         disabled={!canManage}
-                        className={`w-full text-left flex items-center gap-3 p-3.5 rounded-xl border-2 transition-all ${
+                        className={`w-full text-left flex items-center gap-3 p-3.5 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           isAssigned
                             ? 'border-primary bg-primary/5 shadow-sm'
                             : 'border-border-light bg-bg-white hover:border-primary/30'
@@ -408,7 +408,7 @@ export default function ProjectAssign() {
                           </span>
                         </div>
                         {canManage && (
-                          <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                             isAssigned
                               ? 'bg-primary text-white'
                               : 'bg-bg-secondary text-text-muted'

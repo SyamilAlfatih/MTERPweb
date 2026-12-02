@@ -488,7 +488,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                     >
                       {/* Percent complete inner fill */}
                       <div
-                        className="h-full bg-black/35 pointer-events-none transition-all"
+                        className="h-full bg-black/35 pointer-events-none transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                         style={{ width: `${task.percentComplete || 0}%` }}
                       />
 
