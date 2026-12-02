@@ -41,6 +41,7 @@ export default {
       boxShadow: {
         'hypr': '0 0 15px var(--shadow-primary)',
         'hypr-sm': '0 0 8px var(--shadow-primary)',
+        'glass': 'var(--glass-shadow)',
       },
       borderRadius: {
         'hypr': '12px',
