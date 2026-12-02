@@ -27,7 +27,7 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
   const isCostWarning = metrics.cpi >= 0.9 && metrics.cpi < 1.0;
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden mt-6">
+    <div className="bg-bg-white rounded-xl border border-border-light shadow-xs overflow-hidden mt-6">
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -95,16 +95,16 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
       </div>
 
       {/* Grid of Key EV Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-slate-100 bg-slate-50/50">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-border-light bg-slate-50/50">
         {/* BAC */}
         <div className="p-4">
-          <div className="text-xs font-medium text-slate-500 uppercase tracking-wider flex items-center gap-1">
+          <div className="text-xs font-medium text-text-muted uppercase tracking-wider flex items-center gap-1">
             BAC (Anggaran)
           </div>
-          <div className="text-base font-bold text-slate-800 mt-1">
+          <div className="text-base font-bold text-text-primary mt-1">
             {formatIDR(metrics.bac)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">Budget At Completion</div>
+          <div className="text-xs text-text-muted mt-0.5">Budget At Completion</div>
         </div>
 
         {/* BCWS (PV) */}
@@ -115,7 +115,7 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
           <div className="text-base font-bold text-blue-700 mt-1">
             {formatIDR(metrics.bcws)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">Rencana s/d saat ini</div>
+          <div className="text-xs text-text-muted mt-0.5">Rencana s/d saat ini</div>
         </div>
 
         {/* BCWP (EV) */}
@@ -126,7 +126,7 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
           <div className="text-base font-bold text-emerald-700 mt-1">
             {formatIDR(metrics.bcwp)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">Nilai hasil kerja riil</div>
+          <div className="text-xs text-text-muted mt-0.5">Nilai hasil kerja riil</div>
         </div>
 
         {/* ACWP (AC) */}
@@ -137,12 +137,12 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
           <div className="text-base font-bold text-purple-700 mt-1">
             {formatIDR(metrics.acwp)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">Biaya aktual terpakai</div>
+          <div className="text-xs text-text-muted mt-0.5">Biaya aktual terpakai</div>
         </div>
 
         {/* SV */}
         <div className="p-4">
-          <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <div className="text-xs font-medium text-text-muted uppercase tracking-wider">
             SV (Varian Jadwal)
           </div>
           <div
@@ -153,12 +153,12 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
             {metrics.sv >= 0 ? '+' : ''}
             {formatIDR(metrics.sv)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">EV − PV ({metrics.sv >= 0 ? 'Maju' : 'Terlambat'})</div>
+          <div className="text-xs text-text-muted mt-0.5">EV − PV ({metrics.sv >= 0 ? 'Maju' : 'Terlambat'})</div>
         </div>
 
         {/* CV */}
         <div className="p-4">
-          <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <div className="text-xs font-medium text-text-muted uppercase tracking-wider">
             CV (Varian Biaya)
           </div>
           <div
@@ -169,37 +169,37 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
             {metrics.cv >= 0 ? '+' : ''}
             {formatIDR(metrics.cv)}
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">EV − AC ({metrics.cv >= 0 ? 'Hemat' : 'Boros'})</div>
+          <div className="text-xs text-text-muted mt-0.5">EV − AC ({metrics.cv >= 0 ? 'Hemat' : 'Boros'})</div>
         </div>
       </div>
 
       {/* Forecast & Projection Section */}
-      <div className="p-5 border-t border-slate-200">
-        <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+      <div className="p-5 border-t border-border-light">
+        <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-3">
           Proyeksi Akhir Proyek (Forecast & Estimates)
         </h4>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {/* EAC */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <span className="text-xs text-slate-500 font-medium">EAC (Estimasi Akhir Biaya)</span>
-            <div className="text-sm font-bold text-slate-800 mt-1">
+          <div className="p-3 bg-bg-secondary/50 rounded-lg border border-border-light">
+            <span className="text-xs text-text-muted font-medium">EAC (Estimasi Akhir Biaya)</span>
+            <div className="text-sm font-bold text-text-primary mt-1">
               {formatIDR(metrics.eac)}
             </div>
-            <span className="text-xs text-slate-500 block mt-0.5">Rumus: BAC / CPI</span>
+            <span className="text-xs text-text-muted block mt-0.5">Rumus: BAC / CPI</span>
           </div>
 
           {/* ETC */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <span className="text-xs text-slate-500 font-medium">ETC (Sisa Biaya s/d Selesai)</span>
-            <div className="text-sm font-bold text-slate-800 mt-1">
+          <div className="p-3 bg-bg-secondary/50 rounded-lg border border-border-light">
+            <span className="text-xs text-text-muted font-medium">ETC (Sisa Biaya s/d Selesai)</span>
+            <div className="text-sm font-bold text-text-primary mt-1">
               {formatIDR(metrics.etc)}
             </div>
-            <span className="text-xs text-slate-500 block mt-0.5">Rumus: EAC − AC</span>
+            <span className="text-xs text-text-muted block mt-0.5">Rumus: EAC − AC</span>
           </div>
 
           {/* VAC */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <span className="text-xs text-slate-500 font-medium">VAC (Varian Saat Selesai)</span>
+          <div className="p-3 bg-bg-secondary/50 rounded-lg border border-border-light">
+            <span className="text-xs text-text-muted font-medium">VAC (Varian Saat Selesai)</span>
             <div
               className={`text-sm font-bold mt-1 ${
                 metrics.vac >= 0 ? 'text-emerald-700' : 'text-rose-600'
@@ -208,12 +208,12 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
               {metrics.vac >= 0 ? '+' : ''}
               {formatIDR(metrics.vac)}
             </div>
-            <span className="text-xs text-slate-500 block mt-0.5">Rumus: BAC − EAC</span>
+            <span className="text-xs text-text-muted block mt-0.5">Rumus: BAC − EAC</span>
           </div>
 
           {/* TCPI */}
-          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <span className="text-xs text-slate-500 font-medium">TCPI (Indeks Target Efisiensi)</span>
+          <div className="p-3 bg-bg-secondary/50 rounded-lg border border-border-light">
+            <span className="text-xs text-text-muted font-medium">TCPI (Indeks Target Efisiensi)</span>
             <div
               className={`text-sm font-bold mt-1 ${
                 metrics.tcpi <= 1.05 ? 'text-emerald-700' : 'text-amber-700'
@@ -221,7 +221,7 @@ export const EarnedValueTable: React.FC<EarnedValueTableProps> = ({ metrics }) =
             >
               {metrics.tcpi.toFixed(2)}
             </div>
-            <span className="text-xs text-slate-500 block mt-0.5">(BAC − EV) / (BAC − AC)</span>
+            <span className="text-xs text-text-muted block mt-0.5">(BAC − EV) / (BAC − AC)</span>
           </div>
         </div>
       </div>

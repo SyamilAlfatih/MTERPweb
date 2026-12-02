@@ -108,7 +108,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-lg shadow-2xl border border-slate-300 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-bg-white rounded-lg shadow-2xl border border-border-light w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 bg-slate-800 text-white">
           <div className="flex items-center gap-2">
@@ -127,18 +127,18 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
         {/* Body */}
         <div className="p-4 overflow-y-auto space-y-4 text-xs">
           {/* Calendar Name & Hours */}
-          <div className="grid grid-cols-2 gap-4 pb-3 border-b border-slate-200">
+          <div className="grid grid-cols-2 gap-4 pb-3 border-b border-border-light">
             <div>
-              <label className="block font-medium text-slate-700 mb-1">Calendar Name:</label>
+              <label className="block font-medium text-text-secondary mb-1">Calendar Name:</label>
               <input
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
+                className="w-full px-3 py-1.5 border border-border-light rounded text-xs"
               />
             </div>
             <div>
-              <label className="block font-medium text-slate-700 mb-1">Standard Work Hours / Day:</label>
+              <label className="block font-medium text-text-secondary mb-1">Standard Work Hours / Day:</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -146,16 +146,16 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                   max="24"
                   value={hoursPerDay}
                   onChange={e => setHoursPerDay(parseInt(e.target.value, 10) || 8)}
-                  className="w-24 px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                  className="w-24 px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                 />
-                <span className="text-slate-500">hours/day</span>
+                <span className="text-text-muted">hours/day</span>
               </div>
             </div>
           </div>
 
           {/* Working Days of Week */}
           <div>
-            <h3 className="font-semibold text-slate-800 mb-2 flex items-center gap-1.5">
+            <h3 className="font-semibold text-text-primary mb-2 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-blue-600" />
               Standard Working Days of the Week:
             </h3>
@@ -170,7 +170,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     className={`py-2 px-1 text-center rounded border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       isWork
                         ? 'bg-blue-50 border-blue-500 text-blue-800 font-bold shadow-xs'
-                        : 'bg-slate-100 border-slate-200 text-slate-400'
+                        : 'bg-bg-secondary border-border-light text-slate-400'
                     }`}
                   >
                     <div className="text-xs truncate">{day.name.slice(0, 3)}</div>
@@ -179,22 +179,22 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                 );
               })}
             </div>
-            <p className="text-xs text-slate-500 mt-1.5">
+            <p className="text-xs text-text-muted mt-1.5">
               Selected working days: {workingDays.length} days/week. (Indonesian construction default is Mon–Sat).
             </p>
           </div>
 
           {/* Holiday / Site Exceptions */}
-          <div className="pt-2 border-t border-slate-200">
-            <h3 className="font-semibold text-slate-800 mb-2 flex items-center gap-1.5">
+          <div className="pt-2 border-t border-border-light">
+            <h3 className="font-semibold text-text-primary mb-2 flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-amber-700" />
               Holiday & Non-Working Exceptions:
             </h3>
 
             {/* Exceptions Table */}
-            <div className="border border-slate-200 rounded max-h-48 overflow-y-auto mb-3">
+            <div className="border border-border-light rounded max-h-48 overflow-y-auto mb-3">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 text-slate-700 border-b border-slate-200 sticky top-0">
+                <thead className="bg-bg-secondary text-text-secondary border-b border-border-light sticky top-0">
                   <tr>
                     <th className="p-2 font-semibold">Exception Name</th>
                     <th className="p-2 font-semibold w-28">Start Date</th>
@@ -203,7 +203,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     <th className="p-2 w-10"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-border-light">
                   {exceptions.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="p-4 text-center text-slate-400 italic">
@@ -212,10 +212,10 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     </tr>
                   ) : (
                     exceptions.map((ex, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50">
-                        <td className="p-2 font-medium text-slate-800">{ex.name}</td>
-                        <td className="p-2 font-mono text-slate-600">{ex.startDate}</td>
-                        <td className="p-2 font-mono text-slate-600">{ex.finishDate}</td>
+                      <tr key={idx} className="hover:bg-bg-secondary/50">
+                        <td className="p-2 font-medium text-text-primary">{ex.name}</td>
+                        <td className="p-2 font-mono text-text-secondary">{ex.startDate}</td>
+                        <td className="p-2 font-mono text-text-secondary">{ex.finishDate}</td>
                         <td className="p-2 text-center">
                           <span
                             className={`px-1.5 py-0.5 rounded text-xs font-bold ${
@@ -243,8 +243,8 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
             </div>
 
             {/* Add Exception Sub-form */}
-            <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-2">
-              <div className="text-xs font-semibold text-slate-700">Add New Exception:</div>
+            <div className="bg-bg-secondary/50 p-2.5 rounded border border-border-light space-y-2">
+              <div className="text-xs font-semibold text-text-secondary">Add New Exception:</div>
               <div className="grid grid-cols-4 gap-2">
                 <div className="col-span-2">
                   <input
@@ -252,7 +252,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     placeholder="Holiday / Exception Name (e.g. Idul Fitri)"
                     value={newExName}
                     onChange={e => setNewExName(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                    className="w-full px-2.5 py-1.5 bg-bg-white border border-border-light rounded text-xs"
                   />
                 </div>
                 <div>
@@ -260,7 +260,7 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     type="date"
                     value={newExStart}
                     onChange={e => setNewExStart(e.target.value)}
-                    className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-2 py-1.5 bg-bg-white border border-border-light rounded text-xs font-mono"
                   />
                 </div>
                 <div>
@@ -268,12 +268,12 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
                     type="date"
                     value={newExFinish}
                     onChange={e => setNewExFinish(e.target.value)}
-                    className="w-full px-2 py-1.5 bg-white border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-2 py-1.5 bg-bg-white border border-border-light rounded text-xs font-mono"
                   />
                 </div>
               </div>
               <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center gap-1.5 cursor-pointer text-slate-700">
+                <label className="flex items-center gap-1.5 cursor-pointer text-text-secondary">
                   <input
                     type="checkbox"
                     checked={newExIsWorking}
@@ -295,11 +295,11 @@ export const CalendarDialog: React.FC<CalendarDialogProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-4 py-3 bg-slate-100 border-t border-slate-200">
+        <div className="flex items-center justify-end gap-2 px-4 py-3 bg-bg-secondary border-t border-border-light">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs font-medium"
+            className="px-3 py-1.5 bg-bg-white border border-border-light hover:bg-bg-secondary/50 text-text-secondary rounded text-xs font-medium"
           >
             Cancel
           </button>

@@ -312,7 +312,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
   const getExpiryPill = (expiryDate?: string) => {
     if (!expiryDate) {
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-bg-secondary text-text-secondary border border-border-light">
           <Clock size={11} /> Seumur Hidup
         </span>
       );
@@ -356,7 +356,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="bg-bg-white border-2 border-border-light rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] my-auto"
+        className="bg-bg-white border border-border-light rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header with Worker Info */}
@@ -466,7 +466,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                   <select
                     value={educationForm.level}
                     onChange={(e) => setEducationForm({ ...educationForm, level: e.target.value })}
-                    className="w-full py-2.5 px-3 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                    className="w-full py-2.5 px-3 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   >
                     <option value="">Pilih Jenjang Pendidikan</option>
                     {EDUCATION_LEVELS.map((lvl) => (
@@ -484,7 +484,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.graduationYear}
                     onChange={(e) => setEducationForm({ ...educationForm, graduationYear: e.target.value })}
                     placeholder="Contoh: 2021"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.institution}
                     onChange={(e) => setEducationForm({ ...educationForm, institution: e.target.value })}
                     placeholder="Contoh: Universitas Indonesia / SMKN 1 Jakarta"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
 
@@ -512,7 +512,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.major}
                     onChange={(e) => setEducationForm({ ...educationForm, major: e.target.value })}
                     placeholder="Contoh: Teknik Sipil / Konstruksi Gedung"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
               </div>
@@ -525,7 +525,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                 {/* Existing Document Card */}
                 {user.education?.documentUrl && !educationFile && (
-                  <div className="p-4 rounded-2xl bg-slate-50 border-2 border-border-light flex items-center justify-between gap-4 mb-3">
+                  <div className="p-4 rounded-2xl bg-bg-secondary/50 border border-border-light flex items-center justify-between gap-4 mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
                         <FileText size={20} />
@@ -762,7 +762,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                         disabled={certForm.isLifetime}
                         value={certForm.expiryDate}
                         onChange={(e) => setCertForm({ ...certForm, expiryDate: e.target.value })}
-                        className="w-full py-2 px-3 border border-border-light rounded-xl font-bold text-xs bg-bg-white outline-none focus:border-primary disabled:opacity-40 disabled:bg-slate-100"
+                        className="w-full py-2 px-3 border border-border-light rounded-xl font-bold text-xs bg-bg-white outline-none focus:border-primary disabled:opacity-40 disabled:bg-bg-secondary"
                       />
                     </div>
                   </div>
@@ -857,7 +857,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                   {user.competencies?.map((cert) => (
                     <div
                       key={cert._id}
-                      className="p-4 rounded-2xl bg-bg-white border-2 border-border-light hover:border-primary/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+                      className="p-4 rounded-2xl bg-bg-white border border-border-light hover:border-primary/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">

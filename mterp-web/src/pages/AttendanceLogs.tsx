@@ -997,7 +997,7 @@ export default function AttendanceLogs() {
 
               <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 {/* Start Date Pill with Pen Logo (No Text) */}
-                <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenStartDatePicker}
@@ -1010,7 +1010,7 @@ export default function AttendanceLogs() {
                   <input
                     ref={startDateInputRef}
                     type="date"
-                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                     value={startDate}
                     onChange={(e) => { setStartDate(e.target.value); setDateRange('custom'); }}
                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -1021,7 +1021,7 @@ export default function AttendanceLogs() {
                 <ArrowRight size={12} className="text-slate-400 shrink-0" strokeWidth={2.2} />
 
                 {/* End Date Pill with Pen Logo (No Text) */}
-                <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenEndDatePicker}
@@ -1034,7 +1034,7 @@ export default function AttendanceLogs() {
                   <input
                     ref={endDateInputRef}
                     type="date"
-                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                     value={endDate}
                     onChange={(e) => { setEndDate(e.target.value); setDateRange('custom'); }}
                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -1142,7 +1142,7 @@ export default function AttendanceLogs() {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-bg-secondary/50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
                 <span className="text-xs">
                   Siklus Standar: <strong>{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
@@ -2493,7 +2493,7 @@ export default function AttendanceLogs() {
                         placeholder={`Otomatis (${formatRp(autoPay)})`}
                         value={quickOtCustomPay}
                         onChange={(e) => setQuickOtCustomPay(e.target.value)}
-                        className="w-full mt-1 p-2 bg-white border border-amber-300 rounded-lg text-xs font-semibold text-text-primary outline-none focus:border-amber-600"
+                        className="w-full mt-1 p-2 bg-bg-white border border-amber-300 rounded-lg text-xs font-semibold text-text-primary outline-none focus:border-amber-600"
                       />
                     </div>
                   </div>
@@ -2574,7 +2574,7 @@ export default function AttendanceLogs() {
                   <select
                     value={configStartDay}
                     onChange={(e) => setConfigStartDay(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                   >
                     {DAY_NAMES.map((name, idx) => (
                       <option key={idx} value={idx}>{name}</option>
@@ -2588,7 +2588,7 @@ export default function AttendanceLogs() {
                   <select
                     value={configEndDay}
                     onChange={(e) => setConfigEndDay(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                   >
                     {DAY_NAMES.map((name, idx) => (
                       <option key={idx} value={idx}>{name}</option>

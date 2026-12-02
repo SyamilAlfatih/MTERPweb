@@ -176,26 +176,26 @@ export default function WarehouseManagementModal({
     <div className="fixed inset-0 z-[1150] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs animate-[fade-in_0.2s_ease_both]">
       <div
         ref={modalRef}
-        className="relative w-full max-w-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-3xl bg-bg-white border border-border-light rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 bg-bg-secondary border-b border-border-light shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">
               <WarehouseIcon size={20} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-text-primary">
                 Master Data Fasilitas Gudang & Lokasi Bin
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-text-muted">
                 Penyusunan hierarki fisik gudang, zona, rak, dan koordinat GPS
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-text-secondary dark:hover:text-white hover:bg-bg-secondary dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -222,7 +222,7 @@ export default function WarehouseManagementModal({
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Nama Fasilitas Gudang <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -231,12 +231,12 @@ export default function WarehouseManagementModal({
                     placeholder="Contoh: Central Warehouse Karawang"
                     value={formData.name || ''}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold"
+                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Kode Gudang <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -245,20 +245,20 @@ export default function WarehouseManagementModal({
                     placeholder="Misal: WH-KRW"
                     value={formData.code || ''}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                    className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold uppercase"
+                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-bold uppercase"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Tipe Fasilitas
                   </label>
                   <select
                     value={formData.type || 'central_warehouse'}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                    className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold"
+                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold"
                   >
                     <option value="head_office">Head Office</option>
                     <option value="central_warehouse">Central Warehouse</option>
@@ -269,7 +269,7 @@ export default function WarehouseManagementModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Alamat Lengkap
                   </label>
                   <input
@@ -277,15 +277,15 @@ export default function WarehouseManagementModal({
                     placeholder="Alamat fisik gudang..."
                     value={formData.address || ''}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full py-2 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs"
+                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs"
                   />
                 </div>
               </div>
 
               {/* GPS Coordinates */}
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700/60 space-y-2.5">
+              <div className="p-3.5 bg-bg-secondary rounded-xl border border-border-light/60 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <div className="flex items-center gap-2 text-xs font-bold text-text-primary">
                     <MapPin size={15} className="text-cyan-500" />
                     <span>Koordinat Geografis (Peta & Geofence)</span>
                   </div>
@@ -301,7 +301,7 @@ export default function WarehouseManagementModal({
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs uppercase font-bold text-slate-500 mb-0.5">
+                    <label className="block text-xs uppercase font-bold text-text-muted mb-0.5">
                       Latitude
                     </label>
                     <input
@@ -318,11 +318,11 @@ export default function WarehouseManagementModal({
                           },
                         })
                       }
-                      className="w-full py-1.5 px-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-mono"
+                      className="w-full py-1.5 px-2.5 bg-bg-white border border-border-light rounded-lg text-xs font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase font-bold text-slate-500 mb-0.5">
+                    <label className="block text-xs uppercase font-bold text-text-muted mb-0.5">
                       Longitude
                     </label>
                     <input
@@ -339,20 +339,20 @@ export default function WarehouseManagementModal({
                           },
                         })
                       }
-                      className="w-full py-1.5 px-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-mono"
+                      className="w-full py-1.5 px-2.5 bg-bg-white border border-border-light rounded-lg text-xs font-mono"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Zones & Bins Hierarchy */}
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700/60 space-y-3">
+              <div className="p-3.5 bg-bg-secondary rounded-xl border border-border-light/60 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <div className="flex items-center gap-2 text-xs font-bold text-text-primary">
                     <Layers size={15} className="text-cyan-500" />
                     <span>Zona & Hierarki Penyimpanan Rak/Bin</span>
                   </div>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-text-muted">
                     {formData.zones?.length || 0} Zona terkonfigurasi
                   </span>
                 </div>
@@ -362,14 +362,14 @@ export default function WarehouseManagementModal({
                     {formData.zones.map((z, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 text-xs"
+                        className="flex items-center justify-between p-2.5 bg-bg-white rounded-lg border border-border-light text-xs"
                       >
                         <div>
-                          <span className="font-bold text-slate-800 dark:text-white">
+                          <span className="font-bold text-text-primary">
                             {z.name}
                           </span>
                           {z.code && (
-                            <span className="ml-2 px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-xs font-mono text-cyan-600 dark:text-cyan-400 rounded">
+                            <span className="ml-2 px-1.5 py-0.5 bg-bg-secondary text-xs font-mono text-cyan-600 dark:text-cyan-400 rounded">
                               {z.code}
                             </span>
                           )}
@@ -395,14 +395,14 @@ export default function WarehouseManagementModal({
                     placeholder="Nama Zona baru (misal: Zona Fast-Moving)"
                     value={newZoneName}
                     onChange={(e) => setNewZoneName(e.target.value)}
-                    className="flex-1 py-1.5 px-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs"
+                    className="flex-1 py-1.5 px-2.5 bg-bg-white border border-border-light rounded-lg text-xs"
                   />
                   <input
                     type="text"
                     placeholder="Kode (Z-D)"
                     value={newZoneCode}
                     onChange={(e) => setNewZoneCode(e.target.value)}
-                    className="w-24 py-1.5 px-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs uppercase"
+                    className="w-24 py-1.5 px-2.5 bg-bg-white border border-border-light rounded-lg text-xs uppercase"
                   />
                   <button
                     type="button"
@@ -416,11 +416,11 @@ export default function WarehouseManagementModal({
               </div>
 
               {/* Form Actions */}
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-light">
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="py-2 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white text-xs font-semibold"
+                  className="py-2 px-4 rounded-xl text-text-secondary hover:text-text-primary dark:hover:text-white text-xs font-semibold"
                 >
                   Batal
                 </button>
@@ -438,7 +438,7 @@ export default function WarehouseManagementModal({
             /* Warehouses List View */
             <div className="space-y-3">
               <div className="flex items-center justify-between pb-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                   Daftar Fasilitas ({warehouses.length})
                 </span>
                 <button
@@ -455,14 +455,14 @@ export default function WarehouseManagementModal({
                 {warehouses.map((wh) => (
                   <div
                     key={wh._id}
-                    className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl flex items-center justify-between gap-4 hover:border-cyan-500/40 transition-colors"
+                    className="p-4 bg-bg-secondary border border-border-light/60 rounded-xl flex items-center justify-between gap-4 hover:border-cyan-500/40 transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900 dark:text-white text-sm">
+                        <span className="font-bold text-text-primary text-sm">
                           {wh.name}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono uppercase bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono uppercase bg-slate-200 dark:bg-slate-700 text-text-secondary">
                           {wh.code}
                         </span>
                         {wh.isDefault && (
@@ -472,7 +472,7 @@ export default function WarehouseManagementModal({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+                      <div className="flex items-center gap-3 text-xs text-text-muted flex-wrap">
                         {wh.address && <span>{wh.address}</span>}
                         {wh.geo && (
                           <span className="font-mono text-xs text-cyan-600 dark:text-cyan-400">
@@ -480,7 +480,7 @@ export default function WarehouseManagementModal({
                           </span>
                         )}
                         <span>•</span>
-                        <span className="font-bold text-slate-700 dark:text-slate-300">
+                        <span className="font-bold text-text-secondary">
                           {wh.toolsCount || 0} Jenis Alat ({wh.toolsUnits || 0} Unit)
                         </span>
                       </div>
@@ -490,7 +490,7 @@ export default function WarehouseManagementModal({
                       <button
                         type="button"
                         onClick={() => openEdit(wh)}
-                        className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                        className="p-2 rounded-lg text-text-secondary hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                         title="Edit Fasilitas"
                       >
                         <Edit3 size={15} />

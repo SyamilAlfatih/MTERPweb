@@ -1186,7 +1186,7 @@ export default function OfficeAttendance() {
               type="button"
               onClick={() => setActiveTab('presence')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${activeTab === 'presence'
-                ? 'bg-white text-indigo-950 shadow-md'
+                ? 'bg-bg-white text-indigo-950 shadow-md'
                 : 'text-white/80 hover:text-white hover:bg-white/10'
                 }`}
             >
@@ -1201,7 +1201,7 @@ export default function OfficeAttendance() {
                 loadTeamData();
               }}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${activeTab === 'team'
-                ? 'bg-white text-indigo-950 shadow-md'
+                ? 'bg-bg-white text-indigo-950 shadow-md'
                 : 'text-white/80 hover:text-white hover:bg-white/10'
                 }`}
             >
@@ -1276,7 +1276,7 @@ export default function OfficeAttendance() {
               return (
                 <div
                   key={rec._id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-amber-200"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-bg-white border border-amber-200"
                 >
                   <div className="text-xs space-y-0.5">
                     <div className="font-black text-text-primary flex items-center gap-2">
@@ -1340,7 +1340,7 @@ export default function OfficeAttendance() {
             {pendingTeamClaims.map((claimRec) => (
               <div
                 key={claimRec._id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-white border border-indigo-200"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-bg-white border border-indigo-200"
               >
                 <div className="text-xs space-y-1">
                   <div className="font-black text-text-primary">
@@ -1405,7 +1405,7 @@ export default function OfficeAttendance() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-bg-white animate-ping" />
                       <span className="text-xs font-black uppercase tracking-wider text-emerald-100">
                         Shift Kerja Aktif
                       </span>
@@ -1538,7 +1538,7 @@ export default function OfficeAttendance() {
                   {myTasks.map((t) => (
                     <div
                       key={t._id}
-                      className="flex items-center justify-between p-3 rounded-xl border border-border-light bg-bg-secondary/30 hover:bg-slate-50 transition-colors gap-3"
+                      className="flex items-center justify-between p-3 rounded-xl border border-border-light bg-bg-secondary/30 hover:bg-bg-secondary/50 transition-colors gap-3"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <button
@@ -1547,7 +1547,7 @@ export default function OfficeAttendance() {
                           className={`w-6 h-6 rounded-md border flex items-center justify-center cursor-pointer transition-colors ${
                             t.status === 'in_progress'
                               ? 'bg-amber-100 border-amber-400 text-amber-700'
-                              : 'bg-white border-border-medium text-slate-400 hover:border-primary'
+                              : 'bg-bg-white border-border-medium text-slate-400 hover:border-primary'
                           }`}
                           title={t.status === 'in_progress' ? 'Klik untuk tandai selesai' : 'Klik untuk mulai kerjakan'}
                         >
@@ -1565,7 +1565,7 @@ export default function OfficeAttendance() {
                               {(t.scope || 'project') === 'office' ? `Kantor: ${t.department || 'General'}` : (t.projectId?.nama || 'Proyek')}
                             </span>
                             <span className={`text-xs font-bold px-1.5 py-0.2 rounded uppercase ${
-                              t.priority === 'urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'
+                              t.priority === 'urgent' ? 'bg-rose-100 text-rose-700' : 'bg-bg-secondary text-text-secondary'
                             }`}>
                               {t.priority}
                             </span>
@@ -1582,7 +1582,7 @@ export default function OfficeAttendance() {
                         <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                           t.status === 'in_progress'
                             ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            : 'bg-bg-secondary text-text-secondary border border-border-light'
                         }`}>
                           {t.status === 'in_progress' ? 'Sedang Dikerjakan' : 'Tertunda'}
                         </span>
@@ -2065,7 +2065,7 @@ export default function OfficeAttendance() {
                       {myTasks.map((t) => (
                         <label
                           key={t._id}
-                          className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-border-light hover:border-indigo-300 transition-colors cursor-pointer text-xs"
+                          className="flex items-center gap-2.5 p-2 rounded-xl bg-bg-white border border-border-light hover:border-indigo-300 transition-colors cursor-pointer text-xs"
                         >
                           <input
                             type="checkbox"
@@ -2478,7 +2478,7 @@ export default function OfficeAttendance() {
                         Izin / Cuti
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-bg-secondary text-text-muted border border-border-light shrink-0">
                         Belum Hadir
                       </span>
                     )}
@@ -2794,7 +2794,7 @@ export default function OfficeAttendance() {
                     className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
                       reviewAuthMode === 'totp'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-white text-indigo-700 border border-indigo-200'
+                        : 'bg-bg-white text-indigo-700 border border-indigo-200'
                     }`}
                   >
                     Kode 2FA (6-Digit)
@@ -2805,7 +2805,7 @@ export default function OfficeAttendance() {
                     className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
                       reviewAuthMode === 'passphrase'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-white text-indigo-700 border border-indigo-200'
+                        : 'bg-bg-white text-indigo-700 border border-indigo-200'
                     }`}
                   >
                     Passphrase Akun
@@ -2822,7 +2822,7 @@ export default function OfficeAttendance() {
                   value={reviewTotpCode}
                   onChange={(e) => setReviewTotpCode(e.target.value)}
                   placeholder="Masukkan 6-digit kode Authenticator / Backup Code"
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-white border border-indigo-300 text-text-primary"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-bg-white border border-indigo-300 text-text-primary"
                 />
               ) : (
                 <input
@@ -2831,7 +2831,7 @@ export default function OfficeAttendance() {
                   value={reviewPassphrase}
                   onChange={(e) => setReviewPassphrase(e.target.value)}
                   placeholder="Masukkan password akun Anda untuk otorisasi Step-Up"
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-indigo-300 text-text-primary"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-white border border-indigo-300 text-text-primary"
                 />
               )}
             </div>

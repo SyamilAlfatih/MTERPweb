@@ -406,7 +406,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     href={resolveImageUrl(slip.paymentProof.fileUrl)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group relative block rounded-xl overflow-hidden border border-emerald-200 bg-white shadow-xs hover:border-emerald-500 hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] text-center"
+                                    className="group relative block rounded-xl overflow-hidden border border-emerald-200 bg-bg-white shadow-xs hover:border-emerald-500 hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] text-center"
                                 >
                                     {slip.paymentProof.fileUrl.toLowerCase().endsWith('.pdf') ? (
                                         <div className="p-6 flex flex-col items-center justify-center gap-2 text-emerald-700 group-hover:text-emerald-800">
@@ -421,7 +421,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                             <img
                                                 src={resolveImageUrl(slip.paymentProof.fileUrl)}
                                                 alt="Bukti Transfer Bank"
-                                                className="w-full max-h-60 object-contain bg-slate-50 py-2"
+                                                className="w-full max-h-60 object-contain bg-bg-secondary/50 py-2"
                                             />
                                             <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-[1px]">
                                                 <Eye size={15} /> Buka Ukuran Penuh <ExternalLink size={13} />

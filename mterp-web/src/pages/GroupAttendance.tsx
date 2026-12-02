@@ -2062,7 +2062,7 @@ export default function GroupAttendance() {
                             {activeSessionsCount} Aktif
                           </span>
                           {closedSessionsCount > 0 && (
-                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-800">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-text-primary">
                               {closedSessionsCount} Ditutup
                             </span>
                           )}
@@ -2128,7 +2128,7 @@ export default function GroupAttendance() {
                   <span>Belum Clock-Out</span>
                   {unclosedSessions.length > 0 && (
                     <span className={`px-1.5 py-0.2 rounded-full text-xs font-black ${
-                      sessionDateMode === 'unclosed' ? 'bg-white text-amber-900' : 'bg-amber-500 text-white'
+                      sessionDateMode === 'unclosed' ? 'bg-bg-white text-amber-900' : 'bg-amber-500 text-white'
                     }`}>
                       {unclosedSessions.length}
                     </span>
@@ -2275,7 +2275,7 @@ export default function GroupAttendance() {
                         key={session._id}
                         className={`p-4 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           isClosed
-                            ? 'bg-slate-50/70 border-slate-200/90 hover:border-slate-300 opacity-95'
+                            ? 'bg-slate-50/70 border-slate-200/90 hover:border-border-light opacity-95'
                             : isPastDate
                               ? 'bg-amber-50/40 border-amber-300 shadow-sm ring-1 ring-amber-200 hover:border-amber-400'
                               : isMine
@@ -2298,7 +2298,7 @@ export default function GroupAttendance() {
                           ) : (
                             <div className={`w-16 h-16 rounded-xl flex items-center justify-center shrink-0 ${
                               isClosed
-                                ? 'bg-slate-200 text-slate-600'
+                                ? 'bg-slate-200 text-text-secondary'
                                 : isPastDate
                                   ? 'bg-amber-100 text-amber-700'
                                   : 'bg-emerald-100 text-emerald-700'
@@ -2329,8 +2329,8 @@ export default function GroupAttendance() {
                                 </span>
                               )}
                               {isClosed ? (
-                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-slate-200/80 text-slate-700 border border-slate-300 flex items-center gap-1">
-                                  <CheckCircle2 size={11} className="text-slate-600" />
+                                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-slate-200/80 text-text-secondary border border-border-light flex items-center gap-1">
+                                  <CheckCircle2 size={11} className="text-text-secondary" />
                                   Selesai (Clock-out Semua)
                                 </span>
                               ) : isPastDate ? (
@@ -2364,8 +2364,8 @@ export default function GroupAttendance() {
 
                             <div className="flex items-center gap-3 text-xs text-text-muted flex-wrap">
                               {isClosed ? (
-                                <span className="flex items-center gap-1 font-bold text-slate-700">
-                                  <Users size={13} className="text-slate-500" />
+                                <span className="flex items-center gap-1 font-bold text-text-secondary">
+                                  <Users size={13} className="text-text-muted" />
                                   {totalWorkers} pekerja • Selesai Clock-Out
                                 </span>
                               ) : (
@@ -2384,7 +2384,7 @@ export default function GroupAttendance() {
                               {isClosed && session.closedAt && (
                                 <>
                                   <span className="w-1 h-1 rounded-full bg-border" />
-                                  <span className="text-xs text-slate-500 font-medium">
+                                  <span className="text-xs text-text-muted font-medium">
                                     Ditutup: {formatWIBTime(new Date(session.closedAt))} WIB
                                   </span>
                                 </>
@@ -2404,7 +2404,7 @@ export default function GroupAttendance() {
                               <button
                                 onClick={() => handleResumeSession(session)}
                                 disabled={resumingSessionId !== null}
-                                className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm disabled:opacity-50"
+                                className="flex items-center gap-1.5 py-2 px-3.5 rounded-xl text-xs font-bold text-text-secondary bg-bg-secondary hover:bg-slate-200 border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm disabled:opacity-50"
                               >
                                 {isResumingThis ? (
                                   <>
@@ -2413,7 +2413,7 @@ export default function GroupAttendance() {
                                   </>
                                 ) : (
                                   <>
-                                    <FileText size={14} className="text-slate-600" />
+                                    <FileText size={14} className="text-text-secondary" />
                                     <span>Detail Sesi</span>
                                     <ChevronRight size={14} />
                                   </>
@@ -2475,7 +2475,7 @@ export default function GroupAttendance() {
             <div className="space-y-6">
               {/* Header Bar */}
               <div className={`flex items-center justify-between gap-3 p-4 rounded-2xl bg-bg-white border shadow-sm ${
-                isCurrentSessionClosed ? 'border-slate-300 ring-1 ring-slate-200' : isCurrentSessionPast ? 'border-amber-300 ring-1 ring-amber-200' : 'border-emerald-300'
+                isCurrentSessionClosed ? 'border-border-light ring-1 ring-slate-200' : isCurrentSessionPast ? 'border-amber-300 ring-1 ring-amber-200' : 'border-emerald-300'
               }`}>
                 <div className="flex items-center gap-3 min-w-0">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm text-white ${
@@ -2491,7 +2491,7 @@ export default function GroupAttendance() {
                         </span>
                       )}
                       <p className={`text-xs font-black uppercase tracking-wider m-0 px-2 py-0.5 rounded-full ${
-                        isCurrentSessionClosed ? 'bg-slate-100 text-slate-800 border border-slate-300' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        isCurrentSessionClosed ? 'bg-bg-secondary text-text-primary border border-border-light' : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                       }`}>
                         {isCurrentSessionClosed ? '⚪ Sesi Telah Ditutup (Selesai)' : '🟢 Sesi Sedang Dibuka (Aktif)'}
                       </p>
@@ -2553,11 +2553,11 @@ export default function GroupAttendance() {
 
               {/* Status & Summary Card */}
               {isCurrentSessionClosed ? (
-                <Card className="text-center p-8 bg-gradient-to-br from-slate-50 via-bg-white to-slate-50/50 border-2 border-slate-300">
+                <Card className="text-center p-8 bg-gradient-to-br from-slate-50 via-bg-white to-slate-50/50 border border-border-light">
                   <div className="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-600 rounded-2xl flex items-center justify-center mx-auto mb-3.5 text-white shadow-[0_4px_20px_rgba(71,85,105,0.25)]">
                     <CheckCircle2 size={32} />
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-800 border border-slate-300 inline-block mb-2">
+                  <span className="px-3 py-1 rounded-full text-xs font-black bg-slate-200 text-text-primary border border-border-light inline-block mb-2">
                     SESI SELESAI / INAKTIF
                   </span>
                   <h3 className="text-xl font-extrabold text-text-primary m-0 mb-1">
@@ -2571,7 +2571,7 @@ export default function GroupAttendance() {
                     <span className="px-3 py-1.5 bg-bg-white rounded-xl border border-border-light font-bold text-text-primary">
                       👥 Total: {sessionAllWorkers.length} Pekerja
                     </span>
-                    <span className="px-3 py-1.5 bg-bg-white rounded-xl border border-border-light font-bold text-slate-700">
+                    <span className="px-3 py-1.5 bg-bg-white rounded-xl border border-border-light font-bold text-text-secondary">
                       ✓ Clock-Out: {workersAlreadyLeft.length} Pekerja
                     </span>
                     {currentActiveSession?.closedAt && (
@@ -2610,7 +2610,7 @@ export default function GroupAttendance() {
                 <Card className="p-6">
                   <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 border border-slate-300">
+                      <div className="w-10 h-10 rounded-xl bg-bg-secondary text-text-secondary flex items-center justify-center shrink-0 border border-border-light">
                         <FileText size={20} />
                       </div>
                       <div>
@@ -2618,7 +2618,7 @@ export default function GroupAttendance() {
                         <p className="text-xs text-text-muted m-0">Daftar kehadiran dan kepulangan pekerja pada sesi ini</p>
                       </div>
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-bg-secondary text-text-secondary border border-border-light">
                       {sessionAllWorkers.length} Pekerja Selesai
                     </span>
                   </div>
@@ -2657,7 +2657,7 @@ export default function GroupAttendance() {
                                 </span>
                               )}
                             </td>
-                            <td className="py-3 px-3.5 text-center font-bold text-slate-800">
+                            <td className="py-3 px-3.5 text-center font-bold text-text-primary">
                               {worker.leaveHour ? `${worker.leaveHour} WIB` : '—'}
                             </td>
                             <td className="py-3 px-3.5 text-text-muted italic">
@@ -3008,7 +3008,7 @@ export default function GroupAttendance() {
                                 <span className="text-text-muted italic ml-2">({w.leaveReason})</span>
                               )}
                             </div>
-                            <span className="font-bold text-slate-700 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+                            <span className="font-bold text-text-secondary px-2 py-0.5 rounded bg-bg-secondary border border-border-light">
                               {w.leaveHour} WIB
                             </span>
                           </div>
@@ -3409,13 +3409,13 @@ export default function GroupAttendance() {
                             className={`flex items-center gap-3 p-3.5 min-h-[48px] text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] rounded-xl border cursor-pointer active:scale-[0.99] ${
                               isSelected
                                 ? 'bg-emerald-50 border-emerald-400 shadow-xs ring-1 ring-emerald-300'
-                                : 'bg-bg-white border-border-light hover:bg-bg-secondary hover:border-slate-300'
+                                : 'bg-bg-white border-border-light hover:bg-bg-secondary hover:border-border-light'
                             }`}
                           >
                             <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                               isSelected
                                 ? 'bg-emerald-700 text-white shadow-xs'
-                                : 'border-2 border-slate-300 bg-bg-white'
+                                : 'border border-border-light bg-bg-white'
                             }`}>
                               {isSelected && <Check size={14} strokeWidth={2.5} />}
                             </div>

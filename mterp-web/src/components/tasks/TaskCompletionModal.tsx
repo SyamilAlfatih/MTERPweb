@@ -285,7 +285,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                   <PhotoView src={previewUrl}>
                     <button
                       type="button"
-                      className="px-3 py-1.5 rounded-lg bg-white/90 text-slate-800 text-xs font-bold flex items-center gap-1.5 hover:bg-white shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white/90 text-text-primary text-xs font-bold flex items-center gap-1.5 hover:bg-bg-white shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                       title="Perbesar Tampilan Foto"
                     >
                       <ZoomIn size={14} />

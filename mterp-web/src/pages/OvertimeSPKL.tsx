@@ -1220,7 +1220,7 @@ export default function OvertimeSPKL() {
         );
       case 'draft':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-300 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-bg-secondary text-text-secondary border border-border-light shadow-2xs">
             Draft
           </span>
         );
@@ -1232,7 +1232,7 @@ export default function OvertimeSPKL() {
           </span>
         );
       default:
-        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700">{status}</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-bg-secondary text-text-secondary">{status}</span>;
     }
   };
 
@@ -1349,7 +1349,7 @@ export default function OvertimeSPKL() {
           >
             <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">Total Terbit</span>
             <span className="text-xl font-extrabold text-white font-mono group-hover:text-blue-400 transition-colors">{summary.total || 0}</span>
-            <span className="text-xs text-slate-500 block truncate">Akumulasi dokumen</span>
+            <span className="text-xs text-text-muted block truncate">Akumulasi dokumen</span>
           </div>
           <div
             onClick={() => { setActiveTab('list'); setFilterStatus('submitted'); }}
@@ -1412,7 +1412,7 @@ export default function OvertimeSPKL() {
                         setSearchQuery('');
                         setPage(1);
                       }}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-text-secondary cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1527,7 +1527,7 @@ export default function OvertimeSPKL() {
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       filterDatePreset === preset.key
                         ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                     }`}
                   >
                     {preset.label}
@@ -1598,9 +1598,9 @@ export default function OvertimeSPKL() {
                 {records.map(rec => (
                   <div
                     key={rec._id}
-                    className="p-3.5 bg-white border border-border-light rounded-2xl shadow-xs space-y-2.5 hover:border-blue-300 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                    className="p-3.5 bg-bg-white border border-border-light rounded-2xl shadow-xs space-y-2.5 hover:border-blue-300 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   >
-                    <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                    <div className="flex items-start justify-between gap-2 border-b border-border-light pb-2">
                       <div>
                         <span className="font-mono font-bold text-xs text-blue-900 block">
                           {rec.spklNumber}
@@ -1618,7 +1618,7 @@ export default function OvertimeSPKL() {
                         <span className="font-bold text-text-primary block truncate">
                           {rec.workerSnapshot?.fullName || rec.workerId?.fullName}
                         </span>
-                        <span className="text-xs text-slate-500 font-mono">
+                        <span className="text-xs text-text-muted font-mono">
                           NIK: {rec.workerSnapshot?.nik || '-'}
                         </span>
                       </div>
@@ -1635,14 +1635,14 @@ export default function OvertimeSPKL() {
 
                     <div className="flex items-center justify-between p-2 bg-blue-50/60 border border-blue-100 rounded-xl text-xs">
                       <div>
-                        <span className="text-xs text-slate-500 block">Jadwal:</span>
-                        <span className="font-medium text-slate-800">
+                        <span className="text-xs text-text-muted block">Jadwal:</span>
+                        <span className="font-medium text-text-primary">
                           {rec.scheduleActual?.startTime} - {rec.scheduleActual?.endTime} ({rec.scheduleActual?.breakMinutes || 0}m)
                         </span>
                       </div>
                       <div className="text-right">
                         <span className="text-xs text-blue-700 font-bold block">Output Jam:</span>
-                        <span className="font-mono font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
+                        <span className="font-mono font-bold text-blue-900 bg-bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
                           {rec.scheduleActual?.effectiveHours || 0} Jam OT
                         </span>
                       </div>
@@ -1652,7 +1652,7 @@ export default function OvertimeSPKL() {
                       <button
                         type="button"
                         onClick={() => setSelectedRecordForDetail(rec)}
-                        className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-border-light bg-slate-50 hover:bg-slate-100 text-text-primary text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                        className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-border-light bg-bg-secondary/50 hover:bg-bg-secondary text-text-primary text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Eye className="w-3.5 h-3.5 text-blue-600" />
                         Detail SPKL
@@ -1717,7 +1717,7 @@ export default function OvertimeSPKL() {
                       <th className="p-3 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-light font-medium bg-white">
+                  <tbody className="divide-y divide-border-light font-medium bg-bg-white">
                     {records.map(rec => (
                       <tr key={rec._id} className="hover:bg-blue-50/30 transition-colors">
                         <td className="p-3 font-mono font-bold text-blue-900">
@@ -1797,10 +1797,10 @@ export default function OvertimeSPKL() {
       {activeTab === 'create' && (
         <div className="space-y-5">
           {/* Tactical Mode Switcher & Responsive View Selector */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-border-light shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-bg-white p-3.5 rounded-2xl border border-border-light shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
               <span className="text-xs font-bold text-text-secondary uppercase tracking-wider shrink-0">Mode Pengisian:</span>
-              <div className="grid grid-cols-2 sm:flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex bg-bg-secondary p-1 rounded-xl border border-border-light w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setEntryMode('individual')}
@@ -1833,17 +1833,17 @@ export default function OvertimeSPKL() {
             {/* Mobile / Tablet View Switcher (Individual Mode Only) */}
             {entryMode === 'individual' && (
               <div className="flex items-center gap-2 lg:hidden">
-                <span className="text-xs font-bold text-slate-500">Tampilan:</span>
-                <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-bold">
+                <span className="text-xs font-bold text-text-muted">Tampilan:</span>
+                <div className="flex bg-bg-secondary p-1 rounded-lg border border-border-light text-xs font-bold">
                   <button
                     onClick={() => setMobileFormView('form')}
-                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'form' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
+                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'form' ? 'bg-bg-white text-blue-700 shadow-2xs' : 'text-text-secondary'}`}
                   >
                     📝 Formulir
                   </button>
                   <button
                     onClick={() => setMobileFormView('preview')}
-                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'preview' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'}`}
+                    className={`px-3 py-1 rounded-md transition-[transform,background-color,border-color,color,opacity,box-shadow] ${mobileFormView === 'preview' ? 'bg-bg-white text-blue-700 shadow-2xs' : 'text-text-secondary'}`}
                   >
                     📄 Pratinjau A4
                   </button>
@@ -1891,7 +1891,7 @@ export default function OvertimeSPKL() {
                         type="text"
                         value={activeWorker?.nik || 'MTE-EMP-00' + (activeWorker?._id?.slice(-3) || '01')}
                         readOnly
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-700 min-h-[44px]"
+                        className="w-full p-2.5 bg-bg-secondary/50 border border-border-light rounded-xl font-mono font-bold text-text-secondary min-h-[44px]"
                       />
                     </div>
 
@@ -1943,7 +1943,7 @@ export default function OvertimeSPKL() {
 
                   {/* Shift Quick Presets */}
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block">
                       Preset Jam Lembur Cepat:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -1959,7 +1959,7 @@ export default function OvertimeSPKL() {
                             setActEnd(p.end);
                             setActBreak(p.brk);
                           }}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 transition-colors cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-bg-secondary hover:bg-blue-50 text-text-secondary hover:text-blue-700 border border-border-light transition-colors cursor-pointer"
                         >
                           {p.label}
                         </button>
@@ -1977,34 +1977,34 @@ export default function OvertimeSPKL() {
 
                   {/* Mobile View: Clean Stacked Schedule Cards */}
                   <div className="sm:hidden space-y-3">
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                        <span className="font-bold text-xs text-slate-800">Rencana (Instruksi)</span>
-                        <span className="font-mono font-bold text-xs text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200">
+                    <div className="p-3 bg-bg-secondary/50 border border-border-light rounded-xl space-y-2.5">
+                      <div className="flex items-center justify-between border-b border-border-light pb-1.5">
+                        <span className="font-bold text-xs text-text-primary">Rencana (Instruksi)</span>
+                        <span className="font-mono font-bold text-xs text-text-secondary bg-bg-white px-2 py-0.5 rounded border border-border-light">
                           {planDuration} Jam
                         </span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Mulai</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Mulai</label>
                           <input
                             type="time"
                             value={planStart}
                             onChange={e => setPlanStart(e.target.value)}
-                            className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-white"
+                            className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-bg-white"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Selesai</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Selesai</label>
                           <input
                             type="time"
                             value={planEnd}
                             onChange={e => setPlanEnd(e.target.value)}
-                            className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-white"
+                            className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-bg-white"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Istirahat</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Istirahat</label>
                           <div className="flex items-center gap-1">
                             <input
                               type="number"
@@ -2012,7 +2012,7 @@ export default function OvertimeSPKL() {
                               step="15"
                               value={planBreak}
                               onChange={e => setPlanBreak(Number(e.target.value))}
-                              className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-white text-center"
+                              className="w-full p-1.5 border border-border-light rounded-lg text-xs bg-bg-white text-center"
                             />
                             <span className="text-xs text-slate-400">m</span>
                           </div>
@@ -2023,31 +2023,31 @@ export default function OvertimeSPKL() {
                     <div className="p-3 bg-emerald-50/50 border border-emerald-200 rounded-xl space-y-2.5">
                       <div className="flex items-center justify-between border-b border-emerald-100 pb-1.5">
                         <span className="font-bold text-xs text-emerald-950">Aktual Realisasi</span>
-                        <span className="font-mono font-bold text-xs text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-200">
+                        <span className="font-mono font-bold text-xs text-emerald-900 bg-bg-white px-2 py-0.5 rounded border border-emerald-200">
                           {actDuration} Jam Efektif
                         </span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Mulai</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Mulai</label>
                           <input
                             type="time"
                             value={actStart}
                             onChange={e => setActStart(e.target.value)}
-                            className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-white font-bold text-emerald-950"
+                            className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-bg-white font-bold text-emerald-950"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Selesai</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Selesai</label>
                           <input
                             type="time"
                             value={actEnd}
                             onChange={e => setActEnd(e.target.value)}
-                            className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-white font-bold text-emerald-950"
+                            className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-bg-white font-bold text-emerald-950"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs text-slate-500 mb-0.5 font-bold">Istirahat</label>
+                          <label className="block text-xs text-text-muted mb-0.5 font-bold">Istirahat</label>
                           <div className="flex items-center gap-1">
                             <input
                               type="number"
@@ -2055,7 +2055,7 @@ export default function OvertimeSPKL() {
                               step="15"
                               value={actBreak}
                               onChange={e => setActBreak(Number(e.target.value))}
-                              className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-white font-bold text-emerald-950 text-center"
+                              className="w-full p-1.5 border border-emerald-300 rounded-lg text-xs bg-bg-white font-bold text-emerald-950 text-center"
                             />
                             <span className="text-xs text-slate-400">m</span>
                           </div>
@@ -2076,16 +2076,16 @@ export default function OvertimeSPKL() {
                           <th className="p-2.5 text-center">Durasi Efektif</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-blue-100 font-medium bg-white">
+                      <tbody className="divide-y divide-blue-100 font-medium bg-bg-white">
                         {/* Row 1: Rencana */}
                         <tr className="bg-slate-50/50">
-                          <td className="p-2.5 font-bold text-slate-800">Rencana (Instruksi)</td>
+                          <td className="p-2.5 font-bold text-text-primary">Rencana (Instruksi)</td>
                           <td className="p-2">
                             <input
                               type="time"
                               value={planStart}
                               onChange={e => setPlanStart(e.target.value)}
-                              className="p-1.5 border border-border-light rounded-lg text-xs w-24 bg-white"
+                              className="p-1.5 border border-border-light rounded-lg text-xs w-24 bg-bg-white"
                             />
                           </td>
                           <td className="p-2">
@@ -2093,7 +2093,7 @@ export default function OvertimeSPKL() {
                               type="time"
                               value={planEnd}
                               onChange={e => setPlanEnd(e.target.value)}
-                              className="p-1.5 border border-border-light rounded-lg text-xs w-24 bg-white"
+                              className="p-1.5 border border-border-light rounded-lg text-xs w-24 bg-bg-white"
                             />
                           </td>
                           <td className="p-2">
@@ -2104,25 +2104,25 @@ export default function OvertimeSPKL() {
                                 step="15"
                                 value={planBreak}
                                 onChange={e => setPlanBreak(Number(e.target.value))}
-                                className="p-1.5 border border-border-light rounded-lg text-xs w-16 bg-white"
+                                className="p-1.5 border border-border-light rounded-lg text-xs w-16 bg-bg-white"
                               />
-                              <span className="text-xs text-slate-500">m</span>
+                              <span className="text-xs text-text-muted">m</span>
                             </div>
                           </td>
-                          <td className="p-2 text-center font-bold text-slate-800 font-mono">
+                          <td className="p-2 text-center font-bold text-text-primary font-mono">
                             {planDuration} Jam
                           </td>
                         </tr>
 
                         {/* Row 2: Aktual */}
-                        <tr className="bg-white">
+                        <tr className="bg-bg-white">
                           <td className="p-2.5 font-bold text-emerald-900">Aktual Realisasi</td>
                           <td className="p-2">
                             <input
                               type="time"
                               value={actStart}
                               onChange={e => setActStart(e.target.value)}
-                              className="p-1.5 border border-emerald-300 rounded-lg text-xs w-24 bg-white font-bold text-emerald-950"
+                              className="p-1.5 border border-emerald-300 rounded-lg text-xs w-24 bg-bg-white font-bold text-emerald-950"
                             />
                           </td>
                           <td className="p-2">
@@ -2130,7 +2130,7 @@ export default function OvertimeSPKL() {
                               type="time"
                               value={actEnd}
                               onChange={e => setActEnd(e.target.value)}
-                              className="p-1.5 border border-emerald-300 rounded-lg text-xs w-24 bg-white font-bold text-emerald-950"
+                              className="p-1.5 border border-emerald-300 rounded-lg text-xs w-24 bg-bg-white font-bold text-emerald-950"
                             />
                           </td>
                           <td className="p-2">
@@ -2141,9 +2141,9 @@ export default function OvertimeSPKL() {
                                 step="15"
                                 value={actBreak}
                                 onChange={e => setActBreak(Number(e.target.value))}
-                                className="p-1.5 border border-emerald-300 rounded-lg text-xs w-16 bg-white font-bold text-emerald-950"
+                                className="p-1.5 border border-emerald-300 rounded-lg text-xs w-16 bg-bg-white font-bold text-emerald-950"
                               />
-                              <span className="text-xs text-slate-500">m</span>
+                              <span className="text-xs text-text-muted">m</span>
                             </div>
                           </td>
                           <td className="p-2 text-center font-black text-emerald-800 font-mono bg-emerald-50/60">
@@ -2169,7 +2169,7 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div className="text-right sm:text-right">
-                      <span className="text-xs uppercase font-bold text-slate-500 block">Total Jam OT Disetujui</span>
+                      <span className="text-xs uppercase font-bold text-text-muted block">Total Jam OT Disetujui</span>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-xs">
                         <Clock className="w-3.5 h-3.5" />
                         {actDuration} Jam OT
@@ -2215,7 +2215,7 @@ export default function OvertimeSPKL() {
                             key={task.id}
                             type="button"
                             onClick={() => handleAddWbsItem(task)}
-                            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white hover:bg-blue-600 hover:text-white text-slate-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
+                            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-bg-white hover:bg-blue-600 hover:text-white text-text-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-blue-200 shadow-2xs flex items-center gap-1 group text-left"
                             title={`Tambah baris: ${task.name}`}
                           >
                             <Plus className="w-3 h-3 text-blue-600 group-hover:text-white flex-shrink-0" />
@@ -2227,7 +2227,7 @@ export default function OvertimeSPKL() {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 flex items-center gap-1.5">
+                    <div className="p-2.5 bg-bg-secondary/50 border border-border-light rounded-xl text-xs text-text-muted flex items-center gap-1.5">
                       <Info className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
                       Proyek ini belum memiliki WBS terdaftar. Anda dapat mengetik uraian pekerjaan secara bebas atau memilih template umum di bawah.
                     </div>
@@ -2235,7 +2235,7 @@ export default function OvertimeSPKL() {
 
                   {/* Categorized Template Chips */}
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider block">
                       Template Pekerjaan Cepat (Opsional):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -2246,7 +2246,7 @@ export default function OvertimeSPKL() {
                               key={`${category}-${tIdx}`}
                               type="button"
                               onClick={() => handleAddWorkItem(tmpl)}
-                              className="px-2 py-0.5 text-xs rounded-md bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 transition-colors cursor-pointer border border-slate-200"
+                              className="px-2 py-0.5 text-xs rounded-md bg-bg-secondary hover:bg-blue-100 text-text-secondary hover:text-blue-800 transition-colors cursor-pointer border border-border-light"
                             >
                               + {tmpl}
                             </button>
@@ -2259,8 +2259,8 @@ export default function OvertimeSPKL() {
                   {/* Mobile View: High-Density Task Item Cards */}
                   <div className="md:hidden space-y-3">
                     {workItems.map((item, idx) => (
-                      <div key={idx} className="p-3 bg-white border border-border-light rounded-xl shadow-xs space-y-2.5">
-                        <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                      <div key={idx} className="p-3 bg-bg-white border border-border-light rounded-xl shadow-xs space-y-2.5">
+                        <div className="flex items-center justify-between pb-1.5 border-b border-border-light">
                           <span className="font-bold text-xs text-blue-900 flex items-center gap-1.5">
                             <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs">
                               {idx + 1}
@@ -2268,7 +2268,7 @@ export default function OvertimeSPKL() {
                             Tugas Lembur #{idx + 1}
                           </span>
                           <div className="flex items-center gap-2">
-                            <label className="flex items-center gap-1 text-xs font-bold text-slate-700 cursor-pointer">
+                            <label className="flex items-center gap-1 text-xs font-bold text-text-secondary cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={item.isFinished}
@@ -2309,46 +2309,46 @@ export default function OvertimeSPKL() {
                         )}
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 mb-0.5">Uraian Tugas Lembur:</label>
+                          <label className="block text-xs font-bold text-text-muted mb-0.5">Uraian Tugas Lembur:</label>
                           <input
                             type="text"
                             placeholder="Uraian pekerjaan (pilih WBS atau ketik kustom)..."
                             value={item.taskDescription}
                             onChange={e => handleUpdateWorkItem(idx, 'taskDescription', e.target.value)}
-                            className="w-full p-2 text-xs border border-border-light rounded-lg outline-none focus:border-blue-500 bg-white"
+                            className="w-full p-2 text-xs border border-border-light rounded-lg outline-none focus:border-blue-500 bg-bg-white"
                           />
                         </div>
 
                         <div className="grid grid-cols-3 gap-2">
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Vol. Rencana</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Vol. Rencana</label>
                             <input
                               type="text"
                               placeholder="Mis: 45 m²"
                               value={item.volumePlanned}
                               onChange={e => handleUpdateWorkItem(idx, 'volumePlanned', e.target.value)}
-                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-white font-mono"
+                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-bg-white font-mono"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Vol. Aktual</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Vol. Aktual</label>
                             <input
                               type="text"
                               placeholder="Mis: 45 m²"
                               value={item.volumeActual}
                               onChange={e => handleUpdateWorkItem(idx, 'volumeActual', e.target.value)}
-                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-white font-mono"
+                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-bg-white font-mono"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Progress (%)</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Progress (%)</label>
                             <input
                               type="number"
                               min="0"
                               max="100"
                               value={item.progressPercent}
                               onChange={e => handleUpdateWorkItem(idx, 'progressPercent', Number(e.target.value))}
-                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-white font-mono text-center"
+                              className="w-full p-2 text-xs border border-border-light rounded-lg bg-bg-white font-mono text-center"
                             />
                           </div>
                         </div>
@@ -2359,7 +2359,7 @@ export default function OvertimeSPKL() {
                   {/* Desktop View: Full Table */}
                   <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                     <table className="w-full text-xs text-left border-collapse min-w-[550px]">
-                      <thead className="bg-slate-50 text-slate-700 font-bold text-xs uppercase border-b border-border-light">
+                      <thead className="bg-bg-secondary/50 text-text-secondary font-bold text-xs uppercase border-b border-border-light">
                         <tr>
                           <th className="p-2 text-center w-8">No</th>
                           <th className="p-2">Uraian Tugas Lembur (WBS / Kustom)</th>
@@ -2370,7 +2370,7 @@ export default function OvertimeSPKL() {
                           <th className="p-2 text-center w-8"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border-light bg-white">
+                      <tbody className="divide-y divide-border-light bg-bg-white">
                         {workItems.map((item, idx) => (
                           <tr key={idx} className="hover:bg-slate-50/50">
                             <td className="p-2 text-center font-bold text-slate-400">{idx + 1}</td>
@@ -2397,7 +2397,7 @@ export default function OvertimeSPKL() {
                                 placeholder="Uraian pekerjaan (pilih WBS atau ketik kustom)..."
                                 value={item.taskDescription}
                                 onChange={e => handleUpdateWorkItem(idx, 'taskDescription', e.target.value)}
-                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none focus:border-blue-500 bg-white"
+                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none focus:border-blue-500 bg-bg-white"
                               />
                             </td>
                             <td className="p-1.5">
@@ -2406,7 +2406,7 @@ export default function OvertimeSPKL() {
                                 placeholder="Mis: 45 m²"
                                 value={item.volumePlanned}
                                 onChange={e => handleUpdateWorkItem(idx, 'volumePlanned', e.target.value)}
-                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-white font-mono"
+                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-bg-white font-mono"
                               />
                             </td>
                             <td className="p-1.5">
@@ -2415,7 +2415,7 @@ export default function OvertimeSPKL() {
                                 placeholder="Mis: 45 m²"
                                 value={item.volumeActual}
                                 onChange={e => handleUpdateWorkItem(idx, 'volumeActual', e.target.value)}
-                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-white font-mono"
+                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-bg-white font-mono"
                               />
                             </td>
                             <td className="p-1.5 text-center">
@@ -2433,7 +2433,7 @@ export default function OvertimeSPKL() {
                                 max="100"
                                 value={item.progressPercent}
                                 onChange={e => handleUpdateWorkItem(idx, 'progressPercent', Number(e.target.value))}
-                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-white font-mono text-center"
+                                className="w-full p-2 text-xs border border-border-light rounded-lg outline-none bg-bg-white font-mono text-center"
                               />
                             </td>
                             <td className="p-1.5 text-center">
@@ -2456,7 +2456,7 @@ export default function OvertimeSPKL() {
                 </Card>
 
                 {/* Section IV: Alokasi & Penugasan Otorisasi */}
-                <Card className="p-4 sm:p-5 space-y-4 border border-border-light shadow-sm rounded-2xl bg-white">
+                <Card className="p-4 sm:p-5 space-y-4 border border-border-light shadow-sm rounded-2xl bg-bg-white">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -2469,7 +2469,7 @@ export default function OvertimeSPKL() {
                             👑 Khusus Owner
                           </span>
                         ) : (
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-bg-secondary text-text-secondary border border-border-light flex items-center gap-1">
                             <Lock className="w-2.5 h-2.5 text-slate-400" />
                             Ditetapkan Owner
                           </span>
@@ -2512,10 +2512,10 @@ export default function OvertimeSPKL() {
                           Tahap 1
                         </span>
                       </div>
-                      <div className="font-bold text-slate-900 text-xs truncate">
+                      <div className="font-bold text-text-primary text-xs truncate">
                         {assignedSupervisorUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-xs text-slate-500 truncate">
+                      <div className="text-xs text-text-muted truncate">
                         {assignedSupervisorUser ? `${assignedSupervisorUser.role?.toUpperCase()} • ${assignedSupervisorUser.department || 'Operasional'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
                       <div className="text-xs text-amber-700 font-medium pt-1 border-t border-amber-200/60 flex items-center gap-1">
@@ -2535,10 +2535,10 @@ export default function OvertimeSPKL() {
                           Tahap 2
                         </span>
                       </div>
-                      <div className="font-bold text-slate-900 text-xs truncate">
+                      <div className="font-bold text-text-primary text-xs truncate">
                         {assignedPmUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-xs text-slate-500 truncate">
+                      <div className="text-xs text-text-muted truncate">
                         {assignedPmUser ? `${assignedPmUser.role?.toUpperCase()} • ${assignedPmUser.department || 'Proyek'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
                       <div className="text-xs text-blue-700 font-medium pt-1 border-t border-blue-200/60 flex items-center gap-1">
@@ -2558,10 +2558,10 @@ export default function OvertimeSPKL() {
                           Tahap 3
                         </span>
                       </div>
-                      <div className="font-bold text-slate-900 text-xs truncate">
+                      <div className="font-bold text-text-primary text-xs truncate">
                         {assignedFinanceUser?.fullName || 'Belum Ditugaskan'}
                       </div>
-                      <div className="text-xs text-slate-500 truncate">
+                      <div className="text-xs text-text-muted truncate">
                         {assignedFinanceUser ? `${assignedFinanceUser.role?.toUpperCase()} • ${assignedFinanceUser.department || 'Keuangan'}` : 'Pilih via Alokasi Verifikator'}
                       </div>
                       <div className="text-xs text-emerald-700 font-medium pt-1 border-t border-emerald-200/60 flex items-center gap-1">
@@ -2572,7 +2572,7 @@ export default function OvertimeSPKL() {
                   </div>
 
                   {isOwner && (
-                    <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                    <div className="p-2.5 bg-bg-secondary/50 border border-border-light rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-text-secondary">
                       <div className="flex items-center gap-2">
                         <Info className="w-4 h-4 text-amber-700 shrink-0" />
                         <span>Ingin mengubah pejabat verifikator untuk dokumen ini?</span>
@@ -2627,13 +2627,13 @@ export default function OvertimeSPKL() {
                   </div>
 
                   {/* High-Fidelity Paper Sheet */}
-                  <div className="bg-white p-5 rounded-2xl border border-slate-300 shadow-2xl ring-1 ring-slate-900/5 font-sans text-xs text-slate-800 space-y-3.5 max-h-[84vh] overflow-y-auto">
+                  <div className="bg-bg-white p-5 rounded-2xl border border-border-light shadow-2xl ring-1 ring-slate-900/5 font-sans text-xs text-text-primary space-y-3.5 max-h-[84vh] overflow-y-auto">
                     {/* Header */}
                     <div className="flex items-start justify-between border-b pb-2">
                       <div>
-                        <div className="text-xs font-black text-slate-900 tracking-tight">PT MEGA TAMA ENERCO</div>
-                        <div className="text-[7.5px] text-slate-500">Jl. Raya Alun-Alun Pangalengan No. 221</div>
-                        <div className="text-[7.5px] text-slate-500">www.mte.megatama-enerco.com</div>
+                        <div className="text-xs font-black text-text-primary tracking-tight">PT MEGA TAMA ENERCO</div>
+                        <div className="text-[7.5px] text-text-muted">Jl. Raya Alun-Alun Pangalengan No. 221</div>
+                        <div className="text-[7.5px] text-text-muted">www.mte.megatama-enerco.com</div>
                       </div>
                       <div className="text-right">
                         <div className="text-[7.5px] font-bold text-blue-600">ISO 9001 | 14001 | 45001</div>
@@ -2642,7 +2642,7 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div className="text-center pt-0.5">
-                      <div className="text-xs font-black uppercase text-slate-900">
+                      <div className="text-xs font-black uppercase text-text-primary">
                         SURAT PERINTAH &amp; BUKTI KERJA LEMBUR (SPKL)
                       </div>
                       <div className="text-[7px] text-red-700 italic">
@@ -2716,7 +2716,7 @@ export default function OvertimeSPKL() {
                             <th className="p-1 text-center w-8">Finish</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200">
+                        <tbody className="divide-y divide-border-light">
                           {workItems.map((it, idx) => (
                             <tr key={idx}>
                               <td className="p-1 text-center">{idx + 1}</td>
@@ -2738,28 +2738,28 @@ export default function OvertimeSPKL() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-xs sm:text-[7px] gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-2">
                         <div className="p-1">
                           <div className="font-bold">Karyawan</div>
-                          <div className="text-[7px] sm:text-[6px] text-slate-500">Pelaksana Lembur</div>
+                          <div className="text-[7px] sm:text-[6px] text-text-muted">Pelaksana Lembur</div>
                           <div className="h-6 flex items-center justify-center font-bold text-emerald-700">[TTD]</div>
                           <div className="truncate">( {activeWorker?.fullName || 'Pemohon'} )</div>
                           <div className="text-[7px] sm:text-[6px] text-slate-400">tgl: {overtimeDate}</div>
                         </div>
                         <div className="p-1">
                           <div className="font-bold">Supervisor</div>
-                          <div className="text-[7px] sm:text-[6px] text-slate-500">Verificator</div>
+                          <div className="text-[7px] sm:text-[6px] text-text-muted">Verificator</div>
                           <div className="h-6 flex items-center justify-center font-bold text-amber-700">[Verif]</div>
                           <div className="truncate">( {assignedSupervisorUser?.fullName || user?.fullName || 'Supervisor'} )</div>
                           <div className="text-[7px] sm:text-[6px] text-slate-400">tgl: {overtimeDate}</div>
                         </div>
                         <div className="p-1">
                           <div className="font-bold">Project Manager</div>
-                          <div className="text-[7px] sm:text-[6px] text-slate-500">Approval</div>
+                          <div className="text-[7px] sm:text-[6px] text-text-muted">Approval</div>
                           <div className="h-6 flex items-center justify-center text-slate-400">[Pending]</div>
                           <div className="truncate">( {assignedPmUser?.fullName || 'Project Manager'} )</div>
                           <div className="text-[7px] sm:text-[6px] text-slate-400">tgl: ___/___/___</div>
                         </div>
                         <div className="p-1">
                           <div className="font-bold">Finance Dir</div>
-                          <div className="text-[7px] sm:text-[6px] text-slate-500">Verifikasi Final</div>
+                          <div className="text-[7px] sm:text-[6px] text-text-muted">Verifikasi Final</div>
                           <div className="h-6 flex items-center justify-center text-slate-400">[Pending]</div>
                           <div className="truncate">( {assignedFinanceUser?.fullName || 'Finance Director'} )</div>
                           <div className="text-[7px] sm:text-[6px] text-slate-400">tgl: ___/___/___</div>
@@ -2785,7 +2785,7 @@ export default function OvertimeSPKL() {
                     <select
                       value={selectedProjectId}
                       onChange={e => handleProjectSelect(e.target.value)}
-                      className="w-full p-2.5 border border-border-light rounded-xl font-bold bg-white outline-none focus:border-blue-500 min-h-[44px]"
+                      className="w-full p-2.5 border border-border-light rounded-xl font-bold bg-bg-white outline-none focus:border-blue-500 min-h-[44px]"
                     >
                       {projects.map(p => (
                         <option key={p._id} value={p._id}>{p.nama}</option>
@@ -2795,7 +2795,7 @@ export default function OvertimeSPKL() {
                       type="date"
                       value={overtimeDate}
                       onChange={e => setOvertimeDate(e.target.value)}
-                      className="w-full p-2.5 border border-border-light rounded-xl font-bold bg-white outline-none focus:border-blue-500 min-h-[44px]"
+                      className="w-full p-2.5 border border-border-light rounded-xl font-bold bg-bg-white outline-none focus:border-blue-500 min-h-[44px]"
                     />
                   </div>
                 </Card>
@@ -2811,7 +2811,7 @@ export default function OvertimeSPKL() {
                         type="time"
                         value={actStart}
                         onChange={e => setActStart(e.target.value)}
-                        className="w-full p-2 border border-border-light rounded-lg bg-white text-xs min-h-[44px]"
+                        className="w-full p-2 border border-border-light rounded-lg bg-bg-white text-xs min-h-[44px]"
                       />
                     </div>
                     <div>
@@ -2820,7 +2820,7 @@ export default function OvertimeSPKL() {
                         type="time"
                         value={actEnd}
                         onChange={e => setActEnd(e.target.value)}
-                        className="w-full p-2 border border-border-light rounded-lg bg-white text-xs min-h-[44px]"
+                        className="w-full p-2 border border-border-light rounded-lg bg-bg-white text-xs min-h-[44px]"
                       />
                     </div>
                     <div>
@@ -2830,7 +2830,7 @@ export default function OvertimeSPKL() {
                         min="0"
                         value={actBreak}
                         onChange={e => setActBreak(Number(e.target.value))}
-                        className="w-full p-2 border border-border-light rounded-lg bg-white text-xs min-h-[44px]"
+                        className="w-full p-2 border border-border-light rounded-lg bg-bg-white text-xs min-h-[44px]"
                       />
                     </div>
                   </div>
@@ -2876,7 +2876,7 @@ export default function OvertimeSPKL() {
                     placeholder="Deskripsi tugas lembur regu (WBS atau kustom)..."
                     value={workItems[0]?.taskDescription || ''}
                     onChange={e => handleUpdateWorkItem(0, 'taskDescription', e.target.value)}
-                    className="w-full p-2.5 border border-border-light rounded-xl text-xs bg-white outline-none focus:border-purple-500 min-h-[44px]"
+                    className="w-full p-2.5 border border-border-light rounded-xl text-xs bg-bg-white outline-none focus:border-purple-500 min-h-[44px]"
                   />
                   <div className="flex gap-2">
                     <input
@@ -2884,14 +2884,14 @@ export default function OvertimeSPKL() {
                       placeholder="Vol. Rencana (mis: 45 m³)"
                       value={workItems[0]?.volumePlanned || ''}
                       onChange={e => handleUpdateWorkItem(0, 'volumePlanned', e.target.value)}
-                      className="w-1/2 p-2 border border-border-light rounded-lg text-xs bg-white font-mono"
+                      className="w-1/2 p-2 border border-border-light rounded-lg text-xs bg-bg-white font-mono"
                     />
                     <input
                       type="text"
                       placeholder="Vol. Aktual (mis: 45 m³)"
                       value={workItems[0]?.volumeActual || ''}
                       onChange={e => handleUpdateWorkItem(0, 'volumeActual', e.target.value)}
-                      className="w-1/2 p-2 border border-border-light rounded-lg text-xs bg-white font-mono"
+                      className="w-1/2 p-2 border border-border-light rounded-lg text-xs bg-bg-white font-mono"
                     />
                   </div>
                 </Card>
@@ -2918,7 +2918,7 @@ export default function OvertimeSPKL() {
                           className={`px-2.5 py-1.5 text-xs font-bold rounded-lg uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 ${
                             bulkRoleFilter === r
                               ? 'bg-blue-600 text-white shadow-xs'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                              : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                           }`}
                         >
                           {r === 'all' ? 'Semua' : r}
@@ -2934,7 +2934,7 @@ export default function OvertimeSPKL() {
                           placeholder="Cari nama/NIK..."
                           value={bulkWorkerSearch}
                           onChange={e => setBulkWorkerSearch(e.target.value)}
-                          className="w-full pl-7 pr-3 py-1.5 text-xs border border-border-light rounded-xl bg-white min-h-[38px] outline-none focus:border-blue-500"
+                          className="w-full pl-7 pr-3 py-1.5 text-xs border border-border-light rounded-xl bg-bg-white min-h-[38px] outline-none focus:border-blue-500"
                         />
                       </div>
 
@@ -2943,7 +2943,7 @@ export default function OvertimeSPKL() {
                         onClick={() => {
                           filteredBulkWorkerCandidates.slice(0, 10).forEach(toggleWorkerInBulk);
                         }}
-                        className="min-h-[38px] px-3 py-1.5 text-xs font-bold rounded-xl border border-border-light bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer shrink-0"
+                        className="min-h-[38px] px-3 py-1.5 text-xs font-bold rounded-xl border border-border-light bg-bg-white hover:bg-bg-secondary/50 text-text-secondary transition-colors cursor-pointer shrink-0"
                       >
                         + 10
                       </button>
@@ -2971,7 +2971,7 @@ export default function OvertimeSPKL() {
                         className={`p-2.5 rounded-xl text-left text-xs border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer min-h-[44px] ${
                           isSelected
                             ? 'bg-blue-600 text-white border-blue-700 shadow-sm'
-                            : 'bg-white text-text-primary border-slate-200 hover:border-blue-300'
+                            : 'bg-bg-white text-text-primary border-border-light hover:border-blue-300'
                         }`}
                       >
                         <div className="font-bold truncate">{w.fullName}</div>
@@ -2999,14 +2999,14 @@ export default function OvertimeSPKL() {
                     </div>
 
                     {/* Batch Quick Updaters */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <div className="flex flex-wrap items-center gap-2 text-xs bg-bg-secondary/50 p-2 rounded-xl border border-border-light">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-500">Jam Pulang Semua:</span>
+                        <span className="text-xs font-bold text-text-muted">Jam Pulang Semua:</span>
                         <input
                           type="time"
                           value={bulkGlobalEndTime}
                           onChange={e => setBulkGlobalEndTime(e.target.value)}
-                          className="p-1 border rounded bg-white text-xs w-20"
+                          className="p-1 border rounded bg-bg-white text-xs w-20"
                         />
                         <button
                           type="button"
@@ -3030,11 +3030,11 @@ export default function OvertimeSPKL() {
                   {/* Mobile View: Responsive Bulk Worker Cards */}
                   <div className="md:hidden space-y-3">
                     {bulkWorkers.map(bw => (
-                      <div key={bw.workerId} className="p-3 bg-white border border-blue-200 rounded-xl space-y-2.5 shadow-2xs">
+                      <div key={bw.workerId} className="p-3 bg-bg-white border border-blue-200 rounded-xl space-y-2.5 shadow-2xs">
                         <div className="flex items-start justify-between">
                           <div>
                             <span className="font-bold text-xs text-text-primary block">{bw.fullName}</span>
-                            <span className="text-xs text-slate-500 font-mono">NIK: {bw.nik || '-'} • <span className="text-blue-700 font-bold">{bw.role}</span></span>
+                            <span className="text-xs text-text-muted font-mono">NIK: {bw.nik || '-'} • <span className="text-blue-700 font-bold">{bw.role}</span></span>
                           </div>
                           <button
                             type="button"
@@ -3047,37 +3047,37 @@ export default function OvertimeSPKL() {
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs">
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Mulai</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Mulai</label>
                             <input
                               type="time"
                               value={bw.actualStartTime || actStart}
                               onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualStartTime', e.target.value)}
-                              className="w-full p-1.5 border border-border-light rounded-lg bg-white text-xs"
+                              className="w-full p-1.5 border border-border-light rounded-lg bg-bg-white text-xs"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Selesai</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Selesai</label>
                             <input
                               type="time"
                               value={bw.actualEndTime || actEnd}
                               onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualEndTime', e.target.value)}
-                              className="w-full p-1.5 border border-blue-300 rounded-lg bg-white text-xs font-bold text-blue-900"
+                              className="w-full p-1.5 border border-blue-300 rounded-lg bg-bg-white text-xs font-bold text-blue-900"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 mb-0.5">Istirahat (m)</label>
+                            <label className="block text-xs font-bold text-text-muted mb-0.5">Istirahat (m)</label>
                             <input
                               type="number"
                               min="0"
                               step="5"
                               value={bw.actualBreakMinutes ?? actBreak}
                               onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualBreakMinutes', Number(e.target.value))}
-                              className="w-full p-1.5 border border-border-light rounded-lg bg-white text-xs text-center"
+                              className="w-full p-1.5 border border-border-light rounded-lg bg-bg-white text-xs text-center"
                             />
                           </div>
                         </div>
-                        <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-xs">
-                          <span className="text-xs text-slate-500">Output Jam Lembur:</span>
+                        <div className="flex items-center justify-between pt-1.5 border-t border-border-light text-xs">
+                          <span className="text-xs text-text-muted">Output Jam Lembur:</span>
                           <span className="font-mono font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
                             {bw.effectiveHours || actDuration} Jam OT
                           </span>
@@ -3089,7 +3089,7 @@ export default function OvertimeSPKL() {
                   {/* Desktop View: Spreadsheet Grid */}
                   <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                     <table className="w-full text-xs text-left border-collapse min-w-[650px]">
-                      <thead className="bg-slate-50 text-slate-700 font-bold text-xs uppercase border-b border-border-light">
+                      <thead className="bg-bg-secondary/50 text-text-secondary font-bold text-xs uppercase border-b border-border-light">
                         <tr>
                           <th className="p-2.5">Nama Anggota</th>
                           <th className="p-2.5">Peran</th>
@@ -3100,7 +3100,7 @@ export default function OvertimeSPKL() {
                           <th className="p-2.5 text-center w-10"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border-light font-medium bg-white">
+                      <tbody className="divide-y divide-border-light font-medium bg-bg-white">
                         {bulkWorkers.map(bw => (
                           <tr key={bw.workerId} className="hover:bg-slate-50/60">
                             <td className="p-2.5 font-bold text-text-primary">
@@ -3108,7 +3108,7 @@ export default function OvertimeSPKL() {
                               <div className="text-xs text-slate-400 font-normal">NIK: {bw.nik || '-'}</div>
                             </td>
                             <td className="p-2.5 text-text-secondary">
-                              <span className="px-2 py-0.5 rounded bg-slate-100 text-xs font-semibold">
+                              <span className="px-2 py-0.5 rounded bg-bg-secondary text-xs font-semibold">
                                 {bw.role}
                               </span>
                             </td>
@@ -3117,7 +3117,7 @@ export default function OvertimeSPKL() {
                                 type="time"
                                 value={bw.actualStartTime || actStart}
                                 onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualStartTime', e.target.value)}
-                                className="p-1 border border-border-light rounded text-xs w-24 bg-white"
+                                className="p-1 border border-border-light rounded text-xs w-24 bg-bg-white"
                               />
                             </td>
                             <td className="p-2">
@@ -3125,7 +3125,7 @@ export default function OvertimeSPKL() {
                                 type="time"
                                 value={bw.actualEndTime || actEnd}
                                 onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualEndTime', e.target.value)}
-                                className="p-1 border border-blue-300 rounded text-xs w-24 bg-white font-bold text-blue-900"
+                                className="p-1 border border-blue-300 rounded text-xs w-24 bg-bg-white font-bold text-blue-900"
                               />
                             </td>
                             <td className="p-2 text-center">
@@ -3135,7 +3135,7 @@ export default function OvertimeSPKL() {
                                 step="5"
                                 value={bw.actualBreakMinutes ?? actBreak}
                                 onChange={e => handleUpdateBulkWorker(bw.workerId, 'actualBreakMinutes', Number(e.target.value))}
-                                className="p-1 border border-border-light rounded text-xs w-16 text-center bg-white"
+                                className="p-1 border border-border-light rounded text-xs w-16 text-center bg-bg-white"
                               />
                             </td>
                             <td className="p-2 text-center font-bold font-mono text-blue-800">
@@ -3159,11 +3159,11 @@ export default function OvertimeSPKL() {
                   </div>
 
                   {/* Bulk Otorisasi Assignment Card */}
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+                  <div className="p-4 bg-bg-secondary/50 border border-border-light rounded-2xl space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2">
                       <div className="flex items-center gap-2">
                         <ShieldCheck className="w-4 h-4 text-blue-600" />
-                        <span className="text-xs font-black text-slate-900 uppercase tracking-wide">
+                        <span className="text-xs font-black text-text-primary uppercase tracking-wide">
                           Penugasan Otorisasi Batch ({bulkWorkers.length} Dokumen SPKL)
                         </span>
                         {isOwner ? (
@@ -3171,7 +3171,7 @@ export default function OvertimeSPKL() {
                             👑 Khusus Owner
                           </span>
                         ) : (
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-text-secondary">
                             🔒 Ditetapkan Owner
                           </span>
                         )}
@@ -3195,41 +3195,41 @@ export default function OvertimeSPKL() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div className="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                      <div className="p-3 bg-bg-white rounded-xl border border-amber-200 space-y-1">
                         <span className="text-xs font-black uppercase text-amber-950 flex items-center gap-1">
                           <UserCheck className="w-3.5 h-3.5 text-amber-700" />
                           1. Supervisor (Tahap 1)
                         </span>
-                        <div className="font-bold text-slate-900 text-xs truncate">
+                        <div className="font-bold text-text-primary text-xs truncate">
                           {assignedSupervisorUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-xs text-text-muted truncate">
                           {assignedSupervisorUser ? `${assignedSupervisorUser.role?.toUpperCase()} • ${assignedSupervisorUser.department || 'Operasional'}` : '-'}
                         </div>
                       </div>
 
-                      <div className="p-3 bg-white rounded-xl border border-blue-200 space-y-1">
+                      <div className="p-3 bg-bg-white rounded-xl border border-blue-200 space-y-1">
                         <span className="text-xs font-black uppercase text-blue-950 flex items-center gap-1">
                           <Award className="w-3.5 h-3.5 text-blue-700" />
                           2. PM Approval (Tahap 2)
                         </span>
-                        <div className="font-bold text-slate-900 text-xs truncate">
+                        <div className="font-bold text-text-primary text-xs truncate">
                           {assignedPmUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-xs text-text-muted truncate">
                           {assignedPmUser ? `${assignedPmUser.role?.toUpperCase()} • ${assignedPmUser.department || 'Proyek'}` : '-'}
                         </div>
                       </div>
 
-                      <div className="p-3 bg-white rounded-xl border border-emerald-200 space-y-1">
+                      <div className="p-3 bg-bg-white rounded-xl border border-emerald-200 space-y-1">
                         <span className="text-xs font-black uppercase text-emerald-950 flex items-center gap-1">
                           <Building className="w-3.5 h-3.5 text-emerald-700" />
                           3. Finance (Tahap 3)
                         </span>
-                        <div className="font-bold text-slate-900 text-xs truncate">
+                        <div className="font-bold text-text-primary text-xs truncate">
                           {assignedFinanceUser?.fullName || 'Belum Ditugaskan'}
                         </div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-xs text-text-muted truncate">
                           {assignedFinanceUser ? `${assignedFinanceUser.role?.toUpperCase()} • ${assignedFinanceUser.department || 'Keuangan'}` : '-'}
                         </div>
                       </div>
@@ -3276,7 +3276,7 @@ export default function OvertimeSPKL() {
 
             {/* Batch Sign Actions */}
             {selectedApprovalIds.length > 0 && (
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-bg-secondary/50 p-2 rounded-xl border border-border-light w-full sm:w-auto">
                 <span className="text-xs font-bold text-blue-600 shrink-0">{selectedApprovalIds.length} Dokumen Dipilih:</span>
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   {isOwner && (
@@ -3318,7 +3318,7 @@ export default function OvertimeSPKL() {
             <button
               onClick={() => { setApprovalTierFilter('all'); setApprovalPage(1); }}
               className={`px-3 py-2 rounded-xl transition-colors cursor-pointer text-center ${
-                approvalTierFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                approvalTierFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
               }`}
             >
               Semua Pending ({(summary.pendingSupervisor || 0) + (summary.pendingPm || 0) + (summary.pendingFinance || 0)})
@@ -3358,8 +3358,8 @@ export default function OvertimeSPKL() {
           ) : approvalRecords.length === 0 ? (
             <div className="py-16 text-center text-xs text-text-muted space-y-2">
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-              <p className="m-0 font-bold text-slate-800 text-sm">Semua Dokumen SPKL Telah Diverifikasi!</p>
-              <p className="m-0 text-slate-500">Tidak ada antrian lembur yang tertunda pada kategori ini.</p>
+              <p className="m-0 font-bold text-text-primary text-sm">Semua Dokumen SPKL Telah Diverifikasi!</p>
+              <p className="m-0 text-text-muted">Tidak ada antrian lembur yang tertunda pada kategori ini.</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -3370,11 +3370,11 @@ export default function OvertimeSPKL() {
                   return (
                     <div
                       key={rec._id}
-                      className={`p-3.5 bg-white border rounded-2xl shadow-xs space-y-2.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+                      className={`p-3.5 bg-bg-white border rounded-2xl shadow-xs space-y-2.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                         isChecked ? 'border-amber-400 bg-amber-50/20' : 'border-border-light hover:border-amber-300'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+                      <div className="flex items-start justify-between gap-2 border-b border-border-light pb-2">
                         <div className="flex items-center gap-2">
                           <input
                             type="checkbox"
@@ -3406,7 +3406,7 @@ export default function OvertimeSPKL() {
                           <span className="font-bold text-text-primary block truncate">
                             {rec.workerSnapshot?.fullName}
                           </span>
-                          <span className="text-xs text-slate-500 font-mono">
+                          <span className="text-xs text-text-muted font-mono">
                             NIK: {rec.workerSnapshot?.nik || '-'}
                           </span>
                         </div>
@@ -3424,13 +3424,13 @@ export default function OvertimeSPKL() {
                       <div className="flex items-center justify-between p-2 bg-amber-50/40 border border-amber-200/60 rounded-xl text-xs">
                         <div>
                           <span className="text-xs text-amber-800 font-bold block">Realisasi Jam:</span>
-                          <span className="font-medium text-slate-800">
+                          <span className="font-medium text-text-primary">
                             {rec.scheduleActual?.startTime} - {rec.scheduleActual?.endTime} ({rec.scheduleActual?.breakMinutes || 0}m)
                           </span>
                         </div>
                         <div className="text-right">
                           <span className="text-xs text-blue-700 font-bold block">Output Jam OT:</span>
-                          <span className="font-mono font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
+                          <span className="font-mono font-bold text-blue-900 bg-bg-white border border-blue-200 px-2 py-0.5 rounded-md inline-block">
                             {rec.scheduleActual?.effectiveHours || 0} Jam OT
                           </span>
                         </div>
@@ -3494,7 +3494,7 @@ export default function OvertimeSPKL() {
                           <button
                             type="button"
                             onClick={() => setSelectedRecordForDetail(rec)}
-                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-border-light bg-slate-50 hover:bg-slate-100 text-text-primary text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
+                            className="flex-1 min-h-[38px] px-2 py-1.5 rounded-xl border border-border-light bg-bg-secondary/50 hover:bg-bg-secondary text-text-primary text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1"
                           >
                             <Eye className="w-3.5 h-3.5 text-blue-600" />
                             Detail
@@ -3538,7 +3538,7 @@ export default function OvertimeSPKL() {
               <div className="hidden md:block overflow-x-auto rounded-xl border border-border-light">
                 <table className="w-full text-left text-xs border-collapse min-w-[750px]">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-700 uppercase text-xs font-extrabold tracking-wider border-b border-border-light">
+                    <tr className="bg-bg-secondary/50 text-text-secondary uppercase text-xs font-extrabold tracking-wider border-b border-border-light">
                       <th className="p-3 w-8">
                         <input
                           type="checkbox"
@@ -3562,7 +3562,7 @@ export default function OvertimeSPKL() {
                       <th className="p-3 text-right">Tindakan Otorisasi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-light font-medium bg-white">
+                  <tbody className="divide-y divide-border-light font-medium bg-bg-white">
                     {approvalRecords.map(rec => {
                       const isChecked = selectedApprovalIds.includes(rec._id);
                       return (
@@ -3697,21 +3697,21 @@ export default function OvertimeSPKL() {
       {/* ── 5. PASSPHRASE AUTHORIZATION MODAL ───────────────────────────────── */}
       {passphraseModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="bg-bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-border-light max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
             <div className="flex items-start justify-between pb-3 border-b">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shrink-0">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-slate-900 m-0">Otorisasi Digital SPKL</h3>
-                  <p className="text-xs text-slate-500 m-0">Verifikasi tanda tangan elektronik aman</p>
+                  <h3 className="text-sm font-black text-text-primary m-0">Otorisasi Digital SPKL</h3>
+                  <p className="text-xs text-text-muted m-0">Verifikasi tanda tangan elektronik aman</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setPassphraseModal(p => ({ ...p, isOpen: false }))}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"
+                className="text-slate-400 hover:text-text-secondary cursor-pointer p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -3721,21 +3721,21 @@ export default function OvertimeSPKL() {
               {passphraseModal.actionType === 'batch' ? (
                 <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl">
                   <span className="font-bold text-blue-950 block">Otorisasi Massal:</span>
-                  <span className="text-slate-600">
+                  <span className="text-text-secondary">
                     Anda akan menyetujui <b>{passphraseModal.batchCount} dokumen SPKL terpilih</b> sekaligus pada tahap:
                     <b className="uppercase text-blue-800 ml-1">[{passphraseModal.batchStep}]</b>
                   </span>
                 </div>
               ) : (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                <div className="p-3 bg-bg-secondary/50 border border-border-light rounded-xl space-y-1">
                   <div>No. Dokumen: <span className="font-mono font-bold text-blue-900">{passphraseModal.recordNumber}</span></div>
-                  <div>Pekerja: <span className="font-bold text-slate-800">{passphraseModal.workerName}</span></div>
+                  <div>Pekerja: <span className="font-bold text-text-primary">{passphraseModal.workerName}</span></div>
                   <div>Tahapan: <span className="font-bold uppercase text-amber-800">[{passphraseModal.actionType}]</span></div>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-text-secondary mb-1">
                   Catatan Otorisasi (Opsional)
                 </label>
                 <input
@@ -3743,15 +3743,15 @@ export default function OvertimeSPKL() {
                   placeholder="Misal: Pekerjaan cor plat telah diperiksa sesuai spek..."
                   value={passphraseModal.note}
                   onChange={e => setPassphraseModal(p => ({ ...p, note: e.target.value }))}
-                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-blue-500 bg-white text-xs min-h-[44px]"
+                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-blue-500 bg-bg-white text-xs min-h-[44px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-text-secondary mb-1">
                   Masukkan Password Login Akun Anda <span className="text-red-600">*</span>
                 </label>
-                <p className="text-xs text-slate-500 mb-1.5 flex items-center gap-1">
+                <p className="text-xs text-text-muted mb-1.5 flex items-center gap-1">
                   <Info className="w-3 h-3 text-blue-600 flex-shrink-0" />
                   <span>Passphrase otorisasi adalah kata sandi (password) akun login Anda di MTERP.</span>
                 </p>
@@ -3761,12 +3761,12 @@ export default function OvertimeSPKL() {
                     placeholder="Masukkan password login akun MTERP Anda..."
                     value={passphraseModal.passphrase}
                     onChange={e => setPassphraseModal(p => ({ ...p, passphrase: e.target.value, error: '' }))}
-                    className="w-full p-2.5 pr-10 border border-border-light rounded-xl outline-none focus:border-blue-500 bg-white font-mono text-sm min-h-[44px]"
+                    className="w-full p-2.5 pr-10 border border-border-light rounded-xl outline-none focus:border-blue-500 bg-bg-white font-mono text-sm min-h-[44px]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassphraseText(!showPassphraseText)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-text-secondary cursor-pointer p-1"
                   >
                     {showPassphraseText ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -3784,7 +3784,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => setPassphraseModal(p => ({ ...p, isOpen: false }))}
-                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer text-center"
+                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-border-light text-xs font-bold text-text-secondary hover:bg-bg-secondary/50 transition-colors cursor-pointer text-center"
               >
                 Batal
               </button>
@@ -3805,21 +3805,21 @@ export default function OvertimeSPKL() {
       {/* ── 6. REJECTION / REVISION MODAL ────────────────────────────────────── */}
       {rejectionModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="bg-bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-border-light max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
             <div className="flex items-start justify-between pb-3 border-b">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200 shrink-0">
                   <XCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-slate-900 m-0">Tolak / Minta Revisi SPKL</h3>
-                  <p className="text-xs text-slate-500 m-0">{rejectionModal.recordNumber} • {rejectionModal.workerName}</p>
+                  <h3 className="text-sm font-black text-text-primary m-0">Tolak / Minta Revisi SPKL</h3>
+                  <p className="text-xs text-text-muted m-0">{rejectionModal.recordNumber} • {rejectionModal.workerName}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setRejectionModal(r => ({ ...r, isOpen: false }))}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"
+                className="text-slate-400 hover:text-text-secondary cursor-pointer p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -3827,7 +3827,7 @@ export default function OvertimeSPKL() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-text-secondary mb-1">
                   Alasan Penolakan / Catatan Perbaikan <span className="text-red-600">*</span>
                 </label>
                 <textarea
@@ -3835,7 +3835,7 @@ export default function OvertimeSPKL() {
                   placeholder="Jelaskan alasan pengembalian dokumen SPKL ini..."
                   value={rejectionModal.reason}
                   onChange={e => setRejectionModal(r => ({ ...r, reason: e.target.value, error: '' }))}
-                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-rose-500 bg-white text-xs"
+                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-rose-500 bg-bg-white text-xs"
                 />
                 {rejectionModal.error && (
                   <p className="text-xs text-rose-600 font-bold mt-1 flex items-center gap-1">
@@ -3850,7 +3850,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => setRejectionModal(r => ({ ...r, isOpen: false }))}
-                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer text-center"
+                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-border-light text-xs font-bold text-text-secondary hover:bg-bg-secondary/50 transition-colors cursor-pointer text-center"
               >
                 Batal
               </button>
@@ -3871,7 +3871,7 @@ export default function OvertimeSPKL() {
       {/* ── 6b. VERIFICATOR ALLOCATION MODAL (OWNER EXCLUSIVE) ───────────────── */}
       {allocationModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="bg-bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-border-light max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
             <div className="flex items-start justify-between pb-3 border-b">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200 shrink-0">
@@ -3879,12 +3879,12 @@ export default function OvertimeSPKL() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-black text-slate-900 m-0">Alokasi Verifikator SPKL</h3>
+                    <h3 className="text-sm font-black text-text-primary m-0">Alokasi Verifikator SPKL</h3>
                     <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                       👑 Khusus Owner
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 m-0 mt-0.5">
+                  <p className="text-xs text-text-muted m-0 mt-0.5">
                     {allocationModal.recordId ? (
                       <>Dokumen: <b className="font-mono text-blue-900">{allocationModal.recordNumber}</b> • {allocationModal.workerName}</>
                     ) : allocationModal.isBatch ? (
@@ -3898,7 +3898,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => setAllocationModal(p => ({ ...p, isOpen: false }))}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"
+                className="text-slate-400 hover:text-text-secondary cursor-pointer p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -3909,7 +3909,7 @@ export default function OvertimeSPKL() {
                 <Info className="w-4 h-4 text-amber-700 shrink-0" />
                 Kewenangan Pengaturan Verifikator
               </span>
-              <p className="text-slate-700 m-0 text-xs leading-relaxed">
+              <p className="text-text-secondary m-0 text-xs leading-relaxed">
                 Sebagai Owner, Anda dapat menetapkan personil berwenang pada 3 tahapan otorisasi:
                 <b> Supervisor Lapangan</b> (Tahap 1) ➔ <b>Project Manager</b> (Tahap 2) ➔ <b>Finance Director / Payroll</b> (Tahap 3).
                 Jika dikosongkan (opsi Bebas), setiap staf dengan role terkait berwenang memproses.
@@ -3919,17 +3919,17 @@ export default function OvertimeSPKL() {
             <div className="space-y-3.5 text-xs">
               {/* Stage 1: Supervisor */}
               <div className="space-y-1">
-                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-text-primary flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-amber-900 font-extrabold">
                     <UserCheck className="w-3.5 h-3.5 text-amber-700" />
                     1. Supervisor Lapangan (Tahap 1)
                   </span>
-                  <span className="text-xs text-slate-500 font-normal">Verifikasi Absensi &amp; Jam Lapangan</span>
+                  <span className="text-xs text-text-muted font-normal">Verifikasi Absensi &amp; Jam Lapangan</span>
                 </label>
                 <select
                   value={allocationModal.supervisorId}
                   onChange={e => setAllocationModal(p => ({ ...p, supervisorId: e.target.value }))}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl outline-none focus:border-amber-500 bg-white text-xs min-h-[44px] cursor-pointer"
+                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-amber-500 bg-bg-white text-xs min-h-[44px] cursor-pointer"
                 >
                   <option value="">-- Bebas (Semua Supervisor / SM Lapangan) --</option>
                   {supervisorCandidates.map(u => (
@@ -3942,17 +3942,17 @@ export default function OvertimeSPKL() {
 
               {/* Stage 2: PM */}
               <div className="space-y-1">
-                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-text-primary flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-blue-900 font-extrabold">
                     <Award className="w-3.5 h-3.5 text-blue-600" />
                     2. Project Manager (Tahap 2)
                   </span>
-                  <span className="text-xs text-slate-500 font-normal">Persetujuan Output &amp; Anggaran</span>
+                  <span className="text-xs text-text-muted font-normal">Persetujuan Output &amp; Anggaran</span>
                 </label>
                 <select
                   value={allocationModal.pmId}
                   onChange={e => setAllocationModal(p => ({ ...p, pmId: e.target.value }))}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl outline-none focus:border-blue-500 bg-white text-xs min-h-[44px] cursor-pointer"
+                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-blue-500 bg-bg-white text-xs min-h-[44px] cursor-pointer"
                 >
                   <option value="">-- Bebas (Semua Project Manager / SM) --</option>
                   {pmCandidates.map(u => (
@@ -3965,17 +3965,17 @@ export default function OvertimeSPKL() {
 
               {/* Stage 3: Finance */}
               <div className="space-y-1">
-                <label className="block text-xs font-bold text-slate-800 flex items-center justify-between">
+                <label className="block text-xs font-bold text-text-primary flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-emerald-900 font-extrabold">
                     <Building className="w-3.5 h-3.5 text-emerald-700" />
                     3. Verifikator Finance / Payroll (Tahap 3)
                   </span>
-                  <span className="text-xs text-slate-500 font-normal">Otorisasi Final &amp; Sinkronisasi Slip</span>
+                  <span className="text-xs text-text-muted font-normal">Otorisasi Final &amp; Sinkronisasi Slip</span>
                 </label>
                 <select
                   value={allocationModal.financeId}
                   onChange={e => setAllocationModal(p => ({ ...p, financeId: e.target.value }))}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl outline-none focus:border-emerald-500 bg-white text-xs min-h-[44px] cursor-pointer"
+                  className="w-full p-2.5 border border-border-light rounded-xl outline-none focus:border-emerald-500 bg-bg-white text-xs min-h-[44px] cursor-pointer"
                 >
                   <option value="">-- Bebas (Semua Divisi Finance / Payroll) --</option>
                   {financeCandidates.map(u => (
@@ -3998,7 +3998,7 @@ export default function OvertimeSPKL() {
               <button
                 type="button"
                 onClick={() => setAllocationModal(p => ({ ...p, isOpen: false }))}
-                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer text-center"
+                className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-xl border border-border-light text-xs font-bold text-text-secondary hover:bg-bg-secondary/50 transition-colors cursor-pointer text-center"
               >
                 Batal
               </button>
@@ -4019,41 +4019,41 @@ export default function OvertimeSPKL() {
       {/* ── 7. DETAIL MODAL VIEW (EXECUTIVE DOSSIER) ─────────────────────────── */}
       {selectedRecordForDetail && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
+          <div className="bg-bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-2xl border border-border-light">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
                 <span className="text-xs font-bold text-blue-600 uppercase font-mono block">
                   {selectedRecordForDetail.spklNumber}
                 </span>
-                <h3 className="text-base font-black text-slate-900 m-0">Detail Dokumen Resmi SPKL</h3>
+                <h3 className="text-base font-black text-text-primary m-0">Detail Dokumen Resmi SPKL</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedRecordForDetail(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 hover:text-text-secondary cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3.5 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-bg-secondary/50 rounded-2xl border border-border-light">
                 <div>
-                  <span className="text-slate-500 block text-xs">Pekerja Pelaksana:</span>
-                  <span className="font-bold text-slate-900">{selectedRecordForDetail.workerSnapshot?.fullName}</span>
-                  <span className="block text-xs text-slate-500 font-mono">NIK: {selectedRecordForDetail.workerSnapshot?.nik || '-'}</span>
+                  <span className="text-text-muted block text-xs">Pekerja Pelaksana:</span>
+                  <span className="font-bold text-text-primary">{selectedRecordForDetail.workerSnapshot?.fullName}</span>
+                  <span className="block text-xs text-text-muted font-mono">NIK: {selectedRecordForDetail.workerSnapshot?.nik || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-xs">Lokasi &amp; Departemen:</span>
-                  <span className="font-bold text-slate-900">{selectedRecordForDetail.location}</span>
-                  <span className="block text-xs text-slate-500">{selectedRecordForDetail.workerSnapshot?.department}</span>
+                  <span className="text-text-muted block text-xs">Lokasi &amp; Departemen:</span>
+                  <span className="font-bold text-text-primary">{selectedRecordForDetail.location}</span>
+                  <span className="block text-xs text-text-muted">{selectedRecordForDetail.workerSnapshot?.department}</span>
                 </div>
               </div>
 
               {/* Jadwal Box */}
               <div className="p-3 border rounded-2xl space-y-1">
-                <div className="font-bold text-slate-900 mb-1">Realisasi Jam Kerja Lembur:</div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-700 font-mono">
+                <div className="font-bold text-text-primary mb-1">Realisasi Jam Kerja Lembur:</div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-text-secondary font-mono">
                   <span>Waktu: {selectedRecordForDetail.scheduleActual?.startTime} - {selectedRecordForDetail.scheduleActual?.endTime}</span>
                   <span>Istirahat: {selectedRecordForDetail.scheduleActual?.breakMinutes || 0} menit</span>
                   <span className="font-bold text-blue-900">Durasi: {selectedRecordForDetail.scheduleActual?.effectiveHours} Jam</span>
@@ -4062,13 +4062,13 @@ export default function OvertimeSPKL() {
 
               {/* Tasks List */}
               <div className="space-y-1">
-                <div className="font-bold text-slate-900">Rincian Pekerjaan &amp; Output Fisik:</div>
+                <div className="font-bold text-text-primary">Rincian Pekerjaan &amp; Output Fisik:</div>
                 <div className="border rounded-2xl divide-y text-xs">
                   {selectedRecordForDetail.workItems?.map((it: any, i: number) => (
                     <div key={i} className="p-2.5 flex items-center justify-between">
                       <div>
-                        <span className="font-bold text-slate-900 mr-2">{i + 1}. {it.taskDescription}</span>
-                        <span className="text-slate-500 text-xs">({it.volumeActual || it.volumePlanned || 'Output fisik'})</span>
+                        <span className="font-bold text-text-primary mr-2">{i + 1}. {it.taskDescription}</span>
+                        <span className="text-text-muted text-xs">({it.volumeActual || it.volumePlanned || 'Output fisik'})</span>
                       </div>
                       <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-xs">
                         {it.isFinished ? '✓ Selesai' : `${it.progressPercent}%`}
@@ -4079,32 +4079,32 @@ export default function OvertimeSPKL() {
               </div>
 
               {/* 4-Tier Audit Signatures Log */}
-              <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                <div className="font-bold text-slate-900">Log Otorisasi Digital Berjenjang (4-Tier Audit):</div>
+              <div className="p-3 bg-bg-secondary/50 rounded-2xl border border-border-light space-y-2">
+                <div className="font-bold text-text-primary">Log Otorisasi Digital Berjenjang (4-Tier Audit):</div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className="p-2 bg-white rounded-xl border">
+                  <div className="p-2 bg-bg-white rounded-xl border">
                     <span className="text-slate-400 block">Karyawan:</span>
                     <span className="font-bold text-emerald-700">✓ Ditandatangani</span>
                   </div>
-                  <div className="p-2 bg-white rounded-xl border">
+                  <div className="p-2 bg-bg-white rounded-xl border">
                     <span className="text-slate-400 block">Supervisor:</span>
                     <span className={`font-bold ${selectedRecordForDetail.signatures?.supervisor?.signed ? 'text-emerald-700' : 'text-slate-400'}`}>
                       {selectedRecordForDetail.signatures?.supervisor?.signed ? '✓ Diverifikasi' : 'Menunggu'}
                     </span>
-                    <span className="text-xs text-slate-500 block truncate mt-0.5">
+                    <span className="text-xs text-text-muted block truncate mt-0.5">
                       {selectedRecordForDetail.signatures?.supervisor?.signedBy?.fullName || selectedRecordForDetail.signatures?.supervisor?.assignedTo?.fullName || selectedRecordForDetail.assignedSupervisorId?.fullName || '-'}
                     </span>
                   </div>
-                  <div className="p-2 bg-white rounded-xl border">
+                  <div className="p-2 bg-bg-white rounded-xl border">
                     <span className="text-slate-400 block">Project Manager:</span>
                     <span className={`font-bold ${selectedRecordForDetail.signatures?.projectManager?.signed ? 'text-emerald-700' : 'text-slate-400'}`}>
                       {selectedRecordForDetail.signatures?.projectManager?.signed ? '✓ Disetujui' : 'Menunggu'}
                     </span>
-                    <span className="text-xs text-slate-500 block truncate mt-0.5">
+                    <span className="text-xs text-text-muted block truncate mt-0.5">
                       {selectedRecordForDetail.signatures?.projectManager?.signedBy?.fullName || selectedRecordForDetail.signatures?.projectManager?.assignedTo?.fullName || selectedRecordForDetail.assignedPmId?.fullName || '-'}
                     </span>
                   </div>
-                  <div className="p-2 bg-white rounded-xl border">
+                  <div className="p-2 bg-bg-white rounded-xl border">
                     <span className="text-slate-400 block">Finance Director:</span>
                     <span className={`font-bold ${selectedRecordForDetail.signatures?.financeDirector?.signed ? 'text-emerald-700' : 'text-slate-400'}`}>
                       {selectedRecordForDetail.signatures?.financeDirector?.signed ? '✓ Final & Synced' : 'Menunggu'}
@@ -4183,7 +4183,7 @@ export default function OvertimeSPKL() {
                 <button
                   type="button"
                   onClick={() => setSelectedRecordForDetail(null)}
-                  className="min-h-[44px] px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer text-center"
+                  className="min-h-[44px] px-5 py-2 rounded-xl bg-bg-secondary hover:bg-slate-200 text-text-primary text-xs font-bold transition-colors cursor-pointer text-center"
                 >
                   Tutup
                 </button>
@@ -4196,25 +4196,25 @@ export default function OvertimeSPKL() {
       {/* ── 8. FULLSCREEN A4 PREVIEW MODAL ───────────────────────────────────── */}
       {showA4Fullscreen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-3 sm:p-6 space-y-4 shadow-2xl">
+          <div className="bg-bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-3 sm:p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b">
-              <span className="text-xs font-bold text-slate-600 uppercase font-mono">
+              <span className="text-xs font-bold text-text-secondary uppercase font-mono">
                 Pratinjau Layar Penuh Format A4 Standar FRM-MTE-HR-014 Rev. 02
               </span>
               <button
                 type="button"
                 onClick={() => setShowA4Fullscreen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 hover:text-text-secondary cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-white p-3 sm:p-6 border rounded-2xl shadow-inner space-y-4 text-xs font-sans text-slate-800 overflow-x-auto">
+            <div className="bg-bg-white p-3 sm:p-6 border rounded-2xl shadow-inner space-y-4 text-xs font-sans text-text-primary overflow-x-auto">
               <div className="flex items-start justify-between border-b pb-2">
                 <div>
-                  <div className="text-base font-black text-slate-900">PT MEGA TAMA ENERCO</div>
-                  <div className="text-xs text-slate-500">Jl. Raya Alun-Alun Pangalengan No. 221</div>
+                  <div className="text-base font-black text-text-primary">PT MEGA TAMA ENERCO</div>
+                  <div className="text-xs text-text-muted">Jl. Raya Alun-Alun Pangalengan No. 221</div>
                 </div>
                 <div className="text-right">
                   <div className="text-xs font-bold text-blue-600">ISO 9001 | 14001 | 45001</div>
@@ -4223,7 +4223,7 @@ export default function OvertimeSPKL() {
               </div>
 
               <div className="text-center">
-                <div className="text-sm font-black uppercase text-slate-900">
+                <div className="text-sm font-black uppercase text-text-primary">
                   SURAT PERINTAH &amp; BUKTI KERJA LEMBUR (SPKL)
                 </div>
                 <div className="text-xs text-red-700 italic">
@@ -4247,7 +4247,7 @@ export default function OvertimeSPKL() {
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs border-collapse min-w-[420px]">
-                    <thead className="bg-slate-100 text-slate-700 font-bold border-b">
+                    <thead className="bg-bg-secondary text-text-secondary font-bold border-b">
                       <tr>
                         <th className="p-1 text-center w-8">No</th>
                         <th className="p-1 text-left">Uraian Tugas Lembur</th>
@@ -4256,7 +4256,7 @@ export default function OvertimeSPKL() {
                         <th className="p-1 text-center w-16">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-border-light">
                       {workItems.map((it, idx) => (
                         <tr key={idx}>
                           <td className="p-1 text-center">{idx + 1}</td>
@@ -4279,28 +4279,28 @@ export default function OvertimeSPKL() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 text-center text-xs gap-2 sm:gap-0 sm:divide-x divide-slate-300 py-3">
                   <div className="p-1">
                     <div className="font-bold">Karyawan</div>
-                    <div className="text-[7px] text-slate-500">Pelaksana Lembur</div>
+                    <div className="text-[7px] text-text-muted">Pelaksana Lembur</div>
                     <div className="h-8 flex items-center justify-center font-bold text-emerald-700 text-xs">[TTD]</div>
                     <div className="font-semibold truncate">( {activeWorker?.fullName || 'Pemohon'} )</div>
                     <div className="text-[7px] text-slate-400">tgl: {overtimeDate}</div>
                   </div>
                   <div className="p-1">
                     <div className="font-bold">Supervisor</div>
-                    <div className="text-[7px] text-slate-500">Verificator</div>
+                    <div className="text-[7px] text-text-muted">Verificator</div>
                     <div className="h-8 flex items-center justify-center font-bold text-amber-700 text-xs">[Verif]</div>
                     <div className="font-semibold truncate">( {assignedSupervisorUser?.fullName || user?.fullName || 'Supervisor'} )</div>
                     <div className="text-[7px] text-slate-400">tgl: {overtimeDate}</div>
                   </div>
                   <div className="p-1">
                     <div className="font-bold">Project Manager</div>
-                    <div className="text-[7px] text-slate-500">Approval</div>
+                    <div className="text-[7px] text-text-muted">Approval</div>
                     <div className="h-8 flex items-center justify-center text-slate-400 text-xs">[Pending]</div>
                     <div className="font-semibold truncate">( {assignedPmUser?.fullName || 'Project Manager'} )</div>
                     <div className="text-[7px] text-slate-400">tgl: ___/___/___</div>
                   </div>
                   <div className="p-1">
                     <div className="font-bold">Finance Dir</div>
-                    <div className="text-[7px] text-slate-500">Verifikasi Final</div>
+                    <div className="text-[7px] text-text-muted">Verifikasi Final</div>
                     <div className="h-8 flex items-center justify-center text-slate-400 text-xs">[Pending]</div>
                     <div className="font-semibold truncate">( {assignedFinanceUser?.fullName || 'Finance Director'} )</div>
                     <div className="text-[7px] text-slate-400">tgl: ___/___/___</div>

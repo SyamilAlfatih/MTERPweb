@@ -55,7 +55,7 @@ export function PushNotificationSettings() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border-2 border-primary/10 shadow-sm p-4 sm:p-5 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
+    <div className="bg-bg-white rounded-2xl border-2 border-primary/10 shadow-sm p-4 sm:p-5 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left: Icon & Title */}
         <div className="flex items-start sm:items-center gap-3.5">
@@ -89,7 +89,7 @@ export function PushNotificationSettings() {
                   Tidak Didukung
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bg-secondary text-text-secondary">
                   Belum Aktif
                 </span>
               )}

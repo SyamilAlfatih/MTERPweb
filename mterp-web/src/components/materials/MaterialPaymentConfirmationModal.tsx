@@ -168,7 +168,7 @@ export function MaterialPaymentConfirmationModal({
                 Konfirmasi & Pelunasan Pembayaran Pengadaan
               </h3>
               <p className="text-xs text-text-muted m-0 mt-0.5">
-                PO: <b className="text-slate-900">{order.poNumber || order.prNumber}</b> • Proyek:{' '}
+                PO: <b className="text-text-primary">{order.poNumber || order.prNumber}</b> • Proyek:{' '}
                 <span className="font-semibold">{projectName}</span>
               </p>
             </div>
@@ -209,28 +209,28 @@ export function MaterialPaymentConfirmationModal({
         )}
 
         {/* Order & GRN Recap */}
-        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-bg-secondary/50 border border-border-light text-xs">
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Supplier / Toko</span>
-            <span className="font-black text-slate-900 text-xs truncate block">{supplierName}</span>
-            <span className="text-xs text-slate-500">{order.selectedSupplier?.location || 'Lokal'}</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Supplier / Toko</span>
+            <span className="font-black text-text-primary text-xs truncate block">{supplierName}</span>
+            <span className="text-xs text-text-muted">{order.selectedSupplier?.location || 'Lokal'}</span>
           </div>
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Status Penerimaan (GRN)</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Status Penerimaan (GRN)</span>
             <span className="inline-flex items-center gap-1 font-bold text-teal-800">
               <FileCheck size={12} />
               <span>Diterima di Proyek</span>
             </span>
-            <span className="text-xs text-slate-500 block">
+            <span className="text-xs text-text-muted block">
               {order.deliveryProof?.receivedAt ? formatDate(order.deliveryProof.receivedAt) : 'Terverifikasi'}
             </span>
           </div>
           <div className="sm:text-right">
-            <span className="text-xs uppercase font-bold text-slate-500 block">Total Nilai Tagihan PO</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Total Nilai Tagihan PO</span>
             <span className="text-sm font-black font-mono text-emerald-700 block">
               {formatRupiah(totalPoAmount)}
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-text-muted">
               {isPaylater ? 'Pokok murni (Bunga 0%)' : order.selectedSupplier?.paymentTerms || 'Tempo'}
             </span>
           </div>
@@ -361,7 +361,7 @@ export function MaterialPaymentConfirmationModal({
 
           {/* Evidence Uploads */}
           <div className="pt-2 border-t border-border-light">
-            <h4 className="text-xs font-black uppercase text-slate-800 tracking-wider mb-2">
+            <h4 className="text-xs font-black uppercase text-text-primary tracking-wider mb-2">
               Unggah Bukti Pembayaran & Arsip
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -369,7 +369,7 @@ export function MaterialPaymentConfirmationModal({
               <div className="p-3 rounded-xl border-2 border-dashed border-border-light bg-slate-50/60 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-text-primary flex items-center gap-1.5">
                       <Receipt size={14} className="text-primary" />
                       <span>Bon Pembayaran / Kuitansi</span>
                     </span>
@@ -390,12 +390,12 @@ export function MaterialPaymentConfirmationModal({
                     className="w-full text-xs text-text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-primary/90 file:cursor-pointer"
                   />
                   {bonPreview && (
-                    <div className="mt-2 relative w-full h-24 rounded-lg overflow-hidden border border-slate-200">
+                    <div className="mt-2 relative w-full h-24 rounded-lg overflow-hidden border border-border-light">
                       <img src={bonPreview} alt="Preview Bon" className="w-full h-full object-cover" />
                     </div>
                   )}
                   {bonFile && !bonPreview && (
-                    <div className="mt-1 text-xs font-semibold text-slate-700 truncate">
+                    <div className="mt-1 text-xs font-semibold text-text-secondary truncate">
                       📄 {bonFile.name}
                     </div>
                   )}
@@ -406,7 +406,7 @@ export function MaterialPaymentConfirmationModal({
               <div className="p-3 rounded-xl border-2 border-dashed border-border-light bg-slate-50/60 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-text-primary flex items-center gap-1.5">
                       <CreditCard size={14} className="text-emerald-700" />
                       <span>Bukti Transfer Bank / EDC</span>
                     </span>
@@ -427,12 +427,12 @@ export function MaterialPaymentConfirmationModal({
                     className="w-full text-xs text-text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 file:cursor-pointer"
                   />
                   {transferPreview && (
-                    <div className="mt-2 relative w-full h-24 rounded-lg overflow-hidden border border-slate-200">
+                    <div className="mt-2 relative w-full h-24 rounded-lg overflow-hidden border border-border-light">
                       <img src={transferPreview} alt="Preview Transfer" className="w-full h-full object-cover" />
                     </div>
                   )}
                   {transferFile && !transferPreview && (
-                    <div className="mt-1 text-xs font-semibold text-slate-700 truncate">
+                    <div className="mt-1 text-xs font-semibold text-text-secondary truncate">
                       💳 {transferFile.name}
                     </div>
                   )}
@@ -443,8 +443,8 @@ export function MaterialPaymentConfirmationModal({
             {/* Evidence 3: Faktur Pajak / Invoice (Opsional) */}
             <div className="mt-2.5 p-2.5 rounded-xl border border-border-light bg-bg-white">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <FileText size={13} className="text-slate-500" />
+                <span className="text-xs font-bold text-text-primary flex items-center gap-1.5">
+                  <FileText size={13} className="text-text-muted" />
                   <span>Faktur Pajak / Invoice Supplier (Opsional)</span>
                 </span>
                 <span className="text-xs text-slate-400 font-medium">Opsional</span>
@@ -453,10 +453,10 @@ export function MaterialPaymentConfirmationModal({
                 type="file"
                 accept="image/*,application/pdf"
                 onChange={(e) => handleFileChange(e, setInvoiceFile, setInvoicePreview)}
-                className="w-full text-xs text-text-muted file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-slate-800 hover:file:bg-slate-300 file:cursor-pointer"
+                className="w-full text-xs text-text-muted file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-text-primary hover:file:bg-slate-300 file:cursor-pointer"
               />
               {invoiceFile && (
-                <div className="mt-1 text-xs text-slate-600 font-mono truncate">
+                <div className="mt-1 text-xs text-text-secondary font-mono truncate">
                   📑 {invoiceFile.name}
                 </div>
               )}

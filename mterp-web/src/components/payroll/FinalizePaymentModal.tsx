@@ -212,9 +212,9 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                         </div>
 
                         {/* Worker Role & Project */}
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+                        <div className="p-3.5 rounded-xl bg-bg-secondary/50 border border-slate-200/80 flex flex-col justify-between">
                             <div>
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                                <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">
                                     Penerima
                                 </span>
                                 <div className="text-sm font-bold text-text-primary truncate">
@@ -261,12 +261,12 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                             )}
                         </div>
                         {bankPlatform || bankAccount ? (
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-800">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-text-primary">
                                 <span className="font-bold font-mono text-sm tracking-wide">
                                     {bankPlatform ? `${bankPlatform.toUpperCase()} — ` : ''}{bankAccount || 'Nomor rekening belum diatur'}
                                 </span>
                                 {accountName && (
-                                    <span className="text-slate-600 text-xs">
+                                    <span className="text-text-secondary text-xs">
                                         a/n <strong>{accountName}</strong>
                                     </span>
                                 )}
@@ -293,7 +293,7 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                                     ? 'border-emerald-500 bg-emerald-50/60'
                                     : selectedFile
                                     ? 'border-emerald-400 bg-emerald-50/20'
-                                    : 'border-slate-300 hover:border-emerald-500 hover:bg-slate-50'
+                                    : 'border-border-light hover:border-emerald-500 hover:bg-bg-secondary/50'
                             }`}
                         >
                             <input

@@ -315,7 +315,7 @@ export function MaterialBulkActionModal({
       aria-labelledby="bulk-action-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] flex flex-col">
+      <div className="bg-bg-white rounded-2xl max-w-2xl w-full border border-border-light shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="p-5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
           <div className="flex items-center gap-3">
@@ -367,11 +367,11 @@ export function MaterialBulkActionModal({
             </div>
 
             {/* Item Results List */}
-            <div className="max-h-60 overflow-y-auto space-y-2 border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+            <div className="max-h-60 overflow-y-auto space-y-2 border border-border-light rounded-xl p-3 bg-slate-50/50">
               {results.map((res) => (
                 <div
                   key={res.orderId}
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-slate-200 text-xs"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-bg-white border border-border-light text-xs"
                 >
                   <div className="flex items-center gap-2">
                     {res.success ? (
@@ -379,7 +379,7 @@ export function MaterialBulkActionModal({
                     ) : (
                       <XCircle size={16} className="text-rose-600 shrink-0" />
                     )}
-                    <span className="font-mono font-bold text-slate-900">{res.prNumber}</span>
+                    <span className="font-mono font-bold text-text-primary">{res.prNumber}</span>
                   </div>
                   <div>
                     {res.success ? (
@@ -414,14 +414,14 @@ export function MaterialBulkActionModal({
           <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto">
             {/* Decision selector for Review tab */}
             {actionType === 'review' && (
-              <div className="flex items-center gap-3 p-1.5 bg-slate-100 rounded-xl border border-slate-200">
+              <div className="flex items-center gap-3 p-1.5 bg-bg-secondary rounded-xl border border-border-light">
                 <button
                   type="button"
                   onClick={() => setReviewDecision('approve')}
                   className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                     reviewDecision === 'approve'
                       ? 'bg-emerald-700 text-white shadow-xs'
-                      : 'text-slate-700 hover:text-slate-900'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   <CheckCircle2 size={14} />
@@ -433,7 +433,7 @@ export function MaterialBulkActionModal({
                   className={`flex-1 py-2 px-3 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center justify-center gap-1.5 cursor-pointer ${
                     reviewDecision === 'reject'
                       ? 'bg-rose-600 text-white shadow-xs'
-                      : 'text-slate-700 hover:text-slate-900'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   <XCircle size={14} />
@@ -448,7 +448,7 @@ export function MaterialBulkActionModal({
                 <AlertTriangle size={20} className="text-rose-600 shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
                   <p className="font-black text-sm">Peringatan: Penghapusan Permanen</p>
-                  <p className="text-slate-700">
+                  <p className="text-text-secondary">
                     Sebanyak <strong>{orders.length} draft/pengajuan PR</strong> yang terpilih akan dihapus permanen dari sistem dan alur proyek. Tindakan ini tidak dapat dibatalkan.
                   </p>
                 </div>
@@ -456,13 +456,13 @@ export function MaterialBulkActionModal({
             )}
 
             {/* Selected Orders Summary Banner */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-3.5 rounded-xl bg-bg-secondary/50 border border-border-light">
               <div className="flex items-center justify-between text-xs mb-2">
-                <span className="font-bold text-slate-700 flex items-center gap-1.5">
+                <span className="font-bold text-text-secondary flex items-center gap-1.5">
                   <Layers size={13} className="text-primary" />
                   <span>Dokumen Pengadaan Terpilih:</span>
                 </span>
-                <span className="font-black text-slate-900 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                <span className="font-black text-text-primary bg-bg-white px-2 py-0.5 rounded-md border border-border-light">
                   {orders.length} Dokumen
                 </span>
               </div>
@@ -478,17 +478,17 @@ export function MaterialBulkActionModal({
                   return (
                     <div
                       key={ord._id}
-                      className="flex items-center justify-between text-xs p-2 rounded-lg bg-white border border-slate-200/80"
+                      className="flex items-center justify-between text-xs p-2 rounded-lg bg-bg-white border border-slate-200/80"
                     >
                       <div className="flex items-center gap-2 truncate max-w-[65%]">
-                        <span className="font-mono font-bold text-slate-900">
+                        <span className="font-mono font-bold text-text-primary">
                           {ord.poNumber || ord.prNumber || 'DRAFT-PR'}
                         </span>
-                        <span className="text-slate-500 truncate" title={projName}>
+                        <span className="text-text-muted truncate" title={projName}>
                           • {projName}
                         </span>
                       </div>
-                      <div className="font-mono font-bold text-slate-900 shrink-0">
+                      <div className="font-mono font-bold text-text-primary shrink-0">
                         {formatRupiah(estAmt)}
                       </div>
                     </div>
@@ -497,8 +497,8 @@ export function MaterialBulkActionModal({
               </div>
 
               {/* Aggregated Total */}
-              <div className="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-600">Total Akumulasi Nilai:</span>
+              <div className="mt-2.5 pt-2 border-t border-border-light flex items-center justify-between text-xs">
+                <span className="font-bold text-text-secondary">Total Akumulasi Nilai:</span>
                 <span className="font-black font-mono text-slate-950 text-sm">
                   {formatRupiah(totalAmount)}
                 </span>
@@ -514,7 +514,7 @@ export function MaterialBulkActionModal({
                 </span>
 
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1.5">
                     Kondisi Fisik Material Tiba <span className="text-rose-600">*</span>
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -530,7 +530,7 @@ export function MaterialBulkActionModal({
                         className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer text-center ${
                           overallCondition === opt.val
                             ? `${opt.color} ring-2 ring-primary font-black shadow-2xs`
-                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                            : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary/50'
                         }`}
                       >
                         {opt.label}
@@ -540,11 +540,11 @@ export function MaterialBulkActionModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1.5">
                     Foto Bukti Material Tiba di Lokasi Proyek <span className="text-rose-600">*</span>
                   </label>
                   <div className="flex items-center gap-3">
-                    <label className="flex-1 flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-teal-300 bg-white hover:bg-teal-50/30 transition-colors cursor-pointer text-center">
+                    <label className="flex-1 flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-teal-300 bg-bg-white hover:bg-teal-50/30 transition-colors cursor-pointer text-center">
                       <Camera size={20} className="text-teal-600 mb-1" />
                       <span className="text-xs font-bold text-teal-950">
                         {sitePhotoFile ? sitePhotoFile.name : 'Pilih / Ambil Foto Material'}
@@ -577,26 +577,26 @@ export function MaterialBulkActionModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1">
                       Tanggal Pelunasan <span className="text-rose-600">*</span>
                     </label>
                     <input
                       type="date"
                       value={paymentDate}
                       onChange={(e) => setPaymentDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-border-light text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-bg-white"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1">
                       Metode Pembayaran <span className="text-rose-600">*</span>
                     </label>
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-border-light text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-bg-white"
                     >
                       <option value="Bank Transfer">Bank Transfer (Rekening)</option>
                       <option value="Kas Kecil (Petty Cash)">Kas Kecil / Operasional</option>
@@ -607,7 +607,7 @@ export function MaterialBulkActionModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1">
                     Rekening / Kas Sumber Dana
                   </label>
                   <input
@@ -615,16 +615,16 @@ export function MaterialBulkActionModal({
                     value={sourceAccount}
                     onChange={(e) => setSourceAccount(e.target.value)}
                     placeholder="Contoh: BCA Operasional PT Mega Tama Enerco"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-border-light text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-bg-white"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1">
                       Foto Bon / Kuitansi Fisik <span className="text-rose-600">*</span>
                     </label>
-                    <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-emerald-300 bg-white hover:bg-emerald-50/30 transition-colors cursor-pointer text-center">
+                    <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-emerald-300 bg-bg-white hover:bg-emerald-50/30 transition-colors cursor-pointer text-center">
                       <Receipt size={18} className="text-emerald-700 mb-1" />
                       <span className="text-xs font-bold text-emerald-950 truncate max-w-[180px]">
                         {bonFile ? bonFile.name : 'Unggah Bon Kasir'}
@@ -639,12 +639,12 @@ export function MaterialBulkActionModal({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-xs font-black uppercase tracking-wider text-text-secondary mb-1">
                       Bukti Transfer Bank (Opsional)
                     </label>
-                    <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:bg-slate-50 transition-colors cursor-pointer text-center">
-                      <Upload size={18} className="text-slate-500 mb-1" />
-                      <span className="text-xs font-bold text-slate-800 truncate max-w-[180px]">
+                    <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-border-light bg-bg-white hover:bg-bg-secondary/50 transition-colors cursor-pointer text-center">
+                      <Upload size={18} className="text-text-muted mb-1" />
+                      <span className="text-xs font-bold text-text-primary truncate max-w-[180px]">
                         {transferFile ? transferFile.name : 'Unggah Bukti Transfer'}
                       </span>
                       <input
@@ -663,7 +663,7 @@ export function MaterialBulkActionModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="bulk-passphrase"
-                className="block text-xs font-black uppercase tracking-wider text-slate-800"
+                className="block text-xs font-black uppercase tracking-wider text-text-primary"
               >
                 Passphrase Akun (Otorisasi Digital) <span className="text-rose-600">*</span>
               </label>
@@ -675,18 +675,18 @@ export function MaterialBulkActionModal({
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Masukkan passphrase akun Anda..."
                   disabled={processing}
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-slate-100"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-border-light text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-bg-secondary"
                 />
                 <button
                   type="button"
                   tabIndex={-1}
                   onClick={() => setShowPassphrase(!showPassphrase)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-text-secondary cursor-pointer"
                 >
                   {showPassphrase ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              <p className="text-xs text-slate-500 flex items-center gap-1">
+              <p className="text-xs text-text-muted flex items-center gap-1">
                 <Lock size={12} className="shrink-0 text-slate-400" />
                 <span>Otorisasi massal akan ditandatangani secara digital atas nama akun Anda.</span>
               </p>
@@ -696,7 +696,7 @@ export function MaterialBulkActionModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="bulk-notes"
-                className="block text-xs font-black uppercase tracking-wider text-slate-800"
+                className="block text-xs font-black uppercase tracking-wider text-text-primary"
               >
                 {actionType === 'review' && reviewDecision === 'reject'
                   ? 'Alasan Penolakan (Wajib Diisi)'
@@ -716,7 +716,7 @@ export function MaterialBulkActionModal({
                     : 'Catatan pertimbangan persetujuan / penerimaan / pelunasan...'
                 }
                 disabled={processing}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-slate-100"
+                className="w-full px-3.5 py-2 rounded-xl border border-border-light text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:bg-bg-secondary"
               />
             </div>
 
@@ -744,12 +744,12 @@ export function MaterialBulkActionModal({
             )}
 
             {/* Actions footer */}
-            <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-200">
+            <div className="pt-2 flex items-center justify-end gap-3 border-t border-border-light">
               <button
                 type="button"
                 onClick={handleModalClose}
                 disabled={processing}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-border-light text-text-secondary font-bold text-xs hover:bg-bg-secondary transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Batal
               </button>

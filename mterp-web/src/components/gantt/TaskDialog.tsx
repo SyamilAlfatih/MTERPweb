@@ -183,7 +183,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-300 flex flex-col max-h-[90vh]">
+      <div className="bg-bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden border border-border-light flex flex-col max-h-[90vh]">
         {/* Modal Header (MS Project Style) */}
         <div className="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
         </div>
 
         {/* Ribbon Tab Bar */}
-        <div className="flex border-b border-slate-200 bg-slate-100 px-4 pt-2 gap-1 text-xs font-semibold">
+        <div className="flex border-b border-border-light bg-bg-secondary px-4 pt-2 gap-1 text-xs font-semibold">
           {[
             { id: 'general', label: 'General', icon: Calendar },
             { id: 'predecessors', label: 'Predecessors', icon: Link },
@@ -218,8 +218,8 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                 onClick={() => setActiveTab(tab.id as DialogTab)}
                 className={`flex items-center gap-1.5 px-3 py-2 border-t-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] rounded-t ${
                   isActive
-                    ? 'bg-white border-blue-600 text-blue-700 shadow-sm'
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'bg-bg-white border-blue-600 text-blue-700 shadow-sm'
+                    : 'border-transparent text-text-secondary hover:text-text-primary hover:bg-slate-200/60'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -235,18 +235,18 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
           {activeTab === 'general' && (
             <div className="space-y-4">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Name:</label>
+                <label className="block font-medium text-text-secondary mb-1">Name:</label>
                 <input
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-1.5 border border-border-light rounded text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Tipe Item WBS / RAB:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Tipe Item WBS / RAB:</label>
                   <select
                     value={itemType}
                     onChange={e => {
@@ -255,7 +255,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       if (val === 'supply') setCategory('material');
                       if (val === 'work') setCategory('labor');
                     }}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 font-semibold"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs focus:ring-2 focus:ring-blue-500 font-semibold"
                   >
                     <option value="summary">📁 Paket Pekerjaan (Summary Task)</option>
                     <option value="work">🔨 Item Pekerjaan (Upah / Jasa / Alat)</option>
@@ -265,11 +265,11 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Kategori RAB:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Kategori RAB:</label>
                   <select
                     value={category}
                     onChange={e => setCategory(e.target.value as any)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="labor">Tenaga / Upah HOK</option>
                     <option value="material">Bahan / Material</option>
@@ -283,8 +283,8 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
 
               {/* Physical Quantities & Unit Rates */}
               {itemType !== 'summary' && itemType !== 'milestone' && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
-                  <div className="font-semibold text-slate-700 text-xs flex items-center justify-between">
+                <div className="p-3 bg-bg-secondary/50 border border-border-light rounded-lg space-y-3">
+                  <div className="font-semibold text-text-secondary text-xs flex items-center justify-between">
                     <span>Kuantitas Volume & Tarif Satuan RAB</span>
                     <span className="text-xs font-mono text-primary font-bold">
                       Plafon: Rp {(Number(quantity || 0) * Number(unitRate || 0)).toLocaleString('id-ID')}
@@ -292,7 +292,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs text-slate-600 mb-1">Kuantitas / Volume:</label>
+                      <label className="block text-xs text-text-secondary mb-1">Kuantitas / Volume:</label>
                       <input
                         type="number"
                         step="any"
@@ -303,21 +303,21 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                           setQuantity(val);
                           setPlannedCost(val * unitRate);
                         }}
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs font-mono text-right"
+                        className="w-full px-2.5 py-1.5 border border-border-light rounded text-xs font-mono text-right"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-600 mb-1">Satuan Ukur:</label>
+                      <label className="block text-xs text-text-secondary mb-1">Satuan Ukur:</label>
                       <input
                         type="text"
                         placeholder="m2, m3, zak, pcs"
                         value={unit}
                         onChange={e => setUnit(e.target.value)}
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs uppercase"
+                        className="w-full px-2.5 py-1.5 border border-border-light rounded text-xs uppercase"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-600 mb-1">Tarif Satuan (Rp):</label>
+                      <label className="block text-xs text-text-secondary mb-1">Tarif Satuan (Rp):</label>
                       <CostInput
                         compact
                         prefix="Rp"
@@ -334,14 +334,14 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Duration (days):</label>
+                  <label className="block font-medium text-text-secondary mb-1">Duration (days):</label>
                   <input
                     type="number"
                     min="0"
                     disabled={isMilestone || task.isSummary || itemType === 'summary'}
                     value={duration}
                     onChange={e => setDuration(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs disabled:bg-slate-100"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs disabled:bg-bg-secondary"
                   />
                   <div className="mt-2 flex items-center gap-2">
                     <input
@@ -352,14 +352,14 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       onChange={e => setIsMilestone(e.target.checked)}
                       className="rounded text-blue-600 focus:ring-blue-500"
                     />
-                    <label htmlFor="isMilestoneChk" className="text-slate-600 cursor-pointer">
+                    <label htmlFor="isMilestoneChk" className="text-text-secondary cursor-pointer">
                       Mark task as milestone (0 duration)
                     </label>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">% Complete:</label>
+                  <label className="block font-medium text-text-secondary mb-1">% Complete:</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="number"
@@ -367,7 +367,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                       max="100"
                       value={percentComplete}
                       onChange={e => setPercentComplete(Math.min(100, Math.max(0, parseInt(e.target.value, 10) || 0)))}
-                      className="w-20 px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                      className="w-20 px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                     />
                     <input
                       type="range"
@@ -383,55 +383,55 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Start Date:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Start Date:</label>
                   <input
                     type="date"
                     value={startDate}
                     disabled={task.isSummary}
                     onChange={e => setStartDate(e.target.value)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs disabled:bg-slate-100 font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs disabled:bg-bg-secondary font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Finish Date:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Finish Date:</label>
                   <input
                     type="date"
                     value={finishDate}
                     disabled={task.isSummary}
                     onChange={e => setFinishDate(e.target.value)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs disabled:bg-slate-100 font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs disabled:bg-bg-secondary font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Priority (0 - 1000):</label>
+                  <label className="block font-medium text-text-secondary mb-1">Priority (0 - 1000):</label>
                   <input
                     type="number"
                     min="0"
                     max="1000"
                     value={priority}
                     onChange={e => setPriority(parseInt(e.target.value, 10) || 500)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Custom Bar Color:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Custom Bar Color:</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
                       value={barColor || '#2563eb'}
                       onChange={e => setBarColor(e.target.value)}
-                      className="w-8 h-8 rounded border border-slate-300 cursor-pointer p-0"
+                      className="w-8 h-8 rounded border border-border-light cursor-pointer p-0"
                     />
                     {barColor && (
                       <button
                         type="button"
                         onClick={() => setBarColor('')}
-                        className="text-xs text-slate-500 hover:text-red-500"
+                        className="text-xs text-text-muted hover:text-red-500"
                       >
                         Reset default
                       </button>
@@ -446,7 +446,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
           {activeTab === 'predecessors' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-slate-600">Tasks that must finish or start before this task:</p>
+                <p className="text-text-secondary">Tasks that must finish or start before this task:</p>
                 <button
                   type="button"
                   onClick={addPredecessor}
@@ -457,13 +457,13 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
               </div>
 
               {predecessors.length === 0 ? (
-                <div className="py-8 text-center text-slate-400 bg-slate-50 rounded border border-dashed border-slate-200">
+                <div className="py-8 text-center text-slate-400 bg-bg-secondary/50 rounded border border-dashed border-border-light">
                   No predecessor links configured.
                 </div>
               ) : (
-                <div className="border border-slate-200 rounded overflow-hidden">
+                <div className="border border-border-light rounded overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <thead className="bg-bg-secondary text-text-secondary border-b border-border-light">
                       <tr>
                         <th className="p-2 font-semibold">Predecessor Task</th>
                         <th className="p-2 font-semibold w-28">Type</th>
@@ -471,14 +471,14 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                         <th className="p-2 w-10"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-border-light">
                       {predecessors.map((p, idx) => (
                         <tr key={idx}>
                           <td className="p-2">
                             <select
                               value={typeof p.taskId === 'string' ? p.taskId : p.taskId?._id}
                               onChange={e => updatePredecessor(idx, 'taskId', e.target.value)}
-                              className="w-full px-2 py-1 border border-slate-300 rounded text-xs"
+                              className="w-full px-2 py-1 border border-border-light rounded text-xs"
                             >
                               {otherTasks.map(t => (
                                 <option key={t._id} value={t._id}>
@@ -491,7 +491,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                             <select
                               value={p.type}
                               onChange={e => updatePredecessor(idx, 'type', e.target.value as DependencyType)}
-                              className="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono"
+                              className="w-full px-2 py-1 border border-border-light rounded text-xs font-mono"
                             >
                               <option value="FS">FS (Finish-to-Start)</option>
                               <option value="SS">SS (Start-to-Start)</option>
@@ -504,7 +504,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                               type="number"
                               value={p.lagDays}
                               onChange={e => updatePredecessor(idx, 'lagDays', parseInt(e.target.value, 10) || 0)}
-                              className="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono"
+                              className="w-full px-2 py-1 border border-border-light rounded text-xs font-mono"
                             />
                           </td>
                           <td className="p-2 text-center">
@@ -529,7 +529,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
           {activeTab === 'resources' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-slate-600">Assign project team members to this task:</p>
+                <p className="text-text-secondary">Assign project team members to this task:</p>
                 <button
                   type="button"
                   onClick={addResource}
@@ -541,13 +541,13 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
               </div>
 
               {assignedResources.length === 0 ? (
-                <div className="py-8 text-center text-slate-400 bg-slate-50 rounded border border-dashed border-slate-200">
+                <div className="py-8 text-center text-slate-400 bg-bg-secondary/50 rounded border border-dashed border-border-light">
                   No resources assigned.
                 </div>
               ) : (
-                <div className="border border-slate-200 rounded overflow-hidden">
+                <div className="border border-border-light rounded overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <thead className="bg-bg-secondary text-text-secondary border-b border-border-light">
                       <tr>
                         <th className="p-2 font-semibold">User</th>
                         <th className="p-2 font-semibold w-24">Units %</th>
@@ -555,14 +555,14 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                         <th className="p-2 w-10"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-border-light">
                       {assignedResources.map((res, idx) => (
                         <tr key={idx}>
                           <td className="p-2">
                             <select
                               value={res.userId}
                               onChange={e => updateResource(idx, 'userId', e.target.value)}
-                              className="w-full px-2 py-1 border border-slate-300 rounded text-xs"
+                              className="w-full px-2 py-1 border border-border-light rounded text-xs"
                             >
                               {availableUsers.map(u => (
                                 <option key={u._id} value={u._id}>
@@ -578,7 +578,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                               max="100"
                               value={res.units}
                               onChange={e => updateResource(idx, 'units', parseInt(e.target.value, 10) || 100)}
-                              className="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono"
+                              className="w-full px-2 py-1 border border-border-light rounded text-xs font-mono"
                             />
                           </td>
                           <td className="p-2">
@@ -612,11 +612,11 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Constraint Type:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Constraint Type:</label>
                   <select
                     value={constraintType}
                     onChange={e => setConstraintType(e.target.value)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs"
                   >
                     <option value="ASAP">As Soon As Possible (ASAP)</option>
                     <option value="ALAP">As Late As Possible (ALAP)</option>
@@ -630,47 +630,47 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Constraint Date:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Constraint Date:</label>
                   <input
                     type="date"
                     value={constraintDate}
                     onChange={e => setConstraintDate(e.target.value)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Deadline Date:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Deadline Date:</label>
                   <input
                     type="date"
                     value={deadlineDate}
                     onChange={e => setDeadlineDate(e.target.value)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Leveling Delay (Days):</label>
+                  <label className="block font-medium text-text-secondary mb-1">Leveling Delay (Days):</label>
                   <input
                     type="number"
                     min="0"
                     value={levelingDelay}
                     onChange={e => setLevelingDelay(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                   />
                 </div>
               </div>
 
               {/* Task Type & Effort-Driven Scheduling */}
-              <div className="border-t border-slate-200 pt-3 grid grid-cols-2 gap-4 items-center">
+              <div className="border-t border-border-light pt-3 grid grid-cols-2 gap-4 items-center">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Task Type:</label>
+                  <label className="block font-medium text-text-secondary mb-1">Task Type:</label>
                   <select
                     value={taskType}
                     onChange={e => setTaskType(e.target.value as any)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs"
                   >
                     <option value="FixedUnits">Fixed Units (Duration = Work / Units)</option>
                     <option value="FixedDuration">Fixed Duration (Constant Duration)</option>
@@ -679,7 +679,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                 </div>
 
                 <div className="pt-4">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-text-secondary">
                     <input
                       type="checkbox"
                       checked={isEffortDriven}
@@ -688,13 +688,13 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
                     />
                     <span>Effort-driven scheduling</span>
                   </label>
-                  <p className="text-xs text-slate-500 mt-0.5 ml-6">
+                  <p className="text-xs text-text-muted mt-0.5 ml-6">
                     Assigning more resources decreases duration proportionally.
                   </p>
                 </div>
               </div>
 
-              <div className="border-t border-slate-200 pt-3 grid grid-cols-2 gap-4">
+              <div className="border-t border-border-light pt-3 grid grid-cols-2 gap-4">
                 <div>
                   <CostInput
                     label="Planned Cost (Rp)"
@@ -716,24 +716,24 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Planned Work (Hours):</label>
+                  <label className="block font-medium text-text-secondary mb-1">Planned Work (Hours):</label>
                   <input
                     type="number"
                     min="0"
                     value={plannedWork}
                     onChange={e => setPlannedWork(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Actual Work (Hours):</label>
+                  <label className="block font-medium text-text-secondary mb-1">Actual Work (Hours):</label>
                   <input
                     type="number"
                     min="0"
                     value={actualWork}
                     onChange={e => setActualWork(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono"
+                    className="w-full px-3 py-1.5 border border-border-light rounded text-xs font-mono"
                   />
                 </div>
               </div>
@@ -743,20 +743,20 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
           {/* NOTES TAB */}
           {activeTab === 'notes' && (
             <div>
-              <label className="block font-medium text-slate-700 mb-1">Detailed Notes / Specifications:</label>
+              <label className="block font-medium text-text-secondary mb-1">Detailed Notes / Specifications:</label>
               <textarea
                 rows={8}
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
                 placeholder="Enter notes, site specifications, or instructions regarding this task..."
-                className="w-full p-3 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full p-3 border border-border-light rounded text-xs focus:ring-2 focus:ring-blue-500 outline-none"
               />
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-slate-100 px-5 py-3 border-t border-slate-200 flex items-center justify-between">
+        <div className="bg-bg-secondary px-5 py-3 border-t border-border-light flex items-center justify-between">
           {onDelete && (
             <button
               type="button"
@@ -776,7 +776,7 @@ export const TaskDialog: React.FC<TaskDialogProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 border border-slate-300 rounded text-xs text-slate-700 hover:bg-slate-200 font-medium transition-colors"
+              className="px-4 py-1.5 border border-border-light rounded text-xs text-text-secondary hover:bg-slate-200 font-medium transition-colors"
             >
               Cancel
             </button>

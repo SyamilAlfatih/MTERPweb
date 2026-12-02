@@ -11,12 +11,12 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
   if (!steps.length) return null;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+    <div className="rounded-xl border border-border-light bg-slate-50/70 p-4">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
           Alur Otorisasi
         </span>
-        <span className="text-xs font-medium text-slate-500">
+        <span className="text-xs font-medium text-text-muted">
           {steps.filter((s) => s.state === 'done').length} / {steps.length} tahap selesai
         </span>
       </div>
@@ -32,7 +32,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
                 ? 'border-blue-600 bg-blue-50 text-blue-700'
                 : step.state === 'rejected'
                   ? 'border-red-600 bg-red-600 text-white'
-                  : 'border-slate-300 bg-white text-slate-400';
+                  : 'border-border-light bg-bg-white text-slate-400';
 
           const statusText =
             step.state === 'done'
@@ -80,13 +80,13 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
 
               <div className="min-w-0 flex-1 pb-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-slate-900">{step.label}</p>
+                  <p className="text-xs font-bold text-text-primary">{step.label}</p>
                   <span className={`text-xs font-semibold ${statusColor}`}>
                     {statusText}
                   </span>
                 </div>
 
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-muted">
                   <span>{step.actorName || step.actorRole || 'Belum ditentukan'}</span>
                   {step.timestamp && (
                     <>
@@ -105,7 +105,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
                 </div>
 
                 {step.notes && (
-                  <p className="mt-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600">
+                  <p className="mt-1 rounded-lg border border-border-light bg-bg-white px-2.5 py-1.5 text-xs text-text-secondary">
                     {step.notes}
                   </p>
                 )}

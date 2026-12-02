@@ -552,7 +552,7 @@ export default function Tasks() {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-bg-secondary text-text-secondary border border-border-light">
             <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
             Rendah
           </span>
@@ -578,7 +578,7 @@ export default function Tasks() {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-bg-secondary text-text-secondary border border-border-light">
             <Circle size={13} className="text-slate-400" />
             Tertunda
           </span>
@@ -733,7 +733,7 @@ export default function Tasks() {
               <h1 className="text-2xl font-black text-text-primary m-0 tracking-tight max-sm:text-xl">
                 {t('tasks.title')}
               </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-slate-100 text-slate-700 border border-slate-300 tracking-wider">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-bg-secondary text-text-secondary border border-border-light tracking-wider">
                 <Sparkles size={11} className="text-primary" />
                 ERP Workbench
               </span>
@@ -791,7 +791,7 @@ export default function Tasks() {
             <span className="text-xs font-bold text-text-secondary mt-1 truncate">Total Tugas</span>
             <span className="text-xs text-text-muted mt-0.5 truncate">{stats.office} Kantor • {stats.project} Proyek</span>
           </div>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 text-slate-700 shrink-0">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-bg-secondary text-text-secondary shrink-0">
             <Layers size={18} />
           </div>
         </div>
@@ -898,7 +898,7 @@ export default function Tasks() {
               {stats.overdue} Lewat • {stats.nearDeadline} ≤48 Jam
             </span>
           </div>
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${stats.overdue > 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}`}>
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${stats.overdue > 0 ? 'bg-rose-100 text-rose-700' : 'bg-bg-secondary text-text-secondary'}`}>
             <AlertTriangle size={18} />
           </div>
         </div>
@@ -915,13 +915,13 @@ export default function Tasks() {
               onClick={() => setScopeFilter('all')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                 scopeFilter === 'all'
-                  ? 'bg-white text-text-primary shadow-xs'
+                  ? 'bg-bg-white text-text-primary shadow-xs'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               <Layers size={13} />
               <span>Semua Lingkup</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'all' ? 'bg-primary/10 text-primary font-bold' : 'bg-slate-200 text-slate-700'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'all' ? 'bg-primary/10 text-primary font-bold' : 'bg-slate-200 text-text-secondary'}`}>
                 {stats.total}
               </span>
             </button>
@@ -953,7 +953,7 @@ export default function Tasks() {
             >
               <Building2 size={13} />
               <span>Kantor & SOP</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'office' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}`}>
+              <span className={`px-1.5 py-0.2 rounded-full text-xs font-mono ${scopeFilter === 'office' ? 'bg-white/20 text-white' : 'bg-slate-200 text-text-secondary'}`}>
                 {stats.office}
               </span>
             </button>
@@ -983,7 +983,7 @@ export default function Tasks() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari tugas, deskripsi, pelaksana, kode proyek..."
-              className="w-full pl-9 pr-8 py-2 text-xs font-medium text-text-primary bg-slate-50 border border-border-medium rounded-lg focus:outline-none focus:border-primary focus:bg-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+              className="w-full pl-9 pr-8 py-2 text-xs font-medium text-text-primary bg-bg-secondary/50 border border-border-medium rounded-lg focus:outline-none focus:border-primary focus:bg-bg-white transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -1128,7 +1128,7 @@ export default function Tasks() {
           <div className="flex items-center gap-1.5 pt-2 border-t border-dashed border-border-light flex-wrap text-xs">
             <span className="text-xs font-bold text-text-muted uppercase">Aktif:</span>
             {scopeFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-bg-secondary text-text-primary text-xs font-semibold border border-border-light">
                 Lingkup: {scopeFilter === 'my' ? 'Tugas Saya' : scopeFilter === 'office' ? 'Kantor' : 'Proyek'}
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setScopeFilter('all')} />
               </span>
@@ -1170,7 +1170,7 @@ export default function Tasks() {
               </span>
             )}
             {searchQuery && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-bg-secondary text-text-primary text-xs font-semibold border border-border-light">
                 Cari: "{searchQuery}"
                 <X size={11} className="cursor-pointer hover:text-rose-600" onClick={() => setSearchQuery('')} />
               </span>
@@ -1398,7 +1398,7 @@ export default function Tasks() {
                       )}
                     </div>
                   </th>
-                  <th role="columnheader" aria-colindex={8} className="py-3 px-4 min-w-[170px] text-right sticky right-0 bg-slate-100 shadow-[-6px_0_10px_-4px_rgba(0,0,0,0.06)] z-10">
+                  <th role="columnheader" aria-colindex={8} className="py-3 px-4 min-w-[170px] text-right sticky right-0 bg-bg-secondary shadow-[-6px_0_10px_-4px_rgba(0,0,0,0.06)] z-10">
                     <span>Aksi Cepat</span>
                   </th>
                 </tr>
@@ -1489,12 +1489,12 @@ export default function Tasks() {
                                   e.stopPropagation();
                                   setExpandedSubtaskTaskId(isSubtasksExpanded ? null : task._id);
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-bg-secondary hover:bg-slate-200 text-text-primary border border-border-light transition-colors cursor-pointer"
                                 title="Klik untuk membuka checklist dan mencentang subtugas"
                               >
                                 <CheckSquare size={11} className="text-primary" />
                                 <span>Subtugas {subtasksDone}/{subtasksTotal}</span>
-                                <ChevronDown size={11} className={`transition-transform duration-200 ${isSubtasksExpanded ? 'rotate-180 text-primary' : 'text-slate-500'}`} />
+                                <ChevronDown size={11} className={`transition-transform duration-200 ${isSubtasksExpanded ? 'rotate-180 text-primary' : 'text-text-muted'}`} />
                               </button>
                             )}
                           </div>
@@ -1504,7 +1504,7 @@ export default function Tasks() {
                             </span>
                           )}
                           {subtasksTotal > 0 && (
-                            <div className="w-full max-w-[180px] bg-slate-100 rounded-full h-1.5 overflow-hidden mt-0.5">
+                            <div className="w-full max-w-[180px] bg-bg-secondary rounded-full h-1.5 overflow-hidden mt-0.5">
                               <div 
                                 className="bg-emerald-500 h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300"
                                 style={{ width: `${Math.round((subtasksDone / subtasksTotal) * 100)}%` }}
@@ -1531,7 +1531,7 @@ export default function Tasks() {
                                 {task.subtasks.map((st, sIdx) => (
                                   <label 
                                     key={sIdx} 
-                                    className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-white cursor-pointer transition-colors border border-transparent hover:border-border-light"
+                                    className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-bg-white cursor-pointer transition-colors border border-transparent hover:border-border-light"
                                   >
                                     <input
                                       type="checkbox"
@@ -1588,7 +1588,7 @@ export default function Tasks() {
                         {task.assignedTo ? (
                           <div className="flex items-center gap-2">
                             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                              isMyTask ? 'bg-primary text-white shadow-2xs' : 'bg-slate-200 text-slate-700'
+                              isMyTask ? 'bg-primary text-white shadow-2xs' : 'bg-slate-200 text-text-secondary'
                             }`}>
                               {task.assignedTo.fullName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
                             </div>
@@ -1716,7 +1716,7 @@ export default function Tasks() {
                               <button
                                 type="button"
                                 onClick={() => handleSetStatus(task, 'pending')}
-                                className="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer flex items-center gap-1"
+                                className="px-2.5 py-1 text-xs font-bold rounded-md bg-bg-secondary/50 text-text-secondary border border-border-light hover:bg-bg-secondary transition-colors cursor-pointer flex items-center gap-1"
                                 title="Buka Kembali"
                               >
                                 <RotateCcw size={12} />
@@ -1739,7 +1739,7 @@ export default function Tasks() {
                             <button
                               type="button"
                               onClick={() => handleOpenAssign(task)}
-                              className="p-1 rounded-md text-text-muted hover:text-text-primary hover:bg-slate-100 transition-colors cursor-pointer"
+                              className="p-1 rounded-md text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-colors cursor-pointer"
                               title="Delegasikan / Ubah Penugasan"
                             >
                               <User size={15} />
@@ -1754,10 +1754,10 @@ export default function Tasks() {
             </table>
           </div>
 
-          <div className="px-4 py-3 bg-slate-50 border-t border-border-light flex items-center justify-between text-xs text-text-muted flex-wrap gap-2">
+          <div className="px-4 py-3 bg-bg-secondary/50 border-t border-border-light flex items-center justify-between text-xs text-text-muted flex-wrap gap-2">
             <span className="font-medium">Total {sortedTasks.length} tugas ditemukan</span>
             <span className="hidden sm:inline text-text-secondary">
-              Navigasi keyboard: Gunakan tombol Panah (<kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">↑</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">↓</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">←</kbd> <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">→</kbd>), <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded font-mono text-xs">Enter</kbd> untuk eksekusi aksi
+              Navigasi keyboard: Gunakan tombol Panah (<kbd className="px-1 py-0.5 bg-bg-white border border-border-light rounded font-mono text-xs">↑</kbd> <kbd className="px-1 py-0.5 bg-bg-white border border-border-light rounded font-mono text-xs">↓</kbd> <kbd className="px-1 py-0.5 bg-bg-white border border-border-light rounded font-mono text-xs">←</kbd> <kbd className="px-1 py-0.5 bg-bg-white border border-border-light rounded font-mono text-xs">→</kbd>), <kbd className="px-1 py-0.5 bg-bg-white border border-border-light rounded font-mono text-xs">Enter</kbd> untuk eksekusi aksi
             </span>
           </div>
         </Card>
@@ -1877,7 +1877,7 @@ export default function Tasks() {
                         {task.subtasks!.map((st, idx) => (
                           <label 
                             key={idx} 
-                            className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-white cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-transparent hover:border-border-light"
+                            className="flex items-center gap-2.5 text-xs text-text-primary p-1.5 rounded-lg hover:bg-bg-white cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-transparent hover:border-border-light"
                           >
                             <input
                               type="checkbox"
@@ -2198,7 +2198,7 @@ export default function Tasks() {
                     {formData.subtasks.length > 0 && (
                       <div className="flex flex-col gap-1.5 p-2 bg-bg-secondary/40 rounded-lg border border-border-light max-h-[140px] overflow-y-auto">
                         {formData.subtasks.map((st, i) => (
-                          <div key={i} className="flex items-center justify-between text-xs py-1 px-2 bg-white rounded border border-border-light">
+                          <div key={i} className="flex items-center justify-between text-xs py-1 px-2 bg-bg-white rounded border border-border-light">
                             <span className="flex items-center gap-1.5 truncate">
                               <span className="text-text-muted font-mono">{i + 1}.</span>
                               {st.title}

@@ -301,13 +301,13 @@ export function SupplierSourcingModal({
 
           <div className="flex items-center gap-2">
             {/* View Mode Toggle */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <div className="flex items-center bg-bg-secondary p-1 rounded-xl text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setSourcingViewMode('form')}
                 className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   sourcingViewMode === 'form'
-                    ? 'bg-white text-purple-700 shadow-xs'
+                    ? 'bg-bg-white text-purple-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
                 }`}
               >
@@ -318,7 +318,7 @@ export function SupplierSourcingModal({
                 onClick={() => setSourcingViewMode('matrix')}
                 className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   sourcingViewMode === 'matrix'
-                    ? 'bg-white text-purple-700 shadow-xs'
+                    ? 'bg-bg-white text-purple-700 shadow-xs'
                     : 'text-text-muted hover:text-text-primary'
                 }`}
               >
@@ -329,7 +329,7 @@ export function SupplierSourcingModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-slate-100"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-bg-secondary"
             >
               <X size={18} />
             </button>
@@ -351,7 +351,7 @@ export function SupplierSourcingModal({
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap ${
                       isActive
                         ? 'bg-purple-600 text-white shadow-xs'
-                        : 'bg-slate-100 text-text-secondary hover:bg-slate-200'
+                        : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                     }`}
                   >
                     <span>
@@ -511,7 +511,7 @@ export function SupplierSourcingModal({
                             className={`px-1.5 py-0.5 rounded text-xs font-medium transition-colors border cursor-pointer ${
                               currentSupp.paymentTerms === preset.val
                                 ? 'bg-primary text-white border-primary'
-                                : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                                : 'bg-bg-secondary text-text-secondary border-border-light hover:bg-slate-200'
                             }`}
                           >
                             {preset.label}
@@ -584,7 +584,7 @@ export function SupplierSourcingModal({
                     <div className="border border-border-light rounded-xl overflow-x-auto">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
+                          <tr className="bg-bg-secondary/50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                             <th className="py-2.5 px-2 w-8 text-center">No</th>
                             <th className="py-2.5 px-2 min-w-[140px]">Nama Material</th>
                             <th className="py-2.5 px-2 min-w-[140px] text-primary">Spesifikasi / Spec</th>
@@ -620,7 +620,7 @@ export function SupplierSourcingModal({
                                       handleUpdateItemRate(activeVendorIndex, itmIdx, parseFloat(e.target.value) || 0)
                                     }
                                     placeholder="0"
-                                    className="w-full p-1.5 text-xs rounded border border-purple-200 bg-purple-50/30 font-mono text-right font-bold text-purple-900 focus:bg-white"
+                                    className="w-full p-1.5 text-xs rounded border border-purple-200 bg-purple-50/30 font-mono text-right font-bold text-purple-900 focus:bg-bg-white"
                                   />
                                 </td>
                                 <td className="py-2 px-2 text-right font-mono font-bold text-text-primary">
@@ -636,13 +636,13 @@ export function SupplierSourcingModal({
 
                   {/* Landed Cost Summary Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <div className="p-3 rounded-xl border border-border-light bg-slate-50 text-right">
+                    <div className="p-3 rounded-xl border border-border-light bg-bg-secondary/50 text-right">
                       <span className="text-xs font-bold text-text-muted uppercase block">Subtotal Material</span>
                       <span className="text-sm font-bold font-mono text-text-primary">
                         {formatRupiah(currentSupp.subtotalItems)}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl border border-border-light bg-slate-50 text-right">
+                    <div className="p-3 rounded-xl border border-border-light bg-bg-secondary/50 text-right">
                       <span className="text-xs font-bold text-text-muted uppercase block">Ongkos Kirim (Shipping)</span>
                       <span className="text-sm font-bold font-mono text-text-primary">
                         {formatRupiah(currentSupp.shippingCost)}
@@ -665,15 +665,15 @@ export function SupplierSourcingModal({
             <div className="border border-border-light rounded-xl overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
-                    <th className="py-2.5 px-2 w-8 text-center sticky left-0 bg-slate-50">No</th>
-                    <th className="py-2.5 px-2 min-w-[130px] sticky left-8 bg-slate-50">Nama Material</th>
+                  <tr className="bg-bg-secondary/50 border-b border-border-light text-xs font-black text-text-muted uppercase">
+                    <th className="py-2.5 px-2 w-8 text-center sticky left-0 bg-bg-secondary/50">No</th>
+                    <th className="py-2.5 px-2 min-w-[130px] sticky left-8 bg-bg-secondary/50">Nama Material</th>
                     <th className="py-2.5 px-2 min-w-[130px] text-primary">Spesifikasi / Spec</th>
                     <th className="py-2.5 px-2 w-20 text-center">Qty & Sat</th>
                     {candidateSuppliers.map((supp, sIdx) => (
                       <th
                         key={sIdx}
-                        className="py-2.5 px-3 min-w-[160px] text-right border-l border-border-light bg-slate-50"
+                        className="py-2.5 px-3 min-w-[160px] text-right border-l border-border-light bg-bg-secondary/50"
                       >
                         <div className="font-bold text-text-primary">
                           {supp.supplierName || `Vendor #${sIdx + 1}`}
@@ -786,7 +786,7 @@ export function SupplierSourcingModal({
                   })()}
 
                   {/* Recommendation Selector Row */}
-                  <tr className="bg-white border-t border-border-light">
+                  <tr className="bg-bg-white border-t border-border-light">
                     <td colSpan={4} className="py-3 px-3 text-right text-xs font-black text-text-primary">
                       Pilihan Pemenang PO:
                     </td>
@@ -798,7 +798,7 @@ export function SupplierSourcingModal({
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             supp.isRecommended
                               ? 'bg-amber-500 text-white shadow-xs'
-                              : 'bg-slate-100 hover:bg-slate-200 text-text-secondary'
+                              : 'bg-bg-secondary hover:bg-slate-200 text-text-secondary'
                           }`}
                         >
                           {supp.isRecommended ? '⭐ Terpilih Pemenang' : 'Pilih Ini'}
@@ -846,7 +846,7 @@ export function SupplierSourcingModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-text-muted hover:bg-slate-100"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-text-muted hover:bg-bg-secondary"
             >
               Batal
             </button>

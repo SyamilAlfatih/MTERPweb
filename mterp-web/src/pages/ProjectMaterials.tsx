@@ -266,7 +266,7 @@ export default function ProjectMaterials() {
             const statusConfig = StatusColor[supply.status] || { color: '#64748B', bg: '#F1F5F9' };
             const IconComponent = StatusIcon[supply.status] || Package;
             
-            let statusBadgeClass = 'bg-slate-50 text-slate-700 border-slate-200';
+            let statusBadgeClass = 'bg-bg-secondary/50 text-text-secondary border-border-light';
             if(supply.status === 'Pending') statusBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
             if(supply.status === 'Ordered') statusBadgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
             if(supply.status === 'Delivered') statusBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';

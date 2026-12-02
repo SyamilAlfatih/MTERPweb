@@ -1423,11 +1423,11 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Tipe...</option>
-                      <option value="summary" className="text-slate-900">📁 Grup WBS</option>
-                      <option value="work" className="text-slate-900">🔨 Pekerjaan (Work)</option>
-                      <option value="supply" className="text-slate-900">📦 Material (Supply)</option>
-                      <option value="milestone" className="text-slate-900">🏁 Milestone</option>
+                      <option value="" disabled className="text-text-primary">Ubah Tipe...</option>
+                      <option value="summary" className="text-text-primary">📁 Grup WBS</option>
+                      <option value="work" className="text-text-primary">🔨 Pekerjaan (Work)</option>
+                      <option value="supply" className="text-text-primary">📦 Material (Supply)</option>
+                      <option value="milestone" className="text-text-primary">🏁 Milestone</option>
                     </select>
                   </div>
 
@@ -1445,9 +1445,9 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Kategori...</option>
+                      <option value="" disabled className="text-text-primary">Ubah Kategori...</option>
                       {CATEGORY_OPTIONS.map((cat) => (
-                        <option key={cat.value} value={cat.value} className="text-slate-900">
+                        <option key={cat.value} value={cat.value} className="text-text-primary">
                           {cat.label}
                         </option>
                       ))}
@@ -1468,9 +1468,9 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Satuan...</option>
+                      <option value="" disabled className="text-text-primary">Ubah Satuan...</option>
                       {UNIT_OPTIONS.map((u) => (
-                        <option key={u} value={u} className="text-slate-900">
+                        <option key={u} value={u} className="text-text-primary">
                           {u}
                         </option>
                       ))}

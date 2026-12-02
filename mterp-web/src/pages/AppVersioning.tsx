@@ -71,7 +71,7 @@ function getCategoryStyle(category?: string): {
       };
     default:
       return {
-        badge: 'bg-slate-100 text-slate-700 border-slate-200',
+        badge: 'bg-bg-secondary text-text-secondary border-border-light',
         icon: GitCommit,
       };
   }
@@ -152,10 +152,10 @@ export default function AppVersioning() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary">
             Versi & Pembaruan Aplikasi
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-muted">
             Lihat ringkasan fitur terbaru, catatan rilis, dan pastikan aplikasi Anda selalu mutakhir.
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function AppVersioning() {
             className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
               showTechnical
                 ? 'border-slate-900 bg-slate-900 text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary/50'
             }`}
           >
             <Code2 className="h-4 w-4" />
@@ -178,12 +178,12 @@ export default function AppVersioning() {
             type="button"
             disabled={checking || applying}
             onClick={() => void loadVersionData(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-xs hover:bg-slate-50 disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-bg-white px-4 py-2 text-sm font-medium text-text-secondary shadow-xs hover:bg-bg-secondary/50 disabled:opacity-60 transition-colors cursor-pointer"
           >
             {checking ? (
               <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
             ) : (
-              <RefreshCw className="h-4 w-4 text-slate-500" />
+              <RefreshCw className="h-4 w-4 text-text-muted" />
             )}
             Periksa Pembaruan
           </button>
@@ -212,7 +212,7 @@ export default function AppVersioning() {
       <div
         className={`rounded-2xl border p-5 transition-colors ${
           loading
-            ? 'border-slate-200 bg-white'
+            ? 'border-border-light bg-bg-white'
             : isOutdated
               ? 'border-amber-200 bg-amber-50/70'
               : 'border-emerald-200 bg-emerald-50/70'
@@ -230,7 +230,7 @@ export default function AppVersioning() {
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-text-primary">
                   {loading
                     ? 'Memeriksa versi aplikasi...'
                     : isOutdated
@@ -238,12 +238,12 @@ export default function AppVersioning() {
                       : 'Aplikasi Anda Sudah Menggunakan Versi Terbaru'}
                 </h2>
                 {!loading && (
-                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200">
+                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-text-secondary border border-border-light">
                     {server?.humanVersionLabel || `v${CLIENT_BUILD_INFO.version}`}
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-text-secondary">
                 {loading
                   ? 'Menghubungi server untuk memeriksa pembaruan terbaru.'
                   : isOutdated
@@ -254,7 +254,7 @@ export default function AppVersioning() {
           </div>
 
           {lastCheckedAt && (
-            <div className="text-xs text-slate-500 flex items-center gap-1.5 shrink-0">
+            <div className="text-xs text-text-muted flex items-center gap-1.5 shrink-0">
               <Clock className="h-3.5 w-3.5" />
               Dicek: {formatDateTime(lastCheckedAt)}
             </div>
@@ -271,18 +271,18 @@ export default function AppVersioning() {
                 <Sparkles className="h-3.5 w-3.5" />
                 Apa yang Baru?
               </span>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200">
+              <span className="rounded-full bg-bg-white px-2.5 py-0.5 text-xs font-semibold text-text-secondary border border-border-light">
                 {latestRelease.moduleLabel}
               </span>
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
                 {latestRelease.categoryLabel}
               </span>
             </div>
-            <span className="text-xs text-slate-500">{latestRelease.dateLabel}</span>
+            <span className="text-xs text-text-muted">{latestRelease.dateLabel}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-slate-900">{latestRelease.title}</h3>
-          <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+          <h3 className="text-lg font-bold text-text-primary">{latestRelease.title}</h3>
+          <p className="mt-1.5 text-sm text-text-secondary leading-relaxed">
             {latestRelease.description}
           </p>
 
@@ -291,7 +291,7 @@ export default function AppVersioning() {
               {latestRelease.highlights.map((highlight, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 text-xs text-slate-700"
+                  className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 text-xs text-text-secondary"
                 >
                   <Check className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>{highlight}</span>
@@ -306,41 +306,41 @@ export default function AppVersioning() {
       {showTechnical && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Client Build Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-border-light bg-bg-white p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Monitor className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Build Aktif (Browser)</h3>
-                  <p className="text-xs text-slate-500">Kode yang sedang dijalankan</p>
+                  <h3 className="text-sm font-bold text-text-primary">Build Aktif (Browser)</h3>
+                  <p className="text-xs text-text-muted">Kode yang sedang dijalankan</p>
                 </div>
               </div>
-              <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700">
+              <span className="rounded-lg bg-bg-secondary px-2.5 py-1 font-mono text-xs font-semibold text-text-secondary">
                 v{CLIENT_BUILD_INFO.version}
               </span>
             </div>
 
             <dl className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Commit Hash</dt>
-                <dd className="font-mono font-semibold text-slate-800">{CLIENT_BUILD_INFO.commitHash}</dd>
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Commit Hash</dt>
+                <dd className="font-mono font-semibold text-text-primary">{CLIENT_BUILD_INFO.commitHash}</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Branch</dt>
-                <dd className="inline-flex items-center gap-1 font-mono text-slate-700">
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Branch</dt>
+                <dd className="inline-flex items-center gap-1 font-mono text-text-secondary">
                   <GitBranch className="h-3 w-3 text-slate-400" />
                   {CLIENT_BUILD_INFO.branch}
                 </dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Waktu Build</dt>
-                <dd className="text-slate-700">{formatDateTime(CLIENT_BUILD_INFO.buildTime)}</dd>
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Waktu Build</dt>
+                <dd className="text-text-secondary">{formatDateTime(CLIENT_BUILD_INFO.buildTime)}</dd>
               </div>
               <div>
-                <dt className="text-slate-500 mb-1">Pesan Commit</dt>
-                <dd className="rounded-lg bg-slate-50 p-2 font-mono text-xs text-slate-700 line-clamp-2">
+                <dt className="text-text-muted mb-1">Pesan Commit</dt>
+                <dd className="rounded-lg bg-bg-secondary/50 p-2 font-mono text-xs text-text-secondary line-clamp-2">
                   {CLIENT_BUILD_INFO.commitMessage || '-'}
                 </dd>
               </div>
@@ -348,15 +348,15 @@ export default function AppVersioning() {
           </div>
 
           {/* Server Version Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-border-light bg-bg-white p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                   <Server className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Versi Server Terbaru</h3>
-                  <p className="text-xs text-slate-500">Referensi repository aktif</p>
+                  <h3 className="text-sm font-bold text-text-primary">Versi Server Terbaru</h3>
+                  <p className="text-xs text-text-muted">Referensi repository aktif</p>
                 </div>
               </div>
               <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700">
@@ -365,24 +365,24 @@ export default function AppVersioning() {
             </div>
 
             <dl className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Commit Hash</dt>
-                <dd className="font-mono font-semibold text-slate-800">{server?.commitHash || '-'}</dd>
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Commit Hash</dt>
+                <dd className="font-mono font-semibold text-text-primary">{server?.commitHash || '-'}</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Branch</dt>
-                <dd className="inline-flex items-center gap-1 font-mono text-slate-700">
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Branch</dt>
+                <dd className="inline-flex items-center gap-1 font-mono text-text-secondary">
                   <GitBranch className="h-3 w-3 text-slate-400" />
                   {server?.branch || '-'}
                 </dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Tanggal Commit</dt>
-                <dd className="text-slate-700">{formatDateTime(server?.commitDate)}</dd>
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Tanggal Commit</dt>
+                <dd className="text-text-secondary">{formatDateTime(server?.commitDate)}</dd>
               </div>
               <div>
-                <dt className="text-slate-500 mb-1">Pesan Commit Terbaru</dt>
-                <dd className="rounded-lg bg-slate-50 p-2 font-mono text-xs text-slate-700 line-clamp-2">
+                <dt className="text-text-muted mb-1">Pesan Commit Terbaru</dt>
+                <dd className="rounded-lg bg-bg-secondary/50 p-2 font-mono text-xs text-text-secondary line-clamp-2">
                   {server?.commitMessage || '-'}
                 </dd>
               </div>
@@ -390,15 +390,15 @@ export default function AppVersioning() {
           </div>
 
           {/* Enforce Update & Cache Diagnostics Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-border-light bg-bg-white p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
                   <ShieldCheck className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Kebijakan & Cache PWA</h3>
-                  <p className="text-xs text-slate-500">Status mekanisme auto-update</p>
+                  <h3 className="text-sm font-bold text-text-primary">Kebijakan & Cache PWA</h3>
+                  <p className="text-xs text-text-muted">Status mekanisme auto-update</p>
                 </div>
               </div>
               <span className="rounded-lg bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
@@ -407,28 +407,28 @@ export default function AppVersioning() {
             </div>
 
             <dl className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Enforce Update</dt>
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Enforce Update</dt>
                 <dd className="font-semibold text-emerald-700">Aktif (Polling 60d + Focus)</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Service Worker</dt>
-                <dd className="font-mono text-slate-700">
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Service Worker</dt>
+                <dd className="font-mono text-text-secondary">
                   {diagnostics?.swSupported
                     ? `${diagnostics.swRegistrations} terdaftar`
                     : 'Tidak didukung'}
                 </dd>
               </div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <dt className="text-slate-500">Cache Storage</dt>
-                <dd className="inline-flex items-center gap-1 font-mono text-slate-700">
+              <div className="flex items-center justify-between border-b border-border-light pb-2">
+                <dt className="text-text-muted">Cache Storage</dt>
+                <dd className="inline-flex items-center gap-1 font-mono text-text-secondary">
                   <HardDrive className="h-3 w-3 text-slate-400" />
                   {diagnostics ? `${diagnostics.cacheStorageKeys.length} bucket` : '-'}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500 mb-1">Server Aktif Sejak</dt>
-                <dd className="rounded-lg bg-slate-50 p-2 text-slate-700">
+                <dt className="text-text-muted mb-1">Server Aktif Sejak</dt>
+                <dd className="rounded-lg bg-bg-secondary/50 p-2 text-text-secondary">
                   {formatDateTime(server?.serverStartedAt)}
                 </dd>
               </div>
@@ -438,11 +438,11 @@ export default function AppVersioning() {
       )}
 
       {/* Human-Readable Release Notes Timeline */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-border-light bg-bg-white shadow-xs overflow-hidden">
+        <div className="border-b border-border-light px-5 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900">Catatan Rilis & Perubahan</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h3 className="text-base font-bold text-text-primary">Catatan Rilis & Perubahan</h3>
+            <p className="text-xs text-text-muted mt-0.5">
               Ringkasan pembaruan fitur, peningkatan performa, dan perbaikan aplikasi
             </p>
           </div>
@@ -464,7 +464,7 @@ export default function AppVersioning() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   categoryFilter === tab.id
                     ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                 }`}
               >
                 {tab.label}
@@ -474,27 +474,27 @@ export default function AppVersioning() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-12 text-sm text-slate-500 gap-2">
+          <div className="flex items-center justify-center py-12 text-sm text-text-muted gap-2">
             <Loader2 className="h-4 w-4 animate-spin" />
             Memuat catatan rilis...
           </div>
         ) : filteredReleases.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-500">
+          <div className="py-12 text-center text-sm text-text-muted">
             Tidak ada catatan pembaruan untuk kategori ini.
           </div>
         ) : (
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-border-light">
             {filteredReleases.map((group) => (
               <div key={group.dateKey} className="p-5 space-y-4">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-blue-600" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-text-muted">
                     {group.dateLabel}
                   </h4>
                   <span className="text-xs text-slate-400">({group.items.length} pembaruan)</span>
                 </div>
 
-                <div className="space-y-3 pl-4 border-l-2 border-slate-100">
+                <div className="space-y-3 pl-4 border-l-2 border-border-light">
                   {group.items.map((entry) => {
                     const isCurrentClient = entry.hash === CLIENT_BUILD_INFO.commitHash;
                     const isLatestServer = entry.hash === server?.commitHash;
@@ -507,7 +507,7 @@ export default function AppVersioning() {
                         className={`rounded-xl border p-4 transition-colors ${
                           isCurrentClient
                             ? 'border-blue-200 bg-blue-50/40'
-                            : 'border-slate-200/80 bg-slate-50/40 hover:bg-slate-50'
+                            : 'border-slate-200/80 bg-slate-50/40 hover:bg-bg-secondary/50'
                         }`}
                       >
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -521,7 +521,7 @@ export default function AppVersioning() {
                               </span>
 
                               {entry.moduleLabel && (
-                                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 border border-slate-200">
+                                <span className="rounded-full bg-bg-white px-2.5 py-0.5 text-xs font-medium text-text-secondary border border-border-light">
                                   {entry.moduleLabel}
                                 </span>
                               )}
@@ -539,12 +539,12 @@ export default function AppVersioning() {
                               )}
                             </div>
 
-                            <h5 className="text-sm font-bold text-slate-900">
+                            <h5 className="text-sm font-bold text-text-primary">
                               {entry.humanTitle || entry.message}
                             </h5>
 
                             {entry.humanDescription && (
-                              <p className="text-xs text-slate-600 leading-relaxed">
+                              <p className="text-xs text-text-secondary leading-relaxed">
                                 {entry.humanDescription}
                               </p>
                             )}
@@ -554,7 +554,7 @@ export default function AppVersioning() {
                                 {entry.highlights.map((h, i) => (
                                   <li
                                     key={i}
-                                    className="flex items-start gap-1.5 text-xs text-slate-600"
+                                    className="flex items-start gap-1.5 text-xs text-text-secondary"
                                   >
                                     <Check className="h-3.5 w-3.5 text-emerald-700 shrink-0 mt-0.5" />
                                     <span>{h}</span>
@@ -564,7 +564,7 @@ export default function AppVersioning() {
                             )}
                           </div>
 
-                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-xs text-slate-500">
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-xs text-text-muted">
                             <span>{formatDateTime(entry.date)}</span>
                             {showTechnical && (
                               <div className="flex items-center gap-2">
@@ -572,7 +572,7 @@ export default function AppVersioning() {
                                   <User className="h-3 w-3" />
                                   {entry.author || 'System'}
                                 </span>
-                                <code className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono font-semibold text-slate-700">
+                                <code className="rounded border border-border-light bg-bg-white px-2 py-0.5 font-mono font-semibold text-text-secondary">
                                   {entry.hash}
                                 </code>
                               </div>

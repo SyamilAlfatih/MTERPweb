@@ -154,13 +154,13 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
         {/* Content */}
         <div className="p-6 bg-bg-white space-y-6 overflow-y-auto">
           {/* Documentation banner */}
-          <div className="bg-slate-50 border-2 border-slate-200 p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div className="bg-bg-secondary/50 border border-border-light p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <span className="text-xs font-black text-slate-900 uppercase flex items-center gap-1.5">
+              <span className="text-xs font-black text-text-primary uppercase flex items-center gap-1.5">
                 <Code size={16} className="text-primary" />
                 Format Pemanggilan API Eksternal
               </span>
-              <p className="text-xs text-text-secondary mt-1 font-mono bg-white p-2 rounded border border-slate-200 inline-block">
+              <p className="text-xs text-text-secondary mt-1 font-mono bg-bg-white p-2 rounded border border-border-light inline-block">
                 GET /api/pekerja &nbsp;|&nbsp; Header: <span className="font-bold text-primary">X-API-Key: mterp_xxxxxxxx...</span>
               </p>
             </div>
@@ -189,12 +189,12 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-border-light border-2 border-border-light rounded-xl overflow-hidden">
+            <div className="divide-y divide-border-light border border-border-light rounded-xl overflow-hidden">
               {apiKeys.map((key) => (
-                <div key={key._id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-slate-50 transition-colors">
+                <div key={key._id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-bg-white hover:bg-bg-secondary/50 transition-colors">
                   <div className="flex items-start gap-3">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                      key.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-400'
+                      key.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-bg-secondary text-slate-400'
                     }`}>
                       <Key size={18} />
                     </div>
@@ -210,7 +210,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted font-bold mt-0.5">
-                        <span>Prefix: <code className="font-mono text-slate-800 font-black">{key.keyPrefix}••••••••</code></span>
+                        <span>Prefix: <code className="font-mono text-text-primary font-black">{key.keyPrefix}••••••••</code></span>
                         <span>•</span>
                         <span>Dibuat: {new Date(key.createdAt).toLocaleDateString('id-ID')}</span>
                         {key.lastUsedAt && (
@@ -236,7 +236,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                     </button>
                     <button
                       onClick={() => handleDeleteApiKey(key._id)}
-                      className="w-8 h-8 rounded-lg flex items-center justify-center bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                       title="Hapus Key"
                     >
                       <Trash2 size={16} />
@@ -278,7 +278,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                     placeholder="e.g. Software Payroll Pusat, App Mobile Mandor"
                     value={newKeyName}
                     onChange={(e) => setNewKeyName(e.target.value)}
-                    className="w-full px-3.5 py-3 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-3 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
 
@@ -289,7 +289,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                 <div className="flex gap-3 pt-2">
                   <button 
                     type="button" 
-                    className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
+                    className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
                     onClick={() => setIsCreateKeyModalOpen(false)}
                   >
                     Batal
@@ -333,7 +333,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                     type="text" 
                     readOnly 
                     value={createdKeyData.rawKey || ''}
-                    className="flex-1 p-3 bg-slate-100 border-2 border-slate-300 rounded-xl font-mono text-xs font-black select-all outline-none"
+                    className="flex-1 p-3 bg-bg-secondary border border-border-light rounded-xl font-mono text-xs font-black select-all outline-none"
                   />
                   <button
                     type="button"

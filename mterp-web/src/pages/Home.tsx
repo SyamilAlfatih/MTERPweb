@@ -1136,7 +1136,7 @@ export default function Home() {
                 </div>
 
                 {todayAttendance?.checkOut?.time ? (
-                  <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-text-secondary flex justify-between items-center">
+                  <div className="p-2.5 bg-bg-secondary/50 border border-border-light rounded-xl text-xs text-text-secondary flex justify-between items-center">
                     <span className="font-semibold">Clocked out at:</span>
                     <span className="font-bold text-text-primary">
                       {formatWIBDate(new Date(todayAttendance.checkOut.time), {

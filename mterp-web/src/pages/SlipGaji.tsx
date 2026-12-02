@@ -926,7 +926,7 @@ export default function SlipGaji() {
 
                         <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                             {/* Start Date Pill with Pen Logo (No Text) */}
-                            <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                            <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                                 <button
                                     type="button"
                                     onClick={handleOpenStartDatePicker}
@@ -939,7 +939,7 @@ export default function SlipGaji() {
                                 <input
                                     ref={filterStartRef}
                                     type="date"
-                                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                                     value={filterStart}
                                     onChange={(e) => setFilterStart(e.target.value)}
                                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -950,7 +950,7 @@ export default function SlipGaji() {
                             <ArrowRight size={12} className="text-slate-400 shrink-0" strokeWidth={2.2} />
 
                             {/* End Date Pill with Pen Logo (No Text) */}
-                            <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                            <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                                 <button
                                     type="button"
                                     onClick={handleOpenEndDatePicker}
@@ -963,7 +963,7 @@ export default function SlipGaji() {
                                 <input
                                     ref={filterEndRef}
                                     type="date"
-                                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                                     value={filterEnd}
                                     onChange={(e) => setFilterEnd(e.target.value)}
                                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -1079,7 +1079,7 @@ export default function SlipGaji() {
                             </button>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
+                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-bg-secondary/50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
                             <span>
                                 Siklus Standar: <strong>{DAY_NAMES[filterCutoffStart]} — {DAY_NAMES[filterCutoffEnd]}</strong>
                             </span>
@@ -1393,7 +1393,7 @@ export default function SlipGaji() {
                                         <thead>
                                             <tr role="row" className="bg-slate-50/80 border-b border-border-light text-text-muted uppercase tracking-wider font-semibold text-xs">
                                                 {/* Select All Checkbox */}
-                                                <th role="columnheader" aria-colindex={1} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-0 z-20 bg-slate-50 w-10 text-center border-r border-border-light`}>
+                                                <th role="columnheader" aria-colindex={1} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-0 z-20 bg-bg-secondary/50 w-10 text-center border-r border-border-light`}>
                                                     <button
                                                         type="button"
                                                         onClick={toggleSelectAll}
@@ -1407,8 +1407,8 @@ export default function SlipGaji() {
                                                         )}
                                                     </button>
                                                 </th>
-                                                <th role="columnheader" aria-colindex={2} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-10 z-20 bg-slate-50 w-10 text-center border-r border-border-light`}>#</th>
-                                                <th role="columnheader" aria-colindex={3} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-20 z-20 bg-slate-50 min-w-[220px] border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)]`}>
+                                                <th role="columnheader" aria-colindex={2} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-10 z-20 bg-bg-secondary/50 w-10 text-center border-r border-border-light`}>#</th>
+                                                <th role="columnheader" aria-colindex={3} className={`${DENSITY_CONFIG[tableDensity].th} sticky left-20 z-20 bg-bg-secondary/50 min-w-[220px] border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)]`}>
                                                     Karyawan / Pekerja & No. Slip
                                                 </th>
                                                 <th role="columnheader" aria-colindex={4} className={`${DENSITY_CONFIG[tableDensity].th} min-w-[110px]`}>Status</th>
@@ -1418,7 +1418,7 @@ export default function SlipGaji() {
                                                 <th role="columnheader" aria-colindex={8} className={`${DENSITY_CONFIG[tableDensity].th} min-w-[130px] text-right`}>Potongan</th>
                                                 <th role="columnheader" aria-colindex={9} className={`${DENSITY_CONFIG[tableDensity].th} min-w-[140px] text-right`}>Gaji Bersih</th>
                                                 <th role="columnheader" aria-colindex={10} className={`${DENSITY_CONFIG[tableDensity].th} min-w-[140px]`}>Otorisasi</th>
-                                                <th role="columnheader" aria-colindex={11} className={`${DENSITY_CONFIG[tableDensity].th} sticky right-0 z-20 bg-slate-50 text-right w-28 border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)]`}>Aksi</th>
+                                                <th role="columnheader" aria-colindex={11} className={`${DENSITY_CONFIG[tableDensity].th} sticky right-0 z-20 bg-bg-secondary/50 text-right w-28 border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)]`}>Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-border-light">
@@ -1438,7 +1438,7 @@ export default function SlipGaji() {
                                                         {/* Row Checkbox */}
                                                         <td
                                                             {...getCellProps(index, 0)}
-                                                            className={`${DENSITY_CONFIG[tableDensity].td} sticky left-0 z-10 bg-white group-hover:bg-slate-50 text-center border-r border-border-light focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}
+                                                            className={`${DENSITY_CONFIG[tableDensity].td} sticky left-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 text-center border-r border-border-light focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}
                                                             onClick={(e) => { e.stopPropagation(); toggleSelectOne(slip._id); }}
                                                         >
                                                             {eligible ? (
@@ -1458,12 +1458,12 @@ export default function SlipGaji() {
                                                         </td>
 
                                                         {/* Sticky # */}
-                                                        <td {...getCellProps(index, 1)} className={`${DENSITY_CONFIG[tableDensity].td} sticky left-10 z-10 bg-white group-hover:bg-slate-50 text-center text-text-muted font-mono tabular-nums border-r border-border-light focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}>
+                                                        <td {...getCellProps(index, 1)} className={`${DENSITY_CONFIG[tableDensity].td} sticky left-10 z-10 bg-bg-white group-hover:bg-bg-secondary/50 text-center text-text-muted font-mono tabular-nums border-r border-border-light focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}>
                                                             {index + 1}
                                                         </td>
 
                                                         {/* Sticky Worker & Slip Number */}
-                                                        <td {...getCellProps(index, 2)} className={`${DENSITY_CONFIG[tableDensity].td} sticky left-20 z-10 bg-white group-hover:bg-slate-50 border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)] focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}>
+                                                        <td {...getCellProps(index, 2)} className={`${DENSITY_CONFIG[tableDensity].td} sticky left-20 z-10 bg-bg-white group-hover:bg-bg-secondary/50 border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)] focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}>
                                                             <div className="flex items-center gap-2.5">
                                                                 <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style={{ background: badge.bg, color: badge.color }}>
                                                                     {slip.workerId?.fullName?.[0]?.toUpperCase() || 'U'}
@@ -1546,7 +1546,7 @@ export default function SlipGaji() {
                                                         {/* Sticky Aksi */}
                                                         <td
                                                             {...getCellProps(index, 10)}
-                                                            className={`${DENSITY_CONFIG[tableDensity].td} sticky right-0 z-10 bg-white group-hover:bg-slate-50 text-right border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)] focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}
+                                                            className={`${DENSITY_CONFIG[tableDensity].td} sticky right-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 text-right border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)] focus:outline-none focus:ring-2 focus:ring-primary/60 focus:ring-inset ${isSelected ? '!bg-primary/5' : ''}`}
                                                             onClick={(e) => e.stopPropagation()}
                                                         >
                                                             <div className="flex items-center justify-end gap-1">
@@ -1777,7 +1777,7 @@ export default function SlipGaji() {
                                                 className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                                                     (genProject === (wp.projectId || ''))
                                                         ? 'bg-amber-600 text-white shadow-xs'
-                                                        : 'bg-white text-amber-900 border border-amber-300 hover:bg-amber-100'
+                                                        : 'bg-bg-white text-amber-900 border border-amber-300 hover:bg-amber-100'
                                                 }`}
                                             >
                                                 <span>{wp.projectId ? '' : ''}</span>
@@ -1833,7 +1833,7 @@ export default function SlipGaji() {
                                         <button
                                             type="button"
                                             onClick={() => setIsUserDropdownOpen(true)}
-                                            className="shrink-0 text-xs font-semibold px-3 py-1.5 bg-white border border-indigo-200 text-indigo-700 rounded-lg hover:bg-indigo-50 transition-colors shadow-xs cursor-pointer"
+                                            className="shrink-0 text-xs font-semibold px-3 py-1.5 bg-bg-white border border-indigo-200 text-indigo-700 rounded-lg hover:bg-indigo-50 transition-colors shadow-xs cursor-pointer"
                                         >
                                             Ganti
                                         </button>
@@ -2256,7 +2256,7 @@ export default function SlipGaji() {
                                     <select
                                         value={configStartDay}
                                         onChange={(e) => setConfigStartDay(Number(e.target.value))}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm font-semibold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm font-semibold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                                     >
                                         {DAY_NAMES.map((name, idx) => (
                                             <option key={idx} value={idx}>{name}</option>
@@ -2270,7 +2270,7 @@ export default function SlipGaji() {
                                     <select
                                         value={configEndDay}
                                         onChange={(e) => setConfigEndDay(Number(e.target.value))}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm font-semibold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm font-semibold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                                     >
                                         {DAY_NAMES.map((name, idx) => (
                                             <option key={idx} value={idx}>{name}</option>

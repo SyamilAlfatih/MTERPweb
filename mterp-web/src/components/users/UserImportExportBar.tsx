@@ -177,7 +177,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
             <div className="p-6 space-y-5 overflow-y-auto">
               {/* Header toggle */}
-              <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl flex items-center justify-between">
+              <div className="p-4 bg-bg-secondary/50 border border-border-light rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-text-primary uppercase block">Sertakan Judul Kolom (Headers)</span>
                   <span className="text-xs text-text-muted block">
@@ -193,7 +193,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                     includeHeaders ? 'bg-primary' : 'bg-slate-300'
                   }`}
                 >
-                  <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-bg-white shadow ring-0 transition duration-200 ease-in-out ${
                     includeHeaders ? 'translate-x-5' : 'translate-x-0'
                   }`} />
                 </button>
@@ -231,7 +231,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                       <label 
                         key={col.key} 
                         className={`flex items-center gap-2 p-2 rounded-lg text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
-                          isChecked ? 'bg-white text-text-primary shadow-xs border border-primary/30' : 'text-text-muted hover:bg-white/60'
+                          isChecked ? 'bg-bg-white text-text-primary shadow-xs border border-primary/30' : 'text-text-muted hover:bg-white/60'
                         }`}
                       >
                         <input 
@@ -377,7 +377,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
               <div className="flex gap-3 pt-2">
                 <button 
                   type="button" 
-                  className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
+                  className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
                   onClick={() => setIsImportModalOpen(false)}
                 >
                   Tutup

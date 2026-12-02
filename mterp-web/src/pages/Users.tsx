@@ -1186,7 +1186,7 @@ export default function Users() {
 
       {/* Main Content Area: Grid View or Table View */}
       {filteredUsers.length === 0 ? (
-        <Card className="py-16 text-center border-2 border-border-light">
+        <Card className="py-16 text-center border border-border-light">
           <div className="w-16 h-16 bg-bg-secondary text-text-muted rounded-2xl flex items-center justify-center mx-auto mb-4 border border-border-light">
             <UsersIcon size={32} />
           </div>
@@ -1211,7 +1211,7 @@ export default function Users() {
             return (
               <Card 
                 key={user._id} 
-                className="!p-5 border-2 border-border-light hover:border-primary/60 transition-[transform,background-color,border-color,color,opacity,box-shadow] relative overflow-hidden group flex flex-col h-full bg-bg-white shadow-sm hover:shadow-md"
+                className="!p-5 border border-border-light hover:border-primary/60 transition-[transform,background-color,border-color,color,opacity,box-shadow] relative overflow-hidden group flex flex-col h-full bg-bg-white shadow-sm hover:shadow-md"
               >
                 {/* Accent line based on role */}
                 <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${
@@ -1222,7 +1222,7 @@ export default function Users() {
                   {/* Top section: Avatar, Full Name & Username */}
                   <div className="flex justify-between items-start mb-3">
                     <div className="flex items-start gap-3 flex-1 min-w-0 pr-2">
-                      <div className="w-12 h-12 rounded-xl bg-bg-secondary text-text-secondary flex items-center justify-center font-black text-lg overflow-hidden shrink-0 border-2 border-border-light shadow-inner">
+                      <div className="w-12 h-12 rounded-xl bg-bg-secondary text-text-secondary flex items-center justify-center font-black text-lg overflow-hidden shrink-0 border border-border-light shadow-inner">
                         {user.profileImage ? (
                           <PhotoView src={getImageUrl(user.profileImage)}>
                             <img src={getImageUrl(user.profileImage)} alt={user.fullName} className="w-full h-full object-cover cursor-pointer" />
@@ -1324,22 +1324,22 @@ export default function Users() {
 
                   {/* BPJS Information Box if available */}
                   {(user.bpjsTk || user.bpjsKesehatan) && (
-                    <div className="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 mb-3 text-xs">
+                    <div className="grid grid-cols-2 gap-2 bg-bg-secondary/50 p-2.5 rounded-xl border border-border-light mb-3 text-xs">
                       <div>
-                        <span className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-text-muted flex items-center gap-1 mb-0.5">
                           <ShieldCheck size={11} className="text-emerald-700" />
                           BPJS TK
                         </span>
-                        <span className="font-mono text-xs font-bold text-slate-800 truncate block select-all" title={user.bpjsTk}>
+                        <span className="font-mono text-xs font-bold text-text-primary truncate block select-all" title={user.bpjsTk}>
                           {user.bpjsTk || '-'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-text-muted flex items-center gap-1 mb-0.5">
                           <HeartHandshake size={11} className="text-sky-600" />
                           BPJS Kes
                         </span>
-                        <span className="font-mono text-xs font-bold text-slate-800 truncate block select-all" title={user.bpjsKesehatan}>
+                        <span className="font-mono text-xs font-bold text-text-primary truncate block select-all" title={user.bpjsKesehatan}>
                           {user.bpjsKesehatan || '-'}
                         </span>
                       </div>
@@ -1479,7 +1479,7 @@ export default function Users() {
 
         {/* Grid View Pagination Footer */}
         {filteredUsers.length > 0 && (
-          <Card className="!p-3.5 border-2 border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 text-xs bg-bg-white shadow-xs">
+          <Card className="!p-3.5 border border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 text-xs bg-bg-white shadow-xs">
             <div className="flex items-center gap-4">
               <span className="text-text-muted font-bold">
                 Menampilkan <span className="font-mono tabular-nums font-black text-text-primary">{filteredUsers.length === 0 ? 0 : (pageSize === -1 ? 1 : (currentPage - 1) * pageSize + 1)}</span>
@@ -1497,7 +1497,7 @@ export default function Users() {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-border-light rounded-lg px-2 py-1 text-xs font-bold font-mono text-text-primary outline-none focus:border-primary cursor-pointer shadow-2xs"
+                  className="bg-bg-white border border-border-light rounded-lg px-2 py-1 text-xs font-bold font-mono text-text-primary outline-none focus:border-primary cursor-pointer shadow-2xs"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -1514,7 +1514,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(1)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Pertama"
                 >
                   <ChevronsLeft size={14} />
@@ -1523,7 +1523,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Sebelumnya"
                 >
                   <ChevronLeft size={14} />
@@ -1537,7 +1537,7 @@ export default function Users() {
                     className={`w-7 h-7 rounded-lg text-xs font-mono tabular-nums font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       currentPage === page
                         ? 'bg-primary text-white shadow-xs'
-                        : 'bg-white border border-border-light text-text-secondary hover:bg-slate-100 hover:text-text-primary shadow-2xs'
+                        : 'bg-bg-white border border-border-light text-text-secondary hover:bg-bg-secondary hover:text-text-primary shadow-2xs'
                     }`}
                   >
                     {page}
@@ -1548,7 +1548,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Berikutnya"
                 >
                   <ChevronRight size={14} />
@@ -1557,7 +1557,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(totalPages)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Terakhir"
                 >
                   <ChevronsRight size={14} />
@@ -1569,9 +1569,9 @@ export default function Users() {
       </div>
       ) : (
         /* TABLE VIEW */
-        <Card className="overflow-hidden border-2 border-border-light shadow-sm flex flex-col bg-bg-white">
+        <Card className="overflow-hidden border border-border-light shadow-sm flex flex-col bg-bg-white">
           {/* Table Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-slate-50 border-b border-border-light">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-bg-secondary/50 border-b border-border-light">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-text-muted">
                 Total:{' '}
@@ -1584,7 +1584,7 @@ export default function Users() {
 
             <div className="flex items-center gap-2">
               {/* Density control */}
-              <div className="flex items-center bg-white border border-border-light rounded-lg p-0.5 shadow-2xs">
+              <div className="flex items-center bg-bg-white border border-border-light rounded-lg p-0.5 shadow-2xs">
                 <span className="text-xs font-bold text-text-muted px-2 select-none">Kerapatan:</span>
                 <button
                   type="button"
@@ -1626,7 +1626,7 @@ export default function Users() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     isColumnDropdownOpen 
                       ? 'bg-slate-900 text-white border-slate-900' 
-                      : 'bg-white text-text-primary border-border-light hover:bg-slate-50'
+                      : 'bg-bg-white text-text-primary border-border-light hover:bg-bg-secondary/50'
                   }`}
                   title="Kelola Kolom yang Ditampilkan"
                 >
@@ -1639,7 +1639,7 @@ export default function Users() {
                 </button>
 
                 {isColumnDropdownOpen && (
-                  <div className="absolute right-0 top-full mt-1.5 w-64 bg-white rounded-xl shadow-xl border-2 border-border-light p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute right-0 top-full mt-1.5 w-64 bg-bg-white rounded-xl shadow-xl border border-border-light p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-border-light">
                       <span className="text-xs font-black text-text-primary uppercase tracking-wider">Tampilan Kolom</span>
                       <div className="flex items-center gap-1.5">
@@ -1672,7 +1672,7 @@ export default function Users() {
                       {DATA_TABLE_COLUMNS.map((col) => (
                         <label
                           key={col.id}
-                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 cursor-pointer text-xs font-medium text-text-primary select-none transition-colors"
+                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-bg-secondary/50 cursor-pointer text-xs font-medium text-text-primary select-none transition-colors"
                         >
                           <input
                             type="checkbox"
@@ -1683,7 +1683,7 @@ export default function Users() {
                                 [col.id]: e.target.checked
                               }));
                             }}
-                            className="rounded border-slate-300 text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
+                            className="rounded border-border-light text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
                           />
                           <span>{col.label}</span>
                         </label>
@@ -1778,13 +1778,13 @@ export default function Users() {
                   return (
                     <tr {...getRowProps(idx)} aria-rowindex={rowNumber} key={user._id} className="group hover:bg-slate-50/80 transition-colors">
                       {/* Sticky 1: # Left-aligned with monospace tabular figures */}
-                      <td {...getCellProps(idx, colIdx++)} className={`sticky left-0 z-10 bg-white group-hover:bg-slate-50 font-mono tabular-nums text-left font-bold text-text-muted w-12 min-w-[48px] max-w-[48px] border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
+                      <td {...getCellProps(idx, colIdx++)} className={`sticky left-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 font-mono tabular-nums text-left font-bold text-text-muted w-12 min-w-[48px] max-w-[48px] border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                         {rowNumber}
                       </td>
 
 
                       {/* Sticky 2: Pekerja / Karyawan */}
-                      <td {...getCellProps(idx, colIdx++)} className={`sticky left-12 z-10 bg-white group-hover:bg-slate-50 text-left min-w-[230px] border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)] border-b focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
+                      <td {...getCellProps(idx, colIdx++)} className={`sticky left-12 z-10 bg-bg-white group-hover:bg-bg-secondary/50 text-left min-w-[230px] border-r border-border-light shadow-[4px_0_8px_-3px_rgba(0,0,0,0.06)] border-b focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                         <div className="flex items-center gap-2.5">
                           <div className={`${DENSITY_CONFIG[tableDensity].avatar} rounded-lg bg-bg-secondary text-text-secondary flex items-center justify-center font-black shrink-0 border border-border-light overflow-hidden`}>
                             {user.profileImage ? (
@@ -1834,7 +1834,7 @@ export default function Users() {
                       {visibleColumns.bpjsTk && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.bpjsTk ? (
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-emerald-500/10 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-500/20 text-xs w-fit">
+                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-text-primary bg-emerald-500/10 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-500/20 text-xs w-fit">
                               <ShieldCheck size={13} className="text-emerald-700 shrink-0" />
                               <span className="tracking-tight select-all">{user.bpjsTk}</span>
                             </div>
@@ -1848,7 +1848,7 @@ export default function Users() {
                       {visibleColumns.bpjsKes && (
                         <td {...getCellProps(idx, colIdx++)} className={`text-left border-b border-border-light focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                           {user.bpjsKesehatan ? (
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-800 bg-sky-500/10 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-500/20 text-xs w-fit">
+                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-text-primary bg-sky-500/10 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-500/20 text-xs w-fit">
                               <HeartHandshake size={13} className="text-sky-600 shrink-0" />
                               <span className="tracking-tight select-all">{user.bpjsKesehatan}</span>
                             </div>
@@ -2044,7 +2044,7 @@ export default function Users() {
                       )}
 
                       {/* Sticky 3: Aksi */}
-                      <td {...getCellProps(idx, colIdx++)} className={`sticky right-0 z-10 bg-white group-hover:bg-slate-50 text-right min-w-[165px] border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)] border-b focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
+                      <td {...getCellProps(idx, colIdx++)} className={`sticky right-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 text-right min-w-[165px] border-l border-border-light shadow-[-4px_0_8px_-3px_rgba(0,0,0,0.06)] border-b focus:ring-2 focus:ring-primary focus:outline-none ${DENSITY_CONFIG[tableDensity].td}`}>
                         <div className="flex items-center justify-end gap-1.5">
                           {!user.isVerified && (
                             <button 
@@ -2093,7 +2093,7 @@ export default function Users() {
           </div>
 
           {/* Table Footer / Pagination */}
-          <div className="p-3.5 bg-slate-50 border-t border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 bg-bg-secondary/50 border-t border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-4">
               <span className="text-text-muted font-bold">
                 Menampilkan <span className="font-mono tabular-nums font-black text-text-primary">{filteredUsers.length === 0 ? 0 : (pageSize === -1 ? 1 : (currentPage - 1) * pageSize + 1)}</span>
@@ -2111,7 +2111,7 @@ export default function Users() {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-border-light rounded-lg px-2 py-1 text-xs font-bold font-mono text-text-primary outline-none focus:border-primary cursor-pointer shadow-2xs"
+                  className="bg-bg-white border border-border-light rounded-lg px-2 py-1 text-xs font-bold font-mono text-text-primary outline-none focus:border-primary cursor-pointer shadow-2xs"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -2129,7 +2129,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(1)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Pertama"
                 >
                   <ChevronsLeft size={14} />
@@ -2138,7 +2138,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Sebelumnya"
                 >
                   <ChevronLeft size={14} />
@@ -2152,7 +2152,7 @@ export default function Users() {
                     className={`w-7 h-7 rounded-lg text-xs font-mono tabular-nums font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       currentPage === page
                         ? 'bg-primary text-white shadow-xs'
-                        : 'bg-white border border-border-light text-text-secondary hover:bg-slate-100 hover:text-text-primary shadow-2xs'
+                        : 'bg-bg-white border border-border-light text-text-secondary hover:bg-bg-secondary hover:text-text-primary shadow-2xs'
                     }`}
                   >
                     {page}
@@ -2163,7 +2163,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Berikutnya"
                 >
                   <ChevronRight size={14} />
@@ -2172,7 +2172,7 @@ export default function Users() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(totalPages)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg-white border border-border-light text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-2xs"
                   title="Halaman Terakhir"
                 >
                   <ChevronsRight size={14} />
@@ -2223,7 +2223,7 @@ export default function Users() {
                     value={newUser.fullName}
                     onChange={(e) => setNewUser({...newUser, fullName: e.target.value})}
                     placeholder="e.g. Budi Santoso"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2234,7 +2234,7 @@ export default function Users() {
                     value={newUser.username}
                     onChange={(e) => setNewUser({...newUser, username: e.target.value})}
                     placeholder="e.g. budi.santoso"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm lowercase"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm lowercase"
                   />
                 </div>
               </div>
@@ -2248,7 +2248,7 @@ export default function Users() {
                     value={newUser.email}
                     onChange={(e) => setNewUser({...newUser, email: e.target.value})}
                     placeholder="budi@mterp.com"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2259,7 +2259,7 @@ export default function Users() {
                     value={newUser.password}
                     onChange={(e) => setNewUser({...newUser, password: e.target.value})}
                     placeholder="Min. 6 karakter"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
               </div>
@@ -2271,7 +2271,7 @@ export default function Users() {
                     required
                     value={newUser.role}
                     onChange={(e) => setNewUser({...newUser, role: e.target.value})}
-                    className="w-full py-2.5 px-3 border-2 border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
+                    className="w-full py-2.5 px-3 border border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
                   >
                     {ROLE_OPTIONS.map(opt => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -2283,7 +2283,7 @@ export default function Users() {
                   <select 
                     value={newUser.employmentType}
                     onChange={(e) => setNewUser({...newUser, employmentType: e.target.value as EmploymentType})}
-                    className="w-full py-2.5 px-3 border-2 border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
+                    className="w-full py-2.5 px-3 border border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
                   >
                     {EMPLOYMENT_TYPE_OPTIONS.map(opt => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -2300,7 +2300,7 @@ export default function Users() {
                     value={newUser.position}
                     onChange={(e) => setNewUser({...newUser, position: e.target.value})}
                     placeholder="e.g. Tukang Cor / Mandor Lapangan"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2310,14 +2310,14 @@ export default function Users() {
                     value={newUser.phone}
                     onChange={(e) => setNewUser({...newUser, phone: e.target.value})}
                     placeholder="081234567890"
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
               </div>
 
               {/* BPJS Sub-section */}
-              <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl space-y-3">
-                <span className="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
+              <div className="p-4 bg-bg-secondary/50 border border-border-light rounded-xl space-y-3">
+                <span className="text-xs font-black text-text-primary uppercase flex items-center gap-1.5">
                   <ShieldCheck size={14} className="text-emerald-700" />
                   Jaminan Sosial (BPJS)
                 </span>
@@ -2329,7 +2329,7 @@ export default function Users() {
                       value={newUser.bpjsTk}
                       onChange={(e) => setNewUser({...newUser, bpjsTk: e.target.value})}
                       placeholder="e.g. 00012345678"
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-white outline-none focus:border-primary"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-bg-white outline-none focus:border-primary"
                     />
                   </div>
                   <div>
@@ -2339,7 +2339,7 @@ export default function Users() {
                       value={newUser.bpjsKesehatan}
                       onChange={(e) => setNewUser({...newUser, bpjsKesehatan: e.target.value})}
                       placeholder="e.g. 00098765432"
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-white outline-none focus:border-primary"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-bg-white outline-none focus:border-primary"
                     />
                   </div>
                 </div>
@@ -2362,7 +2362,7 @@ export default function Users() {
                         ...newUser,
                         emergencyContact: { ...newUser.emergencyContact, name: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                   <div>
@@ -2375,7 +2375,7 @@ export default function Users() {
                         ...newUser,
                         emergencyContact: { ...newUser.emergencyContact, phone: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                   <div>
@@ -2388,7 +2388,7 @@ export default function Users() {
                         ...newUser,
                         emergencyContact: { ...newUser.emergencyContact, relationship: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                 </div>
@@ -2397,7 +2397,7 @@ export default function Users() {
               <div className="flex gap-3 pt-3">
                 <button 
                   type="button" 
-                  className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
+                  className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
                   onClick={() => setIsAddModalOpen(false)}
                 >
                   Batal
@@ -2444,7 +2444,7 @@ export default function Users() {
                     required 
                     value={editFormData.fullName}
                     onChange={(e) => setEditFormData({...editFormData, fullName: e.target.value})}
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2452,7 +2452,7 @@ export default function Users() {
                   <select 
                     value={editFormData.employmentType}
                     onChange={(e) => setEditFormData({...editFormData, employmentType: e.target.value as EmploymentType})}
-                    className="w-full py-2.5 px-3 border-2 border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
+                    className="w-full py-2.5 px-3 border border-border-light rounded-xl text-text-primary text-sm font-bold bg-bg-white focus:border-primary outline-none"
                   >
                     {EMPLOYMENT_TYPE_OPTIONS.map(opt => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -2468,7 +2468,7 @@ export default function Users() {
                     type="text" 
                     value={editFormData.position}
                     onChange={(e) => setEditFormData({...editFormData, position: e.target.value})}
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2477,7 +2477,7 @@ export default function Users() {
                     type="text" 
                     value={editFormData.phone}
                     onChange={(e) => setEditFormData({...editFormData, phone: e.target.value})}
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
               </div>
@@ -2490,7 +2490,7 @@ export default function Users() {
                     type="date" 
                     value={editFormData.contractStartDate}
                     onChange={(e) => setEditFormData({...editFormData, contractStartDate: e.target.value})}
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
                 <div>
@@ -2499,7 +2499,7 @@ export default function Users() {
                     type="date" 
                     value={editFormData.contractEndDate}
                     onChange={(e) => setEditFormData({...editFormData, contractEndDate: e.target.value})}
-                    className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                   />
                 </div>
               </div>
@@ -2510,13 +2510,13 @@ export default function Users() {
                   type="text" 
                   value={editFormData.address}
                   onChange={(e) => setEditFormData({...editFormData, address: e.target.value})}
-                  className="w-full px-3.5 py-2.5 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
+                  className="w-full px-3.5 py-2.5 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-primary outline-none text-sm"
                 />
               </div>
 
               {/* BPJS Sub-section */}
-              <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl space-y-3">
-                <span className="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
+              <div className="p-4 bg-bg-secondary/50 border border-border-light rounded-xl space-y-3">
+                <span className="text-xs font-black text-text-primary uppercase flex items-center gap-1.5">
                   <ShieldCheck size={14} className="text-emerald-700" />
                   Jaminan Sosial (BPJS)
                 </span>
@@ -2528,7 +2528,7 @@ export default function Users() {
                       value={editFormData.bpjsTk}
                       onChange={(e) => setEditFormData({...editFormData, bpjsTk: e.target.value})}
                       placeholder="e.g. 00012345678"
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-white outline-none focus:border-primary"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-bg-white outline-none focus:border-primary"
                     />
                   </div>
                   <div>
@@ -2538,7 +2538,7 @@ export default function Users() {
                       value={editFormData.bpjsKesehatan}
                       onChange={(e) => setEditFormData({...editFormData, bpjsKesehatan: e.target.value})}
                       placeholder="e.g. 00098765432"
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-white outline-none focus:border-primary"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-mono font-bold text-xs bg-bg-white outline-none focus:border-primary"
                     />
                   </div>
                 </div>
@@ -2561,7 +2561,7 @@ export default function Users() {
                         ...editFormData,
                         emergencyContact: { ...editFormData.emergencyContact, name: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                   <div>
@@ -2574,7 +2574,7 @@ export default function Users() {
                         ...editFormData,
                         emergencyContact: { ...editFormData.emergencyContact, phone: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                   <div>
@@ -2587,7 +2587,7 @@ export default function Users() {
                         ...editFormData,
                         emergencyContact: { ...editFormData.emergencyContact, relationship: e.target.value }
                       })}
-                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-red-500"
+                      className="w-full px-3 py-2 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-red-500"
                     />
                   </div>
                 </div>
@@ -2620,7 +2620,7 @@ export default function Users() {
               <div className="flex gap-3 pt-3">
                 <button 
                   type="button" 
-                  className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
+                  className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
                   onClick={() => setIsEditModalOpen(false)}
                 >
                   Batal
@@ -2664,7 +2664,7 @@ export default function Users() {
             </div>
 
             {/* Sub-toolbar */}
-            <div className="p-4 bg-slate-50 border-b border-border-light flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="p-4 bg-bg-secondary/50 border-b border-border-light flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -2677,7 +2677,7 @@ export default function Users() {
                 <button
                   type="button"
                   onClick={autoGenerateUsernames}
-                  className="flex items-center gap-1.5 bg-bg-white text-text-primary border border-border-light text-xs font-bold px-3 py-2 rounded-xl hover:bg-slate-100 cursor-pointer"
+                  className="flex items-center gap-1.5 bg-bg-white text-text-primary border border-border-light text-xs font-bold px-3 py-2 rounded-xl hover:bg-bg-secondary cursor-pointer"
                   title="Otomatis isi username dan email dari Nama Lengkap"
                 >
                   <span>Auto-Usernames</span>
@@ -2685,7 +2685,7 @@ export default function Users() {
                 <button
                   type="button"
                   onClick={autoGeneratePasswords}
-                  className="flex items-center gap-1.5 bg-bg-white text-text-primary border border-border-light text-xs font-bold px-3 py-2 rounded-xl hover:bg-slate-100 cursor-pointer"
+                  className="flex items-center gap-1.5 bg-bg-white text-text-primary border border-border-light text-xs font-bold px-3 py-2 rounded-xl hover:bg-bg-secondary cursor-pointer"
                   title="Otomatis isi password acak yang aman"
                 >
                   <span>Auto-Passwords</span>
@@ -2701,7 +2701,7 @@ export default function Users() {
             <div className="p-4 overflow-auto flex-1">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 text-text-primary font-black uppercase tracking-wider border-b-2 border-border-light">
+                  <tr className="bg-bg-secondary text-text-primary font-black uppercase tracking-wider border-b-2 border-border-light">
                     <th className="py-2.5 px-3 w-12 text-left font-mono tabular-nums">#</th>
                     <th className="py-2.5 px-3 min-w-[160px] text-left">Nama Lengkap *</th>
                     <th className="py-2.5 px-3 min-w-[130px] text-left">Username *</th>
@@ -2720,7 +2720,7 @@ export default function Users() {
                 </thead>
                 <tbody className="divide-y divide-border-light">
                   {bulkRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                    <tr key={idx} className="hover:bg-bg-secondary/50 transition-colors">
                       <td className="py-2 px-3 text-left font-mono tabular-nums font-bold text-text-muted">{idx + 1}</td>
                       <td className="py-2 px-2 text-left">
                         <input 
@@ -2729,7 +2729,7 @@ export default function Users() {
                           placeholder="Nama Lengkap"
                           value={row.fullName}
                           onChange={(e) => updateBulkRow(idx, 'fullName', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2739,7 +2739,7 @@ export default function Users() {
                           placeholder="username"
                           value={row.username}
                           onChange={(e) => updateBulkRow(idx, 'username', e.target.value.toLowerCase())}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-primary lowercase"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-primary lowercase"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2749,7 +2749,7 @@ export default function Users() {
                           placeholder="email@mterp.com"
                           value={row.email}
                           onChange={(e) => updateBulkRow(idx, 'email', e.target.value.toLowerCase())}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-bold text-xs bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2759,14 +2759,14 @@ export default function Users() {
                           placeholder="Min. 6 char"
                           value={row.password}
                           onChange={(e) => updateBulkRow(idx, 'password', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-mono text-xs bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg font-mono text-xs bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
                         <select
                           value={row.role}
                           onChange={(e) => updateBulkRow(idx, 'role', e.target.value)}
-                          className="w-full py-1.5 px-2 border border-border-light rounded-lg text-xs font-bold bg-white outline-none focus:border-primary"
+                          className="w-full py-1.5 px-2 border border-border-light rounded-lg text-xs font-bold bg-bg-white outline-none focus:border-primary"
                         >
                           {ROLE_OPTIONS.map(opt => (
                             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -2777,7 +2777,7 @@ export default function Users() {
                         <select
                           value={row.employmentType}
                           onChange={(e) => updateBulkRow(idx, 'employmentType', e.target.value)}
-                          className="w-full py-1.5 px-2 border border-border-light rounded-lg text-xs font-bold bg-white outline-none focus:border-primary"
+                          className="w-full py-1.5 px-2 border border-border-light rounded-lg text-xs font-bold bg-bg-white outline-none focus:border-primary"
                         >
                           {EMPLOYMENT_TYPE_OPTIONS.map(opt => (
                             <option key={opt.value} value={opt.value}>{opt.label.split(' ')[0]}</option>
@@ -2790,7 +2790,7 @@ export default function Users() {
                           placeholder="Jabatan"
                           value={row.position}
                           onChange={(e) => updateBulkRow(idx, 'position', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2799,7 +2799,7 @@ export default function Users() {
                           placeholder="No BPJS TK"
                           value={row.bpjsTk}
                           onChange={(e) => updateBulkRow(idx, 'bpjsTk', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2808,7 +2808,7 @@ export default function Users() {
                           placeholder="No BPJS Kes"
                           value={row.bpjsKesehatan}
                           onChange={(e) => updateBulkRow(idx, 'bpjsKesehatan', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2817,7 +2817,7 @@ export default function Users() {
                           placeholder="Nama Kontak Darurat"
                           value={row.emergencyContactName}
                           onChange={(e) => updateBulkRow(idx, 'emergencyContactName', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2826,7 +2826,7 @@ export default function Users() {
                           placeholder="No HP Darurat"
                           value={row.emergencyContactPhone}
                           onChange={(e) => updateBulkRow(idx, 'emergencyContactPhone', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-mono tabular-nums font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-2 text-left">
@@ -2835,7 +2835,7 @@ export default function Users() {
                           placeholder="Hubungan"
                           value={row.emergencyContactRel}
                           onChange={(e) => updateBulkRow(idx, 'emergencyContactRel', e.target.value)}
-                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-white outline-none focus:border-primary"
+                          className="w-full px-2.5 py-1.5 border border-border-light rounded-lg text-xs font-bold bg-bg-white outline-none focus:border-primary"
                         />
                       </td>
                       <td className="py-2 px-3 text-right">
@@ -2857,7 +2857,7 @@ export default function Users() {
 
             {/* Results Feedback Banner */}
             {bulkResult && (
-              <div className="p-4 bg-slate-50 border-t border-border-light flex flex-col gap-1 shrink-0">
+              <div className="p-4 bg-bg-secondary/50 border-t border-border-light flex flex-col gap-1 shrink-0">
                 <div className="flex items-center gap-2">
                   <CheckCircle size={16} className="text-emerald-700" />
                   <span className="text-xs font-black text-text-primary">
@@ -2875,10 +2875,10 @@ export default function Users() {
             )}
 
             {/* Footer */}
-            <div className="p-4 bg-slate-100 border-t-2 border-border-light flex justify-end gap-3 shrink-0">
+            <div className="p-4 bg-bg-secondary border-t-2 border-border-light flex justify-end gap-3 shrink-0">
               <button
                 type="button"
-                className="px-5 py-3 bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-slate-50 uppercase tracking-wider"
+                className="px-5 py-3 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary/50 uppercase tracking-wider"
                 onClick={() => setIsQuickAddModalOpen(false)}
               >
                 Tutup
@@ -2927,7 +2927,7 @@ export default function Users() {
                   <select 
                     value={editRole}
                     onChange={(e) => setEditRole(e.target.value)}
-                    className="w-full py-3.5 pr-10 pl-4 border-2 border-border-light rounded-xl text-text-primary text-sm font-black cursor-pointer appearance-none outline-none bg-bg-white focus:border-primary shadow-sm"
+                    className="w-full py-3.5 pr-10 pl-4 border border-border-light rounded-xl text-text-primary text-sm font-black cursor-pointer appearance-none outline-none bg-bg-white focus:border-primary shadow-sm"
                   >
                     {ROLE_OPTIONS.map(opt => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -2938,7 +2938,7 @@ export default function Users() {
               </div>
               
               <div className="flex gap-3 pt-2">
-                <button type="button" className="flex-1 py-4 bg-bg-white border-2 border-border-light rounded-xl text-sm font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" onClick={() => setIsEditRoleModalOpen(false)}>Batal</button>
+                <button type="button" className="flex-1 py-4 bg-bg-white border border-border-light rounded-xl text-sm font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" onClick={() => setIsEditRoleModalOpen(false)}>Batal</button>
                 <button type="button" className="flex-[2] py-4 bg-primary text-white border-none rounded-xl text-sm font-black cursor-pointer shadow-lg shadow-primary/20 hover:bg-primary/90 uppercase tracking-wider" onClick={handleSaveRole}>Simpan Role</button>
               </div>
             </div>
@@ -2990,7 +2990,7 @@ export default function Users() {
 
             <div className="p-6 space-y-5">
               {/* User Target Card */}
-              <div className="p-3.5 bg-slate-50 border-2 border-border-light rounded-2xl flex items-center justify-between gap-3">
+              <div className="p-3.5 bg-bg-secondary/50 border border-border-light rounded-2xl flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-black text-sm shrink-0">
                     {resetTargetUser.fullName?.charAt(0)?.toUpperCase() || 'U'}
@@ -3068,7 +3068,7 @@ export default function Users() {
                   <button
                     type="button"
                     onClick={() => setIsResetPasswordModalOpen(false)}
-                    className="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs uppercase tracking-wider rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
+                    className="w-full py-3.5 bg-bg-secondary hover:bg-slate-200 text-text-primary font-black text-xs uppercase tracking-wider rounded-xl transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                   >
                     Selesai & Tutup
                   </button>
@@ -3140,7 +3140,7 @@ export default function Users() {
                         placeholder="Minimal 6 karakter..."
                         value={customPassword}
                         onChange={(e) => setCustomPassword(e.target.value)}
-                        className="w-full pl-3.5 pr-10 py-3 border-2 border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-amber-500 outline-none text-sm font-mono"
+                        className="w-full pl-3.5 pr-10 py-3 border border-border-light rounded-xl font-bold text-text-primary bg-bg-white focus:border-amber-500 outline-none text-sm font-mono"
                         minLength={6}
                       />
                       <button
@@ -3160,7 +3160,7 @@ export default function Users() {
                     <button 
                       type="button" 
                       disabled={isResettingPassword}
-                      className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider disabled:opacity-50" 
+                      className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider disabled:opacity-50" 
                       onClick={() => setIsResetPasswordModalOpen(false)}
                     >
                       Batal

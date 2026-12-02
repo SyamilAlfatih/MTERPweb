@@ -91,7 +91,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
       {/* Printable Sheet Container */}
       <div className="flex-1 p-6 flex justify-center">
         <div
-          className={`bg-white text-slate-900 shadow-2xl p-8 rounded-lg print:rounded-none print:shadow-none print:p-0 print-sheet ${
+          className={`bg-bg-white text-text-primary shadow-2xl p-8 rounded-lg print:rounded-none print:shadow-none print:p-0 print-sheet ${
             paperSize === 'A3' ? 'w-[1400px] max-w-full' : 'w-[1050px] max-w-full'
           }`}
         >
@@ -99,10 +99,10 @@ export const PrintView: React.FC<PrintViewProps> = ({
           <div className="border-b-2 border-slate-900 pb-4 mb-4">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <div className="text-xs font-bold uppercase tracking-widest text-text-muted">
                   MTERP Construction ERP System
                 </div>
-                <h1 className="text-xl font-black text-slate-900 uppercase tracking-tight mt-0.5">
+                <h1 className="text-xl font-black text-text-primary uppercase tracking-tight mt-0.5">
                   MASTER PROJECT SCHEDULE (JADWAL INDUK PROYEK)
                 </h1>
                 <div className="text-sm font-semibold text-blue-800 mt-0.5">
@@ -110,7 +110,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
                 </div>
               </div>
 
-              <div className="text-right text-xs text-slate-600 space-y-0.5">
+              <div className="text-right text-xs text-text-secondary space-y-0.5">
                 <div>Lokasi: <strong>{project?.location || '-'}</strong></div>
                 <div>Tanggal Cetak: <strong>{todayStr}</strong></div>
                 <div>Status Jadwal: <strong className="text-emerald-700">Official Baseline</strong></div>
@@ -119,21 +119,21 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
             {/* Project Key Metrics Summary Bar */}
             {summary && (
-              <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-4 gap-2 text-xs bg-slate-50 p-2.5 rounded border">
+              <div className="mt-3 pt-3 border-t border-border-light grid grid-cols-4 gap-2 text-xs bg-bg-secondary/50 p-2.5 rounded border">
                 <div>
-                  <span className="text-slate-500 block text-xs uppercase font-bold">Total Durasi</span>
-                  <span className="font-bold text-slate-800">{summary.totalDurationDays} Hari Kerja</span>
+                  <span className="text-text-muted block text-xs uppercase font-bold">Total Durasi</span>
+                  <span className="font-bold text-text-primary">{summary.totalDurationDays} Hari Kerja</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-xs uppercase font-bold">Kemajuan Fisik</span>
+                  <span className="text-text-muted block text-xs uppercase font-bold">Kemajuan Fisik</span>
                   <span className="font-bold text-blue-700">{summary.overallPercentComplete}%</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-xs uppercase font-bold">Total Pekerjaan</span>
-                  <span className="font-bold text-slate-800">{summary.totalTasks} Items</span>
+                  <span className="text-text-muted block text-xs uppercase font-bold">Total Pekerjaan</span>
+                  <span className="font-bold text-text-primary">{summary.totalTasks} Items</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-xs uppercase font-bold">Lintasan Kritis</span>
+                  <span className="text-text-muted block text-xs uppercase font-bold">Lintasan Kritis</span>
                   <span className="font-bold text-rose-600">{summary.criticalTasksCount} Tasks (CPM)</span>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
           {/* Schedule Table */}
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse border border-slate-300">
+            <table className="w-full text-left text-xs border-collapse border border-border-light">
               <thead>
                 <tr className="bg-slate-900 text-white font-bold uppercase text-xs">
                   <th className="p-1.5 border border-slate-800 text-center w-8">#</th>
@@ -157,7 +157,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
                   <th className="p-1.5 border border-slate-800 text-center w-16">Kritis</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 font-sans">
+              <tbody className="divide-y divide-border-light font-sans">
                 {tasks.map((task, idx) => {
                   const sDate = task.startDate ? task.startDate.slice(0, 10) : '-';
                   const fDate = task.finishDate ? task.finishDate.slice(0, 10) : '-';
@@ -167,37 +167,37 @@ export const PrintView: React.FC<PrintViewProps> = ({
                       key={task._id}
                       className={
                         task.isSummary
-                          ? 'bg-slate-100 font-bold text-slate-900'
+                          ? 'bg-bg-secondary font-bold text-text-primary'
                           : task.isCritical
-                          ? 'bg-rose-50/40 text-slate-900'
-                          : 'hover:bg-slate-50'
+                          ? 'bg-rose-50/40 text-text-primary'
+                          : 'hover:bg-bg-secondary/50'
                       }
                     >
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs text-slate-500">
+                      <td className="p-1.5 border border-border-light text-center font-mono text-xs text-text-muted">
                         {idx + 1}
                       </td>
-                      <td className="p-1.5 border border-slate-300 font-mono text-xs text-slate-600">
+                      <td className="p-1.5 border border-border-light font-mono text-xs text-text-secondary">
                         {task.wbsCode || '-'}
                       </td>
-                      <td className="p-1.5 border border-slate-300">
+                      <td className="p-1.5 border border-border-light">
                         <div style={{ paddingLeft: `${Math.max(0, (task.outlineLevel || 1) - 1) * 16}px` }}>
                           {task.isMilestone && <span className="font-bold text-amber-700 mr-1">◆</span>}
                           <span>{task.name}</span>
                         </div>
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono">
+                      <td className="p-1.5 border border-border-light text-center font-mono">
                         {task.isMilestone ? '0d' : `${task.duration}d`}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs">
+                      <td className="p-1.5 border border-border-light text-center font-mono text-xs">
                         {sDate}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono text-xs">
+                      <td className="p-1.5 border border-border-light text-center font-mono text-xs">
                         {fDate}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center font-mono">
+                      <td className="p-1.5 border border-border-light text-center font-mono">
                         {task.percentComplete || 0}%
                       </td>
-                      <td className="p-1.5 border border-slate-300 font-mono text-xs text-slate-600">
+                      <td className="p-1.5 border border-border-light font-mono text-xs text-text-secondary">
                         {(task.predecessors || [])
                           .map(p => {
                             const pt = tasks.find(t => t._id === (typeof p.taskId === 'string' ? p.taskId : p.taskId?._id));
@@ -206,10 +206,10 @@ export const PrintView: React.FC<PrintViewProps> = ({
                           .filter(Boolean)
                           .join(', ') || '-'}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-right font-mono text-xs">
+                      <td className="p-1.5 border border-border-light text-right font-mono text-xs">
                         {task.plannedCost ? `Rp ${task.plannedCost.toLocaleString('id-ID')}` : '-'}
                       </td>
-                      <td className="p-1.5 border border-slate-300 text-center">
+                      <td className="p-1.5 border border-border-light text-center">
                         {task.isCritical ? (
                           <span className="font-bold text-rose-600 text-xs">CRITICAL</span>
                         ) : (
@@ -226,8 +226,8 @@ export const PrintView: React.FC<PrintViewProps> = ({
           {/* Legend and Signature Blocks */}
           <div className="mt-8 pt-4 border-t-2 border-slate-900 break-inside-avoid">
             {/* Legend */}
-            <div className="flex items-center gap-6 text-xs text-slate-600 mb-6">
-              <span className="font-bold uppercase text-slate-900">Keterangan:</span>
+            <div className="flex items-center gap-6 text-xs text-text-secondary mb-6">
+              <span className="font-bold uppercase text-text-primary">Keterangan:</span>
               <div className="flex items-center gap-1.5">
                 <div className="w-3 h-3 bg-blue-600 rounded-xs" />
                 <span>Pekerjaan Normal</span>
@@ -248,25 +248,25 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
             {/* Formal Approval Signature Block */}
             <div className="grid grid-cols-3 gap-8 text-center text-xs">
-              <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
-                <div className="font-bold text-slate-700">Dipersiapkan Oleh:</div>
-                <div className="text-xs text-slate-500 mb-16">Site Engineer / Scheduler</div>
+              <div className="border border-border-light p-4 rounded bg-slate-50/50">
+                <div className="font-bold text-text-secondary">Dipersiapkan Oleh:</div>
+                <div className="text-xs text-text-muted mb-16">Site Engineer / Scheduler</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-text-primary mt-1">( ........................................ )</div>
               </div>
 
-              <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
-                <div className="font-bold text-slate-700">Diperiksa Oleh:</div>
-                <div className="text-xs text-slate-500 mb-16">Project Manager / Site Manager</div>
+              <div className="border border-border-light p-4 rounded bg-slate-50/50">
+                <div className="font-bold text-text-secondary">Diperiksa Oleh:</div>
+                <div className="text-xs text-text-muted mb-16">Project Manager / Site Manager</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-text-primary mt-1">( ........................................ )</div>
               </div>
 
-              <div className="border border-slate-300 p-4 rounded bg-slate-50/50">
-                <div className="font-bold text-slate-700">Disetujui Oleh:</div>
-                <div className="text-xs text-slate-500 mb-16">Direksi / Konsultan Pengawas</div>
+              <div className="border border-border-light p-4 rounded bg-slate-50/50">
+                <div className="font-bold text-text-secondary">Disetujui Oleh:</div>
+                <div className="text-xs text-text-muted mb-16">Direksi / Konsultan Pengawas</div>
                 <div className="border-b border-slate-400 mx-6" />
-                <div className="text-xs font-bold text-slate-800 mt-1">( ........................................ )</div>
+                <div className="text-xs font-bold text-text-primary mt-1">( ........................................ )</div>
               </div>
             </div>
           </div>

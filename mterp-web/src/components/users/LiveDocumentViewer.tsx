@@ -460,7 +460,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
                   transform: `translate(${pan.x}px, ${pan.y}px)`,
                 }}
               >
-                <div className="relative shadow-2xl rounded-lg overflow-hidden bg-white max-h-[82vh] max-w-[85vw] flex items-center justify-center">
+                <div className="relative shadow-2xl rounded-lg overflow-hidden bg-bg-white max-h-[82vh] max-w-[85vw] flex items-center justify-center">
                   <canvas ref={canvasRef} className="block select-none max-h-[82vh] max-w-[85vw] object-contain" />
                 </div>
               </div>
@@ -629,7 +629,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
           )}
         </div>
 
-        <div className="text-xs text-slate-500 font-medium">
+        <div className="text-xs text-text-muted font-medium">
           Gunakan <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">Esc</kbd> untuk menutup, <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">←</kbd> <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">→</kbd> pindah dokumen
         </div>
       </div>

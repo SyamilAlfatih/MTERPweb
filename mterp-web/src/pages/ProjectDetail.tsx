@@ -886,7 +886,7 @@ export default function ProjectDetail() {
               <span className="text-3xl font-black text-text-primary tracking-tight font-mono">{progress}%</span>
               <span className="text-xs text-text-muted">Rencana: {plannedProgressAtToday}%</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
                 className="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500"
                 style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
@@ -918,7 +918,7 @@ export default function ProjectDetail() {
               <span className="text-text-muted">Realisasi:</span>
               <span className="font-semibold text-text-primary">{formatRupiah(totalActualCost)} ({budgetUtilizationPct}%)</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
                 className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500 ${costVariance > 0 ? 'bg-rose-500' : 'bg-blue-600'}`}
                 style={{ width: `${Math.min(100, Math.max(0, Number(budgetUtilizationPct)))}%` }}
@@ -983,7 +983,7 @@ export default function ProjectDetail() {
                 {remainingDays !== null && remainingDays > 0 ? 'tersisa' : ''}
               </span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
                 className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500"
                 style={{ width: `${elapsedPct}%` }}
@@ -1823,7 +1823,7 @@ export default function ProjectDetail() {
                               ? 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
                               : t.priority === 'medium'
                               ? 'bg-blue-500/10 text-blue-600 border border-blue-500/20'
-                              : 'bg-slate-500/10 text-slate-600 border border-slate-500/20'
+                              : 'bg-slate-500/10 text-text-secondary border border-slate-500/20'
                           }`}>
                             {t.priority || 'normal'}
                           </span>
@@ -1986,14 +1986,14 @@ export default function ProjectDetail() {
             <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-slate-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-text-secondary flex items-center justify-center">
                     <Wrench size={20} />
                   </div>
-                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-bg-secondary text-text-secondary dark:bg-slate-800 dark:text-slate-300 border border-border-light">
                     Inventaris
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-text-primary m-0 mb-1 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors">
+                <h4 className="text-sm font-bold text-text-primary m-0 mb-1 group-hover:text-text-secondary dark:group-hover:text-slate-300 transition-colors">
                   Inventaris Alat & Mesin
                 </h4>
                 <p className="text-xs text-text-muted m-0 leading-relaxed mb-4">

@@ -168,7 +168,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
     >
       <div
         ref={modalRef}
-        className="w-full max-w-4xl bg-bg-white dark:bg-slate-900 border border-border-light dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
+        className="w-full max-w-4xl bg-bg-bg-white border border-border-light dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-light dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80">
@@ -250,7 +250,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                 className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   isDragging
                     ? 'border-primary bg-primary/5 scale-[1.005]'
-                    : 'border-slate-300 dark:border-slate-700 hover:border-primary/60 hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
+                    : 'border-border-light hover:border-primary/60 hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
                 }`}
               >
                 <input
@@ -312,7 +312,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
           ) : (
             <div className="space-y-4">
               {/* Top Summary Bar */}
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-border-light">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 bg-bg-secondary rounded-xl border border-border-light">
                 <div className="flex items-center gap-2.5">
                   <button
                     onClick={() => setStep('upload')}
@@ -389,7 +389,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
               </div>
 
               {/* Import Mode Selection */}
-              <div className="p-3.5 rounded-xl border border-border-light bg-bg-white dark:bg-slate-900 space-y-2">
+              <div className="p-3.5 rounded-xl border border-border-light bg-bg-bg-white space-y-2">
                 <span className="text-xs font-bold text-text-primary block">
                   Pilih Penanganan Duplikat:
                 </span>
@@ -398,7 +398,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       importMode === 'skip'
                         ? 'border-primary bg-primary/[0.04] ring-1 ring-primary/40'
-                        : 'border-border-light hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        : 'border-border-light hover:bg-bg-secondary/50 dark:hover:bg-slate-800/40'
                     }`}
                   >
                     <input
@@ -421,7 +421,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       importMode === 'update'
                         ? 'border-primary bg-primary/[0.04] ring-1 ring-primary/40'
-                        : 'border-border-light hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        : 'border-border-light hover:bg-bg-secondary/50 dark:hover:bg-slate-800/40'
                     }`}
                   >
                     <input
@@ -444,7 +444,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                     className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       importMode === 'insert'
                         ? 'border-primary bg-primary/[0.04] ring-1 ring-primary/40'
-                        : 'border-border-light hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        : 'border-border-light hover:bg-bg-secondary/50 dark:hover:bg-slate-800/40'
                     }`}
                   >
                     <input
@@ -482,7 +482,7 @@ export default function ToolsExcelImportModal({ isOpen, onClose, onSuccess }: To
                         <th className="py-2 px-2.5 min-w-[150px]">Catatan</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y border-border-light bg-bg-white dark:bg-slate-900">
+                    <tbody className="divide-y border-border-light bg-bg-bg-white">
                       {displayedRows.length === 0 ? (
                         <tr>
                           <td colSpan={9} className="py-8 text-center text-text-muted text-xs">

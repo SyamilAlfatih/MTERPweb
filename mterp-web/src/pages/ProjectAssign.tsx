@@ -50,7 +50,7 @@ function Avatar({ user }: { user: Worker }) {
     .toUpperCase()
     .slice(0, 2);
   return (
-    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-border-light bg-bg-secondary flex items-center justify-center font-bold text-sm text-text-secondary">
+    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-border-light bg-bg-secondary flex items-center justify-center font-bold text-sm text-text-secondary">
       {user.profileImage ? (
         <PhotoView src={getImageUrl(user.profileImage)}>
           <img src={getImageUrl(user.profileImage)} alt={user.fullName} className="w-full h-full object-cover cursor-pointer" />
@@ -217,7 +217,7 @@ export default function ProjectAssign() {
                 placeholder="Search projects…"
                 value={projectSearch}
                 onChange={(e) => setProjectSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-3 border-2 border-border-light rounded-xl text-sm font-medium bg-bg-white text-text-primary outline-none focus:border-primary transition-colors"
+                className="w-full pl-9 pr-4 py-3 border border-border-light rounded-xl text-sm font-medium bg-bg-white text-text-primary outline-none focus:border-primary transition-colors"
               />
             </div>
 
@@ -359,7 +359,7 @@ export default function ProjectAssign() {
                   placeholder="Search workers by name, username, or role…"
                   value={workerSearch}
                   onChange={(e) => setWorkerSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-3 border-2 border-border-light rounded-xl text-sm font-medium bg-bg-white text-text-primary outline-none focus:border-primary transition-colors"
+                  className="w-full pl-9 pr-4 py-3 border border-border-light rounded-xl text-sm font-medium bg-bg-white text-text-primary outline-none focus:border-primary transition-colors"
                 />
               </div>
 

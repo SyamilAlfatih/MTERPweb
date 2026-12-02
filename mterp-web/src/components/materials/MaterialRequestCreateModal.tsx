@@ -285,12 +285,12 @@ export function MaterialRequestCreateModal({
               className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 prMode === 'RAB'
                   ? 'border-primary bg-primary/5 ring-2 ring-primary/20 shadow-xs'
-                  : 'border-border-light bg-bg-white hover:border-slate-300'
+                  : 'border-border-light bg-bg-white hover:border-border-light'
               }`}
             >
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                  prMode === 'RAB' ? 'bg-primary text-white shadow-2xs' : 'bg-slate-100 text-slate-500'
+                  prMode === 'RAB' ? 'bg-primary text-white shadow-2xs' : 'bg-bg-secondary text-text-muted'
                 }`}
               >
                 <Layers size={18} />
@@ -300,7 +300,7 @@ export function MaterialRequestCreateModal({
                   <span className="text-xs font-black text-text-primary">Berbasis RAB (RAB-Based)</span>
                   <span
                     className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
-                      prMode === 'RAB' ? 'bg-primary/10 text-primary' : 'bg-slate-100 text-slate-500'
+                      prMode === 'RAB' ? 'bg-primary/10 text-primary' : 'bg-bg-secondary text-text-muted'
                     }`}
                   >
                     Terkontrol Anggaran
@@ -318,12 +318,12 @@ export function MaterialRequestCreateModal({
               className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 prMode === 'NON_RAB'
                   ? 'border-amber-500 bg-amber-500/5 ring-2 ring-amber-500/20 shadow-xs'
-                  : 'border-border-light bg-bg-white hover:border-slate-300'
+                  : 'border-border-light bg-bg-white hover:border-border-light'
               }`}
             >
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                  prMode === 'NON_RAB' ? 'bg-amber-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-500'
+                  prMode === 'NON_RAB' ? 'bg-amber-600 text-white shadow-2xs' : 'bg-bg-secondary text-text-muted'
                 }`}
               >
                 <Package size={18} />
@@ -333,7 +333,7 @@ export function MaterialRequestCreateModal({
                   <span className="text-xs font-black text-text-primary">Non-RAB (Kustom / Operasional)</span>
                   <span
                     className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
-                      prMode === 'NON_RAB' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500'
+                      prMode === 'NON_RAB' ? 'bg-amber-100 text-amber-800' : 'bg-bg-secondary text-text-muted'
                     }`}
                   >
                     Bebas / Fleksibel
@@ -443,7 +443,7 @@ export function MaterialRequestCreateModal({
               PR ini akan langsung didistribusikan secara otomatis ke personil berwenang tanpa perlu penugasan manual satu per satu:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
-              <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-bg-white border border-blue-100 flex items-center gap-2">
                 <UserCheck size={14} className="text-blue-600 shrink-0" />
                 <div className="min-w-0">
                   <span className="text-xs font-bold text-text-muted uppercase block">1. Tinjau QC / SPV</span>
@@ -455,7 +455,7 @@ export function MaterialRequestCreateModal({
                 </div>
               </div>
 
-              <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-bg-white border border-blue-100 flex items-center gap-2">
                 <ShieldCheck size={14} className="text-indigo-600 shrink-0" />
                 <div className="min-w-0">
                   <span className="text-xs font-bold text-text-muted uppercase block">2. Approval Ops</span>
@@ -467,7 +467,7 @@ export function MaterialRequestCreateModal({
                 </div>
               </div>
 
-              <div className="p-2 rounded-lg bg-white border border-blue-100 flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-bg-white border border-blue-100 flex items-center gap-2">
                 <DollarSign size={14} className="text-emerald-700 shrink-0" />
                 <div className="min-w-0">
                   <span className="text-xs font-bold text-text-muted uppercase block">3. Approval Keuangan</span>
@@ -494,7 +494,7 @@ export function MaterialRequestCreateModal({
             )}
 
             {isOwner && showOwnerOverridePrApprovers && (
-              <div className="p-3 mt-2 rounded-lg bg-white border border-border-light grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="p-3 mt-2 rounded-lg bg-bg-white border border-border-light grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div>
                   <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Override QC / SPV</label>
                   <select
@@ -576,7 +576,7 @@ export function MaterialRequestCreateModal({
             <div className="border border-border-light rounded-xl overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
+                  <tr className="bg-bg-secondary/50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                     <th className="py-2.5 px-2 w-8 text-center">No</th>
                     <th className="py-2.5 px-2 w-48">Tipe / Sumber</th>
                     <th className="py-2.5 px-2 min-w-[160px]">Nama Material *</th>
@@ -606,7 +606,7 @@ export function MaterialRequestCreateModal({
                                   className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                     isRabRow
                                       ? 'bg-primary text-white shadow-2xs'
-                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                      : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                                   }`}
                                 >
                                   RAB
@@ -617,7 +617,7 @@ export function MaterialRequestCreateModal({
                                   className={`px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                     !isRabRow
                                       ? 'bg-amber-600 text-white shadow-2xs'
-                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                      : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                                   }`}
                                 >
                                   Non-RAB

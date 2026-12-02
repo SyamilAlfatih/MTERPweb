@@ -192,15 +192,15 @@ export const TaskTable: React.FC<TaskTableProps> = ({
     <div
       ref={scrollRef}
       onScroll={onScroll}
-      className="task-table-wrapper flex-1 overflow-x-auto overflow-y-auto bg-white select-none border-r border-slate-300"
+      className="task-table-wrapper flex-1 overflow-x-auto overflow-y-auto bg-bg-white select-none border-r border-border-light"
       style={{ height: '100%' }}
     >
       <div style={{ width: totalTableWidth, minWidth: '100%' }}>
         {/* Table Header */}
-        <div className="sticky top-0 z-20 flex bg-gradient-to-b from-slate-50 to-slate-100 border-b border-slate-300 text-xs font-semibold text-slate-700 h-[50px] shadow-xs">
+        <div className="sticky top-0 z-20 flex bg-gradient-to-b from-slate-50 to-slate-100 border-b border-border-light text-xs font-semibold text-text-secondary h-[50px] shadow-xs">
           {/* Multi-selection Checkbox Header */}
           <div
-            className="flex items-center justify-center border-r border-slate-300 bg-slate-100 shrink-0"
+            className="flex items-center justify-center border-r border-border-light bg-bg-secondary shrink-0"
             style={{ width: 36, minWidth: 36 }}
           >
             <input
@@ -211,14 +211,14 @@ export const TaskTable: React.FC<TaskTableProps> = ({
               }}
               onChange={handleToggleSelectAll}
               aria-label="Select all tasks"
-              className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+              className="w-3.5 h-3.5 rounded border-border-light text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
             />
           </div>
 
           {visibleColumns.map(col => (
             <div
               key={col.id}
-              className={`relative flex items-center px-2 border-r border-slate-200 uppercase tracking-wider text-xs font-bold text-slate-700 truncate ${
+              className={`relative flex items-center px-2 border-r border-border-light uppercase tracking-wider text-xs font-bold text-text-secondary truncate ${
                 col.align === 'right' ? 'justify-end text-right' : col.align === 'center' ? 'justify-center text-center' : 'justify-start text-left'
               }`}
               style={{ width: col.width, minWidth: col.width }}
@@ -234,7 +234,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
         </div>
 
         {/* Table Rows */}
-        <div className="task-table-body divide-y divide-slate-100">
+        <div className="task-table-body divide-y divide-border-light">
           {visibleTasks.map((task, rowIdx) => {
             const isSelected = selectedTaskIds.includes(task._id);
             const isCollapsed = collapsedTaskIds.has(task._id);
@@ -245,18 +245,18 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                 key={task._id}
                 onClick={e => onSelectTask(task._id, e.ctrlKey || e.metaKey)}
                 onContextMenu={e => onContextMenu(e, task._id)}
-                className={`flex h-10 text-xs transition-colors items-center border-b border-slate-200 cursor-pointer ${
+                className={`flex h-10 text-xs transition-colors items-center border-b border-border-light cursor-pointer ${
                   isSelected
                     ? 'bg-blue-50/80 text-blue-950 font-medium border-l-2 border-l-blue-500'
                     : rowIdx % 2 === 1
                     ? 'bg-slate-50/60 hover:bg-blue-50/50'
-                    : 'bg-white hover:bg-blue-50/50'
-                } ${task.isSummary ? 'font-semibold text-slate-900 bg-slate-50/40' : 'text-slate-700'}`}
+                    : 'bg-bg-white hover:bg-blue-50/50'
+                } ${task.isSummary ? 'font-semibold text-text-primary bg-slate-50/40' : 'text-text-secondary'}`}
               >
                 {/* Row Checkbox */}
                 <div
                   onClick={e => e.stopPropagation()}
-                  className="flex items-center justify-center border-r border-slate-200 shrink-0 h-full"
+                  className="flex items-center justify-center border-r border-border-light shrink-0 h-full"
                   style={{ width: 36, minWidth: 36 }}
                 >
                   <input
@@ -264,7 +264,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                     checked={isSelected}
                     onChange={() => onSelectTask(task._id, true)}
                     aria-label={`Select task ${task.name}`}
-                    className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+                    className="w-3.5 h-3.5 rounded border-border-light text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
                   />
                 </div>
                 {visibleColumns.map(col => {
@@ -274,7 +274,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                     <div
                       key={col.id}
                       onDoubleClick={() => handleCellDoubleClick(task, col.id)}
-                      className={`h-full flex items-center px-2 border-r border-slate-200 truncate ${
+                      className={`h-full flex items-center px-2 border-r border-border-light truncate ${
                         col.align === 'right'
                           ? 'justify-end'
                           : col.align === 'center'
@@ -292,7 +292,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                             onChange={e => setEditValue(e.target.value)}
                             onBlur={commitCellEdit}
                             onKeyDown={handleKeyDown}
-                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-white"
+                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-bg-white"
                           />
                         ) : col.id === 'plannedCost' ? (
                           <input
@@ -306,7 +306,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                             }}
                             onBlur={commitCellEdit}
                             onKeyDown={handleKeyDown}
-                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-white font-mono text-right"
+                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-bg-white font-mono text-right"
                           />
                         ) : (
                           <input
@@ -316,7 +316,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                             onChange={e => setEditValue(e.target.value)}
                             onBlur={commitCellEdit}
                             onKeyDown={handleKeyDown}
-                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-white"
+                            className="w-full h-7 px-1 text-xs border border-blue-500 rounded outline-none bg-bg-white"
                           />
                         )
                       ) : (
@@ -371,7 +371,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'wbsCode':
                               return (
-                                <span className="font-mono text-xs bg-slate-100/90 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200/70 font-medium">
+                                <span className="font-mono text-xs bg-slate-100/90 text-text-secondary px-1.5 py-0.5 rounded border border-slate-200/70 font-medium">
                                   {task.wbsCode}
                                 </span>
                               );
@@ -386,7 +386,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                         e.stopPropagation();
                                         onToggleCollapse(task._id);
                                       }}
-                                      className="p-0.5 mr-1 hover:bg-slate-200 rounded text-slate-600 transition-colors"
+                                      className="p-0.5 mr-1 hover:bg-slate-200 rounded text-text-secondary transition-colors"
                                     >
                                       {isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                                     </button>
@@ -413,21 +413,21 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'duration':
                               return (
-                                <span className="font-mono text-slate-600">
+                                <span className="font-mono text-text-secondary">
                                   {task.isMilestone ? '0 days' : `${task.duration} ${task.duration === 1 ? 'day' : 'days'}`}
                                 </span>
                               );
 
                             case 'startDate':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.startDate ? task.startDate.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'finishDate':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.finishDate ? task.finishDate.slice(0, 10) : '-'}
                                 </span>
                               );
@@ -454,7 +454,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                 })
                                 .filter(Boolean)
                                 .join(', ');
-                              return <span className="font-mono text-xs text-slate-600 truncate">{predsStr || '-'}</span>;
+                              return <span className="font-mono text-xs text-text-secondary truncate">{predsStr || '-'}</span>;
                             }
 
                             case 'resources': {
@@ -464,40 +464,40 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                                   return 'User';
                                 })
                                 .join(', ');
-                              return <span className="text-slate-600 truncate">{resStr || '-'}</span>;
+                              return <span className="text-text-secondary truncate">{resStr || '-'}</span>;
                             }
 
                             case 'plannedCost':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.plannedCost ? `Rp ${task.plannedCost.toLocaleString('id-ID')}` : 'Rp 0'}
                                 </span>
                               );
 
                             case 'plannedWork':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.plannedWork !== undefined ? `${task.plannedWork} hrs` : '-'}
                                 </span>
                               );
 
                             case 'totalFloat':
                               return (
-                                <span className={`font-mono text-xs ${task.isCritical ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
+                                <span className={`font-mono text-xs ${task.isCritical ? 'text-rose-600 font-bold' : 'text-text-secondary'}`}>
                                   {task.totalFloat !== undefined ? `${task.totalFloat}d` : '-'}
                                 </span>
                               );
 
                             case 'freeFloat':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.freeFloat !== undefined ? `${task.freeFloat}d` : '-'}
                                 </span>
                               );
 
                             case 'deadlineDate':
                               return (
-                                <span className={`font-mono text-xs ${task.isDeadlineMissed ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
+                                <span className={`font-mono text-xs ${task.isDeadlineMissed ? 'text-rose-600 font-bold' : 'text-text-secondary'}`}>
                                   {task.deadlineDate ? task.deadlineDate.slice(0, 10) : '-'}
                                 </span>
                               );
@@ -513,49 +513,49 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'constraintDate':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.constraintDate ? task.constraintDate.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'taskType':
                               return (
-                                <span className="text-xs text-slate-600 truncate">
+                                <span className="text-xs text-text-secondary truncate">
                                   {task.taskType === 'FixedDuration' ? 'Fixed Duration' : task.taskType === 'FixedWork' ? 'Fixed Work' : 'Fixed Units'}
                                 </span>
                               );
 
                             case 'baselineStart':
                               return (
-                                <span className="font-mono text-xs text-slate-500">
+                                <span className="font-mono text-xs text-text-muted">
                                   {task.baselineStart ? task.baselineStart.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'baselineFinish':
                               return (
-                                <span className="font-mono text-xs text-slate-500">
+                                <span className="font-mono text-xs text-text-muted">
                                   {task.baselineFinish ? task.baselineFinish.slice(0, 10) : '-'}
                                 </span>
                               );
 
                             case 'actualCost':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.actualCost ? `Rp ${task.actualCost.toLocaleString('id-ID')}` : 'Rp 0'}
                                 </span>
                               );
 
                             case 'actualWork':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.actualWork !== undefined ? `${task.actualWork} hrs` : '-'}
                                 </span>
                               );
 
                             case 'remainingWork':
                               return (
-                                <span className="font-mono text-xs text-slate-600">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.remainingWork !== undefined ? `${task.remainingWork} hrs` : '-'}
                                 </span>
                               );
@@ -654,7 +654,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                               const acwp = task.actualCost || 0;
                               const cpi = acwp > 0 ? bcwp / acwp : (bcwp === 0 ? 1.0 : 1.0);
                               const eac = cpi > 0 ? Math.round(bac / cpi) : bac;
-                              return <span className="font-mono text-xs text-slate-700">{`Rp ${eac.toLocaleString('id-ID')}`}</span>;
+                              return <span className="font-mono text-xs text-text-secondary">{`Rp ${eac.toLocaleString('id-ID')}`}</span>;
                             }
 
                             case 'itemType':
@@ -674,21 +674,21 @@ export const TaskTable: React.FC<TaskTableProps> = ({
 
                             case 'quantity':
                               return (
-                                <span className="font-mono text-xs text-slate-700">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.quantity !== undefined ? task.quantity.toLocaleString('id-ID') : '-'}
                                 </span>
                               );
 
                             case 'unit':
                               return (
-                                <span className="text-xs text-slate-600 font-medium">
+                                <span className="text-xs text-text-secondary font-medium">
                                   {task.unit || '-'}
                                 </span>
                               );
 
                             case 'unitRate':
                               return (
-                                <span className="font-mono text-xs text-slate-700">
+                                <span className="font-mono text-xs text-text-secondary">
                                   {task.unitRate ? `Rp ${task.unitRate.toLocaleString('id-ID')}` : '-'}
                                 </span>
                               );

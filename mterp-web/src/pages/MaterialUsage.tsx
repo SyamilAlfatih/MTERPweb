@@ -180,32 +180,32 @@ export default function MaterialUsage() {
       {showForm && (
         <Card className="relative overflow-hidden !p-0 mb-5 border-l-4 border-l-violet-600 shadow-sm animate-[fade-in-up_0.35s_ease_both]">
           <div className="p-5">
-            <h3 className="flex items-center m-0 mb-4 text-[1.05rem] text-slate-800">
+            <h3 className="flex items-center m-0 mb-4 text-[1.05rem] text-text-primary">
               <Plus size={18} className="mr-2" />
               Log Material Usage
             </h3>
 
             {/* Date */}
             <div className="mb-3.5">
-              <label className="block text-[0.85rem] text-slate-500 mb-1 font-medium">Date</label>
-              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg py-2 px-3 focus-within:ring-2 focus-within:ring-violet-500/20 focus-within:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
-                <Calendar size={16} className="text-slate-500 mr-2" />
+              <label className="block text-[0.85rem] text-text-muted mb-1 font-medium">Date</label>
+              <div className="flex items-center bg-bg-secondary/50 border border-border-light rounded-lg py-2 px-3 focus-within:ring-2 focus-within:ring-violet-500/20 focus-within:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
+                <Calendar size={16} className="text-text-muted mr-2" />
                 <input
                   type="date"
                   value={formData.date}
                   onChange={e => setFormData({ ...formData, date: e.target.value })}
-                  className="border-none bg-transparent outline-none w-full text-[0.95rem] text-slate-800"
+                  className="border-none bg-transparent outline-none w-full text-[0.95rem] text-text-primary"
                 />
               </div>
             </div>
 
             {/* Select Material */}
             <div className="mb-3.5">
-              <label className="block text-[0.85rem] text-slate-500 mb-1 font-medium">Material</label>
+              <label className="block text-[0.85rem] text-text-muted mb-1 font-medium">Material</label>
               <select
                 value={formData.supplyId}
                 onChange={e => setFormData({ ...formData, supplyId: e.target.value })}
-                className="w-full py-2.5 px-3 rounded-lg border border-slate-200 bg-slate-50 text-[0.95rem] text-slate-800 outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow] appearance-none"
+                className="w-full py-2.5 px-3 rounded-lg border border-border-light bg-bg-secondary/50 text-[0.95rem] text-text-primary outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow] appearance-none"
               >
                 <option value="">-- Select Material --</option>
                 {supplies.map(s => (
@@ -219,7 +219,7 @@ export default function MaterialUsage() {
             {/* Qty Used */}
             {selectedSupply && (
               <div className="mb-3.5">
-                <label className="block text-[0.85rem] text-slate-500 mb-1 font-medium">
+                <label className="block text-[0.85rem] text-text-muted mb-1 font-medium">
                   Qty Used ({selectedSupply.unit}) — {selectedSupply.qty - (selectedSupply.totalQtyUsed || 0)} remaining
                 </label>
                 <input
@@ -229,7 +229,7 @@ export default function MaterialUsage() {
                   placeholder="e.g. 3"
                   value={formData.qtyUsed}
                   onChange={e => setFormData({ ...formData, qtyUsed: e.target.value })}
-                  className="w-full py-2.5 px-3 rounded-lg border border-slate-200 bg-slate-50 text-[0.95rem] text-slate-800 outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
+                  className="w-full py-2.5 px-3 rounded-lg border border-border-light bg-bg-secondary/50 text-[0.95rem] text-text-primary outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                 />
               </div>
             )}
@@ -272,7 +272,7 @@ export default function MaterialUsage() {
       {/* Supply Overview Cards */}
       {supplies.length > 0 && (
         <>
-          <h3 className="text-base text-slate-600 mb-3 font-semibold">📦 Supply Inventory</h3>
+          <h3 className="text-base text-text-secondary mb-3 font-semibold">📦 Supply Inventory</h3>
           <div className="flex flex-col gap-4 mb-6">
             {supplies.map((supply) => {
               const remaining = supply.qty - (supply.totalQtyUsed || 0);
@@ -294,10 +294,10 @@ export default function MaterialUsage() {
                     </div>
                     <div className="flex-1 min-w-0 w-full">
                       <div className="flex justify-between items-center mb-2 flex-wrap gap-2">
-                        <h3 className="text-base font-bold text-slate-800 m-0 leading-tight block w-full">{supply.item}</h3>
+                        <h3 className="text-base font-bold text-text-primary m-0 leading-tight block w-full">{supply.item}</h3>
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-4 max-sm:flex-col max-sm:items-start max-sm:gap-2">
-                        <span className="flex items-center gap-1.5 text-sm text-slate-600">
+                        <span className="flex items-center gap-1.5 text-sm text-text-secondary">
                           <Package size={14} /> Used: <strong>{supply.totalQtyUsed || 0}</strong> / {supply.qty} {supply.unit}
                         </span>
                         <span className={`text-sm font-semibold ${isLow ? 'text-red-600' : 'text-emerald-700'}`}>
@@ -325,7 +325,7 @@ export default function MaterialUsage() {
       )}
 
       {/* Usage History */}
-      <h3 className="text-base text-slate-600 mb-3 font-semibold">📝 Usage History</h3>
+      <h3 className="text-base text-text-secondary mb-3 font-semibold">📝 Usage History</h3>
 
       {filteredLogs.length === 0 && (
         <EmptyState
@@ -349,15 +349,15 @@ export default function MaterialUsage() {
                 </div>
                 <div className="flex-1 min-w-0 w-full">
                   <div className="flex justify-between items-start mb-2 flex-wrap gap-2">
-                    <h3 className="text-base font-bold text-slate-800 m-0 block">
+                    <h3 className="text-base font-bold text-text-primary m-0 block">
                       {log.supplyId?.item || 'Unknown Material'}
                     </h3>
-                    <span className="text-xs text-slate-500 flex items-center">
+                    <span className="text-xs text-text-muted flex items-center">
                       <Calendar size={12} className="mr-1" />
                       {formatDate(log.date)}
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm bg-slate-50 py-1.5 px-2.5 rounded border border-slate-100 mb-2">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm bg-bg-secondary/50 py-1.5 px-2.5 rounded border border-border-light mb-2">
                     <span className="font-semibold text-violet-600">
                       -{log.qtyUsed} {log.supplyId?.unit || ''}
                     </span>
@@ -365,13 +365,13 @@ export default function MaterialUsage() {
                       Left: {log.qtyLeft} {log.supplyId?.unit || ''}
                     </span>
                     {log.recordedBy && (
-                      <span className="flex items-center text-slate-600">
+                      <span className="flex items-center text-text-secondary">
                         <User size={13} className="mr-1 opacity-70" /> {log.recordedBy.fullName}
                       </span>
                     )}
                   </div>
                   {log.notes && (
-                    <p className="m-0 text-sm text-slate-600 italic bg-slate-50 border-l-2 border-slate-300 pl-3 py-1">
+                    <p className="m-0 text-sm text-text-secondary italic bg-bg-secondary/50 border-l-2 border-border-light pl-3 py-1">
                       "{log.notes}"
                     </p>
                   )}

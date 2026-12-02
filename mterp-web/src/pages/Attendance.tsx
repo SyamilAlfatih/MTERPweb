@@ -638,7 +638,7 @@ export default function Attendance() {
             </div>
           </div>
           {myIncompleteRecords.map((rec) => (
-            <div key={rec._id} className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-amber-200 text-xs">
+            <div key={rec._id} className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-bg-white border border-amber-200 text-xs">
               <div>
                 <span className="font-bold text-text-primary">{formatDay(rec.date)}</span>
                 <span className="text-text-muted ml-2">

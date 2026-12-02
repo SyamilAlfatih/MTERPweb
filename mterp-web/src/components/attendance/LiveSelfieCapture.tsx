@@ -183,7 +183,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
     accent === 'red'
       ? 'border-red-400/50 hover:border-red-600 bg-red-50/40'
       : accent === 'primary'
-        ? 'border-primary/40 hover:border-primary bg-slate-50'
+        ? 'border-primary/40 hover:border-primary bg-bg-secondary/50'
         : 'border-emerald-500/40 hover:border-emerald-600 bg-emerald-50/40';
 
   const iconAccent =
@@ -215,7 +215,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
               setLocalError('');
               onClear();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border-light bg-bg-white px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-bg-secondary/50 cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Ambil Ulang Selfie
@@ -228,7 +228,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
   if (cameraOpen) {
     return (
       <div className="mx-auto max-w-[320px] space-y-3">
-        <div className="relative overflow-hidden rounded-2xl border-2 border-slate-300 bg-slate-950">
+        <div className="relative overflow-hidden rounded-2xl border border-border-light bg-slate-950">
           <video
             ref={videoRef}
             autoPlay
@@ -277,7 +277,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
         className={`flex flex-col items-center justify-center gap-2.5 w-full max-w-[280px] h-[180px] border-2 border-dashed rounded-2xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 mx-auto group ${borderAccent}`}
       >
         <div
-          className={`w-12 h-12 rounded-full bg-white shadow-xs border flex items-center justify-center group-hover:scale-105 transition-transform ${iconAccent}`}
+          className={`w-12 h-12 rounded-full bg-bg-white shadow-xs border flex items-center justify-center group-hover:scale-105 transition-transform ${iconAccent}`}
         >
           {startingCamera || verifyingFace ? (
             <Loader2 className="h-6 w-6 animate-spin" />

@@ -75,7 +75,7 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   condition_change: {
     label: 'Ubah Kondisi',
     bg: 'bg-slate-500/15',
-    text: 'text-slate-600 dark:text-slate-400',
+    text: 'text-text-secondary',
     border: 'border-slate-500/30',
   },
   initial_register: {
@@ -125,26 +125,26 @@ export default function ToolMovementsDrawer({
     <div className="fixed inset-0 z-[1200] overflow-hidden bg-black/60 backdrop-blur-xs flex justify-end animate-[fade-in_0.2s_ease_both]">
       <div
         ref={drawerRef}
-        className="w-full max-w-xl bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800 animate-[slide-in-right_0.25s_ease-out_both]"
+        className="w-full max-w-xl bg-bg-white h-full shadow-2xl flex flex-col border-l border-border-light animate-[slide-in-right_0.25s_ease-out_both]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 bg-bg-secondary border-b border-border-light shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">
               <History size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-text-primary">
                 Riwayat Pergerakan & Bukti Audit
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[280px]">
+              <p className="text-xs text-text-muted truncate max-w-[280px]">
                 {tool.nama}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-text-secondary dark:hover:text-white hover:bg-bg-secondary dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -163,8 +163,8 @@ export default function ToolMovementsDrawer({
             </div>
           ) : movements.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center space-y-2">
-              <History size={40} className="text-slate-300 dark:text-slate-700" />
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Belum Ada Riwayat Pergerakan</p>
+              <History size={40} className="text-slate-300 dark:text-text-secondary" />
+              <p className="text-sm font-bold text-text-secondary">Belum Ada Riwayat Pergerakan</p>
               <p className="text-xs text-slate-400 max-w-xs">
                 Pergerakan baru akan tercatat saat alat dipinjam, dikembalikan, atau dipindahkan.
               </p>
@@ -175,7 +175,7 @@ export default function ToolMovementsDrawer({
                 const badge = ACTION_BADGES[m.action] || {
                   label: m.action,
                   bg: 'bg-slate-500/15',
-                  text: 'text-slate-600',
+                  text: 'text-text-secondary',
                   border: 'border-slate-500/30',
                 };
 
@@ -192,7 +192,7 @@ export default function ToolMovementsDrawer({
                       }`}
                     />
 
-                    <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl p-3.5 space-y-2.5 hover:border-cyan-500/40 transition-colors">
+                    <div className="bg-bg-secondary border border-border-light/60 rounded-xl p-3.5 space-y-2.5 hover:border-cyan-500/40 transition-colors">
                       {/* Top bar: Action tag & timestamp */}
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span
@@ -200,7 +200,7 @@ export default function ToolMovementsDrawer({
                         >
                           {badge.label}
                         </span>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        <div className="flex items-center gap-1.5 text-xs text-text-muted font-medium">
                           <Calendar size={12} />
                           <span>{formatDateTime(m.createdAt || m.evidence?.serverTime || new Date())}</span>
                         </div>
@@ -208,8 +208,8 @@ export default function ToolMovementsDrawer({
 
                       {/* Origin -> Destination */}
                       {(m.fromLokasi || m.toLokasi) && (
-                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200 dark:border-slate-750">
-                          <span className="text-slate-500 truncate max-w-[150px]">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary bg-bg-white/60 p-2 rounded-lg border border-border-light dark:border-slate-750">
+                          <span className="text-text-muted truncate max-w-[150px]">
                             {m.fromLokasi || 'Awal'}
                           </span>
                           <ArrowRight size={13} className="text-cyan-500 shrink-0" />
@@ -220,10 +220,10 @@ export default function ToolMovementsDrawer({
                       )}
 
                       {/* Personnel details */}
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+                      <div className="grid grid-cols-2 gap-2 text-xs text-text-secondary">
                         <div>
                           <span className="text-xs uppercase font-bold text-slate-400 block">Operator:</span>
-                          <span className="font-semibold text-slate-800 dark:text-white">
+                          <span className="font-semibold text-text-primary">
                             {m.byUserId?.fullName || 'Petugas'}
                           </span>
                         </div>
@@ -238,7 +238,7 @@ export default function ToolMovementsDrawer({
                         {m.projectId && (
                           <div className="col-span-2">
                             <span className="text-xs uppercase font-bold text-slate-400 block">Proyek:</span>
-                            <span className="font-semibold text-slate-800 dark:text-slate-200">
+                            <span className="font-semibold text-text-primary">
                               {m.projectId.nama}
                             </span>
                           </div>
@@ -246,7 +246,7 @@ export default function ToolMovementsDrawer({
                       </div>
 
                       {/* GPS & Evidence */}
-                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700/60 text-xs flex-wrap">
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-border-light/60 text-xs flex-wrap">
                         {hasGps ? (
                           <a
                             href={`https://maps.google.com/?q=${m.evidence.lat},${m.evidence.lng}`}
@@ -269,7 +269,7 @@ export default function ToolMovementsDrawer({
                         )}
 
                         {m.qty > 1 && (
-                          <span className="text-slate-500 dark:text-slate-400 font-bold">
+                          <span className="text-text-muted font-bold">
                             Qty: {m.qty} unit
                           </span>
                         )}
@@ -277,7 +277,7 @@ export default function ToolMovementsDrawer({
 
                       {/* Notes */}
                       {m.evidence?.notes && (
-                        <p className="text-xs text-slate-600 dark:text-slate-400 italic bg-slate-100/60 dark:bg-slate-900/40 p-2 rounded-lg">
+                        <p className="text-xs text-text-secondary italic bg-slate-100/60 dark:bg-slate-900/40 p-2 rounded-lg">
                           "{m.evidence.notes}"
                         </p>
                       )}
@@ -289,15 +289,15 @@ export default function ToolMovementsDrawer({
                             <img
                               src={getImageUrl(m.evidence.photo)}
                               alt="Bukti Fisik Watermark"
-                              className="w-20 h-20 rounded-lg object-cover border border-slate-300 dark:border-slate-700 shadow-sm cursor-zoom-in hover:opacity-90 transition-opacity"
+                              className="w-20 h-20 rounded-lg object-cover border border-border-light shadow-sm cursor-zoom-in hover:opacity-90 transition-opacity"
                             />
                           </PhotoView>
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
+                          <span className="text-xs text-text-muted">
                             Klik untuk memperbesar bukti watermark
                           </span>
                         </div>
                       ) : isPurged ? (
-                        <div className="flex items-center gap-2 py-1.5 px-2.5 rounded-lg bg-slate-200/50 dark:bg-slate-900/60 border border-slate-300/60 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center gap-2 py-1.5 px-2.5 rounded-lg bg-slate-200/50 dark:bg-slate-900/60 border border-slate-300/60 dark:border-slate-700/60 text-xs text-text-muted">
                           <Database size={13} className="text-cyan-500 shrink-0" />
                           <span>
                             Foto fisik telah dibersihkan otomatis dari disk (Storage Optimized). Metadata audit GPS & waktu tetap permanen.

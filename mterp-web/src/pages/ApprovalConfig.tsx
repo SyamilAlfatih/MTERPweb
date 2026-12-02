@@ -260,7 +260,7 @@ export default function ApprovalConfig() {
   if (!isOwner) {
     return (
       <div className="min-h-[75vh] flex items-center justify-center p-3 sm:p-4">
-        <div className="max-w-md w-full p-6 sm:p-8 bg-white border-2 border-rose-300 rounded-2xl sm:rounded-3xl shadow-xl text-center space-y-4 sm:space-y-5">
+        <div className="max-w-md w-full p-6 sm:p-8 bg-bg-white border-2 border-rose-300 rounded-2xl sm:rounded-3xl shadow-xl text-center space-y-4 sm:space-y-5">
           <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl sm:rounded-3xl bg-rose-50 text-rose-700 flex items-center justify-center border-2 border-rose-200 shadow-xs">
             <ShieldAlert size={34} strokeWidth={2.2} className="sm:w-10 sm:h-10" />
           </div>
@@ -270,7 +270,7 @@ export default function ApprovalConfig() {
               <span>Akses Khusus Terkunci</span>
             </span>
             <h2 className="text-lg sm:text-xl font-black text-slate-950 tracking-tight">Otorisasi Eksekutif Diperlukan</h2>
-            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            <p className="text-xs text-text-secondary mt-2 leading-relaxed">
               Halaman <b>Pusat Kebijakan Otorisasi & Approver</b> hanya dapat dibuka dan dikelola secara langsung oleh pemegang akun berkedudukan <b>Owner Perusahaan</b>.
             </p>
           </div>
@@ -304,7 +304,7 @@ export default function ApprovalConfig() {
   ) => {
     if (!assignedUser) {
       return (
-        <div className="p-3.5 sm:p-4 rounded-xl bg-amber-50/70 border-2 border-dashed border-amber-300 text-slate-800 space-y-2">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-amber-50/70 border-2 border-dashed border-amber-300 text-text-primary space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded border border-amber-300">
               Mode Delegasi Fleksibel
@@ -312,7 +312,7 @@ export default function ApprovalConfig() {
             <AlertCircle size={14} className="text-amber-700 shrink-0" />
           </div>
           <p className="text-xs font-black text-slate-950 m-0">Tidak Ditetapkan Personel Spesifik</p>
-          <p className="text-xs text-slate-700 m-0 leading-relaxed">
+          <p className="text-xs text-text-secondary m-0 leading-relaxed">
             Semua pengguna dengan kualifikasi role <b>{roleTitle}</b> dapat meninjau dan memutuskan transaksi tahap ini di dasbor mereka masing-masing.
           </p>
         </div>
@@ -343,7 +343,7 @@ export default function ApprovalConfig() {
                   {assignedUser.role}
                 </span>
               </div>
-              <p className="text-xs sm:text-xs text-slate-600 font-medium m-0 mt-0.5 truncate max-w-[190px] sm:max-w-[220px]">
+              <p className="text-xs sm:text-xs text-text-secondary font-medium m-0 mt-0.5 truncate max-w-[190px] sm:max-w-[220px]">
                 {assignedUser.position || 'Pejabat Otoritas'} • {assignedUser.department || 'Operasional'}
               </p>
             </div>
@@ -365,20 +365,20 @@ export default function ApprovalConfig() {
         </div>
 
         {/* Contact details */}
-        <div className="grid grid-cols-1 gap-1.5 text-xs bg-white/90 p-2.5 rounded-lg border border-slate-200">
+        <div className="grid grid-cols-1 gap-1.5 text-xs bg-white/90 p-2.5 rounded-lg border border-border-light">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-500 flex items-center gap-1 text-xs">
+            <span className="text-text-muted flex items-center gap-1 text-xs">
               <Phone size={11} />
               <span>No. Telp:</span>
             </span>
             <span className="font-mono font-bold text-slate-950 text-xs">{assignedUser.phone || '-'}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-500 flex items-center gap-1 text-xs">
+            <span className="text-text-muted flex items-center gap-1 text-xs">
               <Mail size={11} />
               <span>Email:</span>
             </span>
-            <span className="font-medium text-slate-900 truncate max-w-[160px] sm:max-w-[200px] text-xs sm:text-xs" title={assignedUser.email}>
+            <span className="font-medium text-text-primary truncate max-w-[160px] sm:max-w-[200px] text-xs sm:text-xs" title={assignedUser.email}>
               {assignedUser.email || '-'}
             </span>
           </div>
@@ -386,12 +386,12 @@ export default function ApprovalConfig() {
 
         {/* Duty Scope Checklist */}
         <div className="space-y-1.5 pt-1">
-          <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-slate-700 block">
+          <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-text-secondary block">
             Wewenang Otorisasi Pada Tahap Ini:
           </span>
           <div className="space-y-1">
             {tasks.map((task, idx) => (
-              <div key={idx} className="flex items-start gap-1.5 text-xs sm:text-xs text-slate-800 font-medium leading-tight">
+              <div key={idx} className="flex items-start gap-1.5 text-xs sm:text-xs text-text-primary font-medium leading-tight">
                 <Check size={12} className={`${colorScheme.iconColor} shrink-0 mt-0.5`} strokeWidth={2.8} />
                 <span>{task}</span>
               </div>
@@ -465,9 +465,9 @@ export default function ApprovalConfig() {
       {/* ── Executive Governance KPI Matrix (2 cols on Mobile, 4 on Desktop) ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* KPI 1: Procurement Policy */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-1.5 sm:space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-slate-600 truncate">Pengadaan PR/PO</span>
+            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-text-secondary truncate">Pengadaan PR/PO</span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center border border-blue-200 shrink-0">
               <Layers size={14} className="sm:w-4 sm:h-4" />
             </div>
@@ -476,8 +476,8 @@ export default function ApprovalConfig() {
             <span className="text-base sm:text-xl font-black text-slate-950 tracking-tight font-mono">3 Tahap</span>
             <span className="text-xs sm:text-xs font-bold text-blue-700 hidden sm:inline">Bertingkat</span>
           </div>
-          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-slate-200">
-            <span className="text-slate-600 truncate">Auto-Assign:</span>
+          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-border-light">
+            <span className="text-text-secondary truncate">Auto-Assign:</span>
             <span className={`font-black px-1.5 py-0.2 rounded text-xs sm:text-xs uppercase ${procAutoAssign ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'}`}>
               {procAutoAssign ? 'Aktif' : 'Manual'}
             </span>
@@ -485,9 +485,9 @@ export default function ApprovalConfig() {
         </div>
 
         {/* KPI 2: SPKL Policy */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-1.5 sm:space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-slate-600 truncate">Lembur SPKL</span>
+            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-text-secondary truncate">Lembur SPKL</span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center border border-teal-200 shrink-0">
               <Clock size={14} className="sm:w-4 sm:h-4" />
             </div>
@@ -496,8 +496,8 @@ export default function ApprovalConfig() {
             <span className="text-base sm:text-xl font-black text-slate-950 tracking-tight font-mono">3 Tingkat</span>
             <span className="text-xs sm:text-xs font-bold text-teal-700 hidden sm:inline">Verifikasi</span>
           </div>
-          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-slate-200">
-            <span className="text-slate-600 truncate">Auto-Assign:</span>
+          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-border-light">
+            <span className="text-text-secondary truncate">Auto-Assign:</span>
             <span className={`font-black px-1.5 py-0.2 rounded text-xs sm:text-xs uppercase ${spklAutoAssign ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'}`}>
               {spklAutoAssign ? 'Aktif' : 'Manual'}
             </span>
@@ -505,9 +505,9 @@ export default function ApprovalConfig() {
         </div>
 
         {/* KPI 3: Authorized Personnel Pool */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-1.5 sm:space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-slate-600 truncate">Pejabat Aktif</span>
+            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-text-secondary truncate">Pejabat Aktif</span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center border border-purple-200 shrink-0">
               <Users size={14} className="sm:w-4 sm:h-4" />
             </div>
@@ -516,8 +516,8 @@ export default function ApprovalConfig() {
             <span className="text-base sm:text-xl font-black text-slate-950 tracking-tight font-mono">{configData?.candidates?.allUsers?.length || 0}</span>
             <span className="text-xs sm:text-xs font-bold text-purple-700">Personel</span>
           </div>
-          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-slate-200">
-            <span className="text-slate-600 truncate">Validasi:</span>
+          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-border-light">
+            <span className="text-text-secondary truncate">Validasi:</span>
             <span className="font-black px-1.5 py-0.2 rounded text-xs sm:text-xs uppercase bg-purple-100 text-purple-900 border border-purple-300">
               100% Siap
             </span>
@@ -525,9 +525,9 @@ export default function ApprovalConfig() {
         </div>
 
         {/* KPI 4: Security Level */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-1.5 sm:space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-slate-600 truncate">Keamanan</span>
+            <span className="text-xs sm:text-xs font-black uppercase tracking-wider text-text-secondary truncate">Keamanan</span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center border border-amber-200 shrink-0">
               <KeyRound size={14} className="sm:w-4 sm:h-4" />
             </div>
@@ -535,8 +535,8 @@ export default function ApprovalConfig() {
           <div className="flex items-baseline gap-1.5">
             <span className="text-sm sm:text-base md:text-xl font-black text-slate-950 tracking-tight font-mono truncate">Passphrase</span>
           </div>
-          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-slate-200">
-            <span className="text-slate-600 truncate">Otentikasi:</span>
+          <div className="flex items-center justify-between text-xs sm:text-xs pt-1 border-t border-border-light">
+            <span className="text-text-secondary truncate">Otentikasi:</span>
             <span className="font-black px-1.5 py-0.2 rounded text-xs sm:text-xs uppercase bg-amber-100 text-amber-950 border border-amber-300">
               Aktif
             </span>
@@ -545,20 +545,20 @@ export default function ApprovalConfig() {
       </div>
 
       {/* ── Segmented Tab Switcher (Touch-friendly & Scrollable on Mobile) ── */}
-      <div className="flex items-center gap-2 border-b-2 border-slate-200 pb-1.5 overflow-x-auto scrollbar-none -mx-1 px-1 sm:mx-0 sm:px-0">
+      <div className="flex items-center gap-2 border-b-2 border-border-light pb-1.5 overflow-x-auto scrollbar-none -mx-1 px-1 sm:mx-0 sm:px-0">
         <button
           type="button"
           onClick={() => setActiveTab('procurement')}
           className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
             activeTab === 'procurement'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-950'
+              : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
           }`}
         >
-          <Layers size={15} className={activeTab === 'procurement' ? 'text-amber-400' : 'text-slate-500'} />
+          <Layers size={15} className={activeTab === 'procurement' ? 'text-amber-400' : 'text-text-muted'} />
           <span className="sm:hidden">1. Pengadaan</span>
           <span className="hidden sm:inline">1. Otorisasi Pengadaan & PO (Procurement)</span>
-          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'procurement' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-800'}`}>
+          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'procurement' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-text-primary'}`}>
             3 Lapis
           </span>
         </button>
@@ -569,13 +569,13 @@ export default function ApprovalConfig() {
           className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
             activeTab === 'spkl'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-950'
+              : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
           }`}
         >
-          <Clock size={15} className={activeTab === 'spkl' ? 'text-amber-400' : 'text-slate-500'} />
+          <Clock size={15} className={activeTab === 'spkl' ? 'text-amber-400' : 'text-text-muted'} />
           <span className="sm:hidden">2. SPKL Lembur</span>
           <span className="hidden sm:inline">2. Otorisasi Lembur Lapangan (SPKL)</span>
-          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'spkl' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-800'}`}>
+          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'spkl' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-text-primary'}`}>
             3 Tingkat
           </span>
         </button>
@@ -586,13 +586,13 @@ export default function ApprovalConfig() {
           className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
             activeTab === 'simulator'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-950'
+              : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
           }`}
         >
-          <Workflow size={15} className={activeTab === 'simulator' ? 'text-amber-400' : 'text-slate-500'} />
+          <Workflow size={15} className={activeTab === 'simulator' ? 'text-amber-400' : 'text-text-muted'} />
           <span className="sm:hidden">3. Simulator</span>
           <span className="hidden sm:inline">3. Simulator Alur Kerja Interaktif</span>
-          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'simulator' ? 'bg-emerald-400 text-slate-950' : 'bg-slate-200 text-slate-800'}`}>
+          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'simulator' ? 'bg-emerald-400 text-slate-950' : 'bg-slate-200 text-text-primary'}`}>
             Live Demo
           </span>
         </button>
@@ -603,13 +603,13 @@ export default function ApprovalConfig() {
           className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
             activeTab === 'directory'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
-              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-950'
+              : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
           }`}
         >
-          <Users size={15} className={activeTab === 'directory' ? 'text-amber-400' : 'text-slate-500'} />
+          <Users size={15} className={activeTab === 'directory' ? 'text-amber-400' : 'text-text-muted'} />
           <span className="sm:hidden">4. Direktori</span>
           <span className="hidden sm:inline">4. Direktori Personel Berwenang</span>
-          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'directory' ? 'bg-blue-400 text-slate-950' : 'bg-slate-200 text-slate-800'}`}>
+          <span className={`px-2 py-0.2 rounded-full text-xs font-mono font-bold ${activeTab === 'directory' ? 'bg-blue-400 text-slate-950' : 'bg-slate-200 text-text-primary'}`}>
             {configData?.candidates?.allUsers?.length || 0}
           </span>
         </button>
@@ -636,7 +636,7 @@ export default function ApprovalConfig() {
             </div>
           )}
 
-          <div className="bg-white border-2 border-slate-300 rounded-2xl shadow-xs overflow-hidden">
+          <div className="bg-bg-white border border-border-light rounded-2xl shadow-xs overflow-hidden">
             {/* Header with Auto-Assign Toggle */}
             <div className="p-4 sm:p-5 bg-slate-950 text-white border-b-2 border-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -667,7 +667,7 @@ export default function ApprovalConfig() {
                     onChange={(e) => setProcAutoAssign(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[11px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-[transform,background-color,border-color,color,opacity,box-shadow] peer-checked:bg-emerald-500"></div>
+                  <div className="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[11px] after:left-[2px] after:bg-bg-white after:border-border-light after:border after:rounded-full after:h-5 after:w-5 after:transition-[transform,background-color,border-color,color,opacity,box-shadow] peer-checked:bg-emerald-500"></div>
                 </label>
               </div>
             </div>
@@ -727,7 +727,7 @@ export default function ApprovalConfig() {
                     <select
                       value={procReviewerId}
                       onChange={(e) => setProcReviewerId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-blue-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-blue-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Reviewer QC / SPV Lapangan) --</option>
                       {(configData?.candidates?.procurement?.reviewers || []).map((u) => (
@@ -768,7 +768,7 @@ export default function ApprovalConfig() {
                     <select
                       value={procOpsId}
                       onChange={(e) => setProcOpsId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-indigo-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-indigo-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Direktur Operasional) --</option>
                       {(configData?.candidates?.procurement?.opsApprovers || []).map((u) => (
@@ -809,7 +809,7 @@ export default function ApprovalConfig() {
                     <select
                       value={procFinanceId}
                       onChange={(e) => setProcFinanceId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-purple-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-purple-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Direktur Keuangan) --</option>
                       {(configData?.candidates?.procurement?.financeApprovers || []).map((u) => (
@@ -842,9 +842,9 @@ export default function ApprovalConfig() {
               </div>
 
               {/* Submit & Governance Notice Bar (Responsive) */}
-              <div className="pt-4 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-                <div className="flex items-center gap-2 text-xs text-slate-700 font-medium bg-slate-100 p-2.5 sm:p-3 rounded-xl border border-slate-200 w-full sm:w-auto">
-                  <Info size={15} className="text-slate-600 shrink-0" />
+              <div className="pt-4 border-t-2 border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-2 text-xs text-text-secondary font-medium bg-bg-secondary p-2.5 sm:p-3 rounded-xl border border-border-light w-full sm:w-auto">
+                  <Info size={15} className="text-text-secondary shrink-0" />
                   <span>
                     Perubahan langsung berlaku untuk seluruh PR baru yang diajukan tanpa mengganggu transaksi berjalan.
                   </span>
@@ -885,7 +885,7 @@ export default function ApprovalConfig() {
             </div>
           )}
 
-          <div className="bg-white border-2 border-slate-300 rounded-2xl shadow-xs overflow-hidden">
+          <div className="bg-bg-white border border-border-light rounded-2xl shadow-xs overflow-hidden">
             {/* Header with Auto-Assign Toggle */}
             <div className="p-4 sm:p-5 bg-slate-950 text-white border-b-2 border-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -916,7 +916,7 @@ export default function ApprovalConfig() {
                     onChange={(e) => setSpklAutoAssign(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[11px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-[transform,background-color,border-color,color,opacity,box-shadow] peer-checked:bg-emerald-500"></div>
+                  <div className="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[11px] after:left-[2px] after:bg-bg-white after:border-border-light after:border after:rounded-full after:h-5 after:w-5 after:transition-[transform,background-color,border-color,color,opacity,box-shadow] peer-checked:bg-emerald-500"></div>
                 </label>
               </div>
             </div>
@@ -976,7 +976,7 @@ export default function ApprovalConfig() {
                     <select
                       value={spklSupervisorId}
                       onChange={(e) => setSpklSupervisorId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-teal-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-teal-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Supervisor / Site Manager) --</option>
                       {(configData?.candidates?.spkl?.supervisors || []).map((u) => (
@@ -1017,7 +1017,7 @@ export default function ApprovalConfig() {
                     <select
                       value={spklPmId}
                       onChange={(e) => setSpklPmId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-sky-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-sky-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Project Manager / Direksi) --</option>
                       {(configData?.candidates?.spkl?.projectManagers || []).map((u) => (
@@ -1058,7 +1058,7 @@ export default function ApprovalConfig() {
                     <select
                       value={spklFinanceId}
                       onChange={(e) => setSpklFinanceId(e.target.value)}
-                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-slate-300 bg-white text-slate-950 focus:outline-none focus:border-emerald-600 shadow-2xs cursor-pointer"
+                      className="w-full min-h-[44px] p-2.5 text-xs sm:text-sm font-bold rounded-xl border border-border-light bg-bg-white text-slate-950 focus:outline-none focus:border-emerald-600 shadow-2xs cursor-pointer"
                     >
                       <option value="">-- Bebas (Semua Verifikator Keuangan / Accounting) --</option>
                       {(configData?.candidates?.spkl?.financeVerifiers || []).map((u) => (
@@ -1091,9 +1091,9 @@ export default function ApprovalConfig() {
               </div>
 
               {/* Submit & Governance Notice Bar */}
-              <div className="pt-4 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-                <div className="flex items-center gap-2 text-xs text-slate-700 font-medium bg-slate-100 p-2.5 sm:p-3 rounded-xl border border-slate-200 w-full sm:w-auto">
-                  <Info size={15} className="text-slate-600 shrink-0" />
+              <div className="pt-4 border-t-2 border-border-light flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-2 text-xs text-text-secondary font-medium bg-bg-secondary p-2.5 sm:p-3 rounded-xl border border-border-light w-full sm:w-auto">
+                  <Info size={15} className="text-text-secondary shrink-0" />
                   <span>
                     Seluruh dokumen lembur SPKL baru akan otomatis dialirkan ke verifikator di atas secara instan.
                   </span>
@@ -1118,7 +1118,7 @@ export default function ApprovalConfig() {
       {/* ═════════════════════════════════════════════════════════════════════════ */}
       {activeTab === 'simulator' && (
         <div className="space-y-4 sm:space-y-6">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-slate-300 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-bg-white border border-border-light shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <Workflow size={18} className="text-blue-700" />
@@ -1126,13 +1126,13 @@ export default function ApprovalConfig() {
                   Simulator Alur Kerja Interaktif (Live Flow)
                 </h3>
               </div>
-              <p className="text-xs text-slate-600 m-0 mt-0.5">
+              <p className="text-xs text-text-secondary m-0 mt-0.5">
                 Uji dan amati bagaimana sistem MTERP mengeksekusi routing, validasi bertahap, notifikasi WhatsApp, dan perlindungan Passphrase.
               </p>
             </div>
 
             {/* Workflow Mode Switcher */}
-            <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border-2 border-slate-300 w-full sm:w-auto">
+            <div className="flex items-center gap-1.5 p-1 bg-bg-secondary rounded-xl border border-border-light w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
@@ -1140,7 +1140,7 @@ export default function ApprovalConfig() {
                   setSimActiveStep(1);
                 }}
                 className={`flex-1 sm:flex-none min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer text-center ${
-                  simWorkflow === 'procurement' ? 'bg-slate-950 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-950'
+                  simWorkflow === 'procurement' ? 'bg-slate-950 text-white shadow-2xs' : 'text-text-secondary hover:text-slate-950'
                 }`}
               >
                 Pengadaan (PR/PO)
@@ -1152,7 +1152,7 @@ export default function ApprovalConfig() {
                   setSimActiveStep(1);
                 }}
                 className={`flex-1 sm:flex-none min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer text-center ${
-                  simWorkflow === 'spkl' ? 'bg-slate-950 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-950'
+                  simWorkflow === 'spkl' ? 'bg-slate-950 text-white shadow-2xs' : 'text-text-secondary hover:text-slate-950'
                 }`}
               >
                 Lembur (SPKL)
@@ -1161,7 +1161,7 @@ export default function ApprovalConfig() {
           </div>
 
           {/* Flow Stepper Indicator */}
-          <div className="p-4 sm:p-6 rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-4 sm:space-y-6">
+          <div className="p-4 sm:p-6 rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-4 sm:space-y-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
               {[
                 { step: 1, title: 'Inisiasi Transaksi', sub: simWorkflow === 'procurement' ? 'Staf Input PR' : 'Mandor Input Lembur' },
@@ -1180,25 +1180,25 @@ export default function ApprovalConfig() {
                       isActive
                         ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
                         : isPassed
-                        ? 'bg-emerald-50 text-slate-900 border-emerald-300'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                        ? 'bg-emerald-50 text-text-primary border-emerald-300'
+                        : 'bg-bg-secondary/50 text-text-secondary border-border-light hover:border-border-light'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs sm:text-xs font-black uppercase font-mono px-1.5 sm:px-2 py-0.2 rounded ${isActive ? 'bg-amber-400 text-slate-950' : isPassed ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-700'}`}>
+                      <span className={`text-xs sm:text-xs font-black uppercase font-mono px-1.5 sm:px-2 py-0.2 rounded ${isActive ? 'bg-amber-400 text-slate-950' : isPassed ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-text-secondary'}`}>
                         Langkah {s.step}
                       </span>
                       {isPassed && <CheckCircle2 size={13} className="text-emerald-700" />}
                     </div>
                     <div className="text-xs sm:text-xs font-black mt-1.5 leading-tight">{s.title}</div>
-                    <div className={`text-xs mt-0.5 truncate hidden sm:block ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>{s.sub}</div>
+                    <div className={`text-xs mt-0.5 truncate hidden sm:block ${isActive ? 'text-slate-300' : 'text-text-muted'}`}>{s.sub}</div>
                   </button>
                 );
               })}
             </div>
 
             {/* Simulated Live Step Inspector */}
-            <div className="p-4 sm:p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-4">
+            <div className="p-4 sm:p-6 rounded-2xl bg-bg-secondary/50 border border-border-light space-y-4">
               {simWorkflow === 'procurement' ? (
                 <>
                   {simActiveStep === 1 && (
@@ -1207,15 +1207,15 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-blue-100 text-blue-950 font-black text-xs border border-blue-300">
                           Status: PR_PENDING
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Dokumen Dibuat Oleh Staf Proyek</span>
+                        <span className="text-xs font-bold text-text-secondary">Dokumen Dibuat Oleh Staf Proyek</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Inisiasi Purchase Request (PR)</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Staf lapangan menginput rincian material (item, spesifikasi, volume, dan perkiraan biaya). Karena fitur <b>Auto-Assign</b> aktif, sistem MTERP otomatis menetapkan <b>{getUserById(procReviewerId)?.fullName || 'Reviewer QC Terdaftar'}</b> sebagai pemeriksa tahap pertama.
                       </p>
-                      <div className="p-3 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-800 space-y-1">
+                      <div className="p-3 rounded-xl bg-bg-white border border-border-light text-xs font-mono text-text-primary space-y-1">
                         <div className="text-emerald-700 font-bold">✓ Notifikasi WhatsApp Otomatis:</div>
-                        <div className="text-slate-600">"PR Baru #PR-2026-0042 butuh verifikasi teknis Anda di MTERP."</div>
+                        <div className="text-text-secondary">"PR Baru #PR-2026-0042 butuh verifikasi teknis Anda di MTERP."</div>
                       </div>
                     </div>
                   )}
@@ -1226,15 +1226,15 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-950 font-black text-xs border border-indigo-300">
                           Status: PR_REVIEWED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Pemeriksaan Teknis & Spesifikasi</span>
+                        <span className="text-xs font-bold text-text-secondary">Pemeriksaan Teknis & Spesifikasi</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Tinjauan SPV / QC Inspector</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Reviewer <b>{getUserById(procReviewerId)?.fullName || 'Reviewer QC'}</b> memeriksa material di lapangan. Mereka memiliki opsi <b>Setujui</b> atau <b>Tolak</b> dengan verifikasi Passphrase. Setelah disetujui, dokumen otomatis berlanjut ke Direktur Operasional.
                       </p>
-                      <div className="p-3 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-800 space-y-1">
+                      <div className="p-3 rounded-xl bg-bg-white border border-border-light text-xs font-mono text-text-primary space-y-1">
                         <div className="text-blue-700 font-bold">✓ Integritas Passphrase:</div>
-                        <div className="text-slate-600">Passphrase terenkripsi diverifikasi sebelum status bergeser ke PR_REVIEWED.</div>
+                        <div className="text-text-secondary">Passphrase terenkripsi diverifikasi sebelum status bergeser ke PR_REVIEWED.</div>
                       </div>
                     </div>
                   )}
@@ -1245,15 +1245,15 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-950 font-black text-xs border border-purple-300">
                           Status: PR_APPROVED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Otorisasi Anggaran Operasional</span>
+                        <span className="text-xs font-bold text-text-secondary">Otorisasi Anggaran Operasional</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Persetujuan Direktur Operasional</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Direktur Operasional <b>{getUserById(procOpsId)?.fullName || 'Direktur Ops'}</b> mengkaji anggaran dan menyetujui pengadaan. Sistem membuka fase komparasi vendor supplier dan otomatis menetapkan dokumen ke Direktur Keuangan.
                       </p>
-                      <div className="p-3 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-800 space-y-1">
+                      <div className="p-3 rounded-xl bg-bg-white border border-border-light text-xs font-mono text-text-primary space-y-1">
                         <div className="text-indigo-700 font-bold">✓ Izin Komparasi Supplier Terbuka:</div>
-                        <div className="text-slate-600">Tim purchasing dapat menginput penawaran hingga 3 vendor pembanding.</div>
+                        <div className="text-text-secondary">Tim purchasing dapat menginput penawaran hingga 3 vendor pembanding.</div>
                       </div>
                     </div>
                   )}
@@ -1264,15 +1264,15 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950 font-black text-xs border border-emerald-300">
                           Status: MUST_PURCHASE (PO Terbit)
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Pengesahan PO Mengikat</span>
+                        <span className="text-xs font-bold text-text-secondary">Pengesahan PO Mengikat</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Persetujuan Direktur Keuangan & Terbit PO</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Direktur Keuangan <b>{getUserById(procFinanceId)?.fullName || 'Direktur Keuangan'}</b> memilih vendor pemenang, memverifikasi total landed cost, memasukkan Passphrase, dan nomor PO resmi diterbitkan secara otomatis.
                       </p>
-                      <div className="p-3 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-800 space-y-1">
+                      <div className="p-3 rounded-xl bg-bg-white border border-border-light text-xs font-mono text-text-primary space-y-1">
                         <div className="text-emerald-700 font-bold">✓ Dokumen PO Mengikat Resmi:</div>
-                        <div className="text-slate-600">Nomor PO terbentuk (contoh: PO-2026-0042) dan siap dicetak / dikirim ke vendor.</div>
+                        <div className="text-text-secondary">Nomor PO terbentuk (contoh: PO-2026-0042) dan siap dicetak / dikirim ke vendor.</div>
                       </div>
                     </div>
                   )}
@@ -1285,10 +1285,10 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-teal-100 text-teal-950 font-black text-xs border border-teal-300">
                           Status: SPKL_SUBMITTED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Pengajuan Lembur Lapangan</span>
+                        <span className="text-xs font-bold text-text-secondary">Pengajuan Lembur Lapangan</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Inisiasi Surat Perintah Kerja Lembur</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Mandor atau admin lapangan menginput daftar pekerja lembur, rincian pekerjaan, dan jam kerja yang direncanakan. Dokumen otomatis diarahkan ke <b>{getUserById(spklSupervisorId)?.fullName || 'Supervisor Lapangan'}</b>.
                       </p>
                     </div>
@@ -1300,10 +1300,10 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-950 font-black text-xs border border-sky-300">
                           Status: SPV_VERIFIED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Verifikasi Fisik Lapangan</span>
+                        <span className="text-xs font-bold text-text-secondary">Verifikasi Fisik Lapangan</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Verifikasi SPV Lapangan</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Supervisor <b>{getUserById(spklSupervisorId)?.fullName || 'SPV'}</b> mengecek absensi fisik dan output pekerjaan, lalu menyetujui lembur secara digital.
                       </p>
                     </div>
@@ -1315,10 +1315,10 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-950 font-black text-xs border border-indigo-300">
                           Status: PM_APPROVED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Evaluasi Progress Proyek</span>
+                        <span className="text-xs font-bold text-text-secondary">Evaluasi Progress Proyek</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Persetujuan Project Manager</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         PM <b>{getUserById(spklPmId)?.fullName || 'Project Manager'}</b> mengevaluasi urgensi lembur terhadap target kurva S dan menyetujui pengalokasian jam kerja.
                       </p>
                     </div>
@@ -1330,10 +1330,10 @@ export default function ApprovalConfig() {
                         <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950 font-black text-xs border border-emerald-300">
                           Status: FINANCE_VERIFIED & SYNCED
                         </span>
-                        <span className="text-xs font-bold text-slate-600">Sinkronisasi Slip Gaji Payroll</span>
+                        <span className="text-xs font-bold text-text-secondary">Sinkronisasi Slip Gaji Payroll</span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-slate-950 m-0">Verifikasi Keuangan & Payroll</h4>
-                      <p className="text-xs text-slate-700 leading-relaxed m-0">
+                      <p className="text-xs text-text-secondary leading-relaxed m-0">
                         Keuangan <b>{getUserById(spklFinanceId)?.fullName || 'Direktur Keuangan'}</b> memverifikasi tarif lembur PP 35/2021 dan menyetujui pencairan upah lembur langsung ke slip gaji.
                       </p>
                     </div>
@@ -1342,16 +1342,16 @@ export default function ApprovalConfig() {
               )}
 
               {/* Navigation buttons between steps (Responsive) */}
-              <div className="flex items-center justify-between pt-3 border-t border-slate-300 gap-2">
+              <div className="flex items-center justify-between pt-3 border-t border-border-light gap-2">
                 <button
                   type="button"
                   disabled={simActiveStep === 1}
                   onClick={() => setSimActiveStep((prev) => Math.max(1, prev - 1))}
-                  className="min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 disabled:opacity-40 cursor-pointer shadow-2xs"
+                  className="min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl bg-bg-white border border-border-light text-xs font-bold text-text-primary disabled:opacity-40 cursor-pointer shadow-2xs"
                 >
                   ← <span className="hidden sm:inline">Sebelumnya</span>
                 </button>
-                <div className="text-xs font-black text-slate-700 font-mono">
+                <div className="text-xs font-black text-text-secondary font-mono">
                   Langkah {simActiveStep} / 4
                 </div>
                 <button
@@ -1374,7 +1374,7 @@ export default function ApprovalConfig() {
       {activeTab === 'directory' && (
         <div className="space-y-4">
           {/* Filter Bar & Search */}
-          <div className="p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-slate-300 shadow-xs space-y-3 sm:space-y-4">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-bg-white border border-border-light shadow-xs space-y-3 sm:space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
@@ -1383,12 +1383,12 @@ export default function ApprovalConfig() {
                     Direktori Personel Otorisasi & Kredensial
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 m-0 mt-0.5">
+                <p className="text-xs text-text-secondary m-0 mt-0.5">
                   Matriks kualifikasi seluruh pejabat, direksi, pengawas, dan verifikator di sistem MTERP.
                 </p>
               </div>
 
-              <div className="text-xs font-bold text-slate-500 self-start sm:self-auto">
+              <div className="text-xs font-bold text-text-muted self-start sm:self-auto">
                 Total: <span className="text-slate-950 font-black">{filteredUsers.length}</span> personel
               </div>
             </div>
@@ -1401,7 +1401,7 @@ export default function ApprovalConfig() {
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
                   departmentFilter === 'all'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                    : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                 }`}
               >
                 Semua ({departmentCounts.all})
@@ -1412,7 +1412,7 @@ export default function ApprovalConfig() {
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
                   departmentFilter === 'director'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                    : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                 }`}
               >
                 Direksi ({departmentCounts.director})
@@ -1423,7 +1423,7 @@ export default function ApprovalConfig() {
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
                   departmentFilter === 'ops'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                    : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                 }`}
               >
                 Operasional ({departmentCounts.ops})
@@ -1434,7 +1434,7 @@ export default function ApprovalConfig() {
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
                   departmentFilter === 'finance'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                    : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                 }`}
               >
                 Keuangan ({departmentCounts.finance})
@@ -1445,7 +1445,7 @@ export default function ApprovalConfig() {
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
                   departmentFilter === 'project'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                    : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                 }`}
               >
                 Proyek ({departmentCounts.project})
@@ -1454,19 +1454,19 @@ export default function ApprovalConfig() {
 
             {/* Search Box */}
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-3.5 text-slate-500" />
+              <Search size={16} className="absolute left-3.5 top-3.5 text-text-muted" />
               <input
                 type="text"
                 value={directorySearch}
                 onChange={(e) => setDirectorySearch(e.target.value)}
                 placeholder="Cari nama, role, posisi, no. telp, email..."
-                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border-2 border-slate-300 bg-white text-slate-950 placeholder-slate-400 focus:outline-none focus:border-slate-950 shadow-2xs"
+                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-border-light bg-bg-white text-slate-950 placeholder-slate-400 focus:outline-none focus:border-slate-950 shadow-2xs"
               />
               {directorySearch && (
                 <button
                   type="button"
                   onClick={() => setDirectorySearch('')}
-                  className="absolute right-3 top-3 text-xs font-bold text-slate-400 hover:text-slate-800 cursor-pointer min-h-[32px] px-1"
+                  className="absolute right-3 top-3 text-xs font-bold text-slate-400 hover:text-text-primary cursor-pointer min-h-[32px] px-1"
                 >
                   Hapus
                 </button>
@@ -1477,7 +1477,7 @@ export default function ApprovalConfig() {
           {/* ── View 1: Mobile Persona Cards (Visible on screens < 768px) ── */}
           <div className="block md:hidden space-y-3">
             {filteredUsers.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 bg-white rounded-2xl border-2 border-slate-300">
+              <div className="p-8 text-center text-text-muted bg-bg-white rounded-2xl border border-border-light">
                 <Users size={32} className="mx-auto text-slate-300 mb-2" />
                 <div className="text-xs font-bold">Tidak ada personel yang sesuai kriteria pencarian.</div>
               </div>
@@ -1492,7 +1492,7 @@ export default function ApprovalConfig() {
                 const waLink = getWhatsAppLink(u.phone, u.fullName, 'Approver');
 
                 return (
-                  <div key={u._id} className="p-4 rounded-xl bg-white border-2 border-slate-300 shadow-xs space-y-3">
+                  <div key={u._id} className="p-4 rounded-xl bg-bg-white border border-border-light shadow-xs space-y-3">
                     {/* Header */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
@@ -1506,33 +1506,33 @@ export default function ApprovalConfig() {
                         </div>
                         <div>
                           <div className="font-black text-slate-950 text-xs">{u.fullName}</div>
-                          <div className="text-xs text-slate-500 truncate max-w-[170px]" title={u.email}>
+                          <div className="text-xs text-text-muted truncate max-w-[170px]" title={u.email}>
                             {u.email || 'Tanpa email'}
                           </div>
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black uppercase bg-slate-200 text-slate-950 border border-slate-300 shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black uppercase bg-slate-200 text-slate-950 border border-border-light shrink-0">
                         {u.role}
                       </span>
                     </div>
 
                     {/* Department & Position */}
-                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
-                      <span className="text-slate-600 font-medium">Jabatan:</span>
+                    <div className="p-2 rounded-lg bg-bg-secondary/50 border border-border-light text-xs flex items-center justify-between">
+                      <span className="text-text-secondary font-medium">Jabatan:</span>
                       <span className="font-bold text-slate-950">{u.position || '-'} • {u.department || 'Operasional'}</span>
                     </div>
 
                     {/* Contact & WA */}
-                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-border-light">
                       <div className="flex items-center gap-1.5">
-                        <Phone size={12} className="text-slate-500" />
+                        <Phone size={12} className="text-text-muted" />
                         <span className="font-mono text-xs font-bold text-slate-950">{u.phone || '-'}</span>
                         {u.phone && (
                           <button
                             type="button"
                             onClick={() => handleCopy(u.phone || '', u._id)}
-                            className="p-1 rounded text-slate-400 hover:text-slate-800"
+                            className="p-1 rounded text-slate-400 hover:text-text-primary"
                             title="Salin No Telp"
                           >
                             {copiedItem === u._id ? <CheckCheck size={12} className="text-emerald-700" /> : <Copy size={12} />}
@@ -1554,8 +1554,8 @@ export default function ApprovalConfig() {
                     </div>
 
                     {/* Authorization Tags */}
-                    <div className="pt-2 border-t border-slate-100 flex items-center gap-1 flex-wrap">
-                      <span className="text-xs font-bold text-slate-500 mr-1">Wewenang:</span>
+                    <div className="pt-2 border-t border-border-light flex items-center gap-1 flex-wrap">
+                      <span className="text-xs font-bold text-text-muted mr-1">Wewenang:</span>
                       {isProcReviewer && <span className="px-1.5 py-0.5 rounded text-xs font-black bg-blue-100 text-blue-900 border border-blue-300">QC PR</span>}
                       {isProcOps && <span className="px-1.5 py-0.5 rounded text-xs font-black bg-indigo-100 text-indigo-900 border border-indigo-300">Ops PR</span>}
                       {isProcFinance && <span className="px-1.5 py-0.5 rounded text-xs font-black bg-purple-100 text-purple-900 border border-purple-300">Finance PO</span>}
@@ -1573,7 +1573,7 @@ export default function ApprovalConfig() {
           </div>
 
           {/* ── View 2: High-contrast Desktop ERP Table (Visible on screens >= 768px) ── */}
-          <div className="hidden md:block bg-white border-2 border-slate-300 rounded-2xl shadow-xs overflow-hidden">
+          <div className="hidden md:block bg-bg-white border border-border-light rounded-2xl shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
@@ -1586,10 +1586,10 @@ export default function ApprovalConfig() {
                     <th className="py-3 px-3 text-right">Kelayakan Otorisasi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-border-light">
                   {filteredUsers.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-slate-500 font-bold">
+                      <td colSpan={6} className="py-12 text-center text-text-muted font-bold">
                         <Users size={32} className="mx-auto text-slate-300 mb-2" />
                         <div>Tidak ada personel yang sesuai kriteria pencarian "{directorySearch}".</div>
                       </td>
@@ -1606,8 +1606,8 @@ export default function ApprovalConfig() {
                       const waLink = getWhatsAppLink(u.phone, u.fullName, 'Approver');
 
                       return (
-                        <tr key={u._id} className="hover:bg-amber-50/50 even:bg-slate-50/60 odd:bg-white transition-colors">
-                          <td className="py-3 px-3 text-center text-slate-600 font-mono font-bold">{idx + 1}</td>
+                        <tr key={u._id} className="hover:bg-amber-50/50 even:bg-slate-50/60 odd:bg-bg-white transition-colors">
+                          <td className="py-3 px-3 text-center text-text-secondary font-mono font-bold">{idx + 1}</td>
                           <td className="py-3 px-3 text-left">
                             <div className="flex items-center gap-2.5">
                               <div className="w-8 h-8 rounded-lg bg-slate-950 text-white font-black text-xs flex items-center justify-center shrink-0 border border-slate-700">
@@ -1620,20 +1620,20 @@ export default function ApprovalConfig() {
                               </div>
                               <div>
                                 <div className="font-black text-slate-950 text-xs">{u.fullName}</div>
-                                <div className="text-xs text-slate-500 font-medium truncate max-w-[200px]" title={u.email}>
+                                <div className="text-xs text-text-muted font-medium truncate max-w-[200px]" title={u.email}>
                                   {u.email || 'Tanpa email'}
                                 </div>
                               </div>
                             </div>
                           </td>
                           <td className="py-3 px-3 text-left">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black uppercase bg-slate-200 text-slate-950 border border-slate-300">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black uppercase bg-slate-200 text-slate-950 border border-border-light">
                               {u.role}
                             </span>
                           </td>
                           <td className="py-3 px-3 text-left">
-                            <div className="font-bold text-slate-900 text-xs">{u.position || '-'}</div>
-                            <div className="text-xs text-slate-600 font-medium">{u.department || 'Operasional'}</div>
+                            <div className="font-bold text-text-primary text-xs">{u.position || '-'}</div>
+                            <div className="text-xs text-text-secondary font-medium">{u.department || 'Operasional'}</div>
                           </td>
                           <td className="py-3 px-3 text-left">
                             <div className="flex items-center gap-1.5">
@@ -1642,7 +1642,7 @@ export default function ApprovalConfig() {
                                 <button
                                   type="button"
                                   onClick={() => handleCopy(u.phone || '', u._id)}
-                                  className="text-slate-400 hover:text-slate-800 p-1 rounded hover:bg-slate-200 cursor-pointer transition-colors"
+                                  className="text-slate-400 hover:text-text-primary p-1 rounded hover:bg-slate-200 cursor-pointer transition-colors"
                                   title="Salin Nomor Telp"
                                 >
                                   {copiedItem === u._id ? <CheckCheck size={12} className="text-emerald-700" /> : <Copy size={12} />}
@@ -1706,12 +1706,12 @@ export default function ApprovalConfig() {
               </table>
             </div>
 
-            <div className="p-4 bg-slate-100 border-t-2 border-slate-300 text-xs text-slate-700 font-bold flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div className="p-4 bg-bg-secondary border-t-2 border-border-light text-xs text-text-secondary font-bold flex flex-col sm:flex-row items-center justify-between gap-2">
               <span>
                 Menampilkan <strong className="text-slate-950 font-black">{filteredUsers.length}</strong> dari total{' '}
                 <strong className="text-slate-950 font-black">{configData?.candidates?.allUsers?.length || 0}</strong> personel terdaftar
               </span>
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-text-muted font-medium">
                 Kualifikasi otorisasi dievaluasi otomatis berdasarkan role sistem per pengguna
               </span>
             </div>

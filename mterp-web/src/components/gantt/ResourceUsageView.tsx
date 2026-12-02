@@ -229,9 +229,9 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50 overflow-hidden select-none">
+    <div className="flex-1 flex flex-col bg-bg-secondary/50 overflow-hidden select-none">
       {/* View Header & Toolbar */}
-      <div className="px-4 py-2.5 bg-white border-b border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-4 py-2.5 bg-bg-white border-b border-border-light shadow-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
         {/* Left: Title & Subtitle */}
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
@@ -239,37 +239,37 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-slate-800 text-sm tracking-tight">Resource Usage</h2>
+              <h2 className="font-bold text-text-primary text-sm tracking-tight">Resource Usage</h2>
               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                 Workload & Over-allocation
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Time-phased daily allocation per resource across project tasks
             </p>
           </div>
         </div>
 
         {/* Middle: Summary Stats Chips */}
-        <div className="hidden lg:flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
-          <div className="flex items-center gap-1.5 text-slate-600">
+        <div className="hidden lg:flex items-center gap-2 bg-bg-secondary/50 px-3 py-1.5 rounded-lg border border-border-light text-xs">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <User className="w-3.5 h-3.5 text-slate-400" />
-            <span className="font-semibold text-slate-700">{stats.totalRes}</span>
-            <span className="text-xs text-slate-500">Resources</span>
+            <span className="font-semibold text-text-secondary">{stats.totalRes}</span>
+            <span className="text-xs text-text-muted">Resources</span>
           </div>
           <span className="text-slate-300">|</span>
-          <div className="flex items-center gap-1.5 text-slate-600">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <AlertTriangle className={`w-3.5 h-3.5 ${stats.overallocatedCount > 0 ? 'text-rose-600' : 'text-slate-400'}`} />
-            <span className={`font-semibold font-mono ${stats.overallocatedCount > 0 ? 'text-rose-600 font-bold' : 'text-slate-700'}`}>
+            <span className={`font-semibold font-mono ${stats.overallocatedCount > 0 ? 'text-rose-600 font-bold' : 'text-text-secondary'}`}>
               {stats.overallocatedCount}
             </span>
-            <span className="text-xs text-slate-500">Overallocated</span>
+            <span className="text-xs text-text-muted">Overallocated</span>
           </div>
           <span className="text-slate-300">|</span>
-          <div className="flex items-center gap-1.5 text-slate-600">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <Clock className="w-3.5 h-3.5 text-blue-500" />
-            <span className="font-semibold text-slate-700 font-mono">{stats.totalScheduledHours}h</span>
-            <span className="text-xs text-slate-500">Total Work</span>
+            <span className="font-semibold text-text-secondary font-mono">{stats.totalScheduledHours}h</span>
+            <span className="text-xs text-text-muted">Total Work</span>
           </div>
         </div>
 
@@ -283,28 +283,28 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
               placeholder="Search resource or task..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1 text-xs rounded-md border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none transition w-44"
+              className="pl-8 pr-3 py-1 text-xs rounded-md border border-border-light bg-bg-secondary/50 focus:bg-bg-white focus:border-blue-500 focus:outline-none transition w-44"
             />
           </div>
 
           {/* Filter toggle */}
-          <div className="flex items-center rounded-md border border-slate-200 bg-white overflow-hidden text-xs">
+          <div className="flex items-center rounded-md border border-border-light bg-bg-white overflow-hidden text-xs">
             <button
               onClick={() => setFilterMode('all')}
               className={`px-2.5 py-1 font-medium transition ${
                 filterMode === 'all'
                   ? 'bg-blue-50 text-blue-700 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-text-secondary hover:bg-bg-secondary/50'
               }`}
             >
               All
             </button>
             <button
               onClick={() => setFilterMode('overallocated')}
-              className={`px-2.5 py-1 font-medium border-l border-slate-200 transition flex items-center gap-1 ${
+              className={`px-2.5 py-1 font-medium border-l border-border-light transition flex items-center gap-1 ${
                 filterMode === 'overallocated'
                   ? 'bg-rose-50 text-rose-700 font-bold'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-text-secondary hover:bg-bg-secondary/50'
               }`}
             >
               <AlertTriangle className="w-3 h-3 text-rose-600" />
@@ -313,18 +313,18 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
           </div>
 
           {/* Expand / Collapse All */}
-          <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
+          <div className="flex items-center gap-1 border-l border-border-light pl-2">
             <button
               onClick={expandAll}
               title="Expand All"
-              className="p-1 rounded hover:bg-slate-100 text-slate-600 transition"
+              className="p-1 rounded hover:bg-bg-secondary text-text-secondary transition"
             >
               <ChevronsDown className="w-4 h-4" />
             </button>
             <button
               onClick={collapseAll}
               title="Collapse All"
-              className="p-1 rounded hover:bg-slate-100 text-slate-600 transition"
+              className="p-1 rounded hover:bg-bg-secondary text-text-secondary transition"
             >
               <ChevronsUp className="w-4 h-4" />
             </button>
@@ -333,18 +333,18 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
       </div>
 
       {/* Grid Container with Sticky Fixed Left Column and Horizontal Scroll */}
-      <div className="flex-1 overflow-auto bg-slate-100 relative">
-        <div className="min-w-max inline-block align-top bg-white shadow-sm">
+      <div className="flex-1 overflow-auto bg-bg-secondary relative">
+        <div className="min-w-max inline-block align-top bg-bg-white shadow-sm">
           {/* Header Row */}
-          <div className="flex sticky top-0 z-30 bg-slate-100 border-b border-slate-300 text-xs font-semibold text-slate-700 select-none shadow-xs">
+          <div className="flex sticky top-0 z-30 bg-bg-secondary border-b border-border-light text-xs font-semibold text-text-secondary select-none shadow-xs">
             {/* Left Header - Sticky Left */}
-            <div className="sticky left-0 z-40 bg-slate-100 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between px-3 py-2">
+            <div className="sticky left-0 z-40 bg-bg-secondary border-r border-border-light w-[420px] shrink-0 flex items-center justify-between px-3 py-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                   Resource / Assigned Task
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-xs font-bold text-slate-700 uppercase tracking-wider pr-2">
+              <div className="flex items-center gap-1 text-xs font-bold text-text-secondary uppercase tracking-wider pr-2">
                 <span>Total Work</span>
               </div>
             </div>
@@ -360,12 +360,12 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                 return (
                   <div
                     key={d}
-                    className={`w-12 shrink-0 py-1.5 border-r border-slate-200 flex flex-col items-center justify-center font-mono text-xs ${
+                    className={`w-12 shrink-0 py-1.5 border-r border-border-light flex flex-col items-center justify-center font-mono text-xs ${
                       isToday
                         ? 'bg-blue-100/70 text-blue-900 font-bold border-b-2 border-b-blue-600'
                         : isSunday
                         ? 'bg-slate-200/50 text-slate-400'
-                        : 'text-slate-700'
+                        : 'text-text-secondary'
                     }`}
                   >
                     <span className="text-xs uppercase font-semibold tracking-tight">{dayName}</span>
@@ -379,7 +379,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
           </div>
 
           {/* Body Rows */}
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-border-light text-xs">
             {filteredAssignments.length === 0 ? (
               <div className="px-6 py-12 text-center text-slate-400 text-xs">
                 No matching resources found.
@@ -393,14 +393,14 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                   <div key={res._id} className="flex flex-col group">
                     {/* Resource Row */}
                     <div
-                      className={`flex h-9 border-b border-slate-200 transition-colors ${
+                      className={`flex h-9 border-b border-border-light transition-colors ${
                         item.hasOverallocation ? 'bg-rose-50/40 hover:bg-rose-50/70' : 'bg-slate-50/90 hover:bg-slate-100/90'
                       }`}
                     >
                       {/* Left Column: Resource Name & Total Hours */}
                       <div
-                        className={`sticky left-0 z-20 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between px-3 ${
-                          item.hasOverallocation ? 'bg-rose-50/80 group-hover:bg-rose-100/60' : 'bg-slate-50 group-hover:bg-slate-100'
+                        className={`sticky left-0 z-20 border-r border-border-light w-[420px] shrink-0 flex items-center justify-between px-3 ${
+                          item.hasOverallocation ? 'bg-rose-50/80 group-hover:bg-rose-100/60' : 'bg-bg-secondary/50 group-hover:bg-bg-secondary'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 mr-2">
@@ -408,7 +408,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                             <button
                               type="button"
                               onClick={() => toggleCollapse(res._id)}
-                              className="p-1 text-slate-500 hover:text-slate-800 rounded transition"
+                              className="p-1 text-text-muted hover:text-text-primary rounded transition"
                             >
                               {isCollapsed ? (
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -420,11 +420,11 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                             <span className="w-5" />
                           )}
                           <User className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                          <span className="font-semibold text-slate-800 truncate" title={res.name}>
+                          <span className="font-semibold text-text-primary truncate" title={res.name}>
                             {res.name}
                           </span>
 
-                          <span className="px-1.5 py-0.2 rounded bg-slate-200/60 text-slate-600 font-mono text-xs">
+                          <span className="px-1.5 py-0.2 rounded bg-slate-200/60 text-text-secondary font-mono text-xs">
                             {res.maxUnits || 100}%
                           </span>
 
@@ -437,7 +437,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                         </div>
 
                         {/* Resource Total Work */}
-                        <span className="font-mono text-xs font-bold text-slate-700 shrink-0 pr-1">
+                        <span className="font-mono text-xs font-bold text-text-secondary shrink-0 pr-1">
                           {item.totalWork}h
                         </span>
                       </div>
@@ -454,7 +454,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                           return (
                             <div
                               key={d}
-                              className={`w-12 shrink-0 border-r border-slate-200 flex items-center justify-center font-mono text-xs transition-colors ${
+                              className={`w-12 shrink-0 border-r border-border-light flex items-center justify-center font-mono text-xs transition-colors ${
                                 isOver
                                   ? 'bg-rose-200/90 text-rose-900 font-bold ring-1 ring-rose-400 inset'
                                   : isSunday
@@ -489,19 +489,19 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                         return (
                           <div
                             key={task._id}
-                            className="flex h-8 bg-white hover:bg-blue-50/30 border-b border-slate-100 transition-colors"
+                            className="flex h-8 bg-bg-white hover:bg-blue-50/30 border-b border-border-light transition-colors"
                           >
                             {/* Left Column: Task Name, Units & Calculated Assignment Work */}
-                            <div className="sticky left-0 z-20 bg-white hover:bg-blue-50/30 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between pl-8 pr-3">
+                            <div className="sticky left-0 z-20 bg-bg-white hover:bg-blue-50/30 border-r border-border-light w-[420px] shrink-0 flex items-center justify-between pl-8 pr-3">
                               <div className="flex items-center gap-2 truncate flex-1 mr-2">
                                 <FileText className="w-3 h-3 text-slate-400 shrink-0" />
-                                <span className="text-slate-700 font-medium truncate text-xs" title={task.name}>
+                                <span className="text-text-secondary font-medium truncate text-xs" title={task.name}>
                                   {task.name}
                                 </span>
 
                                 {/* Editable Units for this resource on this task */}
                                 {isEditingThisUnits ? (
-                                  <div className="flex items-center gap-1 bg-white border border-blue-500 rounded px-1 py-0.2 shadow-xs">
+                                  <div className="flex items-center gap-1 bg-bg-white border border-blue-500 rounded px-1 py-0.2 shadow-xs">
                                     <input
                                       type="number"
                                       min={1}
@@ -520,9 +520,9 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                                         if (e.key === 'Enter') handleSaveUnits(task, res);
                                         if (e.key === 'Escape') setEditingUnits(null);
                                       }}
-                                      className="w-10 text-xs font-mono font-bold text-slate-800 focus:outline-none"
+                                      className="w-10 text-xs font-mono font-bold text-text-primary focus:outline-none"
                                     />
-                                    <span className="text-xs text-slate-500">%</span>
+                                    <span className="text-xs text-text-muted">%</span>
                                     <button
                                       type="button"
                                       onClick={() => handleSaveUnits(task, res)}
@@ -534,7 +534,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => setEditingUnits(null)}
-                                      className="text-slate-400 hover:text-slate-600"
+                                      className="text-slate-400 hover:text-text-secondary"
                                       title="Cancel"
                                     >
                                       <X className="w-3 h-3" />
@@ -549,7 +549,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                                         value: String(units),
                                       });
                                     }}
-                                    className="cursor-pointer px-1 py-0.2 rounded bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 font-mono text-xs font-semibold border border-slate-200 transition"
+                                    className="cursor-pointer px-1 py-0.2 rounded bg-bg-secondary hover:bg-blue-100 text-text-secondary hover:text-blue-700 font-mono text-xs font-semibold border border-border-light transition"
                                     title="Click to edit assignment units (%) for this task"
                                   >
                                     {units}%
@@ -559,7 +559,7 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
 
                               {/* Task Assignment Total Work */}
                               <span
-                                className="font-mono text-xs text-slate-500 shrink-0"
+                                className="font-mono text-xs text-text-muted shrink-0"
                                 title={`Work hours on this task: ${taskWork}h`}
                               >
                                 {taskWork}h
@@ -577,13 +577,13 @@ export const ResourceUsageView: React.FC<ResourceUsageViewProps> = ({
                                 return (
                                   <div
                                     key={d}
-                                    className={`w-12 shrink-0 border-r border-slate-100 flex items-center justify-center font-mono text-xs ${
+                                    className={`w-12 shrink-0 border-r border-border-light flex items-center justify-center font-mono text-xs ${
                                       isSunday
-                                        ? 'bg-slate-50 text-slate-200'
+                                        ? 'bg-bg-secondary/50 text-slate-200'
                                         : hours > 0
                                         ? isOverDate
                                           ? 'bg-rose-50/70 text-rose-800 font-semibold border-b border-rose-200'
-                                          : 'bg-blue-50/40 text-slate-700 font-medium'
+                                          : 'bg-blue-50/40 text-text-secondary font-medium'
                                         : 'text-slate-200'
                                     }`}
                                     title={hours > 0 ? `${task.name}: ${hours}h on ${d}` : undefined}

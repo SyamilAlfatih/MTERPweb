@@ -692,20 +692,20 @@ export const ProjectPlan: React.FC = () => {
         />
 
         {/* Center/Right Dynamic View Panel */}
-        <div className="flex-1 flex overflow-hidden relative bg-white">
+        <div className="flex-1 flex overflow-hidden relative bg-bg-white">
           {loading ? (
-            <div className="flex-1 flex items-center justify-center bg-white">
+            <div className="flex-1 flex items-center justify-center bg-bg-white">
               <div className="flex flex-col items-center gap-3">
                 <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
-                <p className="text-xs text-slate-600 font-medium">Loading project schedule...</p>
+                <p className="text-xs text-text-secondary font-medium">Loading project schedule...</p>
               </div>
             </div>
           ) : error ? (
-            <div className="flex-1 flex items-center justify-center bg-white p-6">
+            <div className="flex-1 flex items-center justify-center bg-bg-white p-6">
               <div className="max-w-md text-center">
                 <AlertTriangle className="w-10 h-10 text-rose-600 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-slate-800 mb-1">Failed to load schedule</h3>
-                <p className="text-xs text-slate-600 mb-4">{error}</p>
+                <h3 className="text-sm font-bold text-text-primary mb-1">Failed to load schedule</h3>
+                <p className="text-xs text-text-secondary mb-4">{error}</p>
                 <button
                   type="button"
                   onClick={fetchData}
@@ -773,14 +773,14 @@ export const ProjectPlan: React.FC = () => {
             </div>
           ) : loading ? (
             /* Split-Pane Loading Skeleton */
-            <div className="flex-1 flex overflow-hidden bg-white animate-pulse">
-              <div style={{ width: splitWidth, minWidth: 250 }} className="border-r border-slate-200 p-4 space-y-3 shrink-0">
+            <div className="flex-1 flex overflow-hidden bg-bg-white animate-pulse">
+              <div style={{ width: splitWidth, minWidth: 250 }} className="border-r border-border-light p-4 space-y-3 shrink-0">
                 <div className="h-6 bg-slate-200 rounded-md w-3/4 mb-4" />
                 {Array.from({ length: 10 }).map((_, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div className="h-4 bg-slate-200 rounded w-10" />
                     <div className={`h-4 bg-slate-200 rounded ${i % 3 === 0 ? 'w-48 font-bold' : 'w-32'}`} />
-                    <div className="h-4 bg-slate-100 rounded w-14 ml-auto" />
+                    <div className="h-4 bg-bg-secondary rounded w-14 ml-auto" />
                   </div>
                 ))}
               </div>
@@ -798,12 +798,12 @@ export const ProjectPlan: React.FC = () => {
             </div>
           ) : tasks.length === 0 ? (
             <div className="flex-1 flex items-center justify-center bg-slate-50/50 p-6">
-              <div className="max-w-md text-center p-8 bg-white rounded-2xl shadow-xl border border-slate-200/80">
+              <div className="max-w-md text-center p-8 bg-bg-white rounded-2xl shadow-xl border border-slate-200/80">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3.5 shadow-xs">
                   <Calendar className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-1.5">No tasks in project plan</h3>
-                <p className="text-xs text-slate-500 mb-6 leading-relaxed">
+                <h3 className="text-base font-bold text-text-primary mb-1.5">No tasks in project plan</h3>
+                <p className="text-xs text-text-muted mb-6 leading-relaxed">
                   Start building your project schedule by adding tasks, importing Excel/XML files, or pulling existing work items.
                 </p>
                 <div className="flex items-center justify-center gap-2.5 flex-wrap">
@@ -1058,7 +1058,7 @@ export const ProjectPlan: React.FC = () => {
             }}
           />
           <div
-            className="fixed z-[200] bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl shadow-2xl py-1.5 text-xs text-slate-700 min-w-[170px] animate-dropdown-enter"
+            className="fixed z-[200] bg-white/95 backdrop-blur-md border border-border-light rounded-xl shadow-2xl py-1.5 text-xs text-text-secondary min-w-[170px] animate-dropdown-enter"
             style={{
               left: Math.min(window.innerWidth - 180, contextMenu.x),
               top: Math.min(window.innerHeight - 240, contextMenu.y),
@@ -1074,7 +1074,7 @@ export const ProjectPlan: React.FC = () => {
             >
               Task Information...
             </button>
-            <div className="my-1 border-t border-slate-100" />
+            <div className="my-1 border-t border-border-light" />
             <button
               type="button"
               onClick={() => {
@@ -1095,7 +1095,7 @@ export const ProjectPlan: React.FC = () => {
             >
               Insert Milestone
             </button>
-            <div className="my-1 border-t border-slate-100" />
+            <div className="my-1 border-t border-border-light" />
             <button
               type="button"
               disabled={!canIndent}
@@ -1118,7 +1118,7 @@ export const ProjectPlan: React.FC = () => {
             >
               Outdent
             </button>
-            <div className="my-1 border-t border-slate-100" />
+            <div className="my-1 border-t border-border-light" />
             <button
               type="button"
               onClick={() => {
