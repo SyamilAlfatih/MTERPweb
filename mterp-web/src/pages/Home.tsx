@@ -759,7 +759,7 @@ export default function Home() {
 
       {/* ── Customization Active Toolbar ─────────────────────────────────── */}
       {isCustomizing && (
-        <div className="bg-primary/10 border-2 border-primary/30 rounded-2xl p-4 sm:p-5 shadow-sm animate-card-enter">
+        <div className="bg-primary/10 border border-primary/30 rounded-2xl p-4 sm:p-5 shadow-sm animate-card-enter">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -924,15 +924,8 @@ export default function Home() {
                         style={{ touchAction: 'manipulation', minHeight: '140px' }}
                       >
                         <div className="flex items-start justify-between gap-3 w-full">
-                          <div
-                            className="w-13 h-13 rounded-2xl flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform"
-                            style={{
-                              background: `linear-gradient(135deg, ${card.gradientFrom || '#1e3a8a'}, ${
-                                card.gradientTo || '#3b82f6'
-                              })`,
-                            }}
-                          >
-                            <Icon size={26} className="text-white" />
+                          <div className="w-12 h-12 rounded-2xl bg-primary/12 text-primary flex items-center justify-center shrink-0 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105">
+                            <Icon size={24} />
                           </div>
 
                           {isCustomizing ? (
@@ -974,17 +967,17 @@ export default function Home() {
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2">
                 <Layers size={16} className="text-primary" />
-                <h2 className="text-xs font-black text-text-muted uppercase tracking-widest m-0">
+                <h2 className="text-sm font-semibold text-text-secondary m-0">
                   Operational Modules & Tools
                 </h2>
               </div>
-              <span className="text-xs text-text-muted font-semibold">
+              <span className="text-xs text-text-muted font-medium tabular-nums">
                 {filteredQuickCards.length} Available
               </span>
             </div>
 
             {filteredQuickCards.length === 0 ? (
-              <div className="p-8 text-center bg-bg-white rounded-2xl border-2 border-dashed border-border-light shadow-2xs">
+              <div className="p-8 text-center bg-bg-white rounded-2xl border border-dashed border-border-light">
                 <EyeOff size={32} className="mx-auto text-text-muted mb-2 opacity-50" />
                 <p className="text-sm font-bold text-text-primary m-0">No matching modules found</p>
                 <p className="text-xs text-text-muted m-0 mt-1">

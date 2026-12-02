@@ -65,7 +65,7 @@ export const ApprovalPipelineStepper: React.FC<ApprovalPipelineStepperProps> = (
               )}
 
               <div
-                className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${iconClasses}`}
+                className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${iconClasses}`}
               >
                 {step.state === 'done' ? (
                   <Check className="h-3.5 w-3.5" />

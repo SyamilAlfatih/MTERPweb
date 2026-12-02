@@ -2268,7 +2268,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Cuaca / Weather</label>
                 <select 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none"
                   value={editFormData.weather}
                   onChange={(e) => setEditFormData({...editFormData, weather: e.target.value})}
                 >
@@ -2282,7 +2282,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Tenaga Kerja / Workforce</label>
                 <textarea 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
                   value={editFormData.workforce}
                   onChange={(e) => setEditFormData({...editFormData, workforce: e.target.value})}
                 />
@@ -2291,7 +2291,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Catatan / Notes</label>
                 <textarea 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
                   value={editFormData.notes}
                   onChange={(e) => setEditFormData({...editFormData, notes: e.target.value})}
                 />

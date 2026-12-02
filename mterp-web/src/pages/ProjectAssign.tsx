@@ -232,7 +232,7 @@ export default function ProjectAssign() {
                     <button
                       key={p._id}
                       onClick={() => handleSelectProject(p)}
-                      className={`w-full text-left p-4 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-start gap-3 group ${
+                      className={`w-full text-left p-4 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-start gap-3 group ${
                         isActive
                           ? 'border-primary bg-primary/5 shadow-sm'
                           : 'border-border-light bg-bg-white hover:border-primary/40 hover:shadow-sm'
@@ -383,7 +383,7 @@ export default function ProjectAssign() {
                         key={w._id}
                         onClick={() => toggle(w._id)}
                         disabled={!canManage}
-                        className={`w-full text-left flex items-center gap-3 p-3.5 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+                        className={`w-full text-left flex items-center gap-3 p-3.5 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                           isAssigned
                             ? 'border-primary bg-primary/5 shadow-sm'
                             : 'border-border-light bg-bg-white hover:border-primary/30'

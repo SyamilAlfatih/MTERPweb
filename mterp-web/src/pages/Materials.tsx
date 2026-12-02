@@ -1519,7 +1519,7 @@ export default function Materials() {
             </div>
             <div className="flex items-center gap-2.5">
               <span className="text-xs font-black text-text-primary uppercase tracking-wider">Total Akumulasi Nilai:</span>
-              <span className="text-base sm:text-lg font-black font-mono tabular-nums text-emerald-950 bg-emerald-100 px-3 py-1 rounded-lg border-2 border-emerald-400 shadow-2xs">
+              <span className="text-base sm:text-lg font-black font-mono tabular-nums text-emerald-950 bg-emerald-100 px-3 py-1 rounded-lg border border-emerald-400 shadow-2xs">
                 {formatRupiah(totalAccumulatedAmount)}
               </span>
             </div>

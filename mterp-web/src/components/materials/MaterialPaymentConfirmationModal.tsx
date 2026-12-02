@@ -192,7 +192,7 @@ export function MaterialPaymentConfirmationModal({
 
         {/* Paylater Banner */}
         {isPaylater && (
-          <div className="mt-3 p-3 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-xs text-emerald-950 flex items-start gap-2.5">
+          <div className="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-xs text-emerald-950 flex items-start gap-2.5">
             <CheckCircle2 size={18} className="shrink-0 text-emerald-700 mt-0.5" />
             <div className="space-y-0.5">
               <div className="font-black text-emerald-900 flex items-center gap-2">

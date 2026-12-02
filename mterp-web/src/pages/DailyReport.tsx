@@ -1089,7 +1089,7 @@ export default function DailyReport() {
           <ChevronDown size={20} className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
         </div>
         {selectedProjectName && (
-          <div className="flex items-center gap-4 mt-4 p-4 bg-primary-bg rounded-xl border-2 border-primary/20">
+          <div className="flex items-center gap-4 mt-4 p-4 bg-primary-bg rounded-xl border border-primary/20">
             <div className="flex-1">
               <span className="block text-xs font-bold text-primary uppercase mb-1">Active Project Site</span>
               <span className="text-base font-black text-primary">{selectedProjectName}</span>
@@ -1273,7 +1273,7 @@ export default function DailyReport() {
         <div className="space-y-6">
           <Card className="!p-5 border border-border-light">
             <label className="block text-xs font-bold text-text-muted uppercase mb-3">{t('dailyReport.date.title')}</label>
-            <div className="flex items-center bg-bg-secondary rounded-xl px-4 py-3 border-2 border-transparent focus-within:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
+            <div className="flex items-center bg-bg-secondary rounded-xl px-4 py-3 border border-transparent focus-within:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
               <Calendar size={20} className="text-text-muted mr-3" />
               <input
                 type="date"
@@ -1291,7 +1291,7 @@ export default function DailyReport() {
               {['Cerah', 'Berawan', 'Hujan'].map((w) => (
                 <button
                   key={w}
-                  className={`py-4 border-2 rounded-xl text-xs font-black uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col items-center gap-2 ${
+                  className={`py-4 border rounded-xl text-xs font-black uppercase transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col items-center gap-2 ${
                     formData.weather === w 
                       ? 'bg-primary border-primary text-white shadow-md' 
                       : 'border-border-light bg-bg-white text-text-secondary hover:border-primary/50'

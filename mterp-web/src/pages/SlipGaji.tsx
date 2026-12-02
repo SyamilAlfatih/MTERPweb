@@ -2087,7 +2087,7 @@ export default function SlipGaji() {
 
                                             {/* Kasbon detail (if any) */}
                                             {kasbonPreview.length > 0 && (
-                                                <div className="rounded-lg border-2 border-amber-300 bg-amber-50 overflow-hidden">
+                                                <div className="rounded-lg border border-amber-300 bg-amber-50 overflow-hidden">
                                                     <div className="flex items-center gap-2 px-3 py-2 bg-amber-100/60">
                                                         <AlertTriangle size={13} className="text-amber-700" />
                                                         <span className="text-xs font-bold uppercase tracking-[0.3px] text-amber-700">Kasbon Aktif</span>

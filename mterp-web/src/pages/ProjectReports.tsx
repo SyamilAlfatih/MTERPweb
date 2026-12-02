@@ -638,7 +638,7 @@ export default function ProjectReports() {
       ) : (
         <>
           {/* Submit New Report */}
-          <Card className="mb-6 border-2 border-primary/20 shadow-sm relative overflow-visible">
+          <Card className="mb-6 border border-primary/20 shadow-sm relative overflow-visible">
             <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
             <h3 className="flex items-center gap-2 text-lg font-bold text-text-primary m-0 mb-4 pb-3 border-b border-border">
               <FileText size={18} className="text-primary" /> {t('projectReports.submitNew')}

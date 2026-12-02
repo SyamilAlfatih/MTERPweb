@@ -189,7 +189,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                 <button
                   type="button"
                   onClick={() => setIncludeHeaders(!includeHeaders)}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-200 ease-in-out ${
                     includeHeaders ? 'bg-primary' : 'bg-slate-300'
                   }`}
                 >
@@ -303,7 +303,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
             <form onSubmit={handleImportSubmit} className="p-6 space-y-5 overflow-y-auto">
               {/* Step 1: Download Template */}
-              <div className="p-4 bg-sky-50 border-2 border-sky-200 rounded-xl flex items-center justify-between">
+              <div className="p-4 bg-sky-50 border border-sky-200 rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-sky-900 uppercase block">1. Unduh Template Resmi</span>
                   <span className="text-xs text-sky-700 block mt-0.5">
@@ -348,7 +348,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
               {/* Import Results Feedback */}
               {importResult && (
-                <div className={`p-4 rounded-xl border-2 ${
+                <div className={`p-4 rounded-xl border ${
                   (importResult.failedCount || 0) > 0 ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300'
                 }`}>
                   <div className="flex items-center gap-2 mb-1">

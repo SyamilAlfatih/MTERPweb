@@ -405,7 +405,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                       className="absolute cursor-pointer flex items-center group z-20"
                       style={{ left: barX - 8, top: (ROW_HEIGHT - 16) / 2 }}
                     >
-                      <div className={`w-4 h-4 rotate-45 border-2 shadow-xs transition-transform group-hover:scale-125 ${
+                      <div className={`w-4 h-4 rotate-45 border shadow-xs transition-transform group-hover:scale-125 ${
                         isCompleted
                           ? (isCritical ? 'bg-rose-600 border-rose-800' : 'bg-emerald-700 border-emerald-800')
                           : (isCritical ? 'bg-rose-100 border-rose-600' : 'bg-amber-100 border-amber-600')

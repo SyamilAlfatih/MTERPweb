@@ -1427,7 +1427,7 @@ export default function Users() {
                     <div className="flex items-center gap-1.5">
                       {!user.isVerified && (
                         <button 
-                          className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-success/30 text-success cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-success hover:text-white active:scale-95" 
+                          className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-success/30 text-success cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-success hover:text-white active:scale-95" 
                           onClick={() => handleVerifyUser(user._id!)}
                           title="Verifikasi Akun Manual"
                         >
@@ -1435,35 +1435,35 @@ export default function Users() {
                         </button>
                       )}
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-primary/30 text-primary cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-primary hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-primary/30 text-primary cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-primary hover:text-white active:scale-95" 
                         onClick={() => handleOpenPortfolio(user, 'education')}
                         title="Kelola Pendidikan & Sertifikat"
                       >
                         <Award size={16} />
                       </button>
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-primary/30 text-primary cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-primary hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-primary/30 text-primary cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-primary hover:text-white active:scale-95" 
                         onClick={() => handleOpenEditUser(user)}
                         title="Edit Data Pekerja & Kontak Darurat"
                       >
                         <Edit size={16} />
                       </button>
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-info/30 text-info cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-info hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-info/30 text-info cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-info hover:text-white active:scale-95" 
                         onClick={() => handleOpenEditRole(user)}
                         title="Ubah Role / Peran"
                       >
                         <ShieldAlert size={16} />
                       </button>
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-amber-500/30 text-amber-700 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-amber-500 hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-amber-500/30 text-amber-700 cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-amber-500 hover:text-white active:scale-95" 
                         onClick={() => handleOpenResetPassword(user)}
                         title="Reset Password Instan (Owner)"
                       >
                         <Key size={16} />
                       </button>
                       <button 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border-2 border-danger/30 text-danger cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-danger hover:text-white active:scale-95" 
+                        className="w-8 h-8 rounded-lg flex items-center justify-center bg-bg-white border border-danger/30 text-danger cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-danger hover:text-white active:scale-95" 
                         onClick={() => handleDeleteUser(user._id!)}
                         title="Hapus Pekerja"
                       >
@@ -2346,7 +2346,7 @@ export default function Users() {
               </div>
 
               {/* Kontak Darurat Sub-section */}
-              <div className="p-4 bg-red-50/60 border-2 border-red-200 rounded-xl space-y-3">
+              <div className="p-4 bg-red-50/60 border border-red-200 rounded-xl space-y-3">
                 <span className="text-xs font-black text-red-800 uppercase flex items-center gap-1.5">
                   <Phone size={14} className="text-red-600" />
                   Kontak Darurat (Keluarga / Kerabat Dekat)
@@ -2545,7 +2545,7 @@ export default function Users() {
               </div>
 
               {/* Kontak Darurat (Emergency Contact) */}
-              <div className="p-4 bg-red-50/60 border-2 border-red-200 rounded-xl space-y-3">
+              <div className="p-4 bg-red-50/60 border border-red-200 rounded-xl space-y-3">
                 <span className="text-xs font-black text-red-800 uppercase flex items-center gap-1.5">
                   <Phone size={14} className="text-red-600" />
                   Kontak Darurat (Emergency Contact)
@@ -2594,7 +2594,7 @@ export default function Users() {
               </div>
 
               {/* Reset Password Instan Section */}
-              <div className="p-4 bg-amber-50/70 border-2 border-amber-200 rounded-xl flex items-center justify-between gap-3">
+              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-xl flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
                     <Key size={16} />
@@ -3012,7 +3012,7 @@ export default function Users() {
               {/* SUCCESS VIEW */}
               {resetSuccessData ? (
                 <div className="space-y-4 animate-in fade-in zoom-in-95 duration-200">
-                  <div className="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-2xl flex items-start gap-3">
+                  <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-2xl flex items-start gap-3">
                     <CheckCircle className="text-emerald-700 shrink-0 mt-0.5" size={20} />
                     <div className="text-xs text-emerald-900">
                       <p className="font-black text-sm text-emerald-800 m-0">Kata Sandi Berhasil Diperbarui!</p>
@@ -3083,7 +3083,7 @@ export default function Users() {
                   className="space-y-4"
                 >
                   {/* Quick Reset Option */}
-                  <div className="p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl flex flex-col gap-2.5">
+                  <div className="p-4 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl flex flex-col gap-2.5">
                     <div className="flex items-center gap-2">
                       <Sparkles size={16} className="text-amber-700" />
                       <span className="text-xs font-black uppercase text-amber-900 tracking-wide">
@@ -3101,7 +3101,7 @@ export default function Users() {
                     >
                       {isResettingPassword ? (
                         <>
-                          <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <div className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
                           <span>Memproses Reset...</span>
                         </>
                       ) : (
@@ -3172,7 +3172,7 @@ export default function Users() {
                     >
                       {isResettingPassword ? (
                         <>
-                          <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <div className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
                           <span>Mereset...</span>
                         </>
                       ) : (

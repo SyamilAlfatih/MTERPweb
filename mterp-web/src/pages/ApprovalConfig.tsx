@@ -260,8 +260,8 @@ export default function ApprovalConfig() {
   if (!isOwner) {
     return (
       <div className="min-h-[75vh] flex items-center justify-center p-3 sm:p-4">
-        <div className="max-w-md w-full p-6 sm:p-8 bg-bg-white border-2 border-rose-300 rounded-2xl sm:rounded-3xl shadow-xl text-center space-y-4 sm:space-y-5">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl sm:rounded-3xl bg-rose-50 text-rose-700 flex items-center justify-center border-2 border-rose-200 shadow-xs">
+        <div className="max-w-md w-full p-6 sm:p-8 bg-bg-white border border-rose-300 rounded-2xl sm:rounded-3xl shadow-xl text-center space-y-4 sm:space-y-5">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl sm:rounded-3xl bg-rose-50 text-rose-700 flex items-center justify-center border border-rose-200 shadow-xs">
             <ShieldAlert size={34} strokeWidth={2.2} className="sm:w-10 sm:h-10" />
           </div>
           <div>
@@ -322,7 +322,7 @@ export default function ApprovalConfig() {
     const waLink = getWhatsAppLink(assignedUser.phone, assignedUser.fullName, stageTitle);
 
     return (
-      <div className={`p-3.5 sm:p-4 rounded-xl ${colorScheme.bgLight} border-2 ${colorScheme.border} space-y-3 shadow-2xs`}>
+      <div className={`p-3.5 sm:p-4 rounded-xl ${colorScheme.bgLight} border ${colorScheme.border} space-y-3 shadow-2xs`}>
         {/* User Identity Header */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -405,7 +405,7 @@ export default function ApprovalConfig() {
   return (
     <div className="space-y-4 sm:space-y-6 pb-20 max-w-full overflow-x-hidden px-1 sm:px-0">
       {/* ── Executive Governance Banner (Responsive) ── */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-slate-950 text-white border-2 border-slate-900 shadow-md relative overflow-hidden">
+      <div className="p-4 sm:p-6 rounded-2xl bg-slate-950 text-white border border-slate-900 shadow-md relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
 
@@ -549,7 +549,7 @@ export default function ApprovalConfig() {
         <button
           type="button"
           onClick={() => setActiveTab('procurement')}
-          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border shrink-0 ${
             activeTab === 'procurement'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
               : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
@@ -566,7 +566,7 @@ export default function ApprovalConfig() {
         <button
           type="button"
           onClick={() => setActiveTab('spkl')}
-          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border shrink-0 ${
             activeTab === 'spkl'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
               : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
@@ -583,7 +583,7 @@ export default function ApprovalConfig() {
         <button
           type="button"
           onClick={() => setActiveTab('simulator')}
-          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border shrink-0 ${
             activeTab === 'simulator'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
               : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
@@ -600,7 +600,7 @@ export default function ApprovalConfig() {
         <button
           type="button"
           onClick={() => setActiveTab('directory')}
-          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border-2 shrink-0 ${
+          className={`min-h-[44px] flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer whitespace-nowrap border shrink-0 ${
             activeTab === 'directory'
               ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
               : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary hover:text-slate-950'
@@ -621,7 +621,7 @@ export default function ApprovalConfig() {
       {activeTab === 'procurement' && (
         <div className="space-y-4 sm:space-y-6">
           {procSuccessMsg && (
-            <div className="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
+            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
                 <span>{procSuccessMsg}</span>
@@ -655,7 +655,7 @@ export default function ApprovalConfig() {
               </div>
 
               {/* High-visibility Toggle */}
-              <div className="bg-slate-900 border-2 border-slate-700 p-2.5 sm:p-3 rounded-2xl flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto shrink-0">
+              <div className="bg-slate-900 border border-slate-700 p-2.5 sm:p-3 rounded-2xl flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto shrink-0">
                 <div>
                   <div className="text-xs font-black text-white">Auto-Assign Transaksi</div>
                   <div className="text-xs text-slate-300 font-medium">Otomatisasi pengaliran PR/PO</div>
@@ -676,7 +676,7 @@ export default function ApprovalConfig() {
               {/* Visual Pipeline Progression Banner */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 {/* Stage 1 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-blue-50/70 border-2 border-blue-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-blue-50/70 border border-blue-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     01
                   </div>
@@ -689,7 +689,7 @@ export default function ApprovalConfig() {
                 </div>
 
                 {/* Stage 2 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-indigo-50/70 border-2 border-indigo-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-indigo-50/70 border border-indigo-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     02
                   </div>
@@ -702,7 +702,7 @@ export default function ApprovalConfig() {
                 </div>
 
                 {/* Stage 3 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-purple-50/70 border-2 border-purple-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-purple-50/70 border border-purple-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     03
                   </div>
@@ -870,7 +870,7 @@ export default function ApprovalConfig() {
       {activeTab === 'spkl' && (
         <div className="space-y-4 sm:space-y-6">
           {spklSuccessMsg && (
-            <div className="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
+            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
                 <span>{spklSuccessMsg}</span>
@@ -904,7 +904,7 @@ export default function ApprovalConfig() {
               </div>
 
               {/* High-visibility Toggle */}
-              <div className="bg-slate-900 border-2 border-slate-700 p-2.5 sm:p-3 rounded-2xl flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto shrink-0">
+              <div className="bg-slate-900 border border-slate-700 p-2.5 sm:p-3 rounded-2xl flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto shrink-0">
                 <div>
                   <div className="text-xs font-black text-white">Auto-Assign Transaksi</div>
                   <div className="text-xs text-slate-300 font-medium">Otomatisasi delegasi lembur</div>
@@ -925,7 +925,7 @@ export default function ApprovalConfig() {
               {/* Visual Pipeline Progression Banner for SPKL */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 {/* Step 1 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-teal-50/70 border-2 border-teal-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-teal-50/70 border border-teal-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-600 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     01
                   </div>
@@ -938,7 +938,7 @@ export default function ApprovalConfig() {
                 </div>
 
                 {/* Step 2 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-sky-50/70 border-2 border-sky-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-sky-50/70 border border-sky-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-600 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     02
                   </div>
@@ -951,7 +951,7 @@ export default function ApprovalConfig() {
                 </div>
 
                 {/* Step 3 Header Card */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex items-center gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-700 text-white font-black flex items-center justify-center shrink-0 shadow-2xs text-xs sm:text-sm">
                     03
                   </div>
@@ -1176,7 +1176,7 @@ export default function ApprovalConfig() {
                     key={s.step}
                     type="button"
                     onClick={() => setSimActiveStep(s.step)}
-                    className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer min-h-[44px] ${
+                    className={`p-2.5 sm:p-3.5 rounded-xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer min-h-[44px] ${
                       isActive
                         ? 'bg-slate-950 text-white border-slate-950 shadow-sm'
                         : isPassed
@@ -1398,7 +1398,7 @@ export default function ApprovalConfig() {
               <button
                 type="button"
                 onClick={() => setDepartmentFilter('all')}
-                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border shrink-0 ${
                   departmentFilter === 'all'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
@@ -1409,7 +1409,7 @@ export default function ApprovalConfig() {
               <button
                 type="button"
                 onClick={() => setDepartmentFilter('director')}
-                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border shrink-0 ${
                   departmentFilter === 'director'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
@@ -1420,7 +1420,7 @@ export default function ApprovalConfig() {
               <button
                 type="button"
                 onClick={() => setDepartmentFilter('ops')}
-                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border shrink-0 ${
                   departmentFilter === 'ops'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
@@ -1431,7 +1431,7 @@ export default function ApprovalConfig() {
               <button
                 type="button"
                 onClick={() => setDepartmentFilter('finance')}
-                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border shrink-0 ${
                   departmentFilter === 'finance'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
@@ -1442,7 +1442,7 @@ export default function ApprovalConfig() {
               <button
                 type="button"
                 onClick={() => setDepartmentFilter('project')}
-                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border-2 shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-black transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border shrink-0 ${
                   departmentFilter === 'project'
                     ? 'bg-slate-950 text-white border-slate-950 shadow-2xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'

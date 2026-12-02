@@ -309,7 +309,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
         {/* Show Created Key (Once) */}
         {createdKeyData && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[1100] p-4 animate-in fade-in duration-200">
-            <div className="bg-bg-white rounded-3xl w-full max-w-[500px] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4 border-2 border-amber-400" onClick={e => e.stopPropagation()}>
+            <div className="bg-bg-white rounded-3xl w-full max-w-[500px] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4 border border-amber-400" onClick={e => e.stopPropagation()}>
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                   <Key size={24} />
@@ -320,7 +320,7 @@ export const ApiKeyManagementModal: React.FC<ApiKeyManagementModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 bg-red-50 border-2 border-red-200 rounded-xl text-xs text-red-800 font-bold">
+              <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 font-bold">
                 PENTING: Salin kunci ini sekarang! Kunci ini tidak dapat ditampilkan kembali setelah Anda menutup jendela ini.
               </div>
 

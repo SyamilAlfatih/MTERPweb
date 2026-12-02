@@ -807,7 +807,7 @@ export default function Tools() {
             title={t('tools.actions.exportExcel')}
           >
             {isExporting ? (
-              <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-3.5 h-3.5 border border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
               <FileSpreadsheet size={15} />
             )}
@@ -2404,7 +2404,7 @@ export default function Tools() {
               >
                 {submitting ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
                     <span>Menyimpan...</span>
                   </>
                 ) : (
@@ -2687,7 +2687,7 @@ export default function Tools() {
               >
                 {isExporting ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-4 h-4 border border-white/30 border-t-white rounded-full animate-spin" />
                     <span>{t('tools.export.downloading')}</span>
                   </>
                 ) : (

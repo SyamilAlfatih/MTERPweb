@@ -187,7 +187,7 @@ export default function ToolMovementsDrawer({
                   <div key={m._id || idx} className="relative group">
                     {/* Timeline Node Dot */}
                     <div
-                      className={`absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-900 shadow-xs ${
+                      className={`absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full border border-white dark:border-slate-900 shadow-xs ${
                         idx === 0 ? 'bg-cyan-500 ring-4 ring-cyan-500/20' : 'bg-slate-400 dark:bg-slate-600'
                       }`}
                     />

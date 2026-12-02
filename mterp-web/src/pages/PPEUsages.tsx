@@ -1327,7 +1327,7 @@ export default function PPEUsages() {
                           onClick={() => setSelectedTemplateKey(tmpl.templateId)}
                           className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
-                              ? 'bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 text-indigo-900 dark:text-indigo-200 shadow-sm'
+                              ? 'bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-500 text-indigo-900 dark:text-indigo-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-bg-secondary/50 dark:hover:bg-slate-700/40 text-text-secondary'
                           }`}
                         >
@@ -1363,7 +1363,7 @@ export default function PPEUsages() {
                           onClick={() => setSelectedGuideId(key)}
                           className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
-                              ? 'bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-500 text-amber-900 dark:text-amber-200 shadow-sm'
+                              ? 'bg-amber-50 dark:bg-amber-950/40 border border-amber-500 text-amber-900 dark:text-amber-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-bg-secondary/50 dark:hover:bg-slate-700/40 text-text-secondary'
                           }`}
                         >
@@ -1393,7 +1393,7 @@ export default function PPEUsages() {
                           onClick={() => setSelectedCustomItemId(item._id)}
                           className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                             isSelected
-                              ? 'bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-500 text-blue-900 dark:text-blue-200 shadow-sm'
+                              ? 'bg-blue-50 dark:bg-blue-950/40 border border-blue-500 text-blue-900 dark:text-blue-200 shadow-sm'
                               : 'border border-slate-200/70 dark:border-slate-700/60 hover:bg-bg-secondary/50 dark:hover:bg-slate-700/40 text-text-secondary'
                           }`}
                         >

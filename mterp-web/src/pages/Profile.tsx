@@ -326,7 +326,7 @@ export default function Profile() {
           </div>
           {uploading && (
             <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
-              <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+              <div className="w-6 h-6 border border-white/30 border-t-white rounded-full animate-spin"></div>
             </div>
           )}
         </div>

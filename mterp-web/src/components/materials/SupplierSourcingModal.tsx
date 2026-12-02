@@ -648,7 +648,7 @@ export function SupplierSourcingModal({
                         {formatRupiah(currentSupp.shippingCost)}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl border-2 border-purple-300 bg-purple-50/50 text-right">
+                    <div className="p-3 rounded-xl border border-purple-300 bg-purple-50/50 text-right">
                       <span className="text-xs font-black text-purple-700 uppercase block">Total Landed Cost (PO)</span>
                       <span className="text-base font-black font-mono text-purple-900">
                         {formatRupiah(currentSupp.totalLandedCost)}

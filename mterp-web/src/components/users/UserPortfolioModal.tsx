@@ -672,7 +672,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
               {/* Add / Edit Form Card */}
               {isAddingCert && (
-                <form onSubmit={handleSaveCert} className="p-5 rounded-2xl bg-primary/5 border-2 border-primary/20 space-y-4 animate-in fade-in duration-200">
+                <form onSubmit={handleSaveCert} className="p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-4 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between pb-2 border-b border-primary/10">
                     <div className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
                       <Award size={16} />

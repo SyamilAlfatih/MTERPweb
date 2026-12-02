@@ -200,7 +200,7 @@ export const LiveSelfieCapture: React.FC<LiveSelfieCaptureProps> = ({
           <img
             src={previewUrl}
             alt="Preview selfie langsung"
-            className="h-44 w-44 rounded-2xl border-2 border-emerald-500 object-cover shadow-xs"
+            className="h-44 w-44 rounded-2xl border border-emerald-500 object-cover shadow-xs"
           />
           <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white shadow-xs whitespace-nowrap">
             <CheckCircle2 className="h-3 w-3" />

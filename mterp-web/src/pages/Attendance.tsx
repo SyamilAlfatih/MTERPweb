@@ -721,7 +721,7 @@ export default function Attendance() {
             <div className="flex items-start gap-0">
               {/* Step 1: Check In */}
               <div className={`flex items-center gap-2 flex-1 ${hasCheckedIn ? 'completed' : isPermit ? 'skipped' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedIn ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : isPermit ? 'bg-purple-100 text-purple-600' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedIn ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : isPermit ? 'bg-purple-100 text-purple-600' : 'bg-bg-secondary text-text-muted border border-border'}`}>
                   {hasCheckedIn ? <Check size={14} /> : isPermit ? <CalendarOff size={14} /> : <span>1</span>}
                 </div>
                 <div className="flex flex-col">
@@ -736,7 +736,7 @@ export default function Attendance() {
 
               {/* Step 2: Working */}
               <div className={`flex items-center gap-2 flex-1 ${(hasCheckedIn && !hasCheckedOut) ? 'active' : hasCheckedOut ? 'completed' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : (hasCheckedIn && !hasCheckedOut) ? 'bg-gradient-to-br from-primary to-primary-light text-white shadow-[0_2px_8px_rgba(99,102,241,0.3)] animate-[pulse-ring_2s_ease_infinite]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : (hasCheckedIn && !hasCheckedOut) ? 'bg-gradient-to-br from-primary to-primary-light text-white shadow-[0_2px_8px_rgba(99,102,241,0.3)] animate-[pulse-ring_2s_ease_infinite]' : 'bg-bg-secondary text-text-muted border border-border'}`}>
                   {hasCheckedIn && !hasCheckedOut ? (
                     <Timer size={14} />
                   ) : hasCheckedOut ? (
@@ -757,7 +757,7 @@ export default function Attendance() {
 
               {/* Step 3: Check Out */}
               <div className={`flex items-center gap-2 flex-1 ${hasCheckedOut ? 'completed' : 'pending'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : 'bg-bg-secondary text-text-muted border-2 border-border'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 max-sm:w-7 max-sm:h-7 ${hasCheckedOut ? 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_2px_8px_rgba(5,150,105,0.3)]' : 'bg-bg-secondary text-text-muted border border-border'}`}>
                   {hasCheckedOut ? <Check size={14} /> : <span>3</span>}
                 </div>
                 <div className="flex flex-col">

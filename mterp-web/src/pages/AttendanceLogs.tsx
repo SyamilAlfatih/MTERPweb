@@ -2127,7 +2127,7 @@ export default function AttendanceLogs() {
                   {WAGE_OPTIONS.map(opt => (
                     <button
                       key={opt.value}
-                      className={`p-3 border-2 rounded-xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left ${
+                      className={`p-3 border rounded-xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left ${
                         newWageType === opt.value
                           ? 'border-primary bg-primary text-white shadow-sm'
                           : 'border-border-light bg-bg-white text-text-primary hover:border-primary/50'
@@ -2259,7 +2259,7 @@ export default function AttendanceLogs() {
                 <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">Ubah Status Menjadi:</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
-                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       invalidateStatus === 'Absent'
                         ? 'border-red-500 bg-red-50 text-red-700 shadow-sm'
                         : 'border-border-light bg-bg-white text-text-muted hover:border-red-200'
@@ -2270,7 +2270,7 @@ export default function AttendanceLogs() {
                     <span>Tidak Hadir (Absent)</span>
                   </button>
                   <button
-                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+                    className={`flex items-center justify-center gap-2 p-3.5 rounded-xl border font-bold text-xs cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                       invalidateStatus === 'Permit'
                         ? 'border-purple-500 bg-purple-50 text-purple-700 shadow-sm'
                         : 'border-border-light bg-bg-white text-text-muted hover:border-purple-200'

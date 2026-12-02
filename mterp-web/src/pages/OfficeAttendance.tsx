@@ -1253,7 +1253,7 @@ export default function OfficeAttendance() {
 
       {/* ── FORGOT-CHECKOUT WARNING BANNER & PENDING TEAM CLAIMS ─────────── */}
       {myIncompleteRecords.length > 0 && (
-        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 shadow-xs space-y-3">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5 shadow-xs space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
@@ -1622,7 +1622,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('WFO')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFO'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFO'
                         ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
                         : 'border-border-light hover:border-emerald-500/40 bg-bg-white'
                         }`}
@@ -1648,7 +1648,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('WFH')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFH'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFH'
                         ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20'
                         : 'border-border-light hover:border-blue-500/40 bg-bg-white'
                         }`}
@@ -1674,7 +1674,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('Dinas')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'Dinas'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'Dinas'
                         ? 'border-amber-600 bg-amber-50/50 shadow-sm ring-2 ring-amber-500/20'
                         : 'border-border-light hover:border-amber-500/40 bg-bg-white'
                         }`}
@@ -1774,7 +1774,7 @@ export default function OfficeAttendance() {
 
                   {/* Active Camera View */}
                   {isCameraActive ? (
-                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border-2 border-primary shadow-lg">
+                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border border-primary shadow-lg">
                       <video
                         ref={videoRef}
                         autoPlay
@@ -2135,7 +2135,7 @@ export default function OfficeAttendance() {
                   </div>
 
                   {isCameraActive ? (
-                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border-2 border-primary shadow-lg">
+                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border border-primary shadow-lg">
                       <video
                         ref={videoRef}
                         autoPlay

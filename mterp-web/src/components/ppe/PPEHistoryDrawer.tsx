@@ -299,7 +299,7 @@ export default function PPEHistoryDrawer({
                     <div key={item._id || idx} className="relative mb-8 last:mb-2">
                       {/* Timeline Dot */}
                       <div
-                        className={`absolute -left-[30px] top-1 w-5 h-5 rounded-full border-2 bg-bg-white flex items-center justify-center ${
+                        className={`absolute -left-[30px] top-1 w-5 h-5 rounded-full border bg-bg-white flex items-center justify-center ${
                           isReturn
                             ? 'border-emerald-500 text-emerald-500'
                             : isCheckOut

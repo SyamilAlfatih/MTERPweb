@@ -640,7 +640,7 @@ export default function AttendanceRecap() {
     if (dayData.trustStatus === 'incomplete_checkout') {
       return (
         <div
-          className="w-7 h-7 rounded-full bg-amber-100 border-2 border-amber-500 flex items-center justify-center"
+          className="w-7 h-7 rounded-full bg-amber-100 border border-amber-500 flex items-center justify-center"
           title="Incomplete / Lupa Check-Out (Skor 0.5x)"
         >
           <AlertTriangle size={14} color="#D97706" strokeWidth={2.5} />
@@ -650,7 +650,7 @@ export default function AttendanceRecap() {
     if (dayData.trustStatus === 'manual_override' && ['Present', 'Late', 'Half-day'].includes(dayData.status)) {
       return (
         <div
-          className="w-7 h-7 rounded-full bg-purple-100 border-2 border-purple-500 flex items-center justify-center"
+          className="w-7 h-7 rounded-full bg-purple-100 border border-purple-500 flex items-center justify-center"
           title={`Manual Override oleh ${dayData.manualAdjustment?.adjustedByName || 'Supervisor'}: ${dayData.manualAdjustment?.reason || ''}`}
         >
           <ShieldCheck size={14} color="#7C3AED" strokeWidth={2.5} />
@@ -1499,7 +1499,7 @@ export default function AttendanceRecap() {
 
           {/* Overtime Hours Card */}
           {(summary.totalOvertimeHours || 0) > 0 && (
-            <Card className="p-5 border-2 border-amber-200 bg-amber-50 shadow-sm flex flex-col justify-between">
+            <Card className="p-5 border border-amber-200 bg-amber-50 shadow-sm flex flex-col justify-between">
               <div>
                 <h3 className="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">
                   Total Overtime Hours

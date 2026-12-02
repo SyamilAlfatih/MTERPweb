@@ -55,7 +55,7 @@ export function PushNotificationSettings() {
   };
 
   return (
-    <div className="bg-bg-white rounded-2xl border-2 border-primary/10 shadow-sm p-4 sm:p-5 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
+    <div className="bg-bg-white rounded-2xl border border-primary/10 shadow-sm p-4 sm:p-5 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left: Icon & Title */}
         <div className="flex items-start sm:items-center gap-3.5">

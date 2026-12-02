@@ -444,7 +444,7 @@ export function MaterialBulkActionModal({
 
             {/* Warning Banner for Bulk Delete */}
             {actionType === 'delete' && (
-              <div className="p-4 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-950 flex items-start gap-3">
+              <div className="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 flex items-start gap-3">
                 <AlertTriangle size={20} className="text-rose-600 shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
                   <p className="font-black text-sm">Peringatan: Penghapusan Permanen</p>

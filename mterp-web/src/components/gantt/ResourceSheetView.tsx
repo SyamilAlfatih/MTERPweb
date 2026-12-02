@@ -407,7 +407,7 @@ export const ResourceSheetView: React.FC<ResourceSheetViewProps> = ({
                     {/* # */}
                     <td className="p-2 text-center font-mono text-slate-400 border-r border-border-light">
                       {isSaving ? (
-                        <span className="inline-block w-3.5 h-3.5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        <span className="inline-block w-3.5 h-3.5 border border-blue-500 border-t-transparent rounded-full animate-spin" />
                       ) : hasError ? (
                         <AlertTriangle className="w-3.5 h-3.5 text-rose-600 mx-auto" />
                       ) : (

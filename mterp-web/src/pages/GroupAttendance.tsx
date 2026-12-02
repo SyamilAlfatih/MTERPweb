@@ -2003,7 +2003,7 @@ export default function GroupAttendance() {
 
           {/* ── Warning Alert Banner: Unclosed Past Sessions ── */}
           {!result && unclosedSessions.length > 0 && sessionDateMode !== 'unclosed' && (
-            <div className="p-4 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs animate-fade-in">
+            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs animate-fade-in">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <AlertTriangle size={20} />
@@ -2032,7 +2032,7 @@ export default function GroupAttendance() {
           )}
 
           {!loadingTodaySessions && !result && (
-            <div className={`rounded-2xl border-2 p-5 shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+            <div className={`rounded-2xl border p-5 shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
               sessionDateMode === 'unclosed'
                 ? 'border-amber-300 bg-gradient-to-br from-amber-50/90 via-amber-50/40 to-bg-white'
                 : 'border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-emerald-50/40 to-bg-white'
@@ -2582,7 +2582,7 @@ export default function GroupAttendance() {
                   </div>
                 </Card>
               ) : (
-                <Card className="text-center p-8 bg-gradient-to-br from-emerald-50/60 via-bg-white to-emerald-50/30 border-2 border-emerald-300">
+                <Card className="text-center p-8 bg-gradient-to-br from-emerald-50/60 via-bg-white to-emerald-50/30 border border-emerald-300">
                   <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-3.5 text-white shadow-[0_4px_20px_rgba(5,150,105,0.3)]">
                     <Check size={32} />
                   </div>
@@ -2699,7 +2699,7 @@ export default function GroupAttendance() {
                 <>
                   {/* Notice for Past Session Clock-out */}
                   {!isCurrentSessionClosed && isCurrentSessionPast && (
-                    <div className="p-4 rounded-xl bg-amber-500/15 border-2 border-amber-400 text-amber-950 flex items-start gap-3">
+                    <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-400 text-amber-950 flex items-start gap-3">
                       <AlertTriangle size={20} className="text-amber-700 shrink-0 mt-0.5" />
                       <div className="text-xs">
                         <p className="font-bold m-0 mb-0.5">Sesi Absensi Tanggal Lampau ({currentActiveSession?.date ? formatWIBDate(new Date(currentActiveSession.date)) : ''})</p>
@@ -2711,7 +2711,7 @@ export default function GroupAttendance() {
                   )}
 
                   {/* 1-Click Action: Bulk Clock-Out & Close Session */}
-                  <div className={`p-5 rounded-2xl border-2 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  <div className={`p-5 rounded-2xl border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                     isCurrentSessionPast
                       ? 'bg-gradient-to-r from-amber-100/90 via-amber-50 to-bg-white border-amber-300'
                       : 'bg-gradient-to-r from-amber-50 via-emerald-50 to-bg-white border-emerald-300'
@@ -2931,7 +2931,7 @@ export default function GroupAttendance() {
                                 }`}
                               >
                                 <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
-                                  checked ? 'bg-red-500 text-white' : 'border-2 border-border bg-bg-white'
+                                  checked ? 'bg-red-500 text-white' : 'border border-border bg-bg-white'
                                 }`}>
                                   {checked && <Check size={12} />}
                                 </div>
@@ -3116,7 +3116,7 @@ export default function GroupAttendance() {
                           key={p._id}
                           id={`project-${p._id}`}
                           onClick={() => setSelectedProjectId(p._id)}
-                          className={`flex items-start gap-3 p-3.5 rounded-xl border-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left cursor-pointer ${
+                          className={`flex items-start gap-3 p-3.5 rounded-xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] text-left cursor-pointer ${
                             selectedProjectId === p._id
                               ? 'border-primary bg-primary-bg shadow-sm'
                               : 'border-border-light bg-bg-white hover:border-primary/50'

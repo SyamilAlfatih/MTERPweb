@@ -264,7 +264,7 @@ export default function ProjectTools() {
               title="Ekspor ke Excel (.xlsx)"
             >
               {isExporting ? (
-                <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-3.5 h-3.5 border border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <FileSpreadsheet size={15} />
               )}

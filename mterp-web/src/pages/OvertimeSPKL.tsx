@@ -2197,7 +2197,7 @@ export default function OvertimeSPKL() {
                   {/* Linked Project WBS Task Chips */}
                   {loadingWbs ? (
                     <div className="p-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-xs text-blue-700 flex items-center gap-2">
-                      <div className="w-3.5 h-3.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                      <div className="w-3.5 h-3.5 border border-blue-600 border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data WBS dari proyek terpilih...</span>
                     </div>
                   ) : projectWbsTasks.length > 0 ? (
@@ -2986,7 +2986,7 @@ export default function OvertimeSPKL() {
 
               {/* Reactive Variance Matrix Grid (ERP Spreadsheet Style) */}
               {bulkWorkers.length > 0 && (
-                <Card className="p-4 sm:p-5 space-y-4 border-2 border-blue-500/40 shadow-md rounded-2xl">
+                <Card className="p-4 sm:p-5 space-y-4 border border-blue-500/40 shadow-md rounded-2xl">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <h3 className="text-xs font-black text-blue-900 uppercase tracking-wider m-0 flex items-center gap-2">
