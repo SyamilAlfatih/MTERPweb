@@ -46,33 +46,34 @@ export default function Button({
     }
   };
 
-  const baseClasses = "inline-flex items-center justify-center font-bold outline-none transition-all duration-200";
-  
+  const baseClasses =
+    "inline-flex items-center justify-center font-semibold outline-none transition-[transform,background-color,opacity,box-shadow] duration-150 ease-[var(--ease-out)] active:scale-[0.97] select-none";
+
   const sizeClasses = {
-    small: "min-h-[40px] px-3 py-2 text-sm rounded-md",
-    medium: "min-h-[48px] px-4 py-3 text-base rounded-lg",
-    large: "min-h-[56px] px-6 py-4 text-lg rounded-xl",
+    small: "min-h-[44px] px-3.5 py-2 text-sm rounded-xl",
+    medium: "min-h-[48px] px-4 py-3 text-base rounded-xl",
+    large: "min-h-[54px] px-6 py-3.5 text-[17px] rounded-2xl",
   };
 
   const variantClasses = {
-    primary: isDisabled 
-      ? "bg-primary text-white shadow-hypr"
-      : "bg-primary text-white shadow-hypr hover:bg-primary-light hover:-translate-y-[1px]",
+    primary: isDisabled
+      ? "bg-primary text-white shadow-sm"
+      : "bg-primary text-white shadow-sm [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-92",
     secondary: isDisabled
-      ? "bg-text-secondary text-white"
-      : "bg-text-secondary text-white hover:opacity-90",
+      ? "bg-bg-secondary text-text-primary"
+      : "bg-bg-secondary text-text-primary [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90",
     success: isDisabled
-      ? "bg-semantic-success text-white shadow-[0_4px_14px_rgba(16,185,129,0.3)]"
-      : "bg-semantic-success text-white shadow-[0_4px_14px_rgba(16,185,129,0.3)] hover:opacity-90 hover:-translate-y-[1px]",
+      ? "bg-semantic-success text-white shadow-sm"
+      : "bg-semantic-success text-white shadow-sm [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-92",
     danger: isDisabled
-      ? "bg-semantic-danger text-white shadow-[0_4px_14px_rgba(239,68,68,0.3)]"
-      : "bg-semantic-danger text-white shadow-[0_4px_14px_rgba(239,68,68,0.3)] hover:opacity-90 hover:-translate-y-[1px]",
+      ? "bg-semantic-danger text-white shadow-sm"
+      : "bg-semantic-danger text-white shadow-sm [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-92",
     warning: isDisabled
-      ? "bg-semantic-warning text-white shadow-[0_4px_14px_rgba(245,158,11,0.3)]"
-      : "bg-semantic-warning text-white shadow-[0_4px_14px_rgba(245,158,11,0.3)] hover:opacity-90 hover:-translate-y-[1px]",
+      ? "bg-semantic-warning text-white shadow-sm"
+      : "bg-semantic-warning text-white shadow-sm [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-92",
     outline: isDisabled
-      ? "bg-transparent text-primary border-2 border-primary"
-      : "bg-transparent text-primary border-2 border-primary hover:bg-primary-bg",
+      ? "bg-transparent text-primary border border-border-light"
+      : "bg-transparent text-primary border border-primary/40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary-bg",
   };
 
   const stateClasses = [

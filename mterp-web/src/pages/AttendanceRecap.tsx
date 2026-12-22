@@ -640,7 +640,7 @@ export default function AttendanceRecap() {
     if (dayData.trustStatus === 'incomplete_checkout') {
       return (
         <div
-          className="w-7 h-7 rounded-full bg-amber-100 border-2 border-amber-500 flex items-center justify-center"
+          className="w-7 h-7 rounded-full bg-amber-100 border border-amber-500 flex items-center justify-center"
           title="Incomplete / Lupa Check-Out (Skor 0.5x)"
         >
           <AlertTriangle size={14} color="#D97706" strokeWidth={2.5} />
@@ -650,7 +650,7 @@ export default function AttendanceRecap() {
     if (dayData.trustStatus === 'manual_override' && ['Present', 'Late', 'Half-day'].includes(dayData.status)) {
       return (
         <div
-          className="w-7 h-7 rounded-full bg-purple-100 border-2 border-purple-500 flex items-center justify-center"
+          className="w-7 h-7 rounded-full bg-purple-100 border border-purple-500 flex items-center justify-center"
           title={`Manual Override oleh ${dayData.manualAdjustment?.adjustedByName || 'Supervisor'}: ${dayData.manualAdjustment?.reason || ''}`}
         >
           <ShieldCheck size={14} color="#7C3AED" strokeWidth={2.5} />
@@ -817,7 +817,7 @@ export default function AttendanceRecap() {
           <div className="flex items-start gap-3.5">
             <button
               onClick={() => navigate(-1)}
-              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-all cursor-pointer shrink-0 mt-1"
+              className="w-10 h-10 rounded-xl bg-bg-secondary flex items-center justify-center border border-border-light text-text-primary hover:bg-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 mt-1"
               title="Kembali"
               aria-label="Kembali"
             >
@@ -887,20 +887,20 @@ export default function AttendanceRecap() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(-1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceFilter === 'office' ? "Bulan Sebelumnya" : "Siklus Minggu Sebelumnya"}
                 aria-label={workforceFilter === 'office' ? "Bulan Sebelumnya" : "Siklus Minggu Sebelumnya"}
               >
                 <ChevronLeft size={16} strokeWidth={2.2} />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+              <div className="flex items-center gap-1.5 px-2 py-1 border border-border-light rounded-lg bg-bg-white shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 {/* Start Date Pill with Pen Logo (No Text) */}
-                <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenStartDatePicker}
-                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Mulai"
                     aria-label="Pilih Tanggal Mulai"
                   >
@@ -909,7 +909,7 @@ export default function AttendanceRecap() {
                   <input
                     ref={startDateInputRef}
                     type="date"
-                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                     value={startDate}
                     onChange={(e) => { setStartDate(e.target.value); setPage(1); }}
                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -920,11 +920,11 @@ export default function AttendanceRecap() {
                 <ArrowRight size={12} className="text-slate-400 shrink-0" strokeWidth={2.2} />
 
                 {/* End Date Pill with Pen Logo (No Text) */}
-                <div className="flex items-center gap-1 bg-slate-50 hover:bg-slate-100/90 focus-within:bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
+                <div className="flex items-center gap-1 bg-bg-secondary/50 hover:bg-slate-100/90 focus-within:bg-bg-white rounded-md px-1.5 py-0.5 border border-slate-200/90 transition-colors group">
                   <button
                     type="button"
                     onClick={handleOpenEndDatePicker}
-                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="p-1 rounded text-indigo-700 hover:bg-indigo-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0"
                     title="Pilih Tanggal Akhir"
                     aria-label="Pilih Tanggal Akhir"
                   >
@@ -933,7 +933,7 @@ export default function AttendanceRecap() {
                   <input
                     ref={endDateInputRef}
                     type="date"
-                    className="border-none bg-transparent text-xs font-bold text-slate-800 outline-none w-[114px] cursor-pointer tabular-nums"
+                    className="border-none bg-transparent text-xs font-bold text-text-primary outline-none w-[114px] cursor-pointer tabular-nums"
                     value={endDate}
                     onChange={(e) => { setEndDate(e.target.value); setPage(1); }}
                     onClick={(e) => { try { (e.currentTarget as HTMLInputElement).showPicker?.(); } catch {} }}
@@ -945,7 +945,7 @@ export default function AttendanceRecap() {
               <button
                 type="button"
                 onClick={() => shiftPeriod(1)}
-                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-all hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
+                className="w-8 h-8 border border-border-light rounded-lg bg-bg-white text-text-secondary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-bg-secondary hover:border-primary hover:text-primary active:scale-95 cursor-pointer shadow-xs"
                 title={workforceFilter === 'office' ? "Bulan Berikutnya" : "Siklus Minggu Berikutnya"}
                 aria-label={workforceFilter === 'office' ? "Bulan Berikutnya" : "Siklus Minggu Berikutnya"}
               >
@@ -1013,7 +1013,7 @@ export default function AttendanceRecap() {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-bg-secondary/50 border border-border-light rounded-lg text-xs text-text-muted shadow-xs">
                 <span className="text-xs">
                   Siklus Standar: <strong>{DAY_NAMES[cutoffStartDay]} — {DAY_NAMES[cutoffEndDay]}</strong>
                 </span>
@@ -1028,7 +1028,7 @@ export default function AttendanceRecap() {
           <div className="flex items-center gap-1.5 bg-bg-secondary p-1 rounded-xl border border-border-light self-start sm:self-auto">
             <button
               onClick={() => handleWorkforceFilterChange('all')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'all'
                   ? 'bg-primary text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1039,7 +1039,7 @@ export default function AttendanceRecap() {
             </button>
             <button
               onClick={() => handleWorkforceFilterChange('office')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'office'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1050,7 +1050,7 @@ export default function AttendanceRecap() {
             </button>
             <button
               onClick={() => handleWorkforceFilterChange('field')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 workforceFilter === 'field'
                   ? 'bg-amber-600 text-white shadow-sm'
                   : 'text-text-muted hover:text-text-primary'
@@ -1070,7 +1070,7 @@ export default function AttendanceRecap() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama pekerja, jabatan..."
-              className="w-full pl-9 pr-14 py-2 border border-border rounded-xl bg-bg-white text-xs font-semibold text-text-primary outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(30,58,138,0.08)] placeholder:text-text-muted"
+              className="w-full pl-9 pr-14 py-2 border border-border rounded-xl bg-bg-white text-xs font-semibold text-text-primary outline-none transition-[transform,background-color,border-color,color,opacity,box-shadow] focus:border-primary focus:shadow-[0_0_0_3px_rgba(30,58,138,0.08)] placeholder:text-text-muted"
             />
             <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {search ? (
@@ -1117,7 +1117,7 @@ export default function AttendanceRecap() {
 
       {/* Main Table */}
       <div className="relative">
-        <div id="recap-export-container" className="overflow-x-auto rounded-2xl border-2 border-border-light bg-bg-white shadow-sm">
+        <div id="recap-export-container" className="overflow-x-auto rounded-2xl border border-border-light bg-bg-white shadow-sm">
           <table {...gridProps} className="w-full border-collapse min-w-[1000px] focus:outline-none">
             <thead>
               <tr role="row" className="bg-bg-secondary border-b border-border-light">
@@ -1303,9 +1303,9 @@ export default function AttendanceRecap() {
 
             {/* Table Footer: Column Totals & Daily Headcounts (Auto Recalculated) */}
             {workers.length > 0 && !loading && (
-              <tfoot className="bg-slate-50 border-t-2 border-border-light text-xs font-bold text-text-primary">
+              <tfoot className="bg-bg-secondary/50 border-t-2 border-border-light text-xs font-bold text-text-primary">
                 <tr>
-                  <td colSpan={4} className="sticky left-0 z-10 bg-slate-50 p-3.5 text-text-muted uppercase tracking-wider">
+                  <td colSpan={4} className="sticky left-0 z-10 bg-bg-secondary/50 p-3.5 text-text-muted uppercase tracking-wider">
                     <div className="flex items-center justify-between">
                       <span className="font-extrabold text-text-primary">Total & Rekap Kolom</span>
                       <span className="text-xs font-bold text-text-muted">
@@ -1342,7 +1342,7 @@ export default function AttendanceRecap() {
                     );
                   })}
                   {/* Total Presence Score */}
-                  <td className="sticky right-[80px] z-10 bg-slate-50 p-3.5 text-right shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)] border-l border-border-light">
+                  <td className="sticky right-[80px] z-10 bg-bg-secondary/50 p-3.5 text-right shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)] border-l border-border-light">
                     <div className="flex flex-col items-end">
                       <span className="text-xs font-black font-mono text-primary tabular-nums">
                         {workers.reduce((sum, w) => sum + w.totalScore, 0).toFixed(1)}
@@ -1351,7 +1351,7 @@ export default function AttendanceRecap() {
                     </div>
                   </td>
                   {/* Total Overtime Hours */}
-                  <td className="sticky right-0 z-10 bg-slate-50 p-3.5 text-right border-l border-border-light">
+                  <td className="sticky right-0 z-10 bg-bg-secondary/50 p-3.5 text-right border-l border-border-light">
                     <div className="flex flex-col items-end">
                       <span className="text-xs font-black font-mono text-amber-700 tabular-nums">
                         {workers.reduce((sum, w) => sum + (w.totalOvertimeHours || 0), 0).toFixed(1)}h
@@ -1381,7 +1381,7 @@ export default function AttendanceRecap() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-all"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow]"
             >
               <ChevronLeft size={18} />
             </button>
@@ -1395,10 +1395,10 @@ export default function AttendanceRecap() {
                 <button
                   key={p}
                   onClick={() => setPage(p)}
-                  className={`w-10 h-10 rounded-xl text-sm font-heavy transition-all ${
+                  className={`w-10 h-10 rounded-xl text-sm font-heavy transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     page === p
                       ? 'bg-primary text-white shadow-md shadow-primary/20 scale-105'
-                      : 'bg-bg-white border-2 border-border-light text-text-secondary hover:border-primary/50'
+                      : 'bg-bg-white border border-border-light text-text-secondary hover:border-primary/50'
                   }`}
                 >
                   {p}
@@ -1408,7 +1408,7 @@ export default function AttendanceRecap() {
             <button
               onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
               disabled={page === pagination.totalPages}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border-2 border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-all"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-bg-white border border-border-light text-text-muted hover:text-primary hover:border-primary disabled:opacity-30 disabled:hover:border-border-light disabled:hover:text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow]"
             >
               <ChevronRight size={18} />
             </button>
@@ -1420,7 +1420,7 @@ export default function AttendanceRecap() {
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Legend Card */}
-          <Card className="p-5 border-2 border-border-light shadow-sm">
+          <Card className="p-5 border border-border-light shadow-sm">
             <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-4">
               {t('attendanceRecap.summary.legend')}
             </h3>
@@ -1447,7 +1447,7 @@ export default function AttendanceRecap() {
           </Card>
 
           {/* Workforce Card */}
-          <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
+          <Card className="p-5 border border-border-light shadow-sm flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.totalWorkforce')}
@@ -1464,7 +1464,7 @@ export default function AttendanceRecap() {
           </Card>
 
           {/* Attendance Rate Card */}
-          <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
+          <Card className="p-5 border border-border-light shadow-sm flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.avgAttendance')}
@@ -1480,7 +1480,7 @@ export default function AttendanceRecap() {
           </Card>
 
           {/* Payroll Card */}
-          <Card className="p-5 border-2 border-border-light shadow-sm flex flex-col justify-between">
+          <Card className="p-5 border border-border-light shadow-sm flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-bold text-text-muted uppercase tracking-widest mb-1">
                 {t('attendanceRecap.summary.pendingPayroll')}
@@ -1499,7 +1499,7 @@ export default function AttendanceRecap() {
 
           {/* Overtime Hours Card */}
           {(summary.totalOvertimeHours || 0) > 0 && (
-            <Card className="p-5 border-2 border-amber-200 bg-amber-50 shadow-sm flex flex-col justify-between">
+            <Card className="p-5 border border-amber-200 bg-amber-50 shadow-sm flex flex-col justify-between">
               <div>
                 <h3 className="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">
                   Total Overtime Hours
@@ -1546,7 +1546,7 @@ export default function AttendanceRecap() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="p-5 border-b border-border-light bg-slate-50 flex justify-between items-start">
+            <div className="p-5 border-b border-border-light bg-bg-secondary/50 flex justify-between items-start">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary text-white font-black flex items-center justify-center text-sm shadow-xs shrink-0">
                   {editDayModal.worker.initials}
@@ -1616,10 +1616,10 @@ export default function AttendanceRecap() {
                             checkOutTime: nextOut,
                           });
                         }}
-                        className={`p-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`p-2 rounded-xl text-xs font-bold border transition-[transform,background-color,border-color,color,opacity,box-shadow] text-center cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           isSelected
                             ? 'bg-primary text-white border-primary shadow-sm ring-2 ring-primary/20'
-                            : 'bg-bg-secondary text-text-secondary border-border-light hover:bg-slate-100'
+                            : 'bg-bg-secondary text-text-secondary border-border-light hover:bg-bg-secondary'
                         }`}
                       >
                         <span className="leading-tight">{labels[st].title}</span>
@@ -1634,7 +1634,7 @@ export default function AttendanceRecap() {
 
               {/* 2. Working Hours (Check-In & Check-Out) - Enabled for Present, Late, Half-day */}
               {['Present', 'Late', 'Half-day'].includes(editDayModal.status) && (
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-border-light space-y-2.5">
+                <div className="p-3.5 rounded-xl bg-bg-secondary/50 border border-border-light space-y-2.5">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5">
                       <Clock size={13} className="text-primary" />
@@ -1672,21 +1672,21 @@ export default function AttendanceRecap() {
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '08:00', checkOutTime: '17:00' })}
-                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-bg-secondary cursor-pointer"
                     >
                       Full 08-17
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '08:00', checkOutTime: '12:00' })}
-                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-bg-secondary cursor-pointer"
                     >
                       ½ Hari 08-12
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditDayModal({ ...editDayModal, checkInTime: '09:30', checkOutTime: '17:00' })}
-                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-slate-100 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-xs font-bold bg-bg-white border border-border-light text-text-secondary hover:bg-bg-secondary cursor-pointer"
                     >
                       Telat 09:30-17
                     </button>
@@ -1736,7 +1736,7 @@ export default function AttendanceRecap() {
                           dailyRate: Math.max(0, parseInt(e.target.value) || 0),
                         })
                       }
-                      className="w-full pl-9 pr-3 py-2 rounded-xl border border-border-light bg-bg-white font-mono text-sm font-bold text-text-primary focus:border-primary outline-none disabled:bg-slate-100 disabled:opacity-60"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl border border-border-light bg-bg-white font-mono text-sm font-bold text-text-primary focus:border-primary outline-none disabled:bg-bg-secondary disabled:opacity-60"
                       placeholder="150000"
                     />
                   </div>
@@ -1766,7 +1766,7 @@ export default function AttendanceRecap() {
                           otHours: Math.max(0, Math.min(16, parseFloat(e.target.value) || 0)),
                         })
                       }
-                      className="w-20 px-2.5 py-2 rounded-xl border border-border-light bg-bg-white font-mono text-sm font-bold text-text-primary focus:border-primary outline-none disabled:bg-slate-100 disabled:opacity-60 text-center"
+                      className="w-20 px-2.5 py-2 rounded-xl border border-border-light bg-bg-white font-mono text-sm font-bold text-text-primary focus:border-primary outline-none disabled:bg-bg-secondary disabled:opacity-60 text-center"
                       placeholder="0"
                     />
                     <div className="flex items-center gap-1 flex-1">
@@ -1790,7 +1790,7 @@ export default function AttendanceRecap() {
                         type="button"
                         disabled={editDayModal.status === 'Absent'}
                         onClick={() => setEditDayModal({ ...editDayModal, otHours: 0 })}
-                        className="px-2 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 rounded-lg text-xs font-mono font-bold border border-slate-200 cursor-pointer transition-colors disabled:opacity-50"
+                        className="px-2 py-2 bg-bg-secondary text-text-secondary hover:bg-slate-200 rounded-lg text-xs font-mono font-bold border border-border-light cursor-pointer transition-colors disabled:opacity-50"
                       >
                         0
                       </button>
@@ -1882,7 +1882,7 @@ export default function AttendanceRecap() {
                       className={`px-2 py-1 rounded-lg cursor-pointer ${
                         editDayModal.authMode === 'totp'
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-white text-indigo-700 border border-indigo-200'
+                          : 'bg-bg-white text-indigo-700 border border-indigo-200'
                       }`}
                     >
                       Kode 2FA (6-Digit)
@@ -1893,7 +1893,7 @@ export default function AttendanceRecap() {
                       className={`px-2 py-1 rounded-lg cursor-pointer ${
                         editDayModal.authMode === 'passphrase'
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-white text-indigo-700 border border-indigo-200'
+                          : 'bg-bg-white text-indigo-700 border border-indigo-200'
                       }`}
                     >
                       Passphrase Akun
@@ -1909,7 +1909,7 @@ export default function AttendanceRecap() {
                     value={editDayModal.totpCode}
                     onChange={(e) => setEditDayModal({ ...editDayModal, totpCode: e.target.value, errorMsg: '' })}
                     placeholder="Masukkan 6-digit kode Authenticator 2FA atau Backup Code"
-                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white font-mono text-xs font-bold tracking-widest text-text-primary outline-none focus:border-indigo-600"
+                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-bg-white font-mono text-xs font-bold tracking-widest text-text-primary outline-none focus:border-indigo-600"
                   />
                 ) : (
                   <input
@@ -1917,7 +1917,7 @@ export default function AttendanceRecap() {
                     value={editDayModal.passphrase}
                     onChange={(e) => setEditDayModal({ ...editDayModal, passphrase: e.target.value, errorMsg: '' })}
                     placeholder="Masukkan password akun Anda untuk verifikasi Step-Up"
-                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs text-text-primary outline-none focus:border-indigo-600"
+                    className="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-bg-white text-xs text-text-primary outline-none focus:border-indigo-600"
                   />
                 )}
                 <p className="text-xs text-indigo-800 m-0">
@@ -1934,7 +1934,7 @@ export default function AttendanceRecap() {
             </div>
 
             {/* Footer Actions */}
-            <div className="p-4 border-t border-border-light bg-slate-50 flex items-center gap-3">
+            <div className="p-4 border-t border-border-light bg-bg-secondary/50 flex items-center gap-3">
               <button
                 type="button"
                 disabled={isSavingDay}
@@ -2031,7 +2031,7 @@ export default function AttendanceRecap() {
                   <select
                     value={configStartDay}
                     onChange={(e) => setConfigStartDay(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                   >
                     {DAY_NAMES.map((name, idx) => (
                       <option key={idx} value={idx}>{name}</option>
@@ -2045,7 +2045,7 @@ export default function AttendanceRecap() {
                   <select
                     value={configEndDay}
                     onChange={(e) => setConfigEndDay(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-white"
+                    className="w-full px-3 py-2 border border-border-light rounded-xl text-xs font-bold text-text-primary bg-bg-secondary outline-none focus:border-emerald-600 focus:bg-bg-white"
                   >
                     {DAY_NAMES.map((name, idx) => (
                       <option key={idx} value={idx}>{name}</option>
@@ -2131,7 +2131,7 @@ export default function AttendanceRecap() {
                       key={preset.day}
                       type="button"
                       onClick={() => setEditMgmtCutoffDay(preset.day)}
-                      className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                      className={`p-2 rounded-xl border text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         editMgmtCutoffDay === preset.day
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold'
                           : 'border-border-light bg-bg-white text-text-secondary hover:bg-bg-secondary'

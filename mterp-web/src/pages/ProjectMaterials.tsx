@@ -199,7 +199,7 @@ export default function ProjectMaterials() {
       {/* KPI Stats */}
       {supplies.length > 0 && (
         <div className="grid grid-cols-4 gap-4 mb-6 max-lg:grid-cols-2">
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-violet-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-violet-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90 bg-violet-100 text-violet-700">
               <Package size={20} />
             </div>
@@ -208,7 +208,7 @@ export default function ProjectMaterials() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t('projectMaterials.stats.total')}</span>
             </div>
           </div>
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90" style={{ backgroundColor: StatusColor['Pending'].bg, color: StatusColor['Pending'].color }}>
               <Clock size={20} />
             </div>
@@ -217,7 +217,7 @@ export default function ProjectMaterials() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t('projectMaterials.stats.pending')}</span>
             </div>
           </div>
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90" style={{ backgroundColor: StatusColor['Ordered'].bg, color: StatusColor['Ordered'].color }}>
               <Truck size={20} />
             </div>
@@ -226,7 +226,7 @@ export default function ProjectMaterials() {
               <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t('projectMaterials.stats.ordered')}</span>
             </div>
           </div>
-          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300">
+          <div className="bg-bg-white border border-border-light rounded-lg p-4 flex gap-4 items-center shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300">
             <div className="w-12 h-12 rounded-full flex items-center justify-center opacity-90" style={{ backgroundColor: StatusColor['Delivered'].bg, color: StatusColor['Delivered'].color }}>
               <CheckCircle2 size={20} />
             </div>
@@ -266,7 +266,7 @@ export default function ProjectMaterials() {
             const statusConfig = StatusColor[supply.status] || { color: '#64748B', bg: '#F1F5F9' };
             const IconComponent = StatusIcon[supply.status] || Package;
             
-            let statusBadgeClass = 'bg-slate-50 text-slate-700 border-slate-200';
+            let statusBadgeClass = 'bg-bg-secondary/50 text-text-secondary border-border-light';
             if(supply.status === 'Pending') statusBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
             if(supply.status === 'Ordered') statusBadgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
             if(supply.status === 'Delivered') statusBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
@@ -274,7 +274,7 @@ export default function ProjectMaterials() {
             return (
               <Card
                 key={supply._id}
-                className="relative overflow-hidden !p-0 animate-[fade-in-up_0.35s_ease_both] transition-all duration-150 hover:-translate-y-[2px] hover:shadow-lg"
+                className="relative overflow-hidden !p-0 animate-[fade-in-up_0.35s_ease_both] transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:-translate-y-[2px] hover:shadow-lg"
                 style={{
                   animationDelay: `${index * 0.05}s`
                 }}

@@ -212,9 +212,9 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                         </div>
 
                         {/* Worker Role & Project */}
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+                        <div className="p-3.5 rounded-xl bg-bg-secondary/50 border border-slate-200/80 flex flex-col justify-between">
                             <div>
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                                <span className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-1">
                                     Penerima
                                 </span>
                                 <div className="text-sm font-bold text-text-primary truncate">
@@ -261,12 +261,12 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                             )}
                         </div>
                         {bankPlatform || bankAccount ? (
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-800">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-text-primary">
                                 <span className="font-bold font-mono text-sm tracking-wide">
                                     {bankPlatform ? `${bankPlatform.toUpperCase()} — ` : ''}{bankAccount || 'Nomor rekening belum diatur'}
                                 </span>
                                 {accountName && (
-                                    <span className="text-slate-600 text-xs">
+                                    <span className="text-text-secondary text-xs">
                                         a/n <strong>{accountName}</strong>
                                     </span>
                                 )}
@@ -288,12 +288,12 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                             onDragLeave={handleDragLeave}
                             onDrop={handleDrop}
                             onClick={() => fileInputRef.current?.click()}
-                            className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
+                            className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col items-center justify-center gap-2 ${
                                 isDragging
                                     ? 'border-emerald-500 bg-emerald-50/60'
                                     : selectedFile
                                     ? 'border-emerald-400 bg-emerald-50/20'
-                                    : 'border-slate-300 hover:border-emerald-500 hover:bg-slate-50'
+                                    : 'border-border-light hover:border-emerald-500 hover:bg-bg-secondary/50'
                             }`}
                         >
                             <input
@@ -385,7 +385,7 @@ export const FinalizePaymentModal: React.FC<FinalizePaymentModalProps> = ({
                         <button
                             type="submit"
                             disabled={submitting || !selectedFile}
-                            className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold cursor-pointer shadow-md shadow-emerald-600/20 transition-all hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold cursor-pointer shadow-md shadow-emerald-600/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {submitting ? (
                                 <>

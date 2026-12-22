@@ -68,7 +68,7 @@ const ACTION_BADGES: Record<string, { label: string; bg: string; text: string; b
   note_added: {
     label: 'Catatan HSE Tambahan',
     bg: 'bg-slate-500/15',
-    text: 'text-slate-600 dark:text-slate-400',
+    text: 'text-text-secondary',
     border: 'border-slate-500/30',
   },
 };
@@ -160,9 +160,9 @@ export default function PPEHistoryDrawer({
         aria-modal="true"
         aria-labelledby="ppe-history-drawer-title"
       >
-        <div className="w-screen max-w-2xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800">
+        <div className="w-screen max-w-2xl bg-bg-white shadow-2xl flex flex-col border-l border-border-light">
           {/* Header */}
-          <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-start justify-between">
+          <div className="p-5 border-b border-border-light bg-slate-50/50 dark:bg-slate-800/40 flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                 <History className="w-6 h-6" />
@@ -171,7 +171,7 @@ export default function PPEHistoryDrawer({
                 <div className="flex items-center gap-2">
                   <h2
                     id="ppe-history-drawer-title"
-                    className="text-lg font-bold text-slate-900 dark:text-white"
+                    className="text-lg font-bold text-text-primary"
                   >
                     Riwayat Audit & Bukti APD
                   </h2>
@@ -185,9 +185,9 @@ export default function PPEHistoryDrawer({
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
+                <p className="text-xs text-text-muted mt-0.5 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="font-semibold text-text-secondary dark:text-slate-200">
                     {usage.workerName}
                   </span>
                   <span>•</span>
@@ -198,7 +198,7 @@ export default function PPEHistoryDrawer({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-xl text-slate-400 hover:text-text-secondary dark:hover:text-slate-200 hover:bg-bg-secondary dark:hover:bg-slate-800 transition-colors"
               aria-label="Tutup riwayat"
             >
               <X className="w-5 h-5" />
@@ -206,7 +206,7 @@ export default function PPEHistoryDrawer({
           </div>
 
           {/* Quick Summary Card */}
-          <div className="p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/30 dark:bg-slate-800/20">
+          <div className="p-5 border-b border-border-light/80 bg-slate-50/30 dark:bg-slate-800/20">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
               Item APD Digunakan:
             </div>
@@ -229,21 +229,21 @@ export default function PPEHistoryDrawer({
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3 text-xs">
-              <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
+              <div className="bg-bg-white p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
                 <span className="text-slate-400 block text-xs">Aktivitas:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
+                <span className="font-semibold text-text-secondary dark:text-slate-200 line-clamp-1">
                   {usage.activityType}
                 </span>
               </div>
-              <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
+              <div className="bg-bg-white p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
                 <span className="text-slate-400 block text-xs">Lokasi / Zona:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
+                <span className="font-semibold text-text-secondary dark:text-slate-200 line-clamp-1">
                   {usage.location || usage.projectName || '-'}
                 </span>
               </div>
-              <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60 col-span-2 sm:col-span-1">
+              <div className="bg-bg-white p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60 col-span-2 sm:col-span-1">
                 <span className="text-slate-400 block text-xs">Inspektur K3:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">
+                <span className="font-semibold text-text-secondary dark:text-slate-200 line-clamp-1">
                   {usage.inspectorName || 'HSE Officer'}
                 </span>
               </div>
@@ -264,7 +264,7 @@ export default function PPEHistoryDrawer({
               </div>
             ) : historyItems.length === 0 ? (
               <div className="py-16 text-center text-slate-400">
-                <FileText className="w-10 h-10 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
+                <FileText className="w-10 h-10 mx-auto text-slate-300 dark:text-text-secondary mb-2" />
                 <p className="text-sm font-semibold">Belum ada catatan aktivitas audit</p>
               </div>
             ) : (
@@ -273,7 +273,7 @@ export default function PPEHistoryDrawer({
                   const badge = ACTION_BADGES[item.action] || {
                     label: item.actionLabel || item.action,
                     bg: 'bg-slate-500/15',
-                    text: 'text-slate-600',
+                    text: 'text-text-secondary',
                     border: 'border-slate-500/30',
                   };
 
@@ -299,7 +299,7 @@ export default function PPEHistoryDrawer({
                     <div key={item._id || idx} className="relative mb-8 last:mb-2">
                       {/* Timeline Dot */}
                       <div
-                        className={`absolute -left-[30px] top-1 w-5 h-5 rounded-full border-2 bg-white dark:bg-slate-900 flex items-center justify-center ${
+                        className={`absolute -left-[30px] top-1 w-5 h-5 rounded-full border bg-bg-white flex items-center justify-center ${
                           isReturn
                             ? 'border-emerald-500 text-emerald-500'
                             : isCheckOut
@@ -319,7 +319,7 @@ export default function PPEHistoryDrawer({
                       </div>
 
                       {/* Event Card */}
-                      <div className="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700/70 p-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+                      <div className="bg-bg-white/90 rounded-2xl border border-border-light/70 p-4 shadow-xs hover:border-border-light dark:hover:border-slate-600 transition-colors">
                         {/* Event Header */}
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                           <span
@@ -340,11 +340,11 @@ export default function PPEHistoryDrawer({
                         </div>
 
                         {/* Inspector & Location */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 mb-3 bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-text-secondary mb-3 bg-bg-secondary p-2.5 rounded-xl border border-border-light">
                           <div className="flex items-center gap-1.5">
                             <ShieldCheck className="w-4 h-4 text-blue-500 shrink-0" />
                             <span className="text-slate-400">Verifikator:</span>
-                            <span className="font-semibold text-slate-800 dark:text-slate-100 line-clamp-1">
+                            <span className="font-semibold text-text-primary line-clamp-1">
                               {item.byUserName || usage.inspectorName || 'HSE Officer'}
                             </span>
                           </div>
@@ -352,7 +352,7 @@ export default function PPEHistoryDrawer({
                           <div className="flex items-center gap-1.5">
                             <MapPin className="w-4 h-4 text-rose-600 shrink-0" />
                             <span className="text-slate-400">Lokasi:</span>
-                            <span className="font-semibold text-slate-800 dark:text-slate-100 line-clamp-1">
+                            <span className="font-semibold text-text-primary line-clamp-1">
                               {item.location || usage.location || usage.projectName || 'Site Proyek'}
                             </span>
                           </div>
@@ -362,14 +362,14 @@ export default function PPEHistoryDrawer({
                         {item.condition && (
                           <div className="text-xs mb-2">
                             <span className="text-slate-400">Status Kondisi Fisik: </span>
-                            <span className="font-bold text-slate-800 dark:text-slate-200">
+                            <span className="font-bold text-text-primary">
                               {item.condition}
                             </span>
                           </div>
                         )}
 
                         {item.notes && (
-                          <div className="text-xs text-slate-600 dark:text-slate-400 bg-amber-500/5 border border-amber-500/10 p-2.5 rounded-xl mb-3">
+                          <div className="text-xs text-text-secondary bg-amber-500/5 border border-amber-500/10 p-2.5 rounded-xl mb-3">
                             <span className="font-semibold text-amber-700 dark:text-amber-300">
                               Catatan Inspeksi:
                             </span>{' '}
@@ -379,9 +379,9 @@ export default function PPEHistoryDrawer({
 
                         {/* Photo Evidence with Watermark Rules */}
                         {hasPhoto && !isPurged && (
-                          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+                          <div className="mt-3 pt-3 border-t border-border-light/60">
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-text-secondary flex items-center gap-1.5">
                                 <Camera className="w-3.5 h-3.5 text-amber-700" />
                                 Bukti Foto Fisik (Watermark GPS)
                               </span>
@@ -399,7 +399,7 @@ export default function PPEHistoryDrawer({
                             </div>
 
                             <div className="flex flex-col sm:flex-row gap-3 items-start">
-                              <div className="relative group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 w-36 h-28 shrink-0 cursor-pointer shadow-sm">
+                              <div className="relative group rounded-xl overflow-hidden border border-border-light bg-slate-900 w-36 h-28 shrink-0 cursor-pointer shadow-sm">
                                 <PhotoView src={getImageUrl(evidence?.photo)}>
                                   <img
                                     src={getImageUrl(evidence?.photo)}
@@ -415,10 +415,10 @@ export default function PPEHistoryDrawer({
 
                               <div className="text-xs space-y-1.5 flex-1">
                                 {evidence?.lat && evidence?.lng ? (
-                                  <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                                  <div className="flex items-center gap-1.5 text-text-secondary">
                                     <MapPin className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                                     <span>
-                                      GPS: <code className="font-mono bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">{evidence.lat.toFixed(6)}, {evidence.lng.toFixed(6)}</code>
+                                      GPS: <code className="font-mono bg-bg-secondary px-1 py-0.5 rounded">{evidence.lat.toFixed(6)}, {evidence.lng.toFixed(6)}</code>
                                     </span>
                                     {evidence?.accuracy && (
                                       <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">
@@ -453,7 +453,7 @@ export default function PPEHistoryDrawer({
 
                         {/* Storage rule note if purged */}
                         {isPurged && (
-                          <div className="mt-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-900/60 text-slate-500 text-xs flex items-center gap-1.5">
+                          <div className="mt-2 p-2 rounded-lg bg-bg-secondary text-text-muted text-xs flex items-center gap-1.5">
                             <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             <span>
                               Foto fisik telah diarsip/dihapus otomatis sesuai kebijakan efisiensi penyimpanan server. Metadata koordinat tetap terjaga.
@@ -469,10 +469,10 @@ export default function PPEHistoryDrawer({
           </div>
 
           {/* Drawer Footer */}
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-end">
+          <div className="p-4 border-t border-border-light bg-slate-50/50 dark:bg-slate-800/40 flex justify-end">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-bg-secondary text-white dark:text-text-primary text-xs font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
             >
               Tutup
             </button>

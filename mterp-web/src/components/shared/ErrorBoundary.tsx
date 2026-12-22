@@ -105,7 +105,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 type="button"
                 onClick={this.handleHardReload}
                 disabled={this.state.isReloading}
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary/90 text-white font-semibold text-sm shadow-md shadow-primary/20 active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-92 text-white font-semibold text-sm shadow-sm active:scale-[0.97] transition-[transform,opacity] duration-150 ease-[var(--ease-out)] disabled:opacity-60 cursor-pointer"
               >
                 <RefreshCw className={`w-4 h-4 ${this.state.isReloading ? 'animate-spin' : ''}`} />
                 {this.state.isReloading ? 'Memperbarui...' : isChunkError ? 'Perbarui & Muat Ulang Sekarang' : 'Muat Ulang Halaman'}

@@ -5,62 +5,68 @@
 @config "../tailwind.config.js";
 
 :root {
-  /* Navy Blue Accent Colors - ENHANCED FOR FIELD WORK (Higher Contrast) */
-  --primary: #1e3a8a; /* Deeper blue */
+  /* Navy Blue Accent Colors - High Contrast Field + Apple Tint */
+  --primary: #1e3a8a;
   --primary-light: #60a5fa;
   --primary-bg: rgba(30, 58, 138, 0.12);
 
-  /* Hyprland Light Backgrounds */
-  --bg-primary: #f1f5f9;
-  --bg-secondary: #e2e8f0;
+  /* Apple Grouped Light Surfaces */
+  --bg-primary: #f2f2f7;
+  --bg-secondary: #e5e5ea;
   --bg-white: #ffffff;
 
-  /* Borders */
+  /* Apple Hairline Separators */
   --border: #1e3a8a;
-  --border-light: #cbd5e1;
+  --border-light: rgba(60, 60, 67, 0.14);
 
-  /* Text Colors - ENHANCED CONTRAST */
-  --text-primary: #1e293b; /* Darker for better outdoor readability */
+  /* Text Colors */
+  --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #526078; /* 5.0:1 on --bg-secondary, 6.0:1 on white */
+  --text-muted: #526078; /* >= 4.5:1 on white and #f2f2f7 */
 
-  /* Semantic Colors - FIELD VIBRANT */
-  --success: #166534; 
-  --success-bg: rgba(22, 101, 52, 0.15);
+  /* Semantic Colors */
+  --success: #166534;
+  --success-bg: rgba(22, 101, 52, 0.14);
   --warning: #92400e;
-  --warning-bg: rgba(146, 64, 14, 0.15);
+  --warning-bg: rgba(146, 64, 14, 0.14);
   --danger: #991b1b;
-  --danger-bg: rgba(153, 27, 27, 0.15);
+  --danger-bg: rgba(153, 27, 27, 0.14);
   --info: #075985;
-  --info-bg: rgba(7, 89, 133, 0.15);
+  --info-bg: rgba(7, 89, 133, 0.14);
 
-  /* Shadows - RUGGED */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-primary: rgba(30, 58, 138, 0.3);
+  /* Liquid Glass Functional Layer (liquid-glass.md) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-thick: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
-  /* Border Radius (Field Rugged) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 16px;
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(15, 23, 42, 0.05);
+  --shadow-primary: rgba(30, 58, 138, 0.25);
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
-  
+
   /* Field Specific Tokens */
   --touch-target: 48px;
   --touch-target-lg: 56px;
   --font-size-field: 16px;
   --font-size-label: 14px;
-  
-  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --transition-fast: 150ms var(--ease-out);
   --transition-normal: 250ms var(--ease-out);
 
-  /* Type scale (Dynamic Type style names). Floor for any text is 11px. */
+  /* Type scale */
   --text-caption: 0.75rem;
   --text-footnote: 0.8125rem;
   --text-body: 1rem;
@@ -81,23 +87,23 @@
   --border-medium: #94a3b8;
 }
 
-/* Dark Mode tokens: activated by manual .dark class or OS preference when not forced .light */
+/* Dark Mode tokens: Apple base (#000) vs elevated (#1C1C1E) surface hierarchy */
 :root.dark {
   --primary: #3b82f6;
   --primary-light: #93c5fd;
   --primary-bg: rgba(59, 130, 246, 0.18);
 
-  --bg-primary: #0b1120;
-  --bg-secondary: #1e293b;
-  --bg-white: #0f172a;
+  --bg-primary: #000000;
+  --bg-secondary: #2c2c2e;
+  --bg-white: #1c1c1e;
 
   --border: #3b82f6;
-  --border-light: #334155;
-  --border-medium: #475569;
+  --border-light: rgba(84, 84, 88, 0.42);
+  --border-medium: #48484a;
 
-  --text-primary: #f1f5f9;
+  --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8; /* 6.8:1 on #0f172a */
+  --text-muted: #98989f; /* 7.3:1 on #1c1c1e */
 
   --success: #34d399;
   --success-bg: rgba(16, 185, 129, 0.18);
@@ -107,6 +113,11 @@
   --danger-bg: rgba(239, 68, 68, 0.18);
   --info: #38bdf8;
   --info-bg: rgba(56, 189, 248, 0.18);
+
+  --glass-bg: rgba(28, 28, 30, 0.74);
+  --glass-bg-thick: rgba(28, 28, 30, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   --accent-text: #93c5fd;
   --success-solid: #10b981;
@@ -121,17 +132,17 @@
     --primary-light: #93c5fd;
     --primary-bg: rgba(59, 130, 246, 0.18);
 
-    --bg-primary: #0b1120;
-    --bg-secondary: #1e293b;
-    --bg-white: #0f172a;
+    --bg-primary: #000000;
+    --bg-secondary: #2c2c2e;
+    --bg-white: #1c1c1e;
 
     --border: #3b82f6;
-    --border-light: #334155;
-    --border-medium: #475569;
+    --border-light: rgba(84, 84, 88, 0.42);
+    --border-medium: #48484a;
 
-    --text-primary: #f1f5f9;
+    --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8; /* 6.8:1 on #0f172a */
+    --text-muted: #98989f;
 
     --success: #34d399;
     --success-bg: rgba(16, 185, 129, 0.18);
@@ -141,6 +152,11 @@
     --danger-bg: rgba(239, 68, 68, 0.18);
     --info: #38bdf8;
     --info-bg: rgba(56, 189, 248, 0.18);
+
+    --glass-bg: rgba(28, 28, 30, 0.74);
+    --glass-bg-thick: rgba(28, 28, 30, 0.86);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     --accent-text: #93c5fd;
     --success-solid: #10b981;
@@ -185,22 +201,41 @@ body {
   line-height: 1.6;
 }
 
-/* Base Hyprland Component Overrides */
+/* Base Apple Grouped Card */
 .card {
   background: var(--bg-white);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
-  border: 2px solid var(--border-light);
-  transition: border-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--ease-out);
+  border: 1px solid var(--border-light);
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 0 15px var(--shadow-primary);
-    transform: translateY(-2px);
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-md);
   }
+}
+
+/* Liquid Glass Functional Layer (Apple HIG liquid-glass.md: floating chrome only) */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass-bar {
+  background: var(--glass-bg-thick);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .btn {
@@ -453,6 +488,22 @@ body {
 @media (prefers-reduced-transparency: reduce) {
   .modal-overlay {
     background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .liquid-glass,
+  .liquid-glass-bar {
+    background: var(--bg-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .liquid-glass,
+  .liquid-glass-bar {
+    background: var(--bg-white);
+    border-color: var(--border-medium);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

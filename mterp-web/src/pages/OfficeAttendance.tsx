@@ -1185,8 +1185,8 @@ export default function OfficeAttendance() {
             <button
               type="button"
               onClick={() => setActiveTab('presence')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${activeTab === 'presence'
-                ? 'bg-white text-indigo-950 shadow-md'
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${activeTab === 'presence'
+                ? 'bg-bg-white text-indigo-950 shadow-md'
                 : 'text-white/80 hover:text-white hover:bg-white/10'
                 }`}
             >
@@ -1200,8 +1200,8 @@ export default function OfficeAttendance() {
                 setActiveTab('team');
                 loadTeamData();
               }}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${activeTab === 'team'
-                ? 'bg-white text-indigo-950 shadow-md'
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${activeTab === 'team'
+                ? 'bg-bg-white text-indigo-950 shadow-md'
                 : 'text-white/80 hover:text-white hover:bg-white/10'
                 }`}
             >
@@ -1220,7 +1220,7 @@ export default function OfficeAttendance() {
             <button
               type="button"
               onClick={() => navigate('/attendance-logs')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all cursor-pointer shadow-xs group"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs group"
               title="Buka Halaman Dedikasi Log Presensi & Foto Bukti"
             >
               <FileText size={14} className="text-cyan-300 group-hover:scale-110 transition-transform" />
@@ -1231,7 +1231,7 @@ export default function OfficeAttendance() {
             <button
               type="button"
               onClick={() => navigate('/attendance-recap')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all cursor-pointer shadow-xs group"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs group"
               title="Buka Halaman Dedikasi Rekapitulasi Kehadiran"
             >
               <BarChart3 size={14} className="text-emerald-300 group-hover:scale-110 transition-transform" />
@@ -1242,7 +1242,7 @@ export default function OfficeAttendance() {
             <button
               type="button"
               onClick={() => setPermitModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/30 transition-all cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
             >
               <CalendarOff size={14} className="text-purple-300" />
               <span>Ajukan Izin / Cuti</span>
@@ -1253,7 +1253,7 @@ export default function OfficeAttendance() {
 
       {/* ── FORGOT-CHECKOUT WARNING BANNER & PENDING TEAM CLAIMS ─────────── */}
       {myIncompleteRecords.length > 0 && (
-        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 shadow-xs space-y-3">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5 shadow-xs space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
@@ -1276,7 +1276,7 @@ export default function OfficeAttendance() {
               return (
                 <div
                   key={rec._id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-amber-200"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-bg-white border border-amber-200"
                 >
                   <div className="text-xs space-y-0.5">
                     <div className="font-black text-text-primary flex items-center gap-2">
@@ -1340,7 +1340,7 @@ export default function OfficeAttendance() {
             {pendingTeamClaims.map((claimRec) => (
               <div
                 key={claimRec._id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-white border border-indigo-200"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-bg-white border border-indigo-200"
               >
                 <div className="text-xs space-y-1">
                   <div className="font-black text-text-primary">
@@ -1405,7 +1405,7 @@ export default function OfficeAttendance() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-bg-white animate-ping" />
                       <span className="text-xs font-black uppercase tracking-wider text-emerald-100">
                         Shift Kerja Aktif
                       </span>
@@ -1459,7 +1459,7 @@ export default function OfficeAttendance() {
                   <button
                     type="button"
                     onClick={() => navigate('/attendance-logs')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-all cursor-pointer border border-white/20 shadow-xs"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-white/20 shadow-xs"
                   >
                     <span>Buka di Log Presensi</span>
                     <ArrowUpRight size={14} />
@@ -1538,7 +1538,7 @@ export default function OfficeAttendance() {
                   {myTasks.map((t) => (
                     <div
                       key={t._id}
-                      className="flex items-center justify-between p-3 rounded-xl border border-border-light bg-bg-secondary/30 hover:bg-slate-50 transition-colors gap-3"
+                      className="flex items-center justify-between p-3 rounded-xl border border-border-light bg-bg-secondary/30 hover:bg-bg-secondary/50 transition-colors gap-3"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <button
@@ -1547,7 +1547,7 @@ export default function OfficeAttendance() {
                           className={`w-6 h-6 rounded-md border flex items-center justify-center cursor-pointer transition-colors ${
                             t.status === 'in_progress'
                               ? 'bg-amber-100 border-amber-400 text-amber-700'
-                              : 'bg-white border-border-medium text-slate-400 hover:border-primary'
+                              : 'bg-bg-white border-border-medium text-slate-400 hover:border-primary'
                           }`}
                           title={t.status === 'in_progress' ? 'Klik untuk tandai selesai' : 'Klik untuk mulai kerjakan'}
                         >
@@ -1565,7 +1565,7 @@ export default function OfficeAttendance() {
                               {(t.scope || 'project') === 'office' ? `Kantor: ${t.department || 'General'}` : (t.projectId?.nama || 'Proyek')}
                             </span>
                             <span className={`text-xs font-bold px-1.5 py-0.2 rounded uppercase ${
-                              t.priority === 'urgent' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'
+                              t.priority === 'urgent' ? 'bg-rose-100 text-rose-700' : 'bg-bg-secondary text-text-secondary'
                             }`}>
                               {t.priority}
                             </span>
@@ -1582,7 +1582,7 @@ export default function OfficeAttendance() {
                         <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                           t.status === 'in_progress'
                             ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            : 'bg-bg-secondary text-text-secondary border border-border-light'
                         }`}>
                           {t.status === 'in_progress' ? 'Sedang Dikerjakan' : 'Tertunda'}
                         </span>
@@ -1622,7 +1622,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('WFO')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${workType === 'WFO'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFO'
                         ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
                         : 'border-border-light hover:border-emerald-500/40 bg-bg-white'
                         }`}
@@ -1648,7 +1648,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('WFH')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${workType === 'WFH'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'WFH'
                         ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20'
                         : 'border-border-light hover:border-blue-500/40 bg-bg-white'
                         }`}
@@ -1674,7 +1674,7 @@ export default function OfficeAttendance() {
                     <button
                       type="button"
                       onClick={() => setWorkType('Dinas')}
-                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${workType === 'Dinas'
+                      className={`p-4 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex flex-col justify-between ${workType === 'Dinas'
                         ? 'border-amber-600 bg-amber-50/50 shadow-sm ring-2 ring-amber-500/20'
                         : 'border-border-light hover:border-amber-500/40 bg-bg-white'
                         }`}
@@ -1774,7 +1774,7 @@ export default function OfficeAttendance() {
 
                   {/* Active Camera View */}
                   {isCameraActive ? (
-                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border-2 border-primary shadow-lg">
+                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border border-primary shadow-lg">
                       <video
                         ref={videoRef}
                         autoPlay
@@ -1838,7 +1838,7 @@ export default function OfficeAttendance() {
                         type="button"
                         onClick={startCamera}
                         disabled={verifyingFace}
-                        className="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl border-2 border-dashed border-border-medium hover:border-primary hover:bg-primary/5 transition-all text-text-secondary hover:text-primary font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-60"
+                        className="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl border-2 border-dashed border-border-medium hover:border-primary hover:bg-primary/5 transition-[transform,background-color,border-color,color,opacity,box-shadow] text-text-secondary hover:text-primary font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-60"
                       >
                         <Camera size={18} className="text-primary" />
                         <span>
@@ -2065,7 +2065,7 @@ export default function OfficeAttendance() {
                       {myTasks.map((t) => (
                         <label
                           key={t._id}
-                          className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-border-light hover:border-indigo-300 transition-colors cursor-pointer text-xs"
+                          className="flex items-center gap-2.5 p-2 rounded-xl bg-bg-white border border-border-light hover:border-indigo-300 transition-colors cursor-pointer text-xs"
                         >
                           <input
                             type="checkbox"
@@ -2099,7 +2099,7 @@ export default function OfficeAttendance() {
                         key={item}
                         type="button"
                         onClick={() => addSuggestionToSummary(item)}
-                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-bg-secondary hover:bg-primary/10 text-text-secondary hover:text-primary border border-border-light transition-all cursor-pointer flex items-center gap-1 active:scale-95"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-bg-secondary hover:bg-primary/10 text-text-secondary hover:text-primary border border-border-light transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer flex items-center gap-1 active:scale-95"
                       >
                         <PlusCircle size={12} />
                         <span>{item}</span>
@@ -2135,7 +2135,7 @@ export default function OfficeAttendance() {
                   </div>
 
                   {isCameraActive ? (
-                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border-2 border-primary shadow-lg">
+                    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-72 flex items-center justify-center border border-primary shadow-lg">
                       <video
                         ref={videoRef}
                         autoPlay
@@ -2269,7 +2269,7 @@ export default function OfficeAttendance() {
               {/* Portal 1: Dedicated Attendance Logs */}
               <div
                 onClick={() => navigate('/attendance-logs')}
-                className="group p-4 bg-bg-white rounded-2xl border border-border-light hover:border-cyan-500/50 shadow-xs hover:shadow-md transition-all cursor-pointer relative overflow-hidden"
+                className="group p-4 bg-bg-white rounded-2xl border border-border-light hover:border-cyan-500/50 shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer relative overflow-hidden"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -2292,7 +2292,7 @@ export default function OfficeAttendance() {
               {/* Portal 2: Dedicated Attendance Recap */}
               <div
                 onClick={() => navigate('/attendance-recap')}
-                className="group p-4 bg-bg-white rounded-2xl border border-border-light hover:border-emerald-500/50 shadow-xs hover:shadow-md transition-all cursor-pointer relative overflow-hidden"
+                className="group p-4 bg-bg-white rounded-2xl border border-border-light hover:border-emerald-500/50 shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer relative overflow-hidden"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -2315,7 +2315,7 @@ export default function OfficeAttendance() {
 
             {/* Quick Link to Team Presence */}
             <Card
-              className="p-5 border-border-light hover:border-primary/40 shadow-xs hover:shadow-md transition-all cursor-pointer group bg-gradient-to-br from-bg-white to-indigo-50/20"
+              className="p-5 border-border-light hover:border-primary/40 shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer group bg-gradient-to-br from-bg-white to-indigo-50/20"
               onClick={() => setActiveTab('team')}
             >
               <div className="flex items-center justify-between">
@@ -2406,7 +2406,7 @@ export default function OfficeAttendance() {
                   key={pill.id}
                   type="button"
                   onClick={() => setTeamFilter(pill.id as any)}
-                  className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer border ${teamFilter === pill.id
+                  className={`px-3 py-1.5 rounded-xl font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border ${teamFilter === pill.id
                     ? 'bg-primary text-white border-primary shadow-xs'
                     : 'bg-bg-white text-text-secondary border-border-light hover:bg-bg-secondary'
                     }`}
@@ -2478,7 +2478,7 @@ export default function OfficeAttendance() {
                         Izin / Cuti
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-bg-secondary text-text-muted border border-border-light shrink-0">
                         Belum Hadir
                       </span>
                     )}
@@ -2592,7 +2592,7 @@ export default function OfficeAttendance() {
                       key={type}
                       type="button"
                       onClick={() => setPermitType(type)}
-                      className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${permitType === type
+                      className={`py-2 px-3 rounded-xl border text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${permitType === type
                         ? 'border-purple-600 bg-purple-50 text-purple-700 shadow-2xs'
                         : 'border-border-light bg-bg-secondary/40 text-text-secondary hover:bg-bg-secondary'
                         }`}
@@ -2794,7 +2794,7 @@ export default function OfficeAttendance() {
                     className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
                       reviewAuthMode === 'totp'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-white text-indigo-700 border border-indigo-200'
+                        : 'bg-bg-white text-indigo-700 border border-indigo-200'
                     }`}
                   >
                     Kode 2FA (6-Digit)
@@ -2805,7 +2805,7 @@ export default function OfficeAttendance() {
                     className={`min-h-9 px-2.5 py-1 rounded-lg cursor-pointer ${
                       reviewAuthMode === 'passphrase'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-white text-indigo-700 border border-indigo-200'
+                        : 'bg-bg-white text-indigo-700 border border-indigo-200'
                     }`}
                   >
                     Passphrase Akun
@@ -2822,7 +2822,7 @@ export default function OfficeAttendance() {
                   value={reviewTotpCode}
                   onChange={(e) => setReviewTotpCode(e.target.value)}
                   placeholder="Masukkan 6-digit kode Authenticator / Backup Code"
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-white border border-indigo-300 text-text-primary"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-widest bg-bg-white border border-indigo-300 text-text-primary"
                 />
               ) : (
                 <input
@@ -2831,7 +2831,7 @@ export default function OfficeAttendance() {
                   value={reviewPassphrase}
                   onChange={(e) => setReviewPassphrase(e.target.value)}
                   placeholder="Masukkan password akun Anda untuk otorisasi Step-Up"
-                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-indigo-300 text-text-primary"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-bg-white border border-indigo-300 text-text-primary"
                 />
               )}
             </div>

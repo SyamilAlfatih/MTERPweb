@@ -55,7 +55,7 @@ export function PushNotificationSettings() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border-2 border-primary/10 shadow-sm p-4 sm:p-5 transition-all">
+    <div className="bg-bg-white rounded-2xl border border-primary/10 shadow-sm p-4 sm:p-5 transition-[transform,background-color,border-color,color,opacity,box-shadow]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left: Icon & Title */}
         <div className="flex items-start sm:items-center gap-3.5">
@@ -89,7 +89,7 @@ export function PushNotificationSettings() {
                   Tidak Didukung
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bg-secondary text-text-secondary">
                   Belum Aktif
                 </span>
               )}
@@ -108,7 +108,7 @@ export function PushNotificationSettings() {
               onClick={handleTestPush}
               disabled={isTesting}
               title="Kirim notifikasi uji coba ke perangkat ini"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 active:scale-95 transition-all min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 active:scale-95 transition-[transform,background-color,border-color,color,opacity,box-shadow] min-h-[44px]"
             >
               {isTesting ? (
                 <Loader2 size={15} className="animate-spin text-primary" />
@@ -123,7 +123,7 @@ export function PushNotificationSettings() {
             type="button"
             onClick={handleToggle}
             disabled={isPushLoading || (!isPushSupported && !iosStatus.isIOS)}
-            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all min-h-[44px] min-w-[130px] ${
+            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] min-h-[44px] min-w-[130px] ${
               isPushSubscribed
                 ? 'bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600 border border-gray-200 hover:border-red-200'
                 : 'bg-primary text-white hover:bg-primary/90 shadow-sm hover:shadow active:scale-95'

@@ -229,9 +229,9 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
   };
 
   return (
-    <div className="p-6 bg-slate-50 min-h-full overflow-y-auto">
+    <div className="p-6 bg-bg-secondary/50 min-h-full overflow-y-auto">
       {/* Top Header Card */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 mb-6">
+      <div className="bg-bg-white rounded-xl border border-border-light shadow-xs p-5 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
@@ -239,10 +239,10 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-text-primary">
                   Kurva S Proyek (S-Curve)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-text-muted">
                   Visualisasi kumulatif rencana vs realisasi progress fisik / biaya proyek konstruksi
                 </p>
               </div>
@@ -252,14 +252,14 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
           {/* Controls: Mode Switch, Status Date & Refresh */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Mode Switcher */}
-            <div className="bg-slate-100 p-1 rounded-lg border border-slate-200 flex items-center">
+            <div className="bg-bg-secondary p-1 rounded-lg border border-border-light flex items-center">
               <button
                 type="button"
                 onClick={() => setMode('progress')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   mode === 'progress'
-                    ? 'bg-white text-blue-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-bg-white text-blue-700 shadow-xs'
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <Percent className="w-3.5 h-3.5" />
@@ -268,10 +268,10 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
               <button
                 type="button"
                 onClick={() => setMode('cost')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                   mode === 'cost'
-                    ? 'bg-white text-blue-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-bg-white text-blue-700 shadow-xs'
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <Coins className="w-3.5 h-3.5" />
@@ -280,14 +280,14 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
             </div>
 
             {/* Status Date Selector */}
-            <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
+            <div className="flex items-center gap-1.5 bg-bg-white border border-border-light rounded-lg px-2.5 py-1.5 text-xs">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-slate-500 font-medium">Status Date:</span>
+              <span className="text-text-muted font-medium">Status Date:</span>
               <input
                 type="date"
                 value={statusDate}
                 onChange={e => setStatusDate(e.target.value)}
-                className="font-semibold text-slate-800 bg-transparent focus:outline-hidden"
+                className="font-semibold text-text-primary bg-transparent focus:outline-hidden"
               />
             </div>
 
@@ -296,7 +296,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
               type="button"
               onClick={fetchSCurve}
               disabled={loading}
-              className="p-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg border border-slate-200 transition-colors"
+              className="p-2 text-text-secondary hover:text-blue-600 hover:bg-blue-50 rounded-lg border border-border-light transition-colors"
               title="Perbarui Data"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-blue-600' : ''}`} />
@@ -306,9 +306,9 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
 
         {/* Deviation Summary Banner */}
         {statusDeviation && (
-          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-4 pt-4 border-t border-border-light flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-text-muted">
                 Posisi s/d {statusDeviation.date}:
               </span>
               <div
@@ -336,15 +336,15 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
               </div>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-text-muted">
               Rencana:{' '}
-              <span className="font-bold text-slate-700">
+              <span className="font-bold text-text-secondary">
                 {mode === 'progress'
                   ? `${statusDeviation.planned.toFixed(2)}%`
                   : `Rp ${Math.round(statusDeviation.planned).toLocaleString('id-ID')}`}
               </span>{' '}
               | Realisasi:{' '}
-              <span className="font-bold text-slate-700">
+              <span className="font-bold text-text-secondary">
                 {mode === 'progress'
                   ? `${statusDeviation.earned.toFixed(2)}%`
                   : `Rp ${Math.round(statusDeviation.earned).toLocaleString('id-ID')}`}
@@ -355,7 +355,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
       </div>
 
       {/* Chart Canvas Card */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+      <div className="bg-bg-white rounded-xl border border-border-light shadow-xs p-5">
         {loading && !scurveData ? (
           <div className="h-96 flex flex-col items-center justify-center text-slate-400">
             <RefreshCw className="w-8 h-8 animate-spin text-blue-600 mb-2" />
@@ -379,7 +379,7 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
         )}
 
         {/* Collapsible Data Table Toggle */}
-        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+        <div className="mt-4 pt-3 border-t border-border-light flex items-center justify-between">
           <button
             type="button"
             onClick={() => setShowTable(!showTable)}
@@ -395,31 +395,31 @@ export const SCurveView: React.FC<SCurveViewProps> = ({ projectId, project }) =>
 
         {/* Data Table */}
         {showTable && scurveData && (
-          <div className="mt-3 max-h-64 overflow-y-auto border border-slate-200 rounded-lg">
+          <div className="mt-3 max-h-64 overflow-y-auto border border-border-light rounded-lg">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-100 text-slate-700 font-semibold sticky top-0">
+              <thead className="bg-bg-secondary text-text-secondary font-semibold sticky top-0">
                 <tr>
-                  <th className="p-2 border-b border-slate-200">Tanggal</th>
-                  <th className="p-2 border-b border-slate-200">
+                  <th className="p-2 border-b border-border-light">Tanggal</th>
+                  <th className="p-2 border-b border-border-light">
                     {mode === 'progress' ? 'Rencana Kumulatif (%)' : 'Rencana (BCWS Rp)'}
                   </th>
-                  <th className="p-2 border-b border-slate-200">
+                  <th className="p-2 border-b border-border-light">
                     {mode === 'progress' ? 'Realisasi Kumulatif (%)' : 'Realisasi (BCWP Rp)'}
                   </th>
-                  <th className="p-2 border-b border-slate-200">
+                  <th className="p-2 border-b border-border-light">
                     {mode === 'progress' ? 'Deviasi (%)' : 'Deviasi (SV Rp)'}
                   </th>
                   {mode === 'cost' && (
-                    <th className="p-2 border-b border-slate-200">Biaya Aktual (ACWP Rp)</th>
+                    <th className="p-2 border-b border-border-light">Biaya Aktual (ACWP Rp)</th>
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-mono">
+              <tbody className="divide-y divide-border-light font-mono">
                 {scurveData.dataPoints.map((pt, i) => {
                   const dev = pt.earnedCumulative !== null ? pt.earnedCumulative - pt.plannedCumulative : null;
                   return (
-                    <tr key={i} className="hover:bg-slate-50 transition-colors">
-                      <td className="p-2 font-sans font-medium text-slate-700">{pt.date}</td>
+                    <tr key={i} className="hover:bg-bg-secondary/50 transition-colors">
+                      <td className="p-2 font-sans font-medium text-text-secondary">{pt.date}</td>
                       <td className="p-2 text-blue-600">
                         {mode === 'progress'
                           ? `${pt.plannedCumulative.toFixed(2)}%`

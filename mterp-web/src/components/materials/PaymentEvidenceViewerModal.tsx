@@ -62,7 +62,7 @@ export function PaymentEvidenceViewerModal({
                 )}
               </div>
               <p className="text-xs text-text-muted m-0 mt-0.5">
-                PO: <b className="text-slate-900">{order.poNumber || order.prNumber}</b> • Proyek: {projectName}
+                PO: <b className="text-text-primary">{order.poNumber || order.prNumber}</b> • Proyek: {projectName}
               </p>
             </div>
           </div>
@@ -76,32 +76,32 @@ export function PaymentEvidenceViewerModal({
         </div>
 
         {/* Top Summary Info Card */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-bg-secondary/50 border border-border-light text-xs">
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Total Terbayar</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Total Terbayar</span>
             <span className="text-sm font-black font-mono text-emerald-700 block">
               {formatRupiah(pc.amountPaid || 0)}
             </span>
-            <span className="text-xs text-slate-500">{pc.paymentType}</span>
+            <span className="text-xs text-text-muted">{pc.paymentType}</span>
           </div>
 
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Metode & Akun</span>
-            <span className="font-bold text-slate-900 block truncate">{pc.paymentMethod}</span>
-            <span className="text-xs text-slate-500 block truncate">{pc.sourceAccount || '-'}</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Metode & Akun</span>
+            <span className="font-bold text-text-primary block truncate">{pc.paymentMethod}</span>
+            <span className="text-xs text-text-muted block truncate">{pc.sourceAccount || '-'}</span>
           </div>
 
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Tanggal Pelunasan</span>
-            <span className="font-bold text-slate-900 block">
+            <span className="text-xs uppercase font-bold text-text-muted block">Tanggal Pelunasan</span>
+            <span className="font-bold text-text-primary block">
               {formatDate(pc.paymentDate || pc.confirmedAt || '')}
             </span>
-            <span className="text-xs text-slate-500 block">Ref: {pc.referenceNumber || '-'}</span>
+            <span className="text-xs text-text-muted block">Ref: {pc.referenceNumber || '-'}</span>
           </div>
 
           <div>
-            <span className="text-xs uppercase font-bold text-slate-500 block">Dikonfirmasi Oleh</span>
-            <span className="font-bold text-slate-900 block truncate">{confirmerName}</span>
+            <span className="text-xs uppercase font-bold text-text-muted block">Dikonfirmasi Oleh</span>
+            <span className="font-bold text-text-primary block truncate">{confirmerName}</span>
             <span className="inline-flex items-center gap-1 text-xs text-teal-700 font-semibold">
               <CheckCircle2 size={10} />
               <span>Terverifikasi Sah</span>
@@ -121,10 +121,10 @@ export function PaymentEvidenceViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab('bon')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 activeTab === 'bon'
                   ? 'bg-primary text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
               }`}
             >
               <Receipt size={13} />
@@ -134,10 +134,10 @@ export function PaymentEvidenceViewerModal({
             <button
               type="button"
               onClick={() => setActiveTab('transfer')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                 activeTab === 'transfer'
                   ? 'bg-emerald-700 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
               }`}
             >
               <CreditCard size={13} />
@@ -148,10 +148,10 @@ export function PaymentEvidenceViewerModal({
               <button
                 type="button"
                 onClick={() => setActiveTab('invoice')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                   activeTab === 'invoice'
                     ? 'bg-slate-800 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                 }`}
               >
                 <FileText size={13} />
@@ -177,7 +177,7 @@ export function PaymentEvidenceViewerModal({
         <div className="mt-3 bg-slate-900 rounded-xl min-h-[300px] max-h-[52vh] flex items-center justify-center p-2 overflow-hidden border border-slate-700">
           {currentImg ? (
             currentImg.endsWith('.pdf') ? (
-              <iframe src={currentImg} title="Document Preview" className="w-full h-[48vh] rounded-lg bg-white" />
+              <iframe src={currentImg} title="Document Preview" className="w-full h-[48vh] rounded-lg bg-bg-white" />
             ) : (
               <img
                 src={currentImg}
@@ -195,15 +195,15 @@ export function PaymentEvidenceViewerModal({
 
         {/* Payer Signature Box (if present) */}
         {pc.payerSignature && (
-          <div className="mt-3 flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+          <div className="mt-3 flex items-center justify-between p-2.5 rounded-xl bg-bg-secondary/50 border border-border-light">
+            <span className="text-xs font-bold text-text-secondary flex items-center gap-1.5">
               <UserCheck size={14} className="text-teal-600" />
               <span>Tanda Tangan Pengesahan Kasir:</span>
             </span>
             <img
               src={pc.payerSignature}
               alt="Tanda Tangan Kasir"
-              className="h-10 object-contain bg-white px-2 py-0.5 rounded border border-slate-200"
+              className="h-10 object-contain bg-bg-white px-2 py-0.5 rounded border border-border-light"
             />
           </div>
         )}
@@ -213,7 +213,7 @@ export function PaymentEvidenceViewerModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary bg-bg-secondary hover:bg-slate-200 transition-colors cursor-pointer"
           >
             Tutup
           </button>

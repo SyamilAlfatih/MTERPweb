@@ -308,7 +308,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                     <div className="pt-2">
                         <h4 className="text-xs font-bold text-text-primary uppercase tracking-[0.5px] m-0 mb-3">{t('slipGaji.modals.detail.digitalAuth.title')}</h4>
                         <div className="grid grid-cols-2 gap-3">
-                            <div className={`border border-border rounded-md p-4 text-center flex flex-col items-center gap-1.5 transition-all relative ${slip.authorization.directorPassphrase ? 'border-[#D1FAE5] bg-[#F0FDF4]' : 'border-dashed border-border-light bg-bg-secondary'}`}>
+                            <div className={`border border-border rounded-md p-4 text-center flex flex-col items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] relative ${slip.authorization.directorPassphrase ? 'border-[#D1FAE5] bg-[#F0FDF4]' : 'border-dashed border-border-light bg-bg-secondary'}`}>
                                 <div className={`w-9 h-9 rounded-full flex items-center justify-center ${slip.authorization.directorPassphrase ? 'bg-[#D1FAE5] text-[#059669]' : 'bg-border-light text-text-muted'}`}>
                                     {slip.authorization.directorPassphrase ? <Unlock size={20} /> : <Lock size={20} />}
                                 </div>
@@ -333,7 +333,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                 )}
                             </div>
 
-                            <div className={`border border-border rounded-md p-4 text-center flex flex-col items-center gap-1.5 transition-all relative ${slip.authorization.ownerPassphrase ? 'border-[#D1FAE5] bg-[#F0FDF4]' : 'border-dashed border-border-light bg-bg-secondary'}`}>
+                            <div className={`border border-border rounded-md p-4 text-center flex flex-col items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] relative ${slip.authorization.ownerPassphrase ? 'border-[#D1FAE5] bg-[#F0FDF4]' : 'border-dashed border-border-light bg-bg-secondary'}`}>
                                 <div className={`w-9 h-9 rounded-full flex items-center justify-center ${slip.authorization.ownerPassphrase ? 'bg-[#D1FAE5] text-[#059669]' : 'bg-border-light text-text-muted'}`}>
                                     {slip.authorization.ownerPassphrase ? <Unlock size={20} /> : <Lock size={20} />}
                                 </div>
@@ -406,7 +406,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                     href={resolveImageUrl(slip.paymentProof.fileUrl)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group relative block rounded-xl overflow-hidden border border-emerald-200 bg-white shadow-xs hover:border-emerald-500 hover:shadow-md transition-all text-center"
+                                    className="group relative block rounded-xl overflow-hidden border border-emerald-200 bg-bg-white shadow-xs hover:border-emerald-500 hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] text-center"
                                 >
                                     {slip.paymentProof.fileUrl.toLowerCase().endsWith('.pdf') ? (
                                         <div className="p-6 flex flex-col items-center justify-center gap-2 text-emerald-700 group-hover:text-emerald-800">
@@ -421,7 +421,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                                             <img
                                                 src={resolveImageUrl(slip.paymentProof.fileUrl)}
                                                 alt="Bukti Transfer Bank"
-                                                className="w-full max-h-60 object-contain bg-slate-50 py-2"
+                                                className="w-full max-h-60 object-contain bg-bg-secondary/50 py-2"
                                             />
                                             <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-[1px]">
                                                 <Eye size={15} /> Buka Ukuran Penuh <ExternalLink size={13} />
@@ -448,7 +448,7 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                             <button
                                 type="button"
                                 onClick={() => onOpenFinalize(slip)}
-                                className="flex items-center justify-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-lg text-xs font-bold shrink-0 cursor-pointer shadow-sm transition-all hover:shadow-md"
+                                className="flex items-center justify-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-lg text-xs font-bold shrink-0 cursor-pointer shadow-sm transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:shadow-md"
                             >
                                 <FileCheck2 size={14} /> Finalisasi Pembayaran
                             </button>
@@ -466,18 +466,18 @@ export const SlipGajiDetailModal: React.FC<SlipGajiDetailModalProps> = ({
                     <button className="px-5 py-2.5 border border-border bg-bg-white rounded-md text-sm font-semibold text-text-secondary cursor-pointer transition-colors hover:bg-bg-secondary" onClick={onClose}>
                         {t('slipGaji.modals.detail.btnClose')}
                     </button>
-                    <button className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-br from-[#10B981] to-[#34D399] text-white text-sm font-semibold cursor-pointer shadow-[0_3px_12px_rgba(16,185,129,0.3)] transition-all hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(16,185,129,0.35)] disabled:opacity-60 disabled:cursor-not-allowed" onClick={() => exportSlipPdfHelper(slip)}>
+                    <button className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-br from-[#10B981] to-[#34D399] text-white text-sm font-semibold cursor-pointer shadow-[0_3px_12px_rgba(16,185,129,0.3)] transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(16,185,129,0.35)] disabled:opacity-60 disabled:cursor-not-allowed" onClick={() => exportSlipPdfHelper(slip)}>
                         <Download size={16} /> {t('slipGaji.modals.detail.btnExport')}
                     </button>
                     {canSign && canSign(slip) && onOpenAuth && (
-                        <button className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-br from-indigo-500 to-indigo-400 text-white text-sm font-semibold cursor-pointer shadow-[0_3px_12px_rgba(99,102,241,0.3)] transition-all hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(99,102,241,0.35)] disabled:opacity-60 disabled:cursor-not-allowed" onClick={() => onOpenAuth(slip._id)}>
+                        <button className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-br from-indigo-500 to-indigo-400 text-white text-sm font-semibold cursor-pointer shadow-[0_3px_12px_rgba(99,102,241,0.3)] transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(99,102,241,0.35)] disabled:opacity-60 disabled:cursor-not-allowed" onClick={() => onOpenAuth(slip._id)}>
                             <Lock size={16} /> {t('slipGaji.modals.detail.btnAuthorize')}
                         </button>
                     )}
                     {(slip.status === 'authorized' || slip.status === 'issued') && onOpenFinalize && (
                         <button
                             type="button"
-                            className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-bold cursor-pointer shadow-[0_3px_12px_rgba(5,150,105,0.3)] transition-all hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(5,150,105,0.35)]"
+                            className="flex items-center gap-1.5 px-6 py-2.5 border-none rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-bold cursor-pointer shadow-[0_3px_12px_rgba(5,150,105,0.3)] transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_5px_18px_rgba(5,150,105,0.35)]"
                             onClick={() => onOpenFinalize(slip)}
                         >
                             <FileCheck2 size={16} /> Finalisasi Pembayaran

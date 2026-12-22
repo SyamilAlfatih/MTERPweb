@@ -299,43 +299,43 @@ export default function PPEItemModal({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div
         ref={modalRef}
-        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+        className="bg-bg-white rounded-3xl border border-border-light shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-labelledby="ppe-modal-title"
       >
         {/* Modal Header */}
-        <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between">
+        <div className="p-5 border-b border-border-light bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               <Package className="w-6 h-6" />
             </div>
             <div>
-              <h2 id="ppe-modal-title" className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 id="ppe-modal-title" className="text-lg font-bold text-text-primary">
                 {isEditing ? 'Ubah Data APD & Kustomisasi SOP' : 'Tambah Master Item APD Baru'}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-text-muted">
                 Pilih standar regulasi nasional & internasional, atur stok fisik, dan kustomisasi panduan K3
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl text-slate-400 hover:text-text-secondary dark:hover:text-slate-200 hover:bg-bg-secondary dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 px-6 bg-slate-50/30 dark:bg-slate-900/30">
+        <div className="flex border-b border-border-light px-6 bg-slate-50/30 dark:bg-slate-900/30">
           <button
             type="button"
             onClick={() => setActiveTab('general')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'general'
                 ? 'border-amber-600 text-amber-700 dark:text-amber-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-slate-200'
             }`}
           >
             <Package className="w-4 h-4" />
@@ -347,7 +347,7 @@ export default function PPEItemModal({
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'regulations'
                 ? 'border-amber-600 text-amber-700 dark:text-amber-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-slate-200'
             }`}
           >
             <Scale className="w-4 h-4" />
@@ -359,7 +359,7 @@ export default function PPEItemModal({
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'sop'
                 ? 'border-amber-600 text-amber-700 dark:text-amber-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-slate-200'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -392,7 +392,7 @@ export default function PPEItemModal({
                   id="modal-ppe-template-select"
                   value={selectedTemplateId}
                   onChange={(e) => applyTemplate(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-amber-200 dark:border-amber-700/60 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-amber-200 dark:border-amber-700/60 bg-bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="">-- Template Standar Regulasi --</option>
                   {repoTemplates.map((tpl) => (
@@ -409,7 +409,7 @@ export default function PPEItemModal({
               {/* Code, Name & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Kode APD
                   </label>
                   <input
@@ -418,12 +418,12 @@ export default function PPEItemModal({
                     placeholder="Auto (APD-HLM-001)"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-slate-900 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary font-mono text-text-primary uppercase focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Nama Item APD <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -433,20 +433,20 @@ export default function PPEItemModal({
                     placeholder="Contoh: Safety Helmet Delta Plus Quartz IV"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Kategori Perlindungan
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as PPECategoryKey)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c.key} value={c.key}>
@@ -457,7 +457,7 @@ export default function PPEItemModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Merk / Manufaktur
                   </label>
                   <input
@@ -466,12 +466,12 @@ export default function PPEItemModal({
                     placeholder="Contoh: Delta Plus, Petzl, 3M"
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Model / Tipe Seri
                   </label>
                   <input
@@ -479,7 +479,7 @@ export default function PPEItemModal({
                     placeholder="Contoh: Quartz IV Rotor"
                     value={modelNumber}
                     onChange={(e) => setModelNumber(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -487,7 +487,7 @@ export default function PPEItemModal({
               {/* Stock and Condition */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Jumlah Total Stok
                   </label>
                   <input
@@ -496,12 +496,12 @@ export default function PPEItemModal({
                     min="0"
                     value={totalQty}
                     onChange={(e) => setTotalQty(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Satuan
                   </label>
                   <input
@@ -509,18 +509,18 @@ export default function PPEItemModal({
                     placeholder="Unit / Pasang / Set"
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Kondisi Fisik
                   </label>
                   <select
                     value={condition}
                     onChange={(e) => setCondition(e.target.value as any)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="Baik">Baik & Layak</option>
                     <option value="Cukup Baik">Cukup Baik</option>
@@ -531,9 +531,9 @@ export default function PPEItemModal({
               </div>
 
               {/* Registered Warehouse & Rack/Bin Storage Selection */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-bg-secondary border border-slate-200/80 dark:border-slate-700/60">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                     <span>Gudang Penyimpanan Terdaftar</span> <span className="text-rose-600">*</span>
                   </label>
@@ -549,7 +549,7 @@ export default function PPEItemModal({
                         setLocation(wh.name);
                       }
                     }}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
                   >
                     <option value="">-- Pilih Fasilitas Gudang Resmi --</option>
                     {warehouses.map((w) => (
@@ -564,7 +564,7 @@ export default function PPEItemModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                     <span>Zona / Rak / Bin Spesifik (Opsional)</span>
                   </label>
@@ -574,7 +574,7 @@ export default function PPEItemModal({
                     placeholder="Contoh: Zona C > Rak Safety > C-01"
                     value={binRef}
                     onChange={(e) => setBinRef(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                   <p className="text-xs text-slate-400 mt-1">
                     Nomor rak atau bin penyimpanan di dalam gudang terpilih.
@@ -584,12 +584,12 @@ export default function PPEItemModal({
 
               {/* Photo Upload */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
                   Foto Fisik Item APD
                 </label>
                 <div className="flex items-center gap-4">
                   {photoPreview ? (
-                    <div className="relative group w-20 h-20 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 shadow-sm shrink-0">
+                    <div className="relative group w-20 h-20 rounded-2xl overflow-hidden border border-border-light bg-slate-900 shadow-sm shrink-0">
                       <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
                       <button
                         type="button"
@@ -603,7 +603,7 @@ export default function PPEItemModal({
                       </button>
                     </div>
                   ) : (
-                    <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-slate-400 shrink-0">
+                    <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-border-light flex flex-col items-center justify-center text-slate-400 shrink-0">
                       <Camera className="w-6 h-6 mb-1" />
                       <span className="text-xs">No Photo</span>
                     </div>
@@ -619,9 +619,9 @@ export default function PPEItemModal({
                     />
                     <label
                       htmlFor="ppe-photo-upload"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer shadow-xs"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-border-light bg-bg-white hover:bg-bg-secondary/50 text-xs font-semibold text-text-secondary dark:text-slate-200 cursor-pointer shadow-xs"
                     >
-                      <Upload className="w-4 h-4 text-slate-500" />
+                      <Upload className="w-4 h-4 text-text-muted" />
                       Unggah Foto APD
                     </label>
                     <p className="text-xs text-slate-400 mt-1">
@@ -633,7 +633,7 @@ export default function PPEItemModal({
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Catatan Internal Inventaris
                 </label>
                 <input
@@ -641,7 +641,7 @@ export default function PPEItemModal({
                   placeholder="Catatan batch pengadaan, vendor supplier, nomor garansi..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -660,7 +660,7 @@ export default function PPEItemModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Standar Regulasi Nasional Indonesia (SNI & Permenaker)
                 </label>
                 <textarea
@@ -668,12 +668,12 @@ export default function PPEItemModal({
                   placeholder="Contoh: Permenakertrans No. PER.08/MEN/VII/2010; UU No. 1/1970; SNI ISO 3873:2012"
                   value={indonesianRegulation}
                   onChange={(e) => setIndonesianRegulation(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Standar Regulasi Internasional (OSHA / ANSI / EN ISO)
                 </label>
                 <textarea
@@ -681,19 +681,19 @@ export default function PPEItemModal({
                   placeholder="Contoh: ANSI/ISEA Z89.1 Type 1 Class E; OSHA 29 CFR 1926.100; EN 397:2012"
                   value={internationalRegulation}
                   onChange={(e) => setInternationalRegulation(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Tingkat Risiko Bahaya Kerja
                   </label>
                   <select
                     value={riskLevel}
                     onChange={(e) => setRiskLevel(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="Rendah">Rendah (Low Risk)</option>
                     <option value="Sedang">Sedang (Moderate Risk)</option>
@@ -704,7 +704,7 @@ export default function PPEItemModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                     Kode Warna K3 Lapangan
                   </label>
                   <input
@@ -712,13 +712,13 @@ export default function PPEItemModal({
                     placeholder="Contoh: Putih (Manajer), Kuning (Pekerja), Merah (HSE)"
                     value={colorCode}
                     onChange={(e) => setColorCode(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Area / Zona Wajib Pemakaian (Mandatory Zones)
                 </label>
                 <input
@@ -726,12 +726,12 @@ export default function PPEItemModal({
                   placeholder="Contoh: Seluruh area perimeter konstruksi, galian, dan radius putar alat berat"
                   value={mandatoryZones}
                   onChange={(e) => setMandatoryZones(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Masa Kadaluarsa Manufaktur (Tahun)
                 </label>
                 <input
@@ -740,7 +740,7 @@ export default function PPEItemModal({
                   max="10"
                   value={expiryYears}
                   onChange={(e) => setExpiryYears(parseInt(e.target.value, 10) || 5)}
-                  className="w-32 px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-32 px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -752,7 +752,7 @@ export default function PPEItemModal({
           {activeTab === 'sop' && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">
                   Deskripsi Fungsi & Perlindungan Utama
                 </label>
                 <textarea
@@ -760,14 +760,14 @@ export default function PPEItemModal({
                   placeholder="Deskripsi cara kerja perlindungan APD..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
               {/* Wearing steps */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                     Langkah-Langkah Pemakaian yang Benar (SOP):
                   </label>
                   <button
@@ -787,7 +787,7 @@ export default function PPEItemModal({
                         type="text"
                         value={step}
                         onChange={(e) => handleUpdateListItem(idx, e.target.value, setWearingSteps)}
-                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                       <button
                         type="button"
@@ -804,7 +804,7 @@ export default function PPEItemModal({
               {/* Pre-use inspection checklist */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                     Checklist Pemeriksaan Sebelum Pakai (Pre-Use Inspection):
                   </label>
                   <button
@@ -824,7 +824,7 @@ export default function PPEItemModal({
                         type="text"
                         value={check}
                         onChange={(e) => handleUpdateListItem(idx, e.target.value, setPreUseInspection)}
-                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                       <button
                         type="button"
@@ -841,7 +841,7 @@ export default function PPEItemModal({
               {/* Maintenance */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                     Perawatan & Penyimpanan (Maintenance & Storage):
                   </label>
                   <button
@@ -861,7 +861,7 @@ export default function PPEItemModal({
                         type="text"
                         value={m}
                         onChange={(e) => handleUpdateListItem(idx, e.target.value, setMaintenance)}
-                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary text-text-primary focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                       <button
                         type="button"
@@ -897,7 +897,7 @@ export default function PPEItemModal({
                           type="text"
                           value={d}
                           onChange={(e) => handleUpdateListItem(idx, e.target.value, setDos)}
-                          className="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 text-slate-900 dark:text-white focus:outline-none"
+                          className="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 text-text-primary focus:outline-none"
                         />
                         <button
                           type="button"
@@ -931,7 +931,7 @@ export default function PPEItemModal({
                           type="text"
                           value={d}
                           onChange={(e) => handleUpdateListItem(idx, e.target.value, setDonts)}
-                          className="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/20 text-slate-900 dark:text-white focus:outline-none"
+                          className="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/20 text-text-primary focus:outline-none"
                         />
                         <button
                           type="button"
@@ -949,7 +949,7 @@ export default function PPEItemModal({
           )}
 
           {/* Footer Actions */}
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40 -mx-6 -mb-6">
+          <div className="p-4 border-t border-border-light flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40 -mx-6 -mb-6">
             <div className="flex gap-2">
               {activeTab !== 'general' && (
                 <button
@@ -958,7 +958,7 @@ export default function PPEItemModal({
                     if (activeTab === 'sop') setActiveTab('regulations');
                     else if (activeTab === 'regulations') setActiveTab('general');
                   }}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-border-light text-xs font-semibold text-text-secondary hover:bg-bg-secondary dark:hover:bg-slate-800 cursor-pointer"
                 >
                   Sebelumnya
                 </button>
@@ -970,7 +970,7 @@ export default function PPEItemModal({
                     if (activeTab === 'general') setActiveTab('regulations');
                     else if (activeTab === 'regulations') setActiveTab('sop');
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-bg-secondary text-xs font-semibold text-text-primary hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                 >
                   Selanjutnya
                 </button>
@@ -981,7 +981,7 @@ export default function PPEItemModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-border-light text-xs font-semibold text-text-secondary hover:bg-bg-secondary dark:hover:bg-slate-800 cursor-pointer"
               >
                 Batal
               </button>

@@ -132,15 +132,15 @@ export const GanttTimescale: React.FC<GanttTimescaleProps> = ({
 
   return (
     <div
-      className="gantt-timescale-container select-none sticky top-0 z-20 bg-slate-100 border-b border-slate-300 shadow-xs"
+      className="gantt-timescale-container select-none sticky top-0 z-20 bg-bg-secondary border-b border-border-light shadow-xs"
       style={{ width: totalWidth, minWidth: '100%', height: 50 }}
     >
       {/* Major Tier (Month / Year) */}
-      <div className="relative h-6 border-b border-slate-300 text-xs font-bold text-slate-700 overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="relative h-6 border-b border-border-light text-xs font-bold text-text-secondary overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100">
         {majorSegments.map((seg, idx) => (
           <div
             key={idx}
-            className="absolute top-0 bottom-0 flex items-center px-2.5 border-r border-slate-300 text-slate-700 tracking-wide uppercase whitespace-nowrap overflow-hidden text-ellipsis font-semibold"
+            className="absolute top-0 bottom-0 flex items-center px-2.5 border-r border-border-light text-text-secondary tracking-wide uppercase whitespace-nowrap overflow-hidden text-ellipsis font-semibold"
             style={{ left: seg.left, width: seg.width }}
           >
             {seg.label}
@@ -149,16 +149,16 @@ export const GanttTimescale: React.FC<GanttTimescaleProps> = ({
       </div>
 
       {/* Minor Tier (Days / Weeks) */}
-      <div className="relative h-6 flex overflow-hidden text-xs text-slate-600 font-medium bg-white">
+      <div className="relative h-6 flex overflow-hidden text-xs text-text-secondary font-medium bg-bg-white">
         {minorUnits.map(u => (
           <div
             key={u.key}
-            className={`absolute top-0 bottom-0 flex flex-col items-center justify-center border-r border-slate-200 ${
+            className={`absolute top-0 bottom-0 flex flex-col items-center justify-center border-r border-border-light ${
               u.isToday
                 ? 'bg-blue-50/90 font-bold text-blue-700 border-b-2 border-b-blue-500'
                 : u.isWeekend
                 ? 'bg-slate-100/80 text-slate-400'
-                : 'bg-white text-slate-600'
+                : 'bg-bg-white text-text-secondary'
             }`}
             style={{ left: u.left, width: u.width }}
           >

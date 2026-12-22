@@ -252,7 +252,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
     <div
       ref={scrollRef}
       onScroll={onScroll}
-      className="gantt-chart-wrapper flex-1 overflow-x-auto overflow-y-auto bg-white select-none relative"
+      className="gantt-chart-wrapper flex-1 overflow-x-auto overflow-y-auto bg-bg-white select-none relative"
       style={{ height: '100%' }}
     >
       <div style={{ width: totalWidth, height: totalHeight + 50, position: 'relative' }}>
@@ -277,7 +277,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
               return (
                 <div
                   key={i}
-                  className={`h-full border-r border-slate-100 ${isSun ? 'bg-slate-100/70' : 'bg-transparent'}`}
+                  className={`h-full border-r border-border-light ${isSun ? 'bg-slate-100/70' : 'bg-transparent'}`}
                   style={{ width: dayWidth, minWidth: dayWidth }}
                 />
               );
@@ -289,7 +289,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
             {visibleTasks.map((_, idx) => (
               <div
                 key={idx}
-                className="w-full border-b border-slate-100"
+                className="w-full border-b border-border-light"
                 style={{ height: ROW_HEIGHT }}
               />
             ))}
@@ -405,13 +405,13 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                       className="absolute cursor-pointer flex items-center group z-20"
                       style={{ left: barX - 8, top: (ROW_HEIGHT - 16) / 2 }}
                     >
-                      <div className={`w-4 h-4 rotate-45 border-2 shadow-xs transition-transform group-hover:scale-125 ${
+                      <div className={`w-4 h-4 rotate-45 border shadow-xs transition-transform group-hover:scale-125 ${
                         isCompleted
                           ? (isCritical ? 'bg-rose-600 border-rose-800' : 'bg-emerald-700 border-emerald-800')
                           : (isCritical ? 'bg-rose-100 border-rose-600' : 'bg-amber-100 border-amber-600')
                       }`} />
                       <span
-                        className="ml-3 max-w-[220px] truncate text-xs font-medium text-slate-800 drop-shadow-xs pointer-events-none"
+                        className="ml-3 max-w-[220px] truncate text-xs font-medium text-text-primary drop-shadow-xs pointer-events-none"
                         title={`${task.name} (${task.startDate ? task.startDate.slice(5, 10) : ''})`}
                       >
                         {task.name} ({task.startDate ? task.startDate.slice(5, 10) : ''})
@@ -453,11 +453,11 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                         />
                       </div>
                       <span
-                        className="absolute left-[calc(100%+10px)] -top-1 max-w-[240px] truncate text-xs font-bold text-slate-900 whitespace-nowrap pointer-events-none"
+                        className="absolute left-[calc(100%+10px)] -top-1 max-w-[240px] truncate text-xs font-bold text-text-primary whitespace-nowrap pointer-events-none"
                         title={`${task.name} (${task.percentComplete || 0}%)`}
                       >
                         {task.name}
-                        <span className="ml-1.5 text-xs font-normal text-slate-500">
+                        <span className="ml-1.5 text-xs font-normal text-text-muted">
                           ({task.percentComplete || 0}%)
                         </span>
                       </span>
@@ -488,7 +488,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                     >
                       {/* Percent complete inner fill */}
                       <div
-                        className="h-full bg-black/35 pointer-events-none transition-all"
+                        className="h-full bg-black/35 pointer-events-none transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                         style={{ width: `${task.percentComplete || 0}%` }}
                       />
 
@@ -501,12 +501,12 @@ export const GanttChart: React.FC<GanttChartProps> = ({
 
                       {/* Task Name Label on the Right */}
                       <span
-                        className="absolute left-[calc(100%+8px)] max-w-[240px] truncate text-xs font-medium text-slate-800 whitespace-nowrap pointer-events-none drop-shadow-xs"
+                        className="absolute left-[calc(100%+8px)] max-w-[240px] truncate text-xs font-medium text-text-primary whitespace-nowrap pointer-events-none drop-shadow-xs"
                         title={`${task.name} ${task.percentComplete > 0 ? `(${task.percentComplete}%)` : ''}`}
                       >
                         {task.name}
                         {task.percentComplete > 0 && (
-                          <span className="ml-1 text-xs font-semibold text-slate-600">
+                          <span className="ml-1 text-xs font-semibold text-text-secondary">
                             {task.percentComplete}%
                           </span>
                         )}

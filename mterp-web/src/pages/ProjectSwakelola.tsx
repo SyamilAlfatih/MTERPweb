@@ -773,7 +773,7 @@ export default function ProjectSwakelola() {
 
           <button
             onClick={handleOpenBatchPurchase}
-            className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer active:scale-95"
+            className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] whitespace-nowrap cursor-pointer active:scale-95"
             title="Belanja beberapa material sekaligus dalam satu kuitansi/nota toko"
           >
             <ShoppingCart size={16} />
@@ -782,7 +782,7 @@ export default function ProjectSwakelola() {
 
           <button
             onClick={() => setShowAddPurchaseModal(true)}
-            className="px-4 py-2 bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap"
+            className="px-4 py-2 bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] whitespace-nowrap"
           >
             <Plus size={16} />
             <span>Catat Pembelian Satuan</span>
@@ -866,7 +866,7 @@ export default function ProjectSwakelola() {
         <div className="flex gap-2">
           <button
             onClick={() => setActiveTab('purchases')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-2 ${
               activeTab === 'purchases'
                 ? 'border-primary text-primary'
                 : 'border-transparent text-text-muted hover:text-text-primary'
@@ -878,7 +878,7 @@ export default function ProjectSwakelola() {
 
           <button
             onClick={() => setActiveTab('rab')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-2 ${
               activeTab === 'rab'
                 ? 'border-primary text-primary'
                 : 'border-transparent text-text-muted hover:text-text-primary'
@@ -890,7 +890,7 @@ export default function ProjectSwakelola() {
 
           <button
             onClick={() => setActiveTab('offline')}
-            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-2 ${
               activeTab === 'offline'
                 ? 'border-primary text-primary'
                 : 'border-transparent text-text-muted hover:text-text-primary'
@@ -980,7 +980,7 @@ export default function ProjectSwakelola() {
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
               <button
                 onClick={() => setSelectedMaterialFamily(null)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer ${
                   selectedMaterialFamily === null
                     ? 'bg-primary text-white shadow-xs font-bold ring-2 ring-primary/20'
                     : 'bg-bg-secondary/60 hover:bg-bg-secondary text-text-secondary border border-border-light'
@@ -995,7 +995,7 @@ export default function ProjectSwakelola() {
                   <button
                     key={key}
                     onClick={() => setSelectedMaterialFamily(isSelected ? null : key)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? 'bg-primary text-white shadow-xs font-bold ring-2 ring-primary/20 scale-[1.02]'
                         : 'bg-bg-white hover:bg-bg-secondary text-text-secondary border border-border-light hover:border-primary/40'
@@ -1040,9 +1040,9 @@ export default function ProjectSwakelola() {
           <div className="bg-bg-white border border-border-light rounded-xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto max-h-[640px]">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="sticky top-0 z-20 bg-slate-50 border-b border-border-light shadow-2xs">
+                <thead className="sticky top-0 z-20 bg-bg-secondary/50 border-b border-border-light shadow-2xs">
                   <tr className="text-text-muted uppercase tracking-wider font-semibold">
-                    <th className="py-3 px-3.5 text-left sticky left-0 z-30 bg-slate-50 border-r border-border-light shadow-2xs">No. Voucher</th>
+                    <th className="py-3 px-3.5 text-left sticky left-0 z-30 bg-bg-secondary/50 border-r border-border-light shadow-2xs">No. Voucher</th>
                     <th className="py-3 px-3.5 text-left min-w-[140px]">Mata Anggaran (WBS)</th>
                     <th className="py-3 px-3.5 text-left min-w-[150px]">Toko / Supplier</th>
                     <th className="py-3 px-3.5 text-left min-w-[180px]">Uraian Spesifikasi</th>
@@ -1070,7 +1070,7 @@ export default function ProjectSwakelola() {
                       const rabObj = typeof purchase.rabItemId === 'object' ? purchase.rabItemId : null;
                       return (
                         <tr key={purchase._id} className="hover:bg-bg-secondary/30 transition-colors group">
-                          <td className="py-3 px-3.5 font-mono font-bold text-text-primary whitespace-nowrap sticky left-0 z-10 bg-white group-hover:bg-slate-50 border-r border-border-light shadow-2xs">
+                          <td className="py-3 px-3.5 font-mono font-bold text-text-primary whitespace-nowrap sticky left-0 z-10 bg-bg-white group-hover:bg-bg-secondary/50 border-r border-border-light shadow-2xs">
                             {purchase.voucherNumber}
                           </td>
                           <td className="py-3 px-3.5">
@@ -1220,7 +1220,7 @@ export default function ProjectSwakelola() {
               {canManageSwakelola(user?.role) && (
                 <button
                   onClick={() => setShowAddRABModal(true)}
-                  className="px-3.5 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer"
+                  className="px-3.5 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] whitespace-nowrap cursor-pointer"
                 >
                   <Plus size={15} />
                   <span>Tambah Mata Anggaran</span>
@@ -1251,7 +1251,7 @@ export default function ProjectSwakelola() {
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
               <button
                 onClick={() => setSelectedMaterialFamily(null)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer ${
                   selectedMaterialFamily === null
                     ? 'bg-primary text-white shadow-xs font-bold ring-2 ring-primary/20'
                     : 'bg-bg-secondary/60 hover:bg-bg-secondary text-text-secondary border border-border-light'
@@ -1266,7 +1266,7 @@ export default function ProjectSwakelola() {
                   <button
                     key={key}
                     onClick={() => setSelectedMaterialFamily(isSelected ? null : key)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? 'bg-primary text-white shadow-xs font-bold ring-2 ring-primary/20 scale-[1.02]'
                         : 'bg-bg-white hover:bg-bg-secondary text-text-secondary border border-border-light hover:border-primary/40'
@@ -1364,7 +1364,7 @@ export default function ProjectSwakelola() {
                 <button
                   onClick={handleOpenBatchPurchase}
                   disabled={calculationMetrics.purchasableCount === 0 && !calculationMetrics.isSelectionActive}
-                  className="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+                  className="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
                   title="Beli sekaligus semua item material yang dipilih atau dalam filter saat ini"
                 >
                   <ShoppingCart size={16} />
@@ -1388,7 +1388,7 @@ export default function ProjectSwakelola() {
               </span>
               <div className="flex-1 h-2 bg-bg-secondary rounded-full overflow-hidden border border-border-light">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
+                  className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500 ${
                     calculationMetrics.realizationPercent >= 100
                       ? 'bg-rose-500'
                       : calculationMetrics.realizationPercent > 80
@@ -1526,7 +1526,7 @@ export default function ProjectSwakelola() {
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-bg-secondary rounded-full overflow-hidden border border-border-light">
                                 <div
-                                  className={`h-full rounded-full transition-all ${
+                                  className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                                     isOver ? 'bg-semantic-danger' : percent > 85 ? 'bg-amber-500' : 'bg-primary'
                                   }`}
                                   style={{ width: `${Math.min(100, percent)}%` }}
@@ -1832,7 +1832,7 @@ export default function ProjectSwakelola() {
                 <button
                   type="submit"
                   disabled={rabSubmitting}
-                  className="px-5 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all disabled:opacity-60"
+                  className="px-5 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:opacity-60"
                 >
                   {rabSubmitting ? <Loader2 size={14} className="animate-spin" /> : <FileCheck size={14} />}
                   <span>Simpan Mata Anggaran</span>
@@ -2238,7 +2238,7 @@ export default function ProjectSwakelola() {
                     isBatchSubmitting ||
                     batchItems.filter((i) => i.included && Number(i.quantity) > 0).length === 0
                   }
-                  className="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
                 >
                   {isBatchSubmitting ? (
                     <>

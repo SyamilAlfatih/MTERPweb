@@ -447,10 +447,10 @@ export default function CommandPalette() {
         aria-hidden="true"
       />
 
-      {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col z-10 my-auto sm:my-0 sm:mt-12">
+      {/* Modal Dialog Card — instant keyboard open (0ms animation per Emil Design Eng) */}
+      <div className="relative w-full max-w-2xl bg-bg-white rounded-2xl shadow-2xl border border-border-light overflow-hidden flex flex-col z-10 my-auto sm:my-0 sm:mt-12">
         {/* Header Search Input */}
-        <div className="relative flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+        <div className="relative flex items-center px-4 py-3.5 border-b border-border-light bg-bg-secondary/40">
           {isLoadingProjects ? (
             <Loader2 size={18} className="text-primary shrink-0 mr-3 animate-spin" />
           ) : (

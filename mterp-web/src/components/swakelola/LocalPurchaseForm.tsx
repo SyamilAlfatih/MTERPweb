@@ -718,7 +718,7 @@ export default function LocalPurchaseForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-lg shadow-sm hover:shadow transition-all flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-lg shadow-sm hover:shadow transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>

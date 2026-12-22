@@ -73,17 +73,17 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
     >
       <div
         ref={modalRef}
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-border-light bg-bg-white p-6 shadow-xl"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
             {sessionUnlocked ? <KeyRound className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
           </div>
           <div>
-            <h2 id="approve-modal-title" className="text-base font-bold text-slate-900">
+            <h2 id="approve-modal-title" className="text-base font-bold text-text-primary">
               {isBatch ? `Setujui ${items.length} Pengajuan` : 'Konfirmasi Persetujuan'}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-text-muted">
               {isBatch
                 ? 'Setiap pengajuan akan diproses sesuai tahap otorisasi masing-masing.'
                 : `${items[0].title} • ${items[0].stageLabel}`}
@@ -93,11 +93,11 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {isBatch && (
-            <div className="max-h-32 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-1.5">
+            <div className="max-h-32 overflow-y-auto rounded-xl border border-border-light bg-bg-secondary/50 p-2.5 space-y-1.5">
               {items.map((it) => (
-                <div key={it.uid} className="flex items-center justify-between text-xs text-slate-700">
+                <div key={it.uid} className="flex items-center justify-between text-xs text-text-secondary">
                   <span className="truncate font-medium pr-2">{it.title}</span>
-                  <span className="shrink-0 text-xs text-slate-500">{it.stageLabel}</span>
+                  <span className="shrink-0 text-xs text-text-muted">{it.stageLabel}</span>
                 </div>
               ))}
             </div>
@@ -111,7 +111,7 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
             <div>
               <label
                 htmlFor="approve-passphrase"
-                className="mb-1.5 block text-xs font-semibold text-slate-700"
+                className="mb-1.5 block text-xs font-semibold text-text-secondary"
               >
                 Kata Sandi / Passphrase Otorisasi
               </label>
@@ -124,16 +124,16 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Masukkan kata sandi akun Anda"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                  className="w-full rounded-xl border border-border-light bg-bg-white py-2.5 pl-9 pr-3 text-sm text-text-primary placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                 />
               </div>
 
-              <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+              <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
                 <input
                   type="checkbox"
                   checked={unlockSession}
                   onChange={(e) => setUnlockSession(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-border-light text-blue-600 focus:ring-blue-500"
                 />
                 <span>Ingat otorisasi di sesi ini selama 10 menit (untuk approval cepat)</span>
               </label>
@@ -143,7 +143,7 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
           <div>
             <label
               htmlFor="approve-notes"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-text-secondary"
             >
               Catatan Otorisasi (Opsional)
             </label>
@@ -153,7 +153,7 @@ export const ApproveConfirmModal: React.FC<ApproveConfirmModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Contoh: Sesuai budget RAB tahap 2"
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+              className="w-full rounded-xl border border-border-light bg-bg-white px-3 py-2 text-sm text-text-primary placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
           </div>
 
@@ -247,17 +247,17 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
     >
       <div
         ref={modalRef}
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-border-light bg-bg-white p-6 shadow-xl"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-700">
             <XCircle className="h-5 w-5" />
           </div>
           <div>
-            <h2 id="reject-modal-title" className="text-base font-bold text-slate-900">
+            <h2 id="reject-modal-title" className="text-base font-bold text-text-primary">
               Tolak Pengajuan
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-text-muted">
               {item.title} • oleh {item.requester}
             </p>
           </div>
@@ -265,7 +265,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700">
+            <span className="mb-1.5 block text-xs font-semibold text-text-secondary">
               Pilih Alasan Cepat
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -277,7 +277,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
                   className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     reason === chip
                       ? 'border-red-300 bg-red-50 text-red-800'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                      : 'border-border-light bg-bg-secondary/50 text-text-secondary hover:bg-bg-secondary'
                   }`}
                 >
                   {chip}
@@ -289,7 +289,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
           <div>
             <label
               htmlFor="reject-reason-input"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-text-secondary"
             >
               Alasan Penolakan <span className="text-red-600">*</span>
             </label>
@@ -301,7 +301,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Jelaskan alasan penolakan agar pemohon dapat menindaklanjuti..."
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
+              className="w-full rounded-xl border border-border-light bg-bg-white px-3 py-2 text-sm text-text-primary placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
             />
           </div>
 
@@ -309,7 +309,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
             <div>
               <label
                 htmlFor="reject-passphrase"
-                className="mb-1.5 block text-xs font-semibold text-slate-700"
+                className="mb-1.5 block text-xs font-semibold text-text-secondary"
               >
                 Kata Sandi Otorisasi
               </label>
@@ -321,7 +321,7 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = ({
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Masukkan kata sandi akun Anda"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
+                  className="w-full rounded-xl border border-border-light bg-bg-white py-2.5 pl-9 pr-3 text-sm text-text-primary placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
                 />
               </div>
             </div>

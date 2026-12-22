@@ -203,14 +203,14 @@ export default function ToolsMapView({
   }, [warehouses, tools, onSelectWarehouseFilter]);
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md bg-white dark:bg-slate-900">
+    <div className="relative w-full rounded-2xl overflow-hidden border border-border-light shadow-md bg-bg-white">
       {/* Map Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 text-xs">
-        <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 bg-bg-secondary border-b border-border-light text-xs">
+        <div className="flex items-center gap-2 font-bold text-text-primary min-w-0">
           <MapPin size={16} className="text-cyan-500 shrink-0" />
           <span className="truncate">Pemetaan Geografis Alat (GPS & Geofence)</span>
         </div>
-        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar text-slate-500 dark:text-slate-400 text-xs pb-0.5">
+        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar text-text-muted text-xs pb-0.5">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
             <span>Head Office</span>

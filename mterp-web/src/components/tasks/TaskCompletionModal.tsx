@@ -254,7 +254,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-150 ${
+                className={`relative border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 ${
                   isDragging 
                     ? 'border-primary bg-primary/5 scale-[0.99]' 
                     : 'border-border-medium hover:border-primary hover:bg-slate-50/60'
@@ -285,7 +285,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                   <PhotoView src={previewUrl}>
                     <button
                       type="button"
-                      className="px-3 py-1.5 rounded-lg bg-white/90 text-slate-800 text-xs font-bold flex items-center gap-1.5 hover:bg-white shadow-md transition-all cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white/90 text-text-primary text-xs font-bold flex items-center gap-1.5 hover:bg-bg-white shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                       title="Perbesar Tampilan Foto"
                     >
                       <ZoomIn size={14} />
@@ -295,7 +295,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
                   <button
                     type="button"
                     onClick={handleRemovePhoto}
-                    className="px-3 py-1.5 rounded-lg bg-rose-600/90 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-rose-600 shadow-md transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-rose-600/90 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-rose-600 shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                     title="Hapus dan Ganti Foto"
                   >
                     <Trash2 size={14} />
@@ -338,7 +338,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Contoh: Pekerjaan telah tuntas 100%, area kerja bersih dan telah diinspeksi bersama tim lapangan..."
-              className="w-full p-3 border border-border-medium rounded-xl text-xs text-text-primary bg-bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all resize-none"
+              className="w-full p-3 border border-border-medium rounded-xl text-xs text-text-primary bg-bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-[transform,background-color,border-color,color,opacity,box-shadow] resize-none"
               maxLength={500}
             />
             <div className="flex justify-between text-xs text-text-muted">

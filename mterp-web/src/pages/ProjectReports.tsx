@@ -638,7 +638,7 @@ export default function ProjectReports() {
       ) : (
         <>
           {/* Submit New Report */}
-          <Card className="mb-6 border-2 border-primary/20 shadow-sm relative overflow-visible">
+          <Card className="mb-6 border border-primary/20 shadow-sm relative overflow-visible">
             <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
             <h3 className="flex items-center gap-2 text-lg font-bold text-text-primary m-0 mb-4 pb-3 border-b border-border">
               <FileText size={18} className="text-primary" /> {t('projectReports.submitNew')}
@@ -649,7 +649,7 @@ export default function ProjectReports() {
               {(['daily', 'weekly', 'monthly', 'custom'] as ReportType[]).map((type) => (
                 <button
                   key={type}
-                  className={`px-4 py-2 rounded-md text-sm font-semibold cursor-pointer transition-all duration-200 flex-1 min-w-[100px] text-center ${reportType === type ? 'bg-primary text-white shadow-md' : 'bg-bg-secondary text-text-secondary hover:bg-border/50 hover:text-text-primary'}`}
+                  className={`px-4 py-2 rounded-md text-sm font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 flex-1 min-w-[100px] text-center ${reportType === type ? 'bg-primary text-white shadow-md' : 'bg-bg-secondary text-text-secondary hover:bg-border/50 hover:text-text-primary'}`}
                   onClick={() => setReportType(type)}
                 >
                   {getTypeLabel(type)}
@@ -661,7 +661,7 @@ export default function ProjectReports() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-text-muted uppercase tracking-[0.5px]">{t('projectReports.startDate')}</label>
-                <div className="flex items-center bg-bg-secondary border border-border rounded-md px-3 py-2 transition-all focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(49,46,89,0.1)] opacity-100 disabled:opacity-60 disabled:cursor-not-allowed">
+                <div className="flex items-center bg-bg-secondary border border-border rounded-md px-3 py-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(49,46,89,0.1)] opacity-100 disabled:opacity-60 disabled:cursor-not-allowed">
                   <Calendar size={16} className="text-text-muted mr-2" />
                   <input
                     type="date"
@@ -674,7 +674,7 @@ export default function ProjectReports() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-text-muted uppercase tracking-[0.5px]">{t('projectReports.endDate')}</label>
-                <div className="flex items-center bg-bg-secondary border border-border rounded-md px-3 py-2 transition-all focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(49,46,89,0.1)] opacity-100 disabled:opacity-60 disabled:cursor-not-allowed">
+                <div className="flex items-center bg-bg-secondary border border-border rounded-md px-3 py-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(49,46,89,0.1)] opacity-100 disabled:opacity-60 disabled:cursor-not-allowed">
                   <Calendar size={16} className="text-text-muted mr-2" />
                   <input
                     type="date"
@@ -709,7 +709,7 @@ export default function ProjectReports() {
             ) : (
               <div className="flex flex-col gap-4">
                 {reports.map((rpt) => (
-                  <div key={rpt._id} className="p-4 sm:p-5 border border-border rounded-lg bg-bg-secondary transition-all hover:-translate-y-1 hover:shadow-md hover:border-primary/50 relative overflow-hidden group">
+                  <div key={rpt._id} className="p-4 sm:p-5 border border-border rounded-lg bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-1 hover:shadow-md hover:border-primary/50 relative overflow-hidden group">
                     <div className={`absolute top-0 left-0 w-1.5 h-full ${rpt.status === 'approved' ? 'bg-success' : 'bg-warning'}`} />
                     
                     <div className="flex justify-between items-start mb-3 ml-2">

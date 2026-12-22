@@ -775,11 +775,11 @@ export default function ProjectDetail() {
       </div>
 
       {/* ── Executive ERP Header Banner ── */}
-      <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-4 sm:p-5 shadow-xs transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-xl p-4 sm:p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <button
             onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-lg bg-bg-secondary hover:bg-border/60 text-text-primary flex items-center justify-center transition-all cursor-pointer border border-border-light shrink-0 mt-0.5"
+            className="w-9 h-9 rounded-lg bg-bg-secondary hover:bg-border/60 text-text-primary flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-border-light shrink-0 mt-0.5"
             title="Kembali"
           >
             <ArrowLeft size={18} />
@@ -830,7 +830,7 @@ export default function ProjectDetail() {
         <div className="flex items-center gap-2 flex-wrap shrink-0">
           <button
             onClick={() => navigate(`/project-swakelola/${id}`)}
-            className="flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             title="Kelola Pengadaan Swakelola SCM"
           >
             <Receipt size={15} />
@@ -838,7 +838,7 @@ export default function ProjectDetail() {
           </button>
           <button
             onClick={() => navigate(`/project-plan/${id}`)}
-            className="flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs hover:shadow-md transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             title="Buka MS Project Gantt & WBS Plan"
           >
             <CalendarRange size={15} />
@@ -846,7 +846,7 @@ export default function ProjectDetail() {
           </button>
           <button
             onClick={() => navigate(`/daily-report?projectId=${id}`)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             title="Tambah Laporan Harian"
           >
             <FileText size={15} className="text-primary" />
@@ -854,7 +854,7 @@ export default function ProjectDetail() {
           </button>
           <button
             onClick={() => navigate(`/tasks?projectId=${id}`)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             title="Daftar Tugas & Disposisi Proyek"
           >
             <CheckSquare size={15} className="text-violet-500" />
@@ -862,7 +862,7 @@ export default function ProjectDetail() {
           </button>
           <button
             onClick={() => navigate(`/project-documents/${id}`)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
             title="Berkas & Dokumen Teknis"
           >
             <FolderOpen size={15} className="text-amber-700" />
@@ -874,7 +874,7 @@ export default function ProjectDetail() {
       {/* ── 4-Card Bento KPI Cockpit ── */}
       <div ref={statsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Physical Progress */}
-        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
+        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Realisasi Fisik Proyek</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -886,9 +886,9 @@ export default function ProjectDetail() {
               <span className="text-3xl font-black text-text-primary tracking-tight font-mono">{progress}%</span>
               <span className="text-xs text-text-muted">Rencana: {plannedProgressAtToday}%</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
-                className="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500"
                 style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
               />
             </div>
@@ -903,7 +903,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Card 2: Financial Contract & Spend */}
-        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
+        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Pagu Kontrak & Finansial</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -918,9 +918,9 @@ export default function ProjectDetail() {
               <span className="text-text-muted">Realisasi:</span>
               <span className="font-semibold text-text-primary">{formatRupiah(totalActualCost)} ({budgetUtilizationPct}%)</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${costVariance > 0 ? 'bg-rose-500' : 'bg-blue-600'}`}
+                className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500 ${costVariance > 0 ? 'bg-rose-500' : 'bg-blue-600'}`}
                 style={{ width: `${Math.min(100, Math.max(0, Number(budgetUtilizationPct)))}%` }}
               />
             </div>
@@ -934,7 +934,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Card 3: Cost Performance Index (CPI) */}
-        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
+        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Indeks Kinerja Biaya (CPI)</span>
             <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -967,7 +967,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Card 4: Timeline & Schedule */}
-        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm">
+        <div className="card-component bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-primary/40 hover:shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Jadwal & Periode Kontrak</span>
             <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
@@ -983,9 +983,9 @@ export default function ProjectDetail() {
                 {remainingDays !== null && remainingDays > 0 ? 'tersisa' : ''}
               </span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div className="w-full h-2.5 bg-bg-secondary rounded-full overflow-hidden mb-3">
               <div
-                className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-500"
                 style={{ width: `${elapsedPct}%` }}
               />
             </div>
@@ -1015,7 +1015,7 @@ export default function ProjectDetail() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold transition-all border-b-2 whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] border-b-2 whitespace-nowrap cursor-pointer ${
                 isActive
                   ? 'border-primary text-primary bg-primary/5 font-bold shadow-xs'
                   : 'border-transparent text-text-muted hover:text-text-primary hover:bg-bg-secondary/60'
@@ -1059,7 +1059,7 @@ export default function ProjectDetail() {
                     ].map((opt) => (
                       <button
                         key={opt.id}
-                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${scurveType === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary${scurveType === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                         onClick={() => setScurveType(opt.id as any)}
                       >
                         {opt.label}
@@ -1079,7 +1079,7 @@ export default function ProjectDetail() {
                     ].map((opt) => (
                       <button
                         key={opt.id}
-                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-all hover:text-text-primary${granularity === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                        className={`py-[6px] px-[12px] border-none bg-transparent rounded-md text-xs font-bold uppercase tracking-wider text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary${granularity === opt.id ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                         onClick={() => setGranularity(opt.id as any)}
                       >
                         {opt.label}
@@ -1091,14 +1091,14 @@ export default function ProjectDetail() {
                 {/* Viz Mode Switcher */}
                 <div className="flex bg-bg-secondary rounded-lg p-[3px] gap-[2px]">
                   <button
-                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-all hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'scurve' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'scurve' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                     onClick={() => setVizMode('scurve')}
                   >
                     <TrendingUp size={14} />
                     S-Curve
                   </button>
                   <button
-                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-all hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'dynamic_scurve' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'dynamic_scurve' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                     onClick={() => {
                       setVizMode('dynamic_scurve');
                       if (granularity !== 'weekly' && granularity !== 'daily' && granularity !== 'monthly') {
@@ -1110,7 +1110,7 @@ export default function ProjectDetail() {
                     Dynamic
                   </button>
                   <button
-                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-all hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'gantt' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
+                    className={`flex items-center gap-[6px] py-[6px] px-[14px] border-none bg-transparent rounded-md text-xs font-semibold text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary hover:bg-bg-primary whitespace-nowrap${vizMode === 'gantt' ? ' bg-bg-primary !text-primary shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : ''}`}
                     onClick={() => setVizMode('gantt')}
                   >
                     <BarChart3 size={14} />
@@ -1213,7 +1213,7 @@ export default function ProjectDetail() {
 
                 {/* Performance Summary */}
                 <div className="grid grid-cols-4 gap-3 mt-4 pt-4 border-t border-border max-sm:grid-cols-2">
-                  <div className={`flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-all hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]`}>
+                  <div className={`flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]`}>
                     <div className={`flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${isAheadOfSchedule ? 'bg-[#10b981]/12 text-[#10b981]' : 'bg-[#ef4444]/12 text-[#ef4444]'}`}>{isAheadOfSchedule ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}</div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs text-text-muted font-medium whitespace-nowrap">{t('projectDetail.scurve.performance.schedule')}</span>
@@ -1222,21 +1222,21 @@ export default function ProjectDetail() {
                       </span>
                     </div>
                   </div>
-                  <div className={`flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-all hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]`}>
+                  <div className={`flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]`}>
                     <div className={`flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${isUnderBudget ? 'bg-[#10b981]/12 text-[#10b981]' : 'bg-[#ef4444]/12 text-[#ef4444]'}`}>{isUnderBudget ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}</div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs text-text-muted font-medium whitespace-nowrap">{t('projectDetail.scurve.performance.costVariance')}</span>
                       <span className={`text-sm font-bold whitespace-nowrap ${isUnderBudget ? 'text-[#10b981]' : 'text-[#ef4444]'}`}>{costVariance >= 0 ? '+' : ''}{costVariance.toFixed(1)}%</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-all hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+                  <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
                     <div className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 bg-[#6366f1]/12 text-[#6366f1]"><Target size={18} /></div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs text-text-muted font-medium whitespace-nowrap">{t('projectDetail.scurve.performance.cpi')}</span>
                       <span className="text-sm font-bold text-text-primary whitespace-nowrap">{cpi > 0 ? cpi.toFixed(2) : t('projectDetail.scurve.performance.na')}</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-all hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+                  <div className="flex items-center gap-2 p-3 rounded-lg bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:-translate-y-[1px] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
                     <div className="flex items-center justify-center w-8 h-8 rounded-full shrink-0 bg-[#6366f1]/12 text-[#6366f1]"><Clock size={18} /></div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs text-text-muted font-medium whitespace-nowrap">{t('projectDetail.scurve.performance.elapsed')}</span>
@@ -1380,7 +1380,7 @@ export default function ProjectDetail() {
                               {showToday && <div className="absolute top-[-2px] bottom-[-2px] w-[2px] bg-[#f59e0b] z-[3] rounded-[1px] pointer-events-none before:content-[''] before:absolute before:top-[-4px] before:left-[-3px] before:w-2 before:h-2 before:bg-[#f59e0b] before:rounded-full" style={{ left: `${todayPct}%` }} />}
                               {/* Bar */}
                               <div
-                                className="absolute top-[4px] bottom-[4px] rounded-md overflow-hidden cursor-pointer transition-all duration-150 z-[2] flex items-center hover:scale-y-[1.15] hover:shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:z-[5] group"
+                                className="absolute top-[4px] bottom-[4px] rounded-md overflow-hidden cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 z-[2] flex items-center hover:scale-y-[1.15] hover:shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:z-[5] group"
                                 style={{ left: `${left}%`, width: `${width}%`, background: `${barColor}22`, border: `1.5px solid ${barColor}` }}
                               >
                                 <div className="absolute top-0 left-0 bottom-0 rounded-md transition-[width] duration-300" style={{ width: `${item.progress}%`, background: fillColor }} />
@@ -1464,7 +1464,7 @@ export default function ProjectDetail() {
                   <button
                     type="button"
                     onClick={() => setItemTableTab('all')}
-                    className={`px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       itemTableTab === 'all' ? 'bg-bg-white text-primary shadow-xs font-bold' : 'text-text-muted hover:text-text-primary'
                     }`}
                   >
@@ -1473,7 +1473,7 @@ export default function ProjectDetail() {
                   <button
                     type="button"
                     onClick={() => setItemTableTab('work')}
-                    className={`px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       itemTableTab === 'work' ? 'bg-bg-white text-primary shadow-xs font-bold' : 'text-text-muted hover:text-text-primary'
                     }`}
                   >
@@ -1482,7 +1482,7 @@ export default function ProjectDetail() {
                   <button
                     type="button"
                     onClick={() => setItemTableTab('supplies')}
-                    className={`px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       itemTableTab === 'supplies' ? 'bg-bg-white text-primary shadow-xs font-bold' : 'text-text-muted hover:text-text-primary'
                     }`}
                   >
@@ -1497,7 +1497,7 @@ export default function ProjectDetail() {
                       key={d}
                       type="button"
                       onClick={() => setTableDensity(d)}
-                      className={`px-2 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-2 py-1 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         tableDensity === d ? 'bg-bg-white text-text-primary shadow-xs' : 'text-text-muted hover:text-text-primary'
                       }`}
                     >
@@ -1621,7 +1621,7 @@ export default function ProjectDetail() {
                           <div className="flex items-center gap-2">
                             <div className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                               <div
-                                className={`h-full rounded-full transition-all duration-300 ${
+                                className={`h-full rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300 ${
                                   (t.percentComplete || 0) === 100
                                     ? 'bg-emerald-500'
                                     : (t.percentComplete || 0) > 0
@@ -1683,7 +1683,7 @@ export default function ProjectDetail() {
                       <div className="flex items-center gap-2">
                         <div className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                            className="h-full bg-emerald-500 rounded-full transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-300"
                             style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
                           />
                         </div>
@@ -1725,7 +1725,7 @@ export default function ProjectDetail() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => navigate(`/tasks?projectId=${id}`)}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
               >
                 <Plus size={14} />
                 <span>+ Buat / Kelola Tugas</span>
@@ -1770,7 +1770,7 @@ export default function ProjectDetail() {
                 </p>
                 <button
                   onClick={() => navigate(`/tasks?projectId=${id}`)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                 >
                   <Plus size={14} />
                   <span>Tambah Tugas Pertama</span>
@@ -1796,7 +1796,7 @@ export default function ProjectDetail() {
                           <button
                             onClick={() => handleTaskStatusToggle(t._id, t.status)}
                             title={`Status: ${t.status}. Klik untuk toggle`}
-                            className={`w-6 h-6 rounded-lg flex items-center justify-center border transition-all cursor-pointer ${
+                            className={`w-6 h-6 rounded-lg flex items-center justify-center border transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                               t.status === 'completed'
                                 ? 'bg-emerald-500 border-emerald-600 text-white'
                                 : t.status === 'in_progress'
@@ -1823,7 +1823,7 @@ export default function ProjectDetail() {
                               ? 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
                               : t.priority === 'medium'
                               ? 'bg-blue-500/10 text-blue-600 border border-blue-500/20'
-                              : 'bg-slate-500/10 text-slate-600 border border-slate-500/20'
+                              : 'bg-slate-500/10 text-text-secondary border border-slate-500/20'
                           }`}>
                             {t.priority || 'normal'}
                           </span>
@@ -1867,7 +1867,7 @@ export default function ProjectDetail() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Card 1: Swakelola SCM */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -1886,7 +1886,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/project-swakelola/${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
               >
                 <span>Buka Swakelola SCM</span>
                 <ArrowUpRight size={14} />
@@ -1894,7 +1894,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 2: MS Project Plan */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-blue-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-blue-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -1913,7 +1913,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/project-plan/${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
               >
                 <span>Buka Master Plan</span>
                 <ArrowUpRight size={14} />
@@ -1921,7 +1921,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 3: Daily Reports */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-primary/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-primary/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
@@ -1940,7 +1940,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/daily-report?projectId=${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
               >
                 <span>Entri Laporan Harian</span>
                 <ArrowUpRight size={14} />
@@ -1948,7 +1948,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 4: Material Usage & Plan */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-amber-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-amber-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
@@ -1968,13 +1968,13 @@ export default function ProjectDetail() {
               <div className="flex gap-2">
                 <button
                   onClick={() => navigate(`/project-materials/${id}`)}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                 >
                   <span>Rencana</span>
                 </button>
                 <button
                   onClick={() => navigate(`/project-material-usage/${id}`)}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
                 >
                   <span>Penggunaan</span>
                   <ArrowUpRight size={14} />
@@ -1983,17 +1983,17 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 5: Tools & Equipment */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-slate-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-slate-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-text-secondary flex items-center justify-center">
                     <Wrench size={20} />
                   </div>
-                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-bg-secondary text-text-secondary dark:bg-slate-800 dark:text-slate-300 border border-border-light">
                     Inventaris
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-text-primary m-0 mb-1 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors">
+                <h4 className="text-sm font-bold text-text-primary m-0 mb-1 group-hover:text-text-secondary dark:group-hover:text-slate-300 transition-colors">
                   Inventaris Alat & Mesin
                 </h4>
                 <p className="text-xs text-text-muted m-0 leading-relaxed mb-4">
@@ -2002,7 +2002,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/project-tools/${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
               >
                 <span>Inventaris Alat</span>
                 <ArrowUpRight size={14} />
@@ -2010,7 +2010,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 6: Documents & Technical Drawings */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-indigo-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-indigo-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -2029,7 +2029,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/project-documents/${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-bg-secondary hover:bg-border/60 text-text-primary border border-border rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
               >
                 <span>Buka Dokumen Proyek</span>
                 <ArrowUpRight size={14} />
@@ -2037,7 +2037,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Card 7: Tasks & Field Dispositions */}
-            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-all hover:border-violet-500/50 hover:shadow-md flex flex-col justify-between group">
+            <div className="bg-bg-white dark:bg-bg-secondary/40 border border-border rounded-2xl p-5 shadow-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:border-violet-500/50 hover:shadow-md flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
@@ -2056,7 +2056,7 @@ export default function ProjectDetail() {
               </div>
               <button
                 onClick={() => navigate(`/tasks?projectId=${id}`)}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs"
               >
                 <span>Kelola Tugas Proyek</span>
                 <ArrowUpRight size={14} />
@@ -2091,7 +2091,7 @@ export default function ProjectDetail() {
                 <button
                   type="button"
                   onClick={() => setReportDensity('compact')}
-                  className={`px-2 py-0.5 rounded text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     reportDensity === 'compact' ? 'bg-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'
                   }`}
                   title="Tampilan Rapat"
@@ -2101,7 +2101,7 @@ export default function ProjectDetail() {
                 <button
                   type="button"
                   onClick={() => setReportDensity('normal')}
-                  className={`px-2 py-0.5 rounded text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     reportDensity === 'normal' ? 'bg-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'
                   }`}
                   title="Tampilan Standar"
@@ -2268,7 +2268,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Cuaca / Weather</label>
                 <select 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none"
                   value={editFormData.weather}
                   onChange={(e) => setEditFormData({...editFormData, weather: e.target.value})}
                 >
@@ -2282,7 +2282,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Tenaga Kerja / Workforce</label>
                 <textarea 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
                   value={editFormData.workforce}
                   onChange={(e) => setEditFormData({...editFormData, workforce: e.target.value})}
                 />
@@ -2291,7 +2291,7 @@ export default function ProjectDetail() {
               <div>
                 <label className="text-xs font-bold text-text-muted uppercase mb-1 block">Catatan / Notes</label>
                 <textarea 
-                  className="w-full p-3 rounded-xl border-2 border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
+                  className="w-full p-3 rounded-xl border border-border focus:border-primary bg-bg-white outline-none resize-none h-24"
                   value={editFormData.notes}
                   onChange={(e) => setEditFormData({...editFormData, notes: e.target.value})}
                 />

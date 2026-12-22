@@ -99,7 +99,7 @@ export function ProcurementConfigModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-slate-100"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-bg-secondary"
           >
             <X size={18} />
           </button>
@@ -122,7 +122,7 @@ export function ProcurementConfigModal({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <label className="flex items-center gap-2 text-xs font-bold text-text-primary cursor-pointer select-none px-3 py-1.5 rounded-lg bg-white border border-indigo-200">
+              <label className="flex items-center gap-2 text-xs font-bold text-text-primary cursor-pointer select-none px-3 py-1.5 rounded-lg bg-bg-white border border-indigo-200">
                 <input
                   type="checkbox"
                   checked={globalAutoAssign}
@@ -198,7 +198,7 @@ export function ProcurementConfigModal({
               type="button"
               onClick={handleSaveGlobalConfig}
               disabled={savingGlobalConfig}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-all cursor-pointer shadow-xs disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Save size={14} />
               <span>{savingGlobalConfig ? 'Menyimpan...' : 'Simpan Kebijakan Global untuk Seluruh PR'}</span>
@@ -208,48 +208,48 @@ export function ProcurementConfigModal({
 
         {/* Visual Workflow Steps */}
         <div className="mt-5 space-y-4">
-          <div className="p-4 rounded-xl bg-slate-50 border border-border-light">
+          <div className="p-4 rounded-xl bg-bg-secondary/50 border border-border-light">
             <span className="text-xs font-black uppercase tracking-wide text-text-primary block mb-3">
               7 Tahap Alur Standar Procurement & Purchase Order
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-white border border-border-light space-y-1">
-                <span className="text-xs font-black text-slate-500 uppercase block">Tahap 1</span>
+              <div className="p-3 rounded-lg bg-bg-white border border-border-light space-y-1">
+                <span className="text-xs font-black text-text-muted uppercase block">Tahap 1</span>
                 <span className="font-bold text-text-primary block">Pengajuan PR Baru</span>
                 <p className="text-xs text-text-muted m-0">Berdasarkan RAB Proyek atau item kustom, multi-item material.</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-blue-200 bg-blue-50/20 space-y-1">
+              <div className="p-3 rounded-lg bg-bg-white border border-blue-200 bg-blue-50/20 space-y-1">
                 <span className="text-xs font-black text-blue-600 uppercase block">Tahap 2</span>
                 <span className="font-bold text-blue-900 block">Reviu QC / SPV</span>
                 <p className="text-xs text-text-muted m-0">Supervisor atau Quality Control memverifikasi spesifikasi & qty.</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-indigo-200 bg-indigo-50/20 space-y-1">
+              <div className="p-3 rounded-lg bg-bg-white border border-indigo-200 bg-indigo-50/20 space-y-1">
                 <span className="text-xs font-black text-indigo-600 uppercase block">Tahap 3</span>
                 <span className="font-bold text-indigo-900 block">Persetujuan Ops Director</span>
                 <p className="text-xs text-text-muted m-0">Otorisasi PR resmi dengan passphrase tanda tangan digital.</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-purple-200 bg-purple-50/20 space-y-1">
+              <div className="p-3 rounded-lg bg-bg-white border border-purple-200 bg-purple-50/20 space-y-1">
                 <span className="text-xs font-black text-purple-600 uppercase block">Tahap 4</span>
                 <span className="font-bold text-purple-900 block">Komparasi Supplier Multi-Item</span>
                 <p className="text-xs text-text-muted m-0">Membandingkan tarif per item vendor, ongkir, dan landed cost.</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-emerald-200 bg-emerald-50/20 space-y-1">
+              <div className="p-3 rounded-lg bg-bg-white border border-emerald-200 bg-emerald-50/20 space-y-1">
                 <span className="text-xs font-black text-emerald-700 uppercase block">Tahap 5</span>
                 <span className="font-bold text-emerald-900 block">Persetujuan Finance Director</span>
                 <p className="text-xs text-text-muted m-0">Approval anggaran PO mengikat, ditandai sebagai Siap Beli (Must Purchase).</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-sky-200 bg-sky-50/20 space-y-1">
+              <div className="p-3 rounded-lg bg-bg-white border border-sky-200 bg-sky-50/20 space-y-1">
                 <span className="text-xs font-black text-sky-600 uppercase block">Tahap 6</span>
                 <span className="font-bold text-sky-900 block">Pengiriman (On The Way)</span>
                 <p className="text-xs text-text-muted m-0">Input no. polisi, nama supir, dan foto Surat Jalan supplier.</p>
               </div>
 
-              <div className="p-3 rounded-lg bg-white border border-teal-200 bg-teal-50/20 space-y-1 col-span-1 sm:col-span-2">
+              <div className="p-3 rounded-lg bg-bg-white border border-teal-200 bg-teal-50/20 space-y-1 col-span-1 sm:col-span-2">
                 <span className="text-xs font-black text-teal-600 uppercase block">Tahap 7</span>
                 <span className="font-bold text-teal-900 block">Penerimaan Fisik di Proyek (Goods Receipt)</span>
                 <p className="text-xs text-text-muted m-0">Wajib unggah foto fisik material tiba di lokasi proyek & ceklist kuantitas per baris sebelum masuk inventaris stok.</p>
@@ -423,7 +423,7 @@ export function OrderAuthorizerAssignModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-slate-100"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-bg-secondary"
           >
             <X size={18} />
           </button>
@@ -496,7 +496,7 @@ export function OrderAuthorizerAssignModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-text-muted hover:bg-slate-100"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-text-muted hover:bg-bg-secondary"
           >
             Batal
           </button>

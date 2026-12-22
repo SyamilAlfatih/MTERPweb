@@ -129,7 +129,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="bg-bg-white rounded-xl shadow-2xl border border-border-light w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Modal Header */}
         <div className="px-6 py-4 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -168,16 +168,16 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 <button
                   type="button"
                   onClick={() => setFileType('excel')}
-                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     fileType === 'excel'
                       ? 'border-emerald-600 bg-emerald-50/50 ring-2 ring-emerald-600/20'
-                      : 'border-slate-200 hover:border-slate-300'
+                      : 'border-border-light hover:border-border-light'
                   }`}
                 >
                   <FileSpreadsheet className={`w-6 h-6 mt-0.5 ${fileType === 'excel' ? 'text-emerald-700' : 'text-slate-400'}`} />
                   <div>
-                    <div className="font-bold text-sm text-slate-800">Excel Spreadsheet (.xlsx)</div>
-                    <div className="text-xs text-slate-500 mt-0.5">
+                    <div className="font-bold text-sm text-text-primary">Excel Spreadsheet (.xlsx)</div>
+                    <div className="text-xs text-text-muted mt-0.5">
                       Format kolom standar: Task Name, Duration, Start, Finish, % Complete, Predecessors
                     </div>
                   </div>
@@ -186,16 +186,16 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                 <button
                   type="button"
                   onClick={() => setFileType('xml')}
-                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+                  className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
                     fileType === 'xml'
                       ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-600/20'
-                      : 'border-slate-200 hover:border-slate-300'
+                      : 'border-border-light hover:border-border-light'
                   }`}
                 >
                   <FileCode className={`w-6 h-6 mt-0.5 ${fileType === 'xml' ? 'text-blue-600' : 'text-slate-400'}`} />
                   <div>
-                    <div className="font-bold text-sm text-slate-800">MS Project XML (.xml)</div>
-                    <div className="text-xs text-slate-500 mt-0.5">
+                    <div className="font-bold text-sm text-text-primary">MS Project XML (.xml)</div>
+                    <div className="text-xs text-text-muted mt-0.5">
                       Standar pertukaran MS Project (MSPDI) dengan hierarki WBS dan relasi dependensi penuh
                     </div>
                   </div>
@@ -205,7 +205,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
               {/* File Dropzone */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 hover:bg-blue-50/30 transition-colors"
+                className="border-2 border-dashed border-border-light hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 hover:bg-blue-50/30 transition-colors"
               >
                 <input
                   ref={fileInputRef}
@@ -215,7 +215,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                   className="hidden"
                 />
                 <Upload className="w-10 h-10 text-slate-400 mb-2" />
-                <span className="text-sm font-semibold text-slate-700">
+                <span className="text-sm font-semibold text-text-secondary">
                   {file ? file.name : 'Klik untuk memilih berkas dari komputer'}
                 </span>
                 <span className="text-xs text-slate-400 mt-1">
@@ -224,7 +224,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
               </div>
 
               {/* Replace options */}
-              <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+              <div className="bg-bg-secondary/50 p-3.5 rounded-lg border border-border-light">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -233,10 +233,10 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
                     className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
                   />
                   <div>
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-text-primary">
                       Gantikan semua pekerjaan yang ada (Replace All)
                     </span>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-text-muted mt-0.5">
                       Jika dicentang, seluruh task jadwal lama akan dihapus dan diganti dengan berkas yang baru diimpor. Jika tidak, data akan ditambahkan (append).
                     </p>
                   </div>
@@ -257,33 +257,33 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
               </div>
 
               {/* Preview Table */}
-              <div className="border border-slate-200 rounded-lg overflow-hidden max-h-60 overflow-y-auto">
+              <div className="border border-border-light rounded-lg overflow-hidden max-h-60 overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-100 text-slate-700 font-semibold sticky top-0">
+                  <thead className="bg-bg-secondary text-text-secondary font-semibold sticky top-0">
                     <tr>
-                      <th className="p-2 border-b border-slate-200">WBS</th>
-                      <th className="p-2 border-b border-slate-200">Nama Pekerjaan</th>
-                      <th className="p-2 border-b border-slate-200">Durasi</th>
-                      <th className="p-2 border-b border-slate-200">Mulai</th>
-                      <th className="p-2 border-b border-slate-200">Selesai</th>
-                      <th className="p-2 border-b border-slate-200">%</th>
+                      <th className="p-2 border-b border-border-light">WBS</th>
+                      <th className="p-2 border-b border-border-light">Nama Pekerjaan</th>
+                      <th className="p-2 border-b border-border-light">Durasi</th>
+                      <th className="p-2 border-b border-border-light">Mulai</th>
+                      <th className="p-2 border-b border-border-light">Selesai</th>
+                      <th className="p-2 border-b border-border-light">%</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-mono">
+                  <tbody className="divide-y divide-border-light font-mono">
                     {(previewData.sampleTasks || []).map((t: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-slate-50">
-                        <td className="p-2 text-slate-500">{t.wbsCode || idx + 1}</td>
-                        <td className="p-2 font-sans font-medium text-slate-800">
+                      <tr key={idx} className="hover:bg-bg-secondary/50">
+                        <td className="p-2 text-text-muted">{t.wbsCode || idx + 1}</td>
+                        <td className="p-2 font-sans font-medium text-text-primary">
                           {`${'  '.repeat(Math.max(0, (t.outlineLevel || 1) - 1))}${t.name}`}
                         </td>
-                        <td className="p-2 text-slate-600">{t.duration || 0}d</td>
-                        <td className="p-2 text-slate-600">
+                        <td className="p-2 text-text-secondary">{t.duration || 0}d</td>
+                        <td className="p-2 text-text-secondary">
                           {t.startDate ? new Date(t.startDate).toISOString().slice(0, 10) : '-'}
                         </td>
-                        <td className="p-2 text-slate-600">
+                        <td className="p-2 text-text-secondary">
                           {t.finishDate ? new Date(t.finishDate).toISOString().slice(0, 10) : '-'}
                         </td>
-                        <td className="p-2 text-slate-600">{t.percentComplete || 0}%</td>
+                        <td className="p-2 text-text-secondary">{t.percentComplete || 0}%</td>
                       </tr>
                     ))}
                   </tbody>
@@ -295,8 +295,8 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
           {step === 'importing' && (
             <div className="py-12 flex flex-col items-center justify-center text-center">
               <RefreshCw className="w-10 h-10 animate-spin text-blue-600 mb-3" />
-              <h4 className="text-base font-bold text-slate-800">Mengimpor Jadwal Proyek...</h4>
-              <p className="text-xs text-slate-500 mt-1">
+              <h4 className="text-base font-bold text-text-primary">Mengimpor Jadwal Proyek...</h4>
+              <p className="text-xs text-text-muted mt-1">
                 Menyusun relasi predecessor, menghitung lintasan kritis (CPM), dan menyimpan ke basis data.
               </p>
             </div>
@@ -307,8 +307,8 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
               <div className="p-3 bg-emerald-100 text-emerald-700 rounded-full mb-3">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h4 className="text-base font-bold text-slate-800">Jadwal Berhasil Diimpor!</h4>
-              <p className="text-xs text-slate-500 mt-1">
+              <h4 className="text-base font-bold text-text-primary">Jadwal Berhasil Diimpor!</h4>
+              <p className="text-xs text-text-muted mt-1">
                 Pembaruan jadwal proyek telah disinkronkan ke tampilan Gantt Chart.
               </p>
             </div>
@@ -316,11 +316,11 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-3.5 bg-bg-secondary/50 border-t border-border-light flex items-center justify-between">
           <button
             type="button"
             onClick={handleClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 transition-colors"
+            className="px-4 py-2 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors"
           >
             Batal
           </button>
@@ -342,7 +342,7 @@ export const ExportImportDialog: React.FC<ExportImportDialogProps> = ({
               <button
                 type="button"
                 onClick={() => setStep('upload')}
-                className="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition-colors"
+                className="px-3 py-2 text-xs font-semibold text-text-secondary hover:bg-slate-200 rounded-lg transition-colors"
               >
                 Pilih Berkas Lain
               </button>

@@ -260,11 +260,11 @@ export default function ProjectTools() {
               type="button"
               onClick={handleExportExcel}
               disabled={isExporting}
-              className="flex items-center gap-1.5 py-1.5 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-md text-xs font-semibold transition-all shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-800 text-white rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
               title="Ekspor ke Excel (.xlsx)"
             >
               {isExporting ? (
-                <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-3.5 h-3.5 border border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <FileSpreadsheet size={15} />
               )}
@@ -350,7 +350,7 @@ export default function ProjectTools() {
             return (
               <Card
                 key={tool._id}
-                className="group p-4 !transition-all !duration-150 hover:-translate-y-[2px] hover:shadow-lg animate-[fade-in-up_0.35s_ease_both]"
+                className="group p-4 !transition-[transform,background-color,border-color,color,opacity,box-shadow] !duration-150 hover:-translate-y-[2px] hover:shadow-lg animate-[fade-in-up_0.35s_ease_both]"
                 style={{
                   borderLeft: `4px solid ${condStyle.color}`,
                   animationDelay: `${index * 0.04}s`,
@@ -620,7 +620,7 @@ export default function ProjectTools() {
                     return (
                       <button
                         key={k}
-                        className={`flex-1 flex items-center justify-center gap-[6px] p-3 border-[1.5px] border-border rounded-md bg-bg-white text-text-secondary text-sm font-semibold cursor-pointer transition-all duration-150 hover:border-text-muted ${isActive ? '!font-bold' : ''}`}
+                        className={`flex-1 flex items-center justify-center gap-[6px] p-3 border-[1.5px] border-border rounded-md bg-bg-white text-text-secondary text-sm font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 hover:border-text-muted ${isActive ? '!font-bold' : ''}`}
                         style={isActive ? { backgroundColor: cfg.bg, color: cfg.color, borderColor: cfg.color } : {}}
                         onClick={() => setReturnCondition(k)}
                         type="button"

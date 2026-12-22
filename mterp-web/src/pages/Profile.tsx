@@ -326,7 +326,7 @@ export default function Profile() {
           </div>
           {uploading && (
             <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
-              <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+              <div className="w-6 h-6 border border-white/30 border-t-white rounded-full animate-spin"></div>
             </div>
           )}
         </div>
@@ -547,7 +547,7 @@ export default function Profile() {
                     className={`px-2 py-0.5 rounded-full text-xs font-black uppercase ${
                       twoFactorEnabled
                         ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                        : 'bg-bg-secondary text-text-secondary border border-border-light'
                     }`}
                   >
                     {twoFactorEnabled ? 'AKTIF' : 'BELUM AKTIF'}
@@ -600,7 +600,7 @@ export default function Profile() {
                 value={twoFactorPassword}
                 onChange={(e) => setTwoFactorPassword(e.target.value)}
                 placeholder="Masukkan password akun Anda..."
-                className="w-full px-3 py-2 rounded-lg border border-border-medium bg-white text-xs text-text-primary outline-none focus:border-primary"
+                className="w-full px-3 py-2 rounded-lg border border-border-medium bg-bg-white text-xs text-text-primary outline-none focus:border-primary"
               />
               <div className="flex items-center justify-end gap-2">
                 <button
@@ -634,12 +634,12 @@ export default function Profile() {
                   <img
                     src={twoFactorQrDataUrl}
                     alt="2FA QR Code"
-                    className="w-40 h-40 rounded-xl border border-indigo-200 bg-white p-2 shadow-xs"
+                    className="w-40 h-40 rounded-xl border border-indigo-200 bg-bg-white p-2 shadow-xs"
                   />
                 )}
                 <div className="space-y-2 text-xs flex-1">
                   <span className="text-text-muted block">Atau masukkan kode kunci manual (Base32):</span>
-                  <code className="block p-2 rounded-lg bg-white border border-indigo-200 font-mono font-bold text-indigo-900 break-all">
+                  <code className="block p-2 rounded-lg bg-bg-white border border-indigo-200 font-mono font-bold text-indigo-900 break-all">
                     {twoFactorSecret}
                   </code>
                   <label className="block font-bold text-indigo-950 pt-1">
@@ -653,7 +653,7 @@ export default function Profile() {
                     value={twoFactorCode}
                     onChange={(e) => setTwoFactorCode(e.target.value)}
                     placeholder="Contoh: 123456"
-                    className="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white font-mono text-sm font-bold tracking-widest text-text-primary"
+                    className="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-bg-white font-mono text-sm font-bold tracking-widest text-text-primary"
                   />
                 </div>
               </div>
@@ -689,7 +689,7 @@ export default function Profile() {
                     setCopiedBackup(true);
                     setTimeout(() => setCopiedBackup(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-bg-white border border-amber-300 text-amber-900 text-xs font-bold cursor-pointer"
                 >
                   {copiedBackup ? <Check size={12} /> : <Copy size={12} />}
                   <span>{copiedBackup ? 'Disalin' : 'Salin Semua'}</span>
@@ -702,7 +702,7 @@ export default function Profile() {
                 {generatedBackupCodes.map((c) => (
                   <div
                     key={c}
-                    className="p-2 rounded-lg bg-white border border-amber-200 font-mono text-xs font-bold text-center text-amber-950"
+                    className="p-2 rounded-lg bg-bg-white border border-amber-200 font-mono text-xs font-bold text-center text-amber-950"
                   >
                     {c}
                   </div>
@@ -736,14 +736,14 @@ export default function Profile() {
                   value={twoFactorCode}
                   onChange={(e) => setTwoFactorCode(e.target.value)}
                   placeholder="Kode 6-digit 2FA / Backup Code"
-                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-white font-mono text-xs font-bold text-text-primary"
+                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-bg-white font-mono text-xs font-bold text-text-primary"
                 />
                 <input
                   type="password"
                   value={twoFactorPassword}
                   onChange={(e) => setTwoFactorPassword(e.target.value)}
                   placeholder="Atau Password Akun"
-                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-white text-xs text-text-primary"
+                  className="w-full px-3 py-2 rounded-lg border border-rose-300 bg-bg-white text-xs text-text-primary"
                 />
               </div>
               <div className="flex items-center justify-end gap-2">

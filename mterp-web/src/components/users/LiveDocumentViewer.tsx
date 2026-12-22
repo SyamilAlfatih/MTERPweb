@@ -329,7 +329,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
             href={resolvedUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold transition-all border border-slate-700"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-slate-700"
             title="Buka di tab baru"
           >
             <ExternalLink size={14} />
@@ -339,7 +339,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
           <a
             href={resolvedUrl}
             download={currentDoc.documentName || 'dokumen'}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/20 hover:bg-primary/30 text-primary hover:text-primary-light text-xs font-bold transition-all border border-primary/40"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/20 hover:bg-primary/30 text-primary hover:text-primary-light text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-primary/40"
             title="Unduh berkas"
           >
             <Download size={14} />
@@ -348,7 +348,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 flex items-center justify-center transition-all cursor-pointer border border-slate-700 hover:border-red-500/40 ml-2"
+            className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 flex items-center justify-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer border border-slate-700 hover:border-red-500/40 ml-2"
             title="Tutup (Esc)"
           >
             <X size={20} />
@@ -368,7 +368,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
               <button
                 key={doc.id || idx}
                 onClick={() => selectDocument(idx)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 border ${
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shrink-0 border ${
                   isActive
                     ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
                     : 'bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 border-slate-700'
@@ -399,14 +399,14 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
           <>
             <button
               onClick={() => selectDocument((currentIndex - 1 + documents.length) % documents.length)}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700 transition-all shadow-xl hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xl hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
               title="Dokumen Sebelumnya (Panah Kiri)"
             >
               <ChevronLeft size={22} />
             </button>
             <button
               onClick={() => selectDocument((currentIndex + 1) % documents.length)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700 transition-all shadow-xl hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xl hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
               title="Dokumen Berikutnya (Panah Kanan)"
             >
               <ChevronRight size={22} />
@@ -438,14 +438,14 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
                     href={resolvedUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all border border-slate-700 flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] border border-slate-700 flex items-center gap-1.5"
                   >
                     <ExternalLink size={14} /> Buka Tab Baru
                   </a>
                   <a
                     href={resolvedUrl}
                     download={currentDoc.documentName || 'dokumen.pdf'}
-                    className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] flex items-center gap-1.5"
                   >
                     <Download size={14} /> Unduh Berkas
                   </a>
@@ -460,7 +460,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
                   transform: `translate(${pan.x}px, ${pan.y}px)`,
                 }}
               >
-                <div className="relative shadow-2xl rounded-lg overflow-hidden bg-white max-h-[82vh] max-w-[85vw] flex items-center justify-center">
+                <div className="relative shadow-2xl rounded-lg overflow-hidden bg-bg-white max-h-[82vh] max-w-[85vw] flex items-center justify-center">
                   <canvas ref={canvasRef} className="block select-none max-h-[82vh] max-w-[85vw] object-contain" />
                 </div>
               </div>
@@ -629,7 +629,7 @@ export const LiveDocumentViewer: React.FC<LiveDocumentViewerProps> = ({
           )}
         </div>
 
-        <div className="text-xs text-slate-500 font-medium">
+        <div className="text-xs text-text-muted font-medium">
           Gunakan <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">Esc</kbd> untuk menutup, <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">←</kbd> <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300 font-mono">→</kbd> pindah dokumen
         </div>
       </div>

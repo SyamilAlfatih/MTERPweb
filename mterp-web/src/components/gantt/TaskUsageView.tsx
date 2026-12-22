@@ -188,9 +188,9 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50 overflow-hidden select-none">
+    <div className="flex-1 flex flex-col bg-bg-secondary/50 overflow-hidden select-none">
       {/* View Header & Toolbar */}
-      <div className="px-4 py-2.5 bg-white border-b border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-4 py-2.5 bg-bg-white border-b border-border-light shadow-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
         {/* Left: Title & Subtitle */}
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
@@ -198,35 +198,35 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-slate-800 text-sm tracking-tight">Task Usage</h2>
+              <h2 className="font-bold text-text-primary text-sm tracking-tight">Task Usage</h2>
               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                 Time-Phased Distribution
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Work hours distributed across task timelines & assigned resources
             </p>
           </div>
         </div>
 
         {/* Middle: Summary Stats Chips */}
-        <div className="hidden lg:flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
-          <div className="flex items-center gap-1.5 text-slate-600">
+        <div className="hidden lg:flex items-center gap-2 bg-bg-secondary/50 px-3 py-1.5 rounded-lg border border-border-light text-xs">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <Layers className="w-3.5 h-3.5 text-slate-400" />
-            <span className="font-semibold text-slate-700">{stats.totalTasks}</span>
-            <span className="text-xs text-slate-500">Tasks</span>
+            <span className="font-semibold text-text-secondary">{stats.totalTasks}</span>
+            <span className="text-xs text-text-muted">Tasks</span>
           </div>
           <span className="text-slate-300">|</span>
-          <div className="flex items-center gap-1.5 text-slate-600">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <Clock className="w-3.5 h-3.5 text-blue-500" />
-            <span className="font-semibold text-slate-700 font-mono">{stats.totalWork}h</span>
-            <span className="text-xs text-slate-500">Planned Work</span>
+            <span className="font-semibold text-text-secondary font-mono">{stats.totalWork}h</span>
+            <span className="text-xs text-text-muted">Planned Work</span>
           </div>
           <span className="text-slate-300">|</span>
-          <div className="flex items-center gap-1.5 text-slate-600">
+          <div className="flex items-center gap-1.5 text-text-secondary">
             <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
-            <span className="font-semibold text-slate-700">{stats.totalAssignments}</span>
-            <span className="text-xs text-slate-500">Assignments</span>
+            <span className="font-semibold text-text-secondary">{stats.totalAssignments}</span>
+            <span className="text-xs text-text-muted">Assignments</span>
           </div>
         </div>
 
@@ -240,38 +240,38 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
               placeholder="Search task or resource..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1 text-xs rounded-md border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none transition w-44"
+              className="pl-8 pr-3 py-1 text-xs rounded-md border border-border-light bg-bg-secondary/50 focus:bg-bg-white focus:border-blue-500 focus:outline-none transition w-44"
             />
           </div>
 
           {/* Filter dropdown */}
-          <div className="flex items-center rounded-md border border-slate-200 bg-white overflow-hidden text-xs">
+          <div className="flex items-center rounded-md border border-border-light bg-bg-white overflow-hidden text-xs">
             <button
               onClick={() => setFilterMode('all')}
               className={`px-2.5 py-1 font-medium transition ${
                 filterMode === 'all'
                   ? 'bg-blue-50 text-blue-700 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-text-secondary hover:bg-bg-secondary/50'
               }`}
             >
               All
             </button>
             <button
               onClick={() => setFilterMode('assigned')}
-              className={`px-2.5 py-1 font-medium border-l border-slate-200 transition ${
+              className={`px-2.5 py-1 font-medium border-l border-border-light transition ${
                 filterMode === 'assigned'
                   ? 'bg-blue-50 text-blue-700 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-text-secondary hover:bg-bg-secondary/50'
               }`}
             >
               Assigned
             </button>
             <button
               onClick={() => setFilterMode('unassigned')}
-              className={`px-2.5 py-1 font-medium border-l border-slate-200 transition ${
+              className={`px-2.5 py-1 font-medium border-l border-border-light transition ${
                 filterMode === 'unassigned'
                   ? 'bg-blue-50 text-blue-700 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-text-secondary hover:bg-bg-secondary/50'
               }`}
             >
               Unassigned
@@ -279,18 +279,18 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
           </div>
 
           {/* Expand / Collapse All */}
-          <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
+          <div className="flex items-center gap-1 border-l border-border-light pl-2">
             <button
               onClick={expandAll}
               title="Expand All"
-              className="p-1 rounded hover:bg-slate-100 text-slate-600 transition"
+              className="p-1 rounded hover:bg-bg-secondary text-text-secondary transition"
             >
               <ChevronsDown className="w-4 h-4" />
             </button>
             <button
               onClick={collapseAll}
               title="Collapse All"
-              className="p-1 rounded hover:bg-slate-100 text-slate-600 transition"
+              className="p-1 rounded hover:bg-bg-secondary text-text-secondary transition"
             >
               <ChevronsUp className="w-4 h-4" />
             </button>
@@ -299,18 +299,18 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
       </div>
 
       {/* Grid Container with Sticky Fixed Left Column and Horizontal Scroll */}
-      <div className="flex-1 overflow-auto bg-slate-100 relative">
-        <div className="min-w-max inline-block align-top bg-white shadow-sm">
+      <div className="flex-1 overflow-auto bg-bg-secondary relative">
+        <div className="min-w-max inline-block align-top bg-bg-white shadow-sm">
           {/* Header Row */}
-          <div className="flex sticky top-0 z-30 bg-slate-100 border-b border-slate-300 text-xs font-semibold text-slate-700 select-none shadow-xs">
+          <div className="flex sticky top-0 z-30 bg-bg-secondary border-b border-border-light text-xs font-semibold text-text-secondary select-none shadow-xs">
             {/* Left Header - Sticky Left */}
-            <div className="sticky left-0 z-40 bg-slate-100 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between px-3 py-2">
+            <div className="sticky left-0 z-40 bg-bg-secondary border-r border-border-light w-[420px] shrink-0 flex items-center justify-between px-3 py-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                   Task / Assigned Resource
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-xs font-bold text-slate-700 uppercase tracking-wider pr-2">
+              <div className="flex items-center gap-1 text-xs font-bold text-text-secondary uppercase tracking-wider pr-2">
                 <span>Total Work</span>
               </div>
             </div>
@@ -326,12 +326,12 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                 return (
                   <div
                     key={d}
-                    className={`w-12 shrink-0 py-1.5 border-r border-slate-200 flex flex-col items-center justify-center font-mono text-xs ${
+                    className={`w-12 shrink-0 py-1.5 border-r border-border-light flex flex-col items-center justify-center font-mono text-xs ${
                       isToday
                         ? 'bg-blue-100/70 text-blue-900 font-bold border-b-2 border-b-blue-600'
                         : isSunday
                         ? 'bg-slate-200/50 text-slate-400'
-                        : 'text-slate-700'
+                        : 'text-text-secondary'
                     }`}
                   >
                     <span className="text-xs uppercase font-semibold tracking-tight">{dayName}</span>
@@ -345,7 +345,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
           </div>
 
           {/* Body Rows */}
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-border-light text-xs">
             {filteredTasks.length === 0 ? (
               <div className="px-6 py-12 text-center text-slate-400 text-xs">
                 No matching tasks found.
@@ -401,15 +401,15 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                 return (
                   <div key={task._id} className="flex flex-col group">
                     {/* Task Row */}
-                    <div className="flex h-9 bg-slate-50/90 hover:bg-slate-100/90 border-b border-slate-200 transition-colors">
+                    <div className="flex h-9 bg-slate-50/90 hover:bg-slate-100/90 border-b border-border-light transition-colors">
                       {/* Left Column: Task Name & Planned Work */}
-                      <div className="sticky left-0 z-20 bg-slate-50 group-hover:bg-slate-100 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between px-3">
+                      <div className="sticky left-0 z-20 bg-bg-secondary/50 group-hover:bg-bg-secondary border-r border-border-light w-[420px] shrink-0 flex items-center justify-between px-3">
                         <div className="flex items-center gap-1.5 truncate flex-1 mr-2">
                           {assignments.length > 0 ? (
                             <button
                               type="button"
                               onClick={() => toggleCollapse(task._id)}
-                              className="p-1 text-slate-500 hover:text-slate-800 rounded transition"
+                              className="p-1 text-text-muted hover:text-text-primary rounded transition"
                             >
                               {isCollapsed ? (
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -421,7 +421,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                             <span className="w-5" />
                           )}
                           <FileText className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                          <span className="font-semibold text-slate-800 truncate" title={task.name}>
+                          <span className="font-semibold text-text-primary truncate" title={task.name}>
                             {task.name}
                           </span>
                           {task.wbsCode && (
@@ -434,7 +434,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                         {/* Task Total Work - Editable */}
                         <div className="flex items-center gap-1 shrink-0">
                           {isEditingThisTask ? (
-                            <div className="flex items-center gap-1 bg-white border border-blue-500 rounded px-1.5 py-0.5 shadow-xs">
+                            <div className="flex items-center gap-1 bg-bg-white border border-blue-500 rounded px-1.5 py-0.5 shadow-xs">
                               <input
                                 type="number"
                                 min={0}
@@ -446,9 +446,9 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                                   if (e.key === 'Enter') handleSaveTaskWork(task._id);
                                   if (e.key === 'Escape') setEditingTaskWork(null);
                                 }}
-                                className="w-14 text-xs font-mono font-semibold text-slate-800 focus:outline-none"
+                                className="w-14 text-xs font-mono font-semibold text-text-primary focus:outline-none"
                               />
-                              <span className="text-xs text-slate-500 font-mono">h</span>
+                              <span className="text-xs text-text-muted font-mono">h</span>
                               <button
                                 type="button"
                                 onClick={() => handleSaveTaskWork(task._id)}
@@ -460,7 +460,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEditingTaskWork(null)}
-                                className="text-slate-400 hover:text-slate-600 p-0.5"
+                                className="text-slate-400 hover:text-text-secondary p-0.5"
                                 title="Cancel"
                               >
                                 <X className="w-3.5 h-3.5" />
@@ -477,7 +477,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                               className="group/work flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded hover:bg-blue-50 border border-transparent hover:border-blue-200 transition"
                               title="Double-click or click to edit Total Work"
                             >
-                              <span className="font-mono text-xs font-bold text-slate-700">
+                              <span className="font-mono text-xs font-bold text-text-secondary">
                                 {task.plannedWork || 0}h
                               </span>
                               <Edit2 className="w-2.5 h-2.5 text-slate-400 opacity-0 group-hover/work:opacity-100 transition" />
@@ -497,7 +497,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                           return (
                             <div
                               key={d}
-                              className={`w-12 shrink-0 border-r border-slate-200 flex items-center justify-center font-mono text-xs transition-colors ${
+                              className={`w-12 shrink-0 border-r border-border-light flex items-center justify-center font-mono text-xs transition-colors ${
                                 isSunday
                                   ? 'bg-slate-100/40 text-slate-300'
                                   : hours > 0
@@ -526,19 +526,19 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                         return (
                           <div
                             key={idx}
-                            className="flex h-8 bg-white hover:bg-blue-50/30 border-b border-slate-100 transition-colors"
+                            className="flex h-8 bg-bg-white hover:bg-blue-50/30 border-b border-border-light transition-colors"
                           >
                             {/* Left Column: Resource Name, Units & Calculated Work */}
-                            <div className="sticky left-0 z-20 bg-white hover:bg-blue-50/30 border-r border-slate-300 w-[420px] shrink-0 flex items-center justify-between pl-8 pr-3">
+                            <div className="sticky left-0 z-20 bg-bg-white hover:bg-blue-50/30 border-r border-border-light w-[420px] shrink-0 flex items-center justify-between pl-8 pr-3">
                               <div className="flex items-center gap-2 truncate flex-1 mr-2">
                                 <User className="w-3 h-3 text-slate-400 shrink-0" />
-                                <span className="text-slate-700 font-medium truncate text-xs" title={name}>
+                                <span className="text-text-secondary font-medium truncate text-xs" title={name}>
                                   {name}
                                 </span>
 
                                 {/* Editable Units */}
                                 {isEditingUnits ? (
-                                  <div className="flex items-center gap-1 bg-white border border-blue-500 rounded px-1 py-0.2 shadow-xs">
+                                  <div className="flex items-center gap-1 bg-bg-white border border-blue-500 rounded px-1 py-0.2 shadow-xs">
                                     <input
                                       type="number"
                                       min={1}
@@ -557,9 +557,9 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                                         if (e.key === 'Enter') handleSaveAssignmentUnits(task, idx);
                                         if (e.key === 'Escape') setEditingAssignmentUnits(null);
                                       }}
-                                      className="w-10 text-xs font-mono font-bold text-slate-800 focus:outline-none"
+                                      className="w-10 text-xs font-mono font-bold text-text-primary focus:outline-none"
                                     />
-                                    <span className="text-xs text-slate-500">%</span>
+                                    <span className="text-xs text-text-muted">%</span>
                                     <button
                                       type="button"
                                       onClick={() => handleSaveAssignmentUnits(task, idx)}
@@ -571,7 +571,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => setEditingAssignmentUnits(null)}
-                                      className="text-slate-400 hover:text-slate-600"
+                                      className="text-slate-400 hover:text-text-secondary"
                                       title="Cancel"
                                     >
                                       <X className="w-3 h-3" />
@@ -586,7 +586,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                                         value: String(ar.units ?? 100),
                                       });
                                     }}
-                                    className="cursor-pointer px-1 py-0.2 rounded bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 font-mono text-xs font-semibold border border-slate-200 transition"
+                                    className="cursor-pointer px-1 py-0.2 rounded bg-bg-secondary hover:bg-blue-100 text-text-secondary hover:text-blue-700 font-mono text-xs font-semibold border border-border-light transition"
                                     title="Click to edit assignment units (%)"
                                   >
                                     {ar.units ?? 100}%
@@ -596,7 +596,7 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
 
                               {/* Assignment Total Hours */}
                               <span
-                                className="font-mono text-xs text-slate-500 shrink-0"
+                                className="font-mono text-xs text-text-muted shrink-0"
                                 title={`Total calculated work for this assignment: ${totalAssignmentWork} hrs`}
                               >
                                 {totalAssignmentWork}h
@@ -613,11 +613,11 @@ export const TaskUsageView: React.FC<TaskUsageViewProps> = ({
                                 return (
                                   <div
                                     key={d}
-                                    className={`w-12 shrink-0 border-r border-slate-100 flex items-center justify-center font-mono text-xs ${
+                                    className={`w-12 shrink-0 border-r border-border-light flex items-center justify-center font-mono text-xs ${
                                       isSunday
-                                        ? 'bg-slate-50 text-slate-200'
+                                        ? 'bg-bg-secondary/50 text-slate-200'
                                         : hours > 0
-                                        ? 'bg-blue-50/40 text-slate-700 font-medium'
+                                        ? 'bg-blue-50/40 text-text-secondary font-medium'
                                         : 'text-slate-200'
                                     }`}
                                     title={hours > 0 ? `${name}: ${hours}h on ${d}` : undefined}

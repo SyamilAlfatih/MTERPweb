@@ -312,7 +312,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
   const getExpiryPill = (expiryDate?: string) => {
     if (!expiryDate) {
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-bg-secondary text-text-secondary border border-border-light">
           <Clock size={11} /> Seumur Hidup
         </span>
       );
@@ -356,7 +356,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="bg-bg-white border-2 border-border-light rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] my-auto"
+        className="bg-bg-white border border-border-light rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header with Worker Info */}
@@ -402,7 +402,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
               setActiveTab('education');
               setFeedbackMsg(null);
             }}
-            className={`flex items-center gap-2 py-3.5 px-4 font-black text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 py-3.5 px-4 font-black text-xs uppercase tracking-wider border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
               activeTab === 'education'
                 ? 'border-primary text-primary bg-bg-white shadow-xs'
                 : 'border-transparent text-text-muted hover:text-text-primary'
@@ -425,7 +425,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
               setActiveTab('competencies');
               setFeedbackMsg(null);
             }}
-            className={`flex items-center gap-2 py-3.5 px-4 font-black text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 py-3.5 px-4 font-black text-xs uppercase tracking-wider border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
               activeTab === 'competencies'
                 ? 'border-primary text-primary bg-bg-white shadow-xs'
                 : 'border-transparent text-text-muted hover:text-text-primary'
@@ -466,7 +466,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                   <select
                     value={educationForm.level}
                     onChange={(e) => setEducationForm({ ...educationForm, level: e.target.value })}
-                    className="w-full py-2.5 px-3 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-all"
+                    className="w-full py-2.5 px-3 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   >
                     <option value="">Pilih Jenjang Pendidikan</option>
                     {EDUCATION_LEVELS.map((lvl) => (
@@ -484,7 +484,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.graduationYear}
                     onChange={(e) => setEducationForm({ ...educationForm, graduationYear: e.target.value })}
                     placeholder="Contoh: 2021"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-all"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.institution}
                     onChange={(e) => setEducationForm({ ...educationForm, institution: e.target.value })}
                     placeholder="Contoh: Universitas Indonesia / SMKN 1 Jakarta"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-all"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
 
@@ -512,7 +512,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     value={educationForm.major}
                     onChange={(e) => setEducationForm({ ...educationForm, major: e.target.value })}
                     placeholder="Contoh: Teknik Sipil / Konstruksi Gedung"
-                    className="w-full py-2.5 px-3.5 border-2 border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-all"
+                    className="w-full py-2.5 px-3.5 border border-border-light rounded-xl font-bold text-sm text-text-primary bg-bg-white outline-none focus:border-primary transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                   />
                 </div>
               </div>
@@ -525,7 +525,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
                 {/* Existing Document Card */}
                 {user.education?.documentUrl && !educationFile && (
-                  <div className="p-4 rounded-2xl bg-slate-50 border-2 border-border-light flex items-center justify-between gap-4 mb-3">
+                  <div className="p-4 rounded-2xl bg-bg-secondary/50 border border-border-light flex items-center justify-between gap-4 mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
                         <FileText size={20} />
@@ -549,7 +549,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                       <button
                         type="button"
                         onClick={handleOpenEducationProofViewer}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all cursor-pointer shadow-sm"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm"
                       >
                         <Eye size={14} />
                         <span>Lihat Bukti</span>
@@ -580,7 +580,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     }
                   }}
                   onClick={() => eduFileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer ${
+                  className={`border-2 border-dashed rounded-2xl p-6 text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                     isEduDragging 
                       ? 'border-primary bg-primary/5 scale-[0.99]' 
                       : educationFile
@@ -634,7 +634,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all cursor-pointer disabled:opacity-50 shadow-md shadow-primary/20 flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer disabled:opacity-50 shadow-md shadow-primary/20 flex items-center gap-2"
                 >
                   <Check size={16} />
                   <span>{isSubmitting ? 'Menyimpan...' : 'Simpan Data Pendidikan'}</span>
@@ -662,7 +662,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                 {!isAddingCert && (
                   <button
                     onClick={handleStartAddCert}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all cursor-pointer shadow-md shadow-primary/20"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-md shadow-primary/20"
                   >
                     <Plus size={15} />
                     <span>Tambah Sertifikat</span>
@@ -672,7 +672,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
 
               {/* Add / Edit Form Card */}
               {isAddingCert && (
-                <form onSubmit={handleSaveCert} className="p-5 rounded-2xl bg-primary/5 border-2 border-primary/20 space-y-4 animate-in fade-in duration-200">
+                <form onSubmit={handleSaveCert} className="p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-4 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between pb-2 border-b border-primary/10">
                     <div className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
                       <Award size={16} />
@@ -762,7 +762,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                         disabled={certForm.isLifetime}
                         value={certForm.expiryDate}
                         onChange={(e) => setCertForm({ ...certForm, expiryDate: e.target.value })}
-                        className="w-full py-2 px-3 border border-border-light rounded-xl font-bold text-xs bg-bg-white outline-none focus:border-primary disabled:opacity-40 disabled:bg-slate-100"
+                        className="w-full py-2 px-3 border border-border-light rounded-xl font-bold text-xs bg-bg-white outline-none focus:border-primary disabled:opacity-40 disabled:bg-bg-secondary"
                       />
                     </div>
                   </div>
@@ -783,7 +783,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                         }
                       }}
                       onClick={() => certFileInputRef.current?.click()}
-                      className={`border-2 border-dashed rounded-xl p-4 text-center transition-all cursor-pointer ${
+                      className={`border-2 border-dashed rounded-xl p-4 text-center transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                         isCertDragging 
                           ? 'border-primary bg-primary/10' 
                           : certFile
@@ -828,7 +828,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                      className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm disabled:opacity-50"
                     >
                       {isSubmitting ? 'Menyimpan...' : (editingCertId ? 'Perbarui Sertifikat' : 'Simpan Sertifikat')}
                     </button>
@@ -846,7 +846,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                   </div>
                   <button
                     onClick={handleStartAddCert}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer shadow-sm"
                   >
                     <Plus size={14} />
                     <span>Tambah Sertifikat Pertama</span>
@@ -857,7 +857,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                   {user.competencies?.map((cert) => (
                     <div
                       key={cert._id}
-                      className="p-4 rounded-2xl bg-bg-white border-2 border-border-light hover:border-primary/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+                      className="p-4 rounded-2xl bg-bg-white border border-border-light hover:border-primary/30 transition-[transform,background-color,border-color,color,opacity,box-shadow] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -893,7 +893,7 @@ export const UserPortfolioModal: React.FC<UserPortfolioModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenCertViewer(cert._id)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white border border-primary/20 text-xs font-bold transition-all cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white border border-primary/20 text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
                             title="Buka dokumen di Live Viewer"
                           >
                             <Eye size={14} />

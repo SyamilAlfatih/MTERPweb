@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import AnimatedIcon from './AnimatedIcon';
 
 interface SheetProps {
   open: boolean;
@@ -40,25 +40,25 @@ export default function Sheet({ open, title, onClose, children, footer, size = '
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative w-full ${WIDTH[size]} max-h-[92dvh] flex flex-col bg-bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl animate-sheet-up`}
+        className={`relative w-full ${WIDTH[size]} max-h-[92dvh] flex flex-col bg-bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-border-light overflow-hidden animate-sheet-up`}
       >
-        <div className="sm:hidden pt-2 pb-1 flex justify-center" aria-hidden="true">
-          <span className="w-9 h-1 rounded-full bg-border-light" />
+        <div className="sm:hidden pt-2 pb-1 flex justify-center liquid-glass-bar border-b-0" aria-hidden="true">
+          <span className="w-9 h-1 rounded-full bg-border-medium/50" />
         </div>
-        <div className="flex items-center justify-between gap-3 px-5 pt-2 sm:pt-5 pb-3 border-b border-border-light">
+        <div className="flex items-center justify-between gap-3 px-5 pt-2 sm:pt-4 pb-3 liquid-glass-bar">
           <h2 className="text-[17px] font-semibold text-text-primary m-0">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="w-8 h-8 rounded-full bg-bg-secondary text-text-secondary flex items-center justify-center cursor-pointer"
+            className="w-11 h-11 -mr-2 rounded-full bg-bg-secondary/80 text-text-secondary flex items-center justify-center cursor-pointer transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary"
           >
-            <X size={16} />
+            <AnimatedIcon name="close" size={18} />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer && (
-          <div className="px-5 pt-3 pb-4 border-t border-border-light flex gap-3 justify-end safe-pb">
+          <div className="px-5 pt-3 pb-4 liquid-glass-bar border-b-0 border-t border-border-light flex gap-3 justify-end safe-pb">
             {footer}
           </div>
         )}

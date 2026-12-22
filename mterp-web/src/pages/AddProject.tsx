@@ -1062,12 +1062,12 @@ export default function AddProject() {
         <div className="flex gap-2 max-sm:flex-col">
           <button
             onClick={handleDownloadTemplate}
-            className="flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold text-primary bg-bg-primary border border-primary/30 rounded-xl cursor-pointer transition-all hover:bg-primary/10 hover:border-primary/50 active:scale-[0.97]"
+            className="flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold text-primary bg-bg-primary border border-primary/30 rounded-xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:bg-primary/10 hover:border-primary/50 active:scale-[0.97]"
           >
             <Download size={14} />
             Unduh Template .xlsx
           </button>
-          <label className={`flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold text-white bg-primary rounded-xl cursor-pointer transition-all hover:opacity-90 active:scale-[0.97] shadow-sm ${importLoading ? 'opacity-60 pointer-events-none' : ''}`}>
+          <label className={`flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold text-white bg-primary rounded-xl cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:opacity-90 active:scale-[0.97] shadow-sm ${importLoading ? 'opacity-60 pointer-events-none' : ''}`}>
             <Upload size={14} />
             {importLoading ? 'Membaca Sheet...' : 'Impor dari Sheet'}
             <input
@@ -1090,7 +1090,7 @@ export default function AddProject() {
             onClick={() => i < currentStep && setCurrentStep(i)}
           >
             <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold mb-1.5 transition-all shadow-xs ${
+              className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold mb-1.5 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs ${
                 i === currentStep
                   ? 'bg-primary text-white ring-4 ring-primary/20 scale-105'
                   : i < currentStep
@@ -1163,7 +1163,7 @@ export default function AddProject() {
                   <button
                     type="button"
                     onClick={() => setAutoCalculateBudget(true)}
-                    className={`px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       autoCalculateBudget ? 'bg-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary bg-transparent'
                     }`}
                   >
@@ -1172,7 +1172,7 @@ export default function AddProject() {
                   <button
                     type="button"
                     onClick={() => setAutoCalculateBudget(false)}
-                    className={`px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md font-semibold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
                       !autoCalculateBudget ? 'bg-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary bg-transparent'
                     }`}
                   >
@@ -1240,7 +1240,7 @@ export default function AddProject() {
               { key: 'manPowerList', label: 'Daftar Tenaga Kerja & Alokasi Subkon' },
               { key: 'materialList', label: 'Spesifikasi Teknis Material & Standar Mutu' },
             ].map((doc) => (
-              <div key={doc.key} className="p-3.5 rounded-xl border border-border bg-bg-secondary/40 hover:bg-bg-secondary transition-all">
+              <div key={doc.key} className="p-3.5 rounded-xl border border-border bg-bg-secondary/40 hover:bg-bg-secondary transition-[transform,background-color,border-color,color,opacity,box-shadow]">
                 <label className="block text-xs font-bold text-text-primary mb-1.5 tracking-wide">
                   {doc.label}
                 </label>
@@ -1423,11 +1423,11 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Tipe...</option>
-                      <option value="summary" className="text-slate-900">📁 Grup WBS</option>
-                      <option value="work" className="text-slate-900">🔨 Pekerjaan (Work)</option>
-                      <option value="supply" className="text-slate-900">📦 Material (Supply)</option>
-                      <option value="milestone" className="text-slate-900">🏁 Milestone</option>
+                      <option value="" disabled className="text-text-primary">Ubah Tipe...</option>
+                      <option value="summary" className="text-text-primary">📁 Grup WBS</option>
+                      <option value="work" className="text-text-primary">🔨 Pekerjaan (Work)</option>
+                      <option value="supply" className="text-text-primary">📦 Material (Supply)</option>
+                      <option value="milestone" className="text-text-primary">🏁 Milestone</option>
                     </select>
                   </div>
 
@@ -1445,9 +1445,9 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Kategori...</option>
+                      <option value="" disabled className="text-text-primary">Ubah Kategori...</option>
                       {CATEGORY_OPTIONS.map((cat) => (
-                        <option key={cat.value} value={cat.value} className="text-slate-900">
+                        <option key={cat.value} value={cat.value} className="text-text-primary">
                           {cat.label}
                         </option>
                       ))}
@@ -1468,9 +1468,9 @@ export default function AddProject() {
                       defaultValue=""
                       className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" disabled className="text-slate-900">Ubah Satuan...</option>
+                      <option value="" disabled className="text-text-primary">Ubah Satuan...</option>
                       {UNIT_OPTIONS.map((u) => (
-                        <option key={u} value={u} className="text-slate-900">
+                        <option key={u} value={u} className="text-text-primary">
                           {u}
                         </option>
                       ))}
@@ -1847,14 +1847,14 @@ export default function AddProject() {
                             <button
                               type="button"
                               onClick={handleResetToTemplate}
-                              className="px-3.5 py-1.5 text-xs font-bold text-white bg-primary rounded-xl cursor-pointer hover:opacity-90 transition-all shadow-xs"
+                              className="px-3.5 py-1.5 text-xs font-bold text-white bg-primary rounded-xl cursor-pointer hover:opacity-90 transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs"
                             >
                               Muat Struktur Standar Konstruksi
                             </button>
                             <button
                               type="button"
                               onClick={() => handleAddRow()}
-                              className="px-3.5 py-1.5 text-xs font-bold text-primary bg-primary/10 border border-primary/20 rounded-xl cursor-pointer hover:bg-primary/20 transition-all"
+                              className="px-3.5 py-1.5 text-xs font-bold text-primary bg-primary/10 border border-primary/20 rounded-xl cursor-pointer hover:bg-primary/20 transition-[transform,background-color,border-color,color,opacity,box-shadow]"
                             >
                               + Baris Pertama
                             </button>
@@ -2056,7 +2056,7 @@ export default function AddProject() {
               </div>
               <button
                 onClick={() => { setShowImportPreview(false); setImportData(null); }}
-                className="w-8 h-8 rounded-full flex items-center justify-center bg-transparent text-text-muted cursor-pointer transition-all border-none hover:bg-bg-secondary hover:text-text-primary"
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-transparent text-text-muted cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] border-none hover:bg-bg-secondary hover:text-text-primary"
               >
                 <X size={18} />
               </button>
@@ -2068,7 +2068,7 @@ export default function AddProject() {
                 <button
                   key={i}
                   onClick={() => setImportPreviewTab(i)}
-                  className={`px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer bg-transparent ${
+                  className={`px-4 py-3 text-xs font-bold border-b-2 transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer bg-transparent ${
                     importPreviewTab === i
                       ? 'border-primary text-primary'
                       : 'border-transparent text-text-muted hover:text-text-secondary'

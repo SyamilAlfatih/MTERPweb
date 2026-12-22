@@ -22,6 +22,7 @@ import { useNotifications } from '../contexts/NotificationContext';
 import { clearReadNotifications, deleteNotification } from '../api/api';
 import type { AppNotification, NotificationType } from '../types';
 import { PushNotificationSettings } from '../components/notifications/PushNotificationSettings';
+import { AnimatedIcon } from '../components/shared';
 import { timeAgo } from '../utils/date';
 
 /* ── Notification type → icon/color mapping ── */
@@ -60,10 +61,10 @@ function NotificationCard({
 
   return (
     <div
-      className={`group flex gap-3 p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer ${
+      className={`group flex gap-3 p-4 rounded-2xl border transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 ease-[var(--ease-out)] cursor-pointer active:scale-[0.99] ${
         notification.isRead
-          ? 'bg-bg-white border-border-light opacity-70 hover:opacity-100'
-          : 'bg-bg-white border-primary/20 shadow-sm hover:shadow-md hover:border-primary/40'
+          ? 'bg-bg-white border-border-light opacity-75 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100'
+          : 'bg-bg-white border-primary/25 shadow-xs [@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/45'
       }`}
       onClick={() => {
         if (!notification.isRead) onRead(notification._id);
@@ -82,14 +83,14 @@ function NotificationCard({
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2 mb-0.5">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-black text-text-muted uppercase tracking-wider leading-none">
+            <span className="text-xs font-semibold text-text-muted leading-none">
               {notification.title}
             </span>
             {!notification.isRead && (
-              <span className="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
             )}
           </div>
-          <span className="text-xs text-text-muted shrink-0 font-medium">
+          <span className="text-xs text-text-muted shrink-0 font-medium tabular-nums">
             {timeAgo(notification.createdAt)}
           </span>
         </div>
@@ -100,7 +101,7 @@ function NotificationCard({
 
       {/* Delete button */}
       <button
-        className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center bg-bg-secondary hover:bg-red-50 hover:text-red-500 text-text-muted transition-all duration-200 shrink-0 self-center cursor-pointer border-none"
+        className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center bg-bg-secondary hover:bg-red-50 hover:text-red-500 text-text-muted transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 shrink-0 self-center cursor-pointer border-none"
         onClick={(e) => {
           e.stopPropagation();
           onDelete(notification._id);
@@ -217,7 +218,7 @@ export default function Notifications() {
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer border-none ${
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-200 cursor-pointer border-none ${
               filter === tab
                 ? 'bg-bg-white text-text-primary shadow-sm'
                 : 'bg-transparent text-text-muted hover:text-text-secondary'

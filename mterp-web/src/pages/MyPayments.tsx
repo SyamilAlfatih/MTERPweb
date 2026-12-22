@@ -270,21 +270,21 @@ export default function MyPayments() {
       {/* Tabs */}
       <div className="flex gap-2 mb-6 bg-bg-secondary rounded-lg p-1">
         <button
-          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-all hover:text-text-primary ${activeTab === 'kasbon' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary ${activeTab === 'kasbon' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
           onClick={() => setActiveTab('kasbon')}
         >
           <DollarSign size={16} />
           {t('myPayments.tabs.kasbon')}
         </button>
         <button
-          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-all hover:text-text-primary ${activeTab === 'wages' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary ${activeTab === 'wages' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
           onClick={() => setActiveTab('wages')}
         >
           <TrendingUp size={16} />
           {t('myPayments.tabs.addRequest')}
         </button>
         <button
-          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-all hover:text-text-primary ${activeTab === 'slip' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 border-none rounded-md text-sm font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] hover:text-text-primary ${activeTab === 'slip' ? 'bg-bg-primary text-primary shadow-sm' : 'bg-transparent text-text-muted'}`}
           onClick={() => setActiveTab('slip')}
         >
           <Receipt size={16} />

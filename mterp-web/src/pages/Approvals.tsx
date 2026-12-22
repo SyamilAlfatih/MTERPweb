@@ -509,17 +509,17 @@ export default function Approvals() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-slate-50">
+    <div className="flex h-[calc(100vh-4rem)] flex-col bg-bg-secondary/50">
       <AriaLiveRegion message={liveMessage} />
 
       {/* Top Workbench Bar */}
-      <header className="border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
+      <header className="border-b border-border-light bg-bg-white px-4 py-3.5 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl font-bold tracking-tight text-text-primary">
               Pusat Persetujuan Terpadu
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-text-muted mt-0.5">
               Otorisasi Procurement bertingkat, SPKL Lembur, dan Kasbon dalam satu alur kerja.
             </p>
           </div>
@@ -532,13 +532,13 @@ export default function Approvals() {
                 <button
                   type="button"
                   onClick={lockSession}
-                  className="ml-1 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+                  className="ml-1 rounded-md bg-bg-white px-2 py-0.5 text-xs font-semibold text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
                 >
                   Kunci
                 </button>
               </div>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-border-light bg-bg-secondary/50 px-3 py-1.5 text-xs text-text-secondary">
                 <Lock className="h-3.5 w-3.5 text-slate-400" />
                 Otorisasi Kata Sandi Aktif
               </span>
@@ -548,7 +548,7 @@ export default function Approvals() {
               type="button"
               disabled={refreshing}
               onClick={() => void fetchAllApprovals(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border-light bg-bg-white px-3 py-1.5 text-xs font-medium text-text-secondary hover:bg-bg-secondary/50 disabled:opacity-60 cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               Muat Ulang
@@ -575,7 +575,7 @@ export default function Approvals() {
                 }}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${activeTab === tab.id
                   ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-bg-secondary text-text-secondary hover:bg-slate-200'
                   }`}
               >
                 {tab.id === 'history' && <History className="h-3.5 w-3.5" />}
@@ -583,7 +583,7 @@ export default function Approvals() {
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-xs font-bold ${activeTab === tab.id
                     ? 'bg-white/20 text-white'
-                    : 'bg-white text-slate-700'
+                    : 'bg-bg-white text-text-secondary'
                     }`}
                 >
                   {tab.count}
@@ -593,7 +593,7 @@ export default function Approvals() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-border-light bg-bg-secondary/50 p-1">
               {(
                 [
                   { id: 'all', label: 'Semua' },
@@ -607,8 +607,8 @@ export default function Approvals() {
                   type="button"
                   onClick={() => setModuleFilter(m.id as ModuleFilter)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${moduleFilter === m.id
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-bg-white text-text-primary shadow-xs'
+                    : 'text-text-secondary hover:text-text-primary'
                     }`}
                 >
                   {m.label}
@@ -623,7 +623,7 @@ export default function Approvals() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari item, proyek, pemohon..."
-                className="w-full rounded-xl border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                className="w-full rounded-xl border border-border-light bg-bg-white py-1.5 pl-8 pr-3 text-xs text-text-primary placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
               />
             </div>
           </div>
@@ -641,16 +641,16 @@ export default function Approvals() {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Left Queue Pane */}
         <aside
-          className={`flex w-full flex-col border-r border-slate-200 bg-white lg:w-[400px] xl:w-[440px] ${mobileDetailOpen ? 'hidden lg:flex' : 'flex'
+          className={`flex w-full flex-col border-r border-border-light bg-bg-white lg:w-[400px] xl:w-[440px] ${mobileDetailOpen ? 'hidden lg:flex' : 'flex'
             }`}
         >
           {/* Batch Toolbar */}
           {activeTab !== 'history' && filteredItems.some((i) => i.canAct) && (
-            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-2 text-xs">
+            <div className="flex items-center justify-between border-b border-border-light bg-slate-50/70 px-4 py-2 text-xs">
               <button
                 type="button"
                 onClick={toggleSelectAllVisible}
-                className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-medium text-text-secondary hover:text-text-primary cursor-pointer"
               >
                 {filteredItems.filter((i) => i.canAct).every((i) => checkedUids.has(i.uid)) ? (
                   <CheckSquare className="h-4 w-4 text-blue-600" />
@@ -674,11 +674,11 @@ export default function Approvals() {
           )}
 
           {/* Queue List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+          <div className="flex-1 overflow-y-auto divide-y divide-border-light">
             {loading ? (
               <div className="p-6 space-y-3">
                 {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="h-20 animate-pulse rounded-xl bg-slate-100" />
+                  <div key={n} className="h-20 animate-pulse rounded-xl bg-bg-secondary" />
                 ))}
               </div>
             ) : filteredItems.length === 0 ? (
@@ -707,7 +707,7 @@ export default function Approvals() {
                       setSelectedUid(item.uid);
                       setMobileDetailOpen(true);
                     }}
-                    className={`flex cursor-pointer items-start gap-3 px-4 py-3.5 transition-colors ${isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50'
+                    className={`flex cursor-pointer items-start gap-3 px-4 py-3.5 transition-colors ${isSelected ? 'bg-blue-50/70' : 'hover:bg-bg-secondary/50'
                       }`}
                   >
                     {item.canAct && activeTab !== 'history' && (
@@ -739,16 +739,16 @@ export default function Approvals() {
                         <span className="text-xs text-slate-400">{item.dateLabel}</span>
                       </div>
 
-                      <p className="mt-1.5 truncate text-sm font-bold text-slate-900">
+                      <p className="mt-1.5 truncate text-sm font-bold text-text-primary">
                         {item.title}
                       </p>
 
-                      <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-500">
+                      <div className="mt-1 flex items-center justify-between gap-2 text-xs text-text-muted">
                         <span className="truncate">
                           {item.requester} • {item.projectName}
                         </span>
                         {item.amount > 0 && (
-                          <span className="shrink-0 font-semibold text-slate-800">
+                          <span className="shrink-0 font-semibold text-text-primary">
                             {formatCurrency(item.amount)}
                           </span>
                         )}
@@ -762,7 +762,7 @@ export default function Approvals() {
                               ? 'bg-emerald-50 text-emerald-700'
                               : item.canAct
                                 ? 'bg-blue-100 text-blue-800'
-                                : 'bg-slate-100 text-slate-600'
+                                : 'bg-bg-secondary text-text-secondary'
                             }`}
                         >
                           {item.stageLabel}
@@ -779,17 +779,17 @@ export default function Approvals() {
 
         {/* Right Inspector Pane */}
         <main
-          className={`flex-1 flex-col bg-slate-50 overflow-y-auto ${mobileDetailOpen ? 'flex' : 'hidden lg:flex'
+          className={`flex-1 flex-col bg-bg-secondary/50 overflow-y-auto ${mobileDetailOpen ? 'flex' : 'hidden lg:flex'
             }`}
         >
           {!selectedItem ? (
             <div className="flex flex-1 items-center justify-center p-8 text-center">
               <div className="max-w-sm space-y-2">
                 <Inbox className="mx-auto h-10 w-10 text-slate-300" />
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-text-secondary">
                   Pilih Pengajuan untuk Melihat Detail
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-text-muted">
                   Gunakan tombol panah ↑/↓ untuk navigasi cepat, A untuk setujui, dan R untuk tolak.
                 </p>
               </div>
@@ -797,11 +797,11 @@ export default function Approvals() {
           ) : (
             <div className="flex min-h-full flex-col">
               {/* Mobile Back Button */}
-              <div className="border-b border-slate-200 bg-white px-4 py-2.5 lg:hidden">
+              <div className="border-b border-border-light bg-bg-white px-4 py-2.5 lg:hidden">
                 <button
                   type="button"
                   onClick={() => setMobileDetailOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Kembali ke Daftar
@@ -810,7 +810,7 @@ export default function Approvals() {
 
               <div className="flex-1 space-y-5 p-4 sm:p-6">
                 {/* Inspector Header Card */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="rounded-2xl border border-border-light bg-bg-white p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -830,16 +830,16 @@ export default function Approvals() {
                           }
                         />
                       </div>
-                      <h2 className="text-lg font-bold text-slate-900">{selectedItem.title}</h2>
-                      <p className="text-xs text-slate-500">{selectedItem.subtitle}</p>
+                      <h2 className="text-lg font-bold text-text-primary">{selectedItem.title}</h2>
+                      <p className="text-xs text-text-muted">{selectedItem.subtitle}</p>
                     </div>
 
                     {selectedItem.amount > 0 && (
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left sm:text-right shrink-0">
-                        <span className="block text-xs font-medium text-slate-500">
+                      <div className="rounded-xl border border-border-light bg-bg-secondary/50 px-4 py-2.5 text-left sm:text-right shrink-0">
+                        <span className="block text-xs font-medium text-text-muted">
                           Total Estimasi / Nominal
                         </span>
-                        <span className="text-lg font-bold text-slate-900">
+                        <span className="text-lg font-bold text-text-primary">
                           {formatCurrency(selectedItem.amount)}
                         </span>
                       </div>
@@ -847,30 +847,30 @@ export default function Approvals() {
                   </div>
 
                   {/* Key Metadata */}
-                  <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-3">
-                    <div className="flex items-center gap-2 text-slate-600">
+                  <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border-light pt-4 text-xs sm:grid-cols-3">
+                    <div className="flex items-center gap-2 text-text-secondary">
                       <User className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
                         <span className="block text-xs uppercase text-slate-400">Pemohon</span>
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-text-primary">
                           {selectedItem.requester} ({selectedItem.requesterRole})
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-slate-600">
+                    <div className="flex items-center gap-2 text-text-secondary">
                       <Briefcase className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
                         <span className="block text-xs uppercase text-slate-400">Proyek</span>
-                        <span className="font-semibold text-slate-800">{selectedItem.projectName}</span>
+                        <span className="font-semibold text-text-primary">{selectedItem.projectName}</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-slate-600">
+                    <div className="flex items-center gap-2 text-text-secondary">
                       <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
                       <div>
                         <span className="block text-xs uppercase text-slate-400">Tanggal</span>
-                        <span className="font-semibold text-slate-800">{selectedItem.dateLabel}</span>
+                        <span className="font-semibold text-text-primary">{selectedItem.dateLabel}</span>
                       </div>
                     </div>
                   </div>
@@ -889,8 +889,8 @@ export default function Approvals() {
 
                 {/* Module-Specific Details */}
                 {selectedItem.module === 'request' && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-2xl border border-border-light bg-bg-white p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted">
                       <FileText className="h-4 w-4 text-slate-400" />
                       Rincian Item Pengadaan
                     </div>
@@ -899,25 +899,25 @@ export default function Approvals() {
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead>
-                            <tr className="border-b border-slate-200 text-slate-500">
+                            <tr className="border-b border-border-light text-text-muted">
                               <th className="py-2 pr-3 font-semibold">Item / Material</th>
                               <th className="py-2 px-3 font-semibold">Qty</th>
                               <th className="py-2 px-3 font-semibold text-right">Estimasi</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100">
+                          <tbody className="divide-y divide-border-light">
                             {selectedItem.raw.items.map((itm: any, idx: number) => (
                               <tr key={idx}>
                                 <td className="py-2.5 pr-3">
-                                  <p className="font-semibold text-slate-900">{itm.item}</p>
+                                  <p className="font-semibold text-text-primary">{itm.item}</p>
                                   {itm.specifications && (
-                                    <p className="text-xs text-slate-500">{itm.specifications}</p>
+                                    <p className="text-xs text-text-muted">{itm.specifications}</p>
                                   )}
                                 </td>
-                                <td className="py-2.5 px-3 text-slate-700">
+                                <td className="py-2.5 px-3 text-text-secondary">
                                   {itm.qty} {itm.unit || 'unit'}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-semibold text-slate-800">
+                                <td className="py-2.5 px-3 text-right font-semibold text-text-primary">
                                   {formatCurrency(itm.poTotalAmount || itm.totalBudget || 0)}
                                 </td>
                               </tr>
@@ -926,7 +926,7 @@ export default function Approvals() {
                         </table>
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-text-secondary">
                         {selectedItem.raw?.item || selectedItem.title} — {selectedItem.raw?.qty || 1}{' '}
                         {selectedItem.raw?.unit || 'unit'}
                       </p>
@@ -942,12 +942,12 @@ export default function Approvals() {
                 )}
 
                 {selectedItem.module === 'spkl' && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-2xl border border-border-light bg-bg-white p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted">
                       <Clock className="h-4 w-4 text-slate-400" />
                       Detail Pekerja & Lembur (SPKL)
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-text-secondary">
                       {selectedItem.raw?.workDescription || selectedItem.subtitle}
                     </p>
                     {Array.isArray(selectedItem.raw?.workers) && selectedItem.raw.workers.length > 0 && (
@@ -955,7 +955,7 @@ export default function Approvals() {
                         {selectedItem.raw.workers.map((w: any, idx: number) => (
                           <span
                             key={idx}
-                            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
+                            className="rounded-lg border border-border-light bg-bg-secondary/50 px-2.5 py-1 text-xs text-text-secondary"
                           >
                             {w.workerName || w.nama || w.userId?.fullName || 'Pekerja'} (
                             {w.overtimeHours || selectedItem.raw?.overtimeHours || 0} jam)
@@ -967,12 +967,12 @@ export default function Approvals() {
                 )}
 
                 {selectedItem.module === 'kasbon' && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-2xl border border-border-light bg-bg-white p-5 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted">
                       <DollarSign className="h-4 w-4 text-slate-400" />
                       Alasan Pengajuan Kasbon
                     </div>
-                    <p className="text-sm text-slate-700">
+                    <p className="text-sm text-text-secondary">
                       {selectedItem.raw?.reason || selectedItem.subtitle}
                     </p>
                   </div>
@@ -980,10 +980,10 @@ export default function Approvals() {
               </div>
 
               {/* Sticky Bottom Action Bar */}
-              <div className="sticky bottom-0 border-t border-slate-200 bg-white px-4 py-3.5 sm:px-6">
+              <div className="sticky bottom-0 border-t border-border-light bg-bg-white px-4 py-3.5 sm:px-6">
                 {selectedItem.isPending && selectedItem.canAct ? (
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-text-muted">
                       Pintasan keyboard: <kbd className="rounded border px-1.5 py-0.5 text-xs">A</kbd> Setujui •{' '}
                       <kbd className="rounded border px-1.5 py-0.5 text-xs">R</kbd> Tolak
                     </p>
@@ -1005,7 +1005,7 @@ export default function Approvals() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 text-xs text-text-muted">
                     <Info className="h-4 w-4 text-slate-400 shrink-0" />
                     <span>
                       {selectedItem.isHistory

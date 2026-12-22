@@ -129,7 +129,7 @@ export function MaterialOrderReceiveModal({
             <span className="text-xs font-bold text-text-muted uppercase mb-1 block">Verifikasi Kuantitas Fisik per Baris</span>
             <div className="border border-border-light rounded-xl overflow-hidden">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 border-b border-border-light text-xs font-black text-text-muted uppercase">
+                <thead className="bg-bg-secondary/50 border-b border-border-light text-xs font-black text-text-muted uppercase">
                   <tr>
                     <th className="p-2">Nama Material</th>
                     <th className="p-2 text-primary">Spesifikasi / Spec</th>

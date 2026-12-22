@@ -126,7 +126,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
     <>
       {/* Trigger Buttons */}
       <button 
-        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all active:scale-95"
+        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
         onClick={() => setIsExportModalOpen(true)}
         title="Ekspor ke Excel atau CSV"
       >
@@ -135,7 +135,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
       </button>
 
       <button 
-        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all active:scale-95"
+        className="flex items-center justify-center gap-1.5 bg-bg-secondary hover:bg-border-light text-text-primary border border-border-light py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] active:scale-95"
         onClick={() => {
           setImportResult(null);
           setImportFile(null);
@@ -177,7 +177,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
             <div className="p-6 space-y-5 overflow-y-auto">
               {/* Header toggle */}
-              <div className="p-4 bg-slate-50 border-2 border-slate-200 rounded-xl flex items-center justify-between">
+              <div className="p-4 bg-bg-secondary/50 border border-border-light rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-text-primary uppercase block">Sertakan Judul Kolom (Headers)</span>
                   <span className="text-xs text-text-muted block">
@@ -189,11 +189,11 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                 <button
                   type="button"
                   onClick={() => setIncludeHeaders(!includeHeaders)}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-200 ease-in-out ${
                     includeHeaders ? 'bg-primary' : 'bg-slate-300'
                   }`}
                 >
-                  <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-bg-white shadow ring-0 transition duration-200 ease-in-out ${
                     includeHeaders ? 'translate-x-5' : 'translate-x-0'
                   }`} />
                 </button>
@@ -230,8 +230,8 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                     return (
                       <label 
                         key={col.key} 
-                        className={`flex items-center gap-2 p-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-                          isChecked ? 'bg-white text-text-primary shadow-xs border border-primary/30' : 'text-text-muted hover:bg-white/60'
+                        className={`flex items-center gap-2 p-2 rounded-lg text-xs font-bold cursor-pointer transition-[transform,background-color,border-color,color,opacity,box-shadow] ${
+                          isChecked ? 'bg-bg-white text-text-primary shadow-xs border border-primary/30' : 'text-text-muted hover:bg-white/60'
                         }`}
                       >
                         <input 
@@ -253,7 +253,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                   type="button"
                   disabled={isExporting}
                   onClick={() => handleExport('excel')}
-                  className="flex items-center justify-center gap-2 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-emerald-800/20 active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-md shadow-emerald-800/20 active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <FileSpreadsheet size={16} />
                   <span>Ekspor Excel (.xlsx)</span>
@@ -262,7 +262,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
                   type="button"
                   disabled={isExporting}
                   onClick={() => handleExport('csv')}
-                  className="flex items-center justify-center gap-2 py-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-slate-900/20 active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 py-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-md shadow-slate-900/20 active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <FileText size={16} />
                   <span>Ekspor CSV (.csv)</span>
@@ -303,7 +303,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
             <form onSubmit={handleImportSubmit} className="p-6 space-y-5 overflow-y-auto">
               {/* Step 1: Download Template */}
-              <div className="p-4 bg-sky-50 border-2 border-sky-200 rounded-xl flex items-center justify-between">
+              <div className="p-4 bg-sky-50 border border-sky-200 rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-xs font-black text-sky-900 uppercase block">1. Unduh Template Resmi</span>
                   <span className="text-xs text-sky-700 block mt-0.5">
@@ -348,7 +348,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
 
               {/* Import Results Feedback */}
               {importResult && (
-                <div className={`p-4 rounded-xl border-2 ${
+                <div className={`p-4 rounded-xl border ${
                   (importResult.failedCount || 0) > 0 ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300'
                 }`}>
                   <div className="flex items-center gap-2 mb-1">
@@ -377,7 +377,7 @@ export const UserImportExportBar: React.FC<UserImportExportBarProps> = ({
               <div className="flex gap-3 pt-2">
                 <button 
                   type="button" 
-                  className="flex-1 py-3.5 bg-bg-white border-2 border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
+                  className="flex-1 py-3.5 bg-bg-white border border-border-light rounded-xl text-xs font-black text-text-secondary cursor-pointer hover:bg-bg-secondary uppercase tracking-wider" 
                   onClick={() => setIsImportModalOpen(false)}
                 >
                   Tutup

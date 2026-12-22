@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { LogOut, Bell, CheckCheck, ArrowUpRight, Search, Sun, Moon } from 'lucide-react';
+import { LogOut, CheckCheck, ArrowUpRight } from 'lucide-react';
 import {
   ClipboardList,
   CheckCircle2,
@@ -10,7 +10,9 @@ import {
   DollarSign,
   Clock,
   Megaphone,
+  Bell,
 } from 'lucide-react';
+import { AnimatedIcon } from '../shared';
 import { useTranslation } from 'react-i18next';
 import Sidebar from './Sidebar';
 import MobileNav from './MobileNav';
@@ -142,8 +144,8 @@ export default function AppLayout() {
       <div className={`flex-1 flex flex-col min-w-0 transition-[margin] duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] ${
         isCollapsed ? 'lg:ml-[72px]' : 'lg:ml-[260px]'
       }`}>
-        {/* Top Header */}
-        <header className="sticky top-0 z-40 flex items-center justify-between px-4 lg:px-6 min-h-16 safe-pt bg-bg-white/95 backdrop-blur-md border-b border-border-light shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.03)]">
+        {/* Top Header — Apple Liquid Glass functional bar */}
+        <header className="sticky top-0 z-40 flex items-center justify-between px-4 lg:px-6 min-h-16 safe-pt liquid-glass-bar">
           {/* Left: page title / breadcrumbs / greeting */}
           <div className="flex items-center min-w-0 flex-1 mr-2 sm:mr-4">
             {isHome ? (
@@ -164,11 +166,11 @@ export default function AppLayout() {
             <button
               type="button"
               onClick={openCommandPalette}
-              className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-bg-secondary/70 hover:bg-bg-secondary border border-border-light text-text-muted hover:text-text-primary text-xs transition-all duration-150 cursor-pointer shadow-2xs group"
+              className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-bg-secondary/65 border border-border-light text-text-secondary text-xs transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.98] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary cursor-pointer shadow-2xs group"
               title={t('commandPalette.tooltip', 'Cari menu, proyek, atau aksi (Ctrl+K)')}
               aria-label={t('commandPalette.ariaLabel', 'Buka Command Palette')}
             >
-              <Search size={14} className="text-text-muted group-hover:text-primary transition-colors" />
+              <AnimatedIcon name="search" size={14} className="text-text-muted group-hover:text-primary" />
               <span className="font-medium text-text-muted group-hover:text-text-secondary select-none">
                 {t('header.search', 'Cari proyek, menu, aksi...')}
               </span>
@@ -181,11 +183,11 @@ export default function AppLayout() {
             <button
               type="button"
               onClick={openCommandPalette}
-              className="flex md:hidden items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:text-primary hover:bg-primary/10 transition-all cursor-pointer active:scale-95"
+              className="flex md:hidden items-center justify-center w-11 h-11 rounded-xl bg-bg-secondary/70 border border-border-light text-text-secondary transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] cursor-pointer active:scale-[0.95]"
               title={t('commandPalette.tooltip', 'Cari menu, proyek, atau aksi (Ctrl+K)')}
               aria-label={t('commandPalette.ariaLabel', 'Buka Command Palette')}
             >
-              <Search size={18} />
+              <AnimatedIcon name="search" size={18} />
             </button>
 
             {/* Mobile Tab Switcher */}
@@ -201,9 +203,9 @@ export default function AppLayout() {
               onClick={toggleTheme}
               aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
               title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all duration-150 active:scale-95 cursor-pointer"
+              className="flex items-center justify-center w-10 h-10 rounded-xl bg-bg-secondary/70 border border-border-light text-text-secondary transition-[transform,background-color,color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-primary cursor-pointer"
             >
-              {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+              <AnimatedIcon name={isDark ? 'sun' : 'moon'} size={18} active={isDark} />
             </button>
 
             {/* Notification Bell */}
@@ -211,14 +213,14 @@ export default function AppLayout() {
               <button
                 id="notification-bell"
                 onClick={() => setShowDropdown(!showDropdown)}
-                className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer border ${
+                className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-[transform,background-color,color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.94] cursor-pointer border ${
                   showDropdown
-                    ? 'bg-primary/10 border-primary/30 text-primary'
-                    : 'bg-bg-secondary border-border-light text-text-muted hover:bg-primary/10 hover:text-primary hover:border-primary/30'
+                    ? 'bg-primary/12 border-primary/30 text-primary'
+                    : 'bg-bg-secondary/70 border-border-light text-text-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-primary'
                 }`}
                 aria-label="Notifications"
               >
-                <Bell size={18} />
+                <AnimatedIcon name="bell" size={18} active={unreadCount > 0} />
                 {/* Unread badge */}
                 {unreadCount > 0 && (
                   <div className="absolute -top-1 -right-1 flex items-center justify-center pointer-events-none">
@@ -230,9 +232,9 @@ export default function AppLayout() {
                 )}
               </button>
 
-              {/* Dropdown Panel */}
+              {/* Dropdown Panel — Origin-aware Liquid Glass popover */}
               {showDropdown && (
-                <div className="absolute right-0 top-[calc(100%+8px)] w-[340px] sm:w-[380px] max-h-[420px] bg-bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.05)] border border-border-light overflow-hidden z-50 origin-top-right animate-dropdown-enter">
+                <div className="absolute right-0 top-[calc(100%+8px)] w-[340px] sm:w-[380px] max-h-[420px] liquid-glass rounded-2xl overflow-hidden z-50 origin-top-right animate-dropdown-enter">
                   {/* Dropdown Header */}
                   <div className="flex items-center justify-between px-4 py-3 border-b border-border-light bg-bg-secondary/40">
                     <div className="flex items-center gap-2">
@@ -338,7 +340,7 @@ export default function AppLayout() {
             {/* Logout button */}
             <button
               onClick={logout}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bg-secondary border border-border-light text-text-muted hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all duration-200 active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bg-secondary/70 border border-border-light text-text-secondary transition-[transform,background-color,color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.95] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-semantic-danger-bg [@media(hover:hover)_and_(pointer:fine)]:hover:text-semantic-danger cursor-pointer"
               aria-label={t('sidebar.logout')}
               title={t('sidebar.logout')}
             >

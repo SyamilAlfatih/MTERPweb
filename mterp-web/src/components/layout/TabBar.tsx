@@ -172,7 +172,7 @@ export default function TabBar() {
     <div
       role="tablist"
       aria-label="Application Tabs"
-      className="hidden md:flex items-center h-10 px-3 bg-[#eef2f6] dark:bg-[#0c1427] border-b border-border-light dark:border-slate-800 select-none sticky top-16 z-30 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+      className="hidden md:flex items-center h-10 px-3 liquid-glass-bar select-none sticky top-16 z-30"
     >
       {/* Scroll Left Button if overflow */}
       <button
