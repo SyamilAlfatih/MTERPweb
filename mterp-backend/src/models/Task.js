@@ -37,6 +37,47 @@ const completionEvidenceSchema = new mongoose.Schema({
   },
 }, { _id: false });
 
+const attachmentSchema = new mongoose.Schema({
+  url: {
+    type: String,
+    required: true,
+  },
+  filename: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  mimeType: {
+    type: String,
+    default: 'application/octet-stream',
+  },
+  size: {
+    type: Number,
+    default: 0,
+  },
+  uploadedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  },
+  uploadedAt: {
+    type: Date,
+    default: Date.now,
+  },
+}, { _id: true });
+
+const taskLabelSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  color: {
+    type: String,
+    default: '#3b82f6',
+  },
+}, { _id: false });
+
 const taskSchema = new mongoose.Schema({
 
   title: {
@@ -45,6 +86,26 @@ const taskSchema = new mongoose.Schema({
     trim: true,
   },
   description: String,
+  spaceId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'TaskSpace',
+    index: true,
+  },
+  issueKey: {
+    type: String,
+    trim: true,
+    uppercase: true,
+    unique: true,
+    sparse: true,
+  },
+  columnId: {
+    type: mongoose.Schema.Types.ObjectId,
+    index: true,
+  },
+  boardOrder: {
+    type: Number,
+    default: 0,
+  },
   scope: {
     type: String,
     enum: ['project', 'office'],
@@ -83,6 +144,10 @@ const taskSchema = new mongoose.Schema({
     ref: 'User',
     index: true,
   },
+  assignees: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+  }],
   assignedBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -100,6 +165,29 @@ const taskSchema = new mongoose.Schema({
     default: 'normal',
     index: true,
   },
+  storyPoints: {
+    type: Number,
+    min: 0,
+    default: 0,
+  },
+  sprintId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Sprint',
+    default: null,
+    index: true,
+  },
+  labels: {
+    type: [taskLabelSchema],
+    default: [],
+  },
+  attachments: {
+    type: [attachmentSchema],
+    default: [],
+  },
+  commentCount: {
+    type: Number,
+    default: 0,
+  },
   progress: {
     type: Number,
     min: 0,
@@ -107,6 +195,7 @@ const taskSchema = new mongoose.Schema({
     default: 0,
   },
   subtasks: [subtaskSchema],
+  startDate: Date,
   dueDate: Date,
   completedAt: Date,
   completionEvidence: completionEvidenceSchema,
@@ -123,6 +212,15 @@ const taskSchema = new mongoose.Schema({
 
 taskSchema.pre('save', function(next) {
   this.updatedAt = new Date();
+  // Keep assignedTo and assignees synced for backward compatibility
+  if (Array.isArray(this.assignees) && this.assignees.length > 0) {
+    const first = this.assignees[0];
+    if (!this.assignedTo || this.assignedTo.toString() !== first.toString()) {
+      this.assignedTo = first;
+    }
+  } else if (this.assignedTo && (!this.assignees || this.assignees.length === 0)) {
+    this.assignees = [this.assignedTo];
+  }
   if (this.status === 'completed' && !this.completedAt) {
     this.completedAt = new Date();
   }
@@ -137,7 +235,10 @@ taskSchema.pre('findOneAndUpdate', function(next) {
 // Indexes for querying tasks efficiently across office and project workflows
 taskSchema.index({ scope: 1, status: 1, dueDate: 1 });
 taskSchema.index({ assignedTo: 1, status: 1, dueDate: 1 });
+taskSchema.index({ assignees: 1, status: 1 });
 taskSchema.index({ projectId: 1, status: 1 });
 taskSchema.index({ department: 1, status: 1 });
+taskSchema.index({ spaceId: 1, columnId: 1, boardOrder: 1 });
+taskSchema.index({ spaceId: 1, sprintId: 1, boardOrder: 1 });
 
 module.exports = mongoose.model('Task', taskSchema);

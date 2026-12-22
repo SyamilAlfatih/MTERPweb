@@ -9,45 +9,9 @@ import { completeTaskWithEvidence } from '../../api/api';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatDate as formatWIBDate } from '../../utils/date';
+import { TaskData, Subtask, CompletionEvidence } from '../../types/tasks';
 
-export interface CompletionEvidence {
-  photoUrl: string;
-  photos?: string[];
-  notes?: string;
-  submittedBy?: {
-    _id: string;
-    fullName: string;
-    role?: string;
-  };
-  submittedAt?: string;
-}
-
-export interface Subtask {
-  _id?: string;
-  title: string;
-  isCompleted: boolean;
-  completedAt?: string;
-}
-
-export interface TaskData {
-  _id: string;
-  title: string;
-  description?: string;
-  scope: 'office' | 'project';
-  department?: string;
-  officeLocation?: string;
-  projectId: { _id: string; nama: string; lokasi: string } | null;
-  assignedTo: { _id: string; fullName: string; role: string; position?: string } | null;
-  assignedBy: { fullName: string } | null;
-  status: 'pending' | 'in_progress' | 'completed' | 'cancelled';
-  priority: 'low' | 'normal' | 'high' | 'urgent';
-  progress?: number;
-  subtasks?: Subtask[];
-  dueDate?: string;
-  workItemId?: string;
-  completedAt?: string;
-  completionEvidence?: CompletionEvidence;
-}
+export type { TaskData, Subtask, CompletionEvidence };
 
 interface TaskCompletionModalProps {
   task: TaskData | null;

@@ -28,6 +28,10 @@ const ToolMovement = require('./ToolMovement');
 const PPEUsage = require('./PPEUsage');
 const PPEItem = require('./PPEItem');
 const AuditLog = require('./AuditLog');
+const TaskSpace = require('./TaskSpace');
+const Sprint = require('./Sprint');
+const TaskComment = require('./TaskComment');
+const TaskActivity = require('./TaskActivity');
 
 module.exports = {
   User,
@@ -60,4 +64,8 @@ module.exports = {
   PPEUsage,
   PPEItem,
   AuditLog,
+  TaskSpace,
+  Sprint,
+  TaskComment,
+  TaskActivity,
 };

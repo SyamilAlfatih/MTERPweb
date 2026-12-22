@@ -19,6 +19,8 @@ const warehouseRoutes = require('./warehouses');
 const ppeUsageRoutes = require('./ppeUsage');
 const ppeItemRoutes = require('./ppeItems');
 const auditLogRoutes = require('./auditLogs');
+const taskSpaceRoutes = require('./taskSpaces');
+const sprintRoutes = require('./sprints');
 
 module.exports = {
   authRoutes,
@@ -42,4 +44,6 @@ module.exports = {
   ppeUsageRoutes,
   ppeItemRoutes,
   auditLogRoutes,
+  taskSpaceRoutes,
+  sprintRoutes,
 };

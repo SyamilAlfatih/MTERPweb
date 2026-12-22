@@ -40,6 +40,8 @@ const {
   ppeUsageRoutes,
   ppeItemRoutes,
   auditLogRoutes,
+  taskSpaceRoutes,
+  sprintRoutes,
 } = require('./routes');
 const updatesRoutes = require('./routes/updates');
 const dashboardRoutes = require('./routes/dashboard');
@@ -140,6 +142,8 @@ app.use('/api/tools', toolRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/kasbon', kasbonRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/task-spaces', taskSpaceRoutes);
+app.use('/api/sprints', sprintRoutes);
 app.use('/api/slipgaji', slipGajiRoutes);
 app.use('/api/updates', updatesRoutes);
 app.use('/api/dashboard', dashboardRoutes);
