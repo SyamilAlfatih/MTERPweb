@@ -636,11 +636,11 @@ export default function Tasks() {
       {/* Create Task Modal */}
       {showCreateModal && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-[1000] p-4"
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center z-[1000] p-0 sm:p-4 animate-sheet-fade"
           onClick={() => setShowCreateModal(false)}
         >
           <div
-            className="bg-bg-white border border-border-light rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+            className="bg-bg-white border-t sm:border border-border-light rounded-t-3xl sm:rounded-2xl shadow-2xl w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto animate-sheet-up sm:animate-modal-in pb-[var(--safe-bottom)] sm:pb-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-border-light">

@@ -19,6 +19,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
+  const [selectedDay, setSelectedDay] = useState<number | null>(() => new Date().getDate());
 
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
@@ -90,15 +91,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       <div className="grid grid-cols-7">
         {cells.map((day, idx) => {
           const dayTasks = day ? tasksForDay(day) : [];
+          const isSelected = day !== null && selectedDay === day;
           return (
             <div
               key={idx}
-              className={`min-h-[108px] p-1.5 border-r border-b border-border-light/70 flex flex-col gap-1 ${
-                day ? 'bg-bg-white' : 'bg-bg-secondary/25'
-              }`}
+              onClick={() => { if (day) setSelectedDay(day); }}
+              className={`min-h-[68px] sm:min-h-[108px] p-1 sm:p-1.5 border-r border-b border-border-light/70 flex flex-col gap-1 transition-colors ${
+                day ? 'bg-bg-white cursor-pointer sm:cursor-default' : 'bg-bg-secondary/25'
+              } ${isSelected ? 'ring-1 ring-inset ring-primary/40 bg-primary/[0.03] sm:ring-0 sm:bg-bg-white' : ''}`}
             >
               {day && (
-                <div className="flex items-center justify-between px-1">
+                <div className="flex items-center justify-between px-0.5 sm:px-1">
                   <span
                     className={`text-[11px] font-mono font-bold w-6 h-6 flex items-center justify-center rounded-full ${
                       isToday(day) ? 'bg-primary text-white' : 'text-text-secondary'
@@ -107,11 +110,32 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     {day}
                   </span>
                   {dayTasks.length > 0 && (
-                    <span className="text-[10px] font-mono text-text-muted">{dayTasks.length}</span>
+                    <span className="hidden sm:inline text-[10px] font-mono text-text-muted">{dayTasks.length}</span>
                   )}
                 </div>
               )}
-              <div className="flex flex-col gap-1 overflow-y-auto max-h-[80px]">
+
+              {/* Mobile dots (<sm) */}
+              {day && dayTasks.length > 0 && (
+                <div className="flex sm:hidden flex-wrap gap-1 px-1 pt-0.5">
+                  {dayTasks.slice(0, 4).map(task => {
+                    const col = getTaskColumn(task, activeSpace);
+                    return (
+                      <span
+                        key={task._id}
+                        className="w-2 h-2 rounded-full"
+                        style={{ backgroundColor: col?.color || '#3b82f6' }}
+                      />
+                    );
+                  })}
+                  {dayTasks.length > 4 && (
+                    <span className="text-[9px] font-mono text-text-muted leading-none">+{dayTasks.length - 4}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Desktop task chips (sm+) */}
+              <div className="hidden sm:flex flex-col gap-1 overflow-y-auto max-h-[80px]">
                 {dayTasks.slice(0, 4).map(task => {
                   const col = getTaskColumn(task, activeSpace);
                   const isOverdue = task.status !== 'completed' && new Date(task.dueDate!).getTime() < Date.now();
@@ -120,7 +144,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       key={task._id}
                       type="button"
                       onClick={() => onTaskClick(task)}
-                      className="text-left px-1.5 py-1 rounded-md text-[10px] font-semibold truncate cursor-pointer transition-opacity hover:opacity-85 flex items-center gap-1 border"
+                      className="pressable text-left px-1.5 py-1 rounded-md text-[10px] font-semibold truncate cursor-pointer flex items-center gap-1 border"
                       style={{
                         backgroundColor: `${col?.color || '#3b82f6'}18`,
                         borderColor: `${col?.color || '#3b82f6'}40`,
@@ -143,6 +167,45 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           );
         })}
       </div>
+
+      {/* Mobile Selected-Day Agenda (<sm) */}
+      {selectedDay && (
+        <div className="sm:hidden border-t border-border-light bg-bg-secondary/30 p-3 flex flex-col gap-2">
+          <div className="text-xs font-extrabold text-text-primary">
+            {selectedDay} {monthLabel}
+          </div>
+          {tasksForDay(selectedDay).length === 0 ? (
+            <span className="text-xs text-text-muted italic">Tidak ada tenggat pada tanggal ini.</span>
+          ) : (
+            <div className="flex flex-col gap-1.5">
+              {tasksForDay(selectedDay).map(task => {
+                const col = getTaskColumn(task, activeSpace);
+                return (
+                  <button
+                    key={task._id}
+                    type="button"
+                    onClick={() => onTaskClick(task)}
+                    className="pressable flex items-center justify-between gap-2 p-2.5 rounded-xl bg-bg-white border border-border-light text-left cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-text-primary truncate">{task.title}</div>
+                      {task.issueKey && (
+                        <div className="text-[10px] font-mono text-text-muted">{task.issueKey}</div>
+                      )}
+                    </div>
+                    <span
+                      className="px-2 py-0.5 rounded-md text-[10px] font-bold text-white shrink-0"
+                      style={{ backgroundColor: col?.color || '#3b82f6' }}
+                    >
+                      {col?.name || task.status}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Unscheduled bar */}
       {unscheduled.length > 0 && (

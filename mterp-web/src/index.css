@@ -559,9 +559,19 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
 .animate-toast-in { animation: toast-in 180ms var(--ease-out) both; }
 .animate-sheet-up { animation: sheet-up 260ms var(--ease-drawer) both; }
 .animate-sheet-fade { animation: sheet-fade 200ms var(--ease-out) both; }
+.animate-drawer-in { animation: drawer-in 260ms var(--ease-drawer) both; }
+.animate-modal-in { animation: modal-in 200ms var(--ease-out) both; }
+.pressable { transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.pressable:active { transform: scale(0.97); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-toast-in, .animate-sheet-up, .animate-sheet-fade { animation: none !important; }
+  .animate-toast-in, .animate-sheet-up, .animate-sheet-fade, .animate-drawer-in, .animate-modal-in { animation: none !important; }
+  .pressable { transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+  .pressable:active { transform: none; }
 }

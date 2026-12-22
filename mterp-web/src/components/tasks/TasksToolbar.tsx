@@ -155,9 +155,9 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
       </div>
 
       {/* Bottom Row: View Switcher + Filters */}
-      <div className="flex items-center justify-between gap-2.5 flex-wrap pt-2 border-t border-border-light">
-        {/* View tabs */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-bg-secondary border border-border-light">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-border-light">
+        {/* View tabs: full-width equal grid on mobile, inline pill on sm+ */}
+        <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-bg-secondary border border-border-light w-full sm:w-auto shrink-0">
           {VIEW_TABS.map(tab => {
             const Icon = tab.icon;
             const active = viewMode === tab.id;
@@ -166,22 +166,22 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onViewModeChange(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                className={`pressable inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                   active
                     ? 'bg-bg-white text-text-primary shadow-xs'
-                    : 'text-text-muted hover:text-text-primary'
+                    : 'text-text-muted [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary'
                 }`}
               >
                 <Icon size={14} />
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Search & Filters */}
-        <div className="flex items-center gap-2 flex-wrap flex-1 justify-end min-w-[240px]">
-          <div className="relative flex-1 min-w-[160px] max-w-[260px]">
+        {/* Search & Filters: horizontally scrollable single row on mobile */}
+        <div className="flex items-center gap-2 flex-nowrap sm:flex-wrap flex-1 sm:justify-end overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 touch-pan-x">
+          <div className="relative flex-1 min-w-[165px] max-w-[260px] shrink-0 sm:shrink">
             <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
             <input
               type="text"
@@ -196,7 +196,7 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
             <select
               value={groupBy}
               onChange={(e) => onGroupByChange(e.target.value as ListGroupBy)}
-              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary"
+              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary shrink-0"
               title="Kelompokkan daftar"
             >
               <option value="column">Grup: Status</option>
@@ -210,7 +210,7 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
             <select
               value={sprintFilter}
               onChange={(e) => onSprintFilterChange(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary"
+              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary shrink-0"
             >
               <option value="all">Semua Sprint</option>
               <option value="backlog">Backlog saja</option>
@@ -225,7 +225,7 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
           <select
             value={priorityFilter}
             onChange={(e) => onPriorityFilterChange(e.target.value as TaskPriority | 'all')}
-            className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary"
+            className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary shrink-0"
           >
             <option value="all">Semua Prioritas</option>
             <option value="urgent">Urgent</option>
@@ -238,7 +238,7 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
             <select
               value={assigneeFilter}
               onChange={(e) => onAssigneeFilterChange(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary max-w-[150px]"
+              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary max-w-[150px] shrink-0"
             >
               <option value="all">Semua Orang</option>
               <option value="unassigned">Belum Ditugaskan</option>
@@ -252,7 +252,7 @@ export const TasksToolbar: React.FC<TasksToolbarProps> = ({
             <select
               value={labelFilter}
               onChange={(e) => onLabelFilterChange(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary max-w-[130px]"
+              className="px-2.5 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/60 text-text-primary focus:outline-none focus:border-primary max-w-[130px] shrink-0"
             >
               <option value="all">Semua Label</option>
               {spaceLabels.map(l => (

@@ -107,14 +107,14 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-[1100] p-4"
+      className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center z-[1100] p-0 sm:p-4 animate-sheet-fade"
       onClick={onClose}
     >
       <div
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        className="bg-bg-white border border-border-light rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden"
+        className="bg-bg-white border-t sm:border border-border-light rounded-t-3xl sm:rounded-2xl shadow-2xl w-full sm:max-w-lg max-h-[90dvh] flex flex-col overflow-hidden animate-sheet-up sm:animate-modal-in pb-[var(--safe-bottom)] sm:pb-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

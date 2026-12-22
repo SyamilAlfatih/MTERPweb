@@ -133,7 +133,7 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
     <div className="flex flex-col gap-3">
       {/* Bulk Action Bar */}
       {canManage && selectedIds.length > 0 && (
-        <div className="sticky top-2 z-20 flex items-center justify-between gap-3 flex-wrap px-4 py-2.5 rounded-2xl bg-slate-900 text-white shadow-lg">
+        <div className="fixed sm:sticky bottom-[calc(4.5rem+var(--safe-bottom))] sm:bottom-auto left-3 right-3 sm:left-auto sm:right-auto sm:top-2 z-30 flex items-center justify-between gap-3 flex-wrap px-4 py-2.5 rounded-2xl bg-slate-900 text-white shadow-lg animate-toast-in">
           <span className="text-xs font-bold">
             {selectedIds.length} tugas dipilih
           </span>
@@ -256,7 +256,112 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
             </div>
 
             {!collapsed && (
-              <div className="overflow-x-auto">
+              <div>
+                {/* Mobile stacked rows (<md) — no horizontal scrolling needed */}
+                <div className="flex flex-col divide-y divide-border-light/70 md:hidden">
+                  {group.tasks.map(task => {
+                    const col = getTaskColumn(task, activeSpace);
+                    const assignees = getTaskAssignees(task);
+                    const isDone = task.status === 'completed';
+                    const isOverdue = !isDone && task.dueDate && new Date(task.dueDate).getTime() < Date.now();
+                    const selected = selectedIds.includes(task._id);
+
+                    return (
+                      <div
+                        key={`mob-${task._id}`}
+                        className={`p-3 flex flex-col gap-2 ${selected ? 'bg-primary/5' : ''}`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          {canManage && (
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              onChange={() => onToggleSelect(task._id)}
+                              className="mt-1 rounded border-border-medium cursor-pointer shrink-0"
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onTaskClick(task)}
+                            className="flex-1 min-w-0 text-left cursor-pointer"
+                          >
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-text-muted">
+                              {task.issueKey && <span className="font-bold">{task.issueKey}</span>}
+                              {task.completionEvidence?.photoUrl && (
+                                <Camera size={11} className="text-emerald-600 shrink-0" />
+                              )}
+                              {(task.storyPoints || 0) > 0 && (
+                                <span className="ml-auto px-1.5 py-0.2 rounded bg-bg-secondary border border-border-light text-[10px]">
+                                  {task.storyPoints} pt
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-sm font-semibold text-text-primary leading-snug mt-0.5">
+                              {task.title}
+                            </div>
+                          </button>
+                          {onShareWhatsApp && (
+                            <button
+                              type="button"
+                              onClick={() => onShareWhatsApp([task])}
+                              className="pressable p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-500/10 shrink-0 cursor-pointer"
+                              title="Kirim ke WhatsApp"
+                            >
+                              <MessageCircle size={16} />
+                            </button>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 flex-wrap pl-0.5">
+                          <select
+                            value={activeSpace ? String(col?._id || '') : (col?.category || 'todo')}
+                            onChange={(e) => {
+                              const target = columns.find(c =>
+                                activeSpace ? String(c._id) === e.target.value : c.category === e.target.value
+                              );
+                              if (target) onMoveTask(task, target);
+                            }}
+                            className="px-2 py-1 text-xs font-semibold rounded-lg border border-border-light bg-bg-white text-text-primary"
+                          >
+                            {columns.map(c => (
+                              <option key={String(c._id || c.key)} value={String(activeSpace ? (c._id || c.key) : c.category)}>
+                                {c.name}
+                              </option>
+                            ))}
+                          </select>
+
+                          {task.dueDate && (
+                            <span className={`inline-flex items-center gap-1 text-xs font-mono ${isOverdue ? 'text-rose-600 font-bold' : 'text-text-muted'}`}>
+                              {isOverdue ? <AlertTriangle size={11} /> : <Calendar size={11} />}
+                              {formatWIBDate(task.dueDate, { day: 'numeric', month: 'short' })}
+                            </span>
+                          )}
+
+                          {assignees.length > 0 && (
+                            <div className="flex -space-x-1.5 ml-auto">
+                              {assignees.slice(0, 3).map(u => (
+                                <span
+                                  key={u._id}
+                                  className="w-6 h-6 rounded-full bg-primary/15 text-primary border border-bg-white text-[10px] font-bold flex items-center justify-center uppercase"
+                                >
+                                  {(u.fullName || '?').slice(0, 1)}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {group.tasks.length === 0 && (
+                    <div className="px-4 py-3 text-xs text-text-muted italic">
+                      Tidak ada tugas di grup ini.
+                    </div>
+                  )}
+                </div>
+
+                {/* Desktop dense table (md+) */}
+                <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-xs border-collapse">
                   <tbody>
                     {group.tasks.map(task => {
@@ -420,6 +525,7 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                     )}
                   </tbody>
                 </table>
+                </div>
 
                 {/* Inline quick create */}
                 {canManage && (!group.column || group.column.category !== 'done') && (

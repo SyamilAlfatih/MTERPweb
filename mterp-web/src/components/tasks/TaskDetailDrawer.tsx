@@ -188,9 +188,12 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[950] flex justify-end bg-black/40 backdrop-blur-xs" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[950] flex items-end sm:items-stretch justify-end bg-black/40 backdrop-blur-xs animate-sheet-fade"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-2xl bg-bg-white h-full shadow-2xl border-l border-border-light flex flex-col overflow-hidden"
+        className="w-full sm:max-w-2xl bg-bg-white h-[92dvh] sm:h-full rounded-t-3xl sm:rounded-none shadow-2xl border-t sm:border-t-0 sm:border-l border-border-light flex flex-col overflow-hidden animate-sheet-up sm:animate-drawer-in pb-[var(--safe-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}

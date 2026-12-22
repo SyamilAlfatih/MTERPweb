@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Layers,
   User,
@@ -8,6 +8,8 @@ import {
   Zap,
   ChevronLeft,
   ChevronRight,
+  Menu,
+  X,
 } from 'lucide-react';
 import { TaskSpace } from '../../types/tasks';
 
@@ -36,73 +38,26 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
   collapsed,
   onToggleCollapse,
 }) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const projectSpaces = spaces.filter(s => s.scope === 'project');
   const officeSpaces = spaces.filter(s => s.scope === 'office');
 
-  if (collapsed) {
-    return (
-      <aside className="hidden lg:flex flex-col items-center gap-2 py-3 px-1.5 w-12 shrink-0 bg-bg-white border border-border-light rounded-2xl h-fit sticky top-4">
-        <button
-          type="button"
-          onClick={onToggleCollapse}
-          className="p-2 rounded-xl text-text-muted hover:text-text-primary hover:bg-bg-secondary cursor-pointer transition-colors"
-          title="Tampilkan sidebar Spaces"
-        >
-          <ChevronRight size={16} />
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSpace('all')}
-          className={`p-2 rounded-xl cursor-pointer transition-colors ${
-            selectedSpace === 'all'
-              ? 'bg-primary text-white'
-              : 'text-text-secondary hover:bg-bg-secondary'
-          }`}
-          title={`Semua Tugas (${totalTasks})`}
-        >
-          <Layers size={16} />
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSpace('my')}
-          className={`p-2 rounded-xl cursor-pointer transition-colors ${
-            selectedSpace === 'my'
-              ? 'bg-primary text-white'
-              : 'text-text-secondary hover:bg-bg-secondary'
-          }`}
-          title={`Tugas Saya (${myTasksCount})`}
-        >
-          <User size={16} />
-        </button>
-      </aside>
-    );
-  }
+  const handleSelect = (next: ActiveSpaceSelection) => {
+    onSelectSpace(next);
+    setMobileOpen(false);
+  };
 
-  return (
-    <aside className="w-full lg:w-64 shrink-0 bg-bg-white border border-border-light rounded-2xl p-3 flex flex-col gap-4 h-fit lg:sticky lg:top-4">
-      <div className="flex items-center justify-between px-1">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-text-muted">
-          Spaces
-        </span>
-        <button
-          type="button"
-          onClick={onToggleCollapse}
-          className="hidden lg:inline-flex p-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-secondary cursor-pointer transition-colors"
-          title="Ciutkan sidebar"
-        >
-          <ChevronLeft size={15} />
-        </button>
-      </div>
-
+  const renderNavList = () => (
+    <div className="flex flex-col gap-4">
       {/* Overview views */}
       <div className="flex flex-col gap-1">
         <button
           type="button"
-          onClick={() => onSelectSpace('all')}
-          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+          onClick={() => handleSelect('all')}
+          className={`pressable flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
             selectedSpace === 'all'
               ? 'bg-primary/10 text-primary'
-              : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
+              : 'text-text-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary'
           }`}
         >
           <span className="flex items-center gap-2 min-w-0">
@@ -116,11 +71,11 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
 
         <button
           type="button"
-          onClick={() => onSelectSpace('my')}
-          className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+          onClick={() => handleSelect('my')}
+          className={`pressable flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
             selectedSpace === 'my'
               ? 'bg-primary/10 text-primary'
-              : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
+              : 'text-text-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary'
           }`}
         >
           <span className="flex items-center gap-2 min-w-0">
@@ -150,16 +105,16 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
             return (
               <div
                 key={space._id}
-                className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-xl text-xs transition-colors ${
+                className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-xl text-xs transition-colors duration-150 ${
                   isActive
                     ? 'bg-primary/10 text-primary font-semibold'
-                    : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
+                    : 'text-text-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary'
                 }`}
               >
                 <button
                   type="button"
-                  onClick={() => onSelectSpace(space._id)}
-                  className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                  onClick={() => handleSelect(space._id)}
+                  className="pressable flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
                 >
                   <span className="px-1 py-0.5 rounded text-[10px] font-mono font-bold bg-bg-secondary text-text-secondary border border-border-light shrink-0">
                     {space.keyPrefix}
@@ -177,9 +132,10 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
+                        setMobileOpen(false);
                         onOpenSettings(space);
                       }}
-                      className="p-1 rounded-md opacity-0 group-hover:opacity-100 text-text-muted hover:text-text-primary hover:bg-bg-white cursor-pointer transition-opacity"
+                      className="p-1 rounded-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 text-text-muted hover:text-text-primary hover:bg-bg-white cursor-pointer transition-opacity duration-150"
                       title="Atur kolom & label"
                     >
                       <Settings2 size={12} />
@@ -207,16 +163,16 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
             return (
               <div
                 key={space._id}
-                className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-xl text-xs transition-colors ${
+                className={`group flex items-center justify-between gap-1 px-2 py-1.5 rounded-xl text-xs transition-colors duration-150 ${
                   isActive
                     ? 'bg-primary/10 text-primary font-semibold'
-                    : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
+                    : 'text-text-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-text-primary'
                 }`}
               >
                 <button
                   type="button"
-                  onClick={() => onSelectSpace(space._id)}
-                  className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                  onClick={() => handleSelect(space._id)}
+                  className="pressable flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
                 >
                   <span className="px-1 py-0.5 rounded text-[10px] font-mono font-bold bg-bg-secondary text-text-secondary border border-border-light shrink-0">
                     {space.keyPrefix}
@@ -234,9 +190,10 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
+                        setMobileOpen(false);
                         onOpenSettings(space);
                       }}
-                      className="p-1 rounded-md opacity-0 group-hover:opacity-100 text-text-muted hover:text-text-primary hover:bg-bg-white cursor-pointer transition-opacity"
+                      className="p-1 rounded-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 text-text-muted hover:text-text-primary hover:bg-bg-white cursor-pointer transition-opacity duration-150"
                       title="Atur kolom & label"
                     >
                       <Settings2 size={12} />
@@ -251,6 +208,150 @@ export const SpaceSidebar: React.FC<SpaceSidebarProps> = ({
           })}
         </div>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Mobile (<lg): Compact single-row horizontal chip bar + drawer trigger */}
+      <div className="flex lg:hidden items-center gap-1.5 w-full overflow-x-auto no-scrollbar pb-0.5 touch-pan-x">
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="pressable inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bg-white border border-border-light text-xs font-bold text-text-primary shrink-0 cursor-pointer"
+        >
+          <Menu size={14} />
+          <span>Spaces</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleSelect('all')}
+          className={`pressable inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer border ${
+            selectedSpace === 'all'
+              ? 'bg-primary text-white border-primary'
+              : 'bg-bg-white text-text-secondary border-border-light'
+          }`}
+        >
+          <span>Semua</span>
+          <span className="font-mono text-[10px] opacity-80">{totalTasks}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleSelect('my')}
+          className={`pressable inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer border ${
+            selectedSpace === 'my'
+              ? 'bg-primary text-white border-primary'
+              : 'bg-bg-white text-text-secondary border-border-light'
+          }`}
+        >
+          <span>Saya</span>
+          <span className="font-mono text-[10px] opacity-80">{myTasksCount}</span>
+        </button>
+
+        {spaces.map(space => {
+          const isActive = selectedSpace === space._id;
+          return (
+            <button
+              key={space._id}
+              type="button"
+              onClick={() => handleSelect(space._id)}
+              className={`pressable inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer border ${
+                isActive
+                  ? 'bg-primary text-white border-primary'
+                  : 'bg-bg-white text-text-secondary border-border-light'
+              }`}
+            >
+              <span className="font-mono text-[10px] opacity-80">{space.keyPrefix}</span>
+              <span className="max-w-[120px] truncate">
+                {space.scope === 'office' ? (space.department || space.name) : space.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Mobile Spaces bottom sheet / drawer */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-[1050] bg-black/45 backdrop-blur-xs flex items-end sm:items-center sm:justify-center animate-sheet-fade lg:hidden"
+          onClick={() => setMobileOpen(false)}
+        >
+          <div
+            className="w-full sm:max-w-md max-h-[82vh] bg-bg-white border-t sm:border border-border-light rounded-t-3xl sm:rounded-2xl p-4 pb-[max(1rem,var(--safe-bottom))] overflow-y-auto animate-sheet-up flex flex-col gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2 border-b border-border-light">
+              <span className="text-sm font-extrabold text-text-primary">Pilih Space</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="pressable p-1.5 rounded-lg text-text-muted hover:text-text-primary cursor-pointer"
+                aria-label="Tutup"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            {renderNavList()}
+          </div>
+        </div>
+      )}
+
+      {/* Desktop (lg+): Sticky collapsible left rail */}
+      {collapsed ? (
+        <aside className="hidden lg:flex flex-col items-center gap-2 py-3 px-1.5 w-12 shrink-0 bg-bg-white border border-border-light rounded-2xl h-fit sticky top-4">
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            className="pressable p-2 rounded-xl text-text-muted hover:text-text-primary hover:bg-bg-secondary cursor-pointer"
+            title="Tampilkan sidebar Spaces"
+          >
+            <ChevronRight size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelect('all')}
+            className={`pressable p-2 rounded-xl cursor-pointer ${
+              selectedSpace === 'all'
+                ? 'bg-primary text-white'
+                : 'text-text-secondary hover:bg-bg-secondary'
+            }`}
+            title={`Semua Tugas (${totalTasks})`}
+          >
+            <Layers size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelect('my')}
+            className={`pressable p-2 rounded-xl cursor-pointer ${
+              selectedSpace === 'my'
+                ? 'bg-primary text-white'
+                : 'text-text-secondary hover:bg-bg-secondary'
+            }`}
+            title={`Tugas Saya (${myTasksCount})`}
+          >
+            <User size={16} />
+          </button>
+        </aside>
+      ) : (
+        <aside className="hidden lg:flex w-64 shrink-0 bg-bg-white border border-border-light rounded-2xl p-3 flex-col gap-3 h-fit sticky top-4">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-text-muted">
+              Spaces
+            </span>
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              className="pressable inline-flex p-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-secondary cursor-pointer"
+              title="Ciutkan sidebar"
+            >
+              <ChevronLeft size={15} />
+            </button>
+          </div>
+          {renderNavList()}
+        </aside>
+      )}
+    </>
   );
 };

@@ -76,7 +76,7 @@ function TaskCardContent({
   return (
     <div
       onClick={onClick}
-      className="bg-bg-white border border-border-light rounded-xl p-3 shadow-2xs hover:shadow-md hover:border-border-medium transition-[box-shadow,border-color,transform] duration-150 cursor-pointer flex flex-col gap-2"
+      className="pressable bg-bg-white border border-border-light rounded-xl p-3 shadow-2xs [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md [@media(hover:hover)_and_(pointer:fine)]:hover:border-border-medium cursor-pointer flex flex-col gap-2"
     >
       {/* Top row: Issue key + Priority + Story Points */}
       <div className="flex items-center justify-between gap-2">
@@ -269,7 +269,7 @@ function DroppableColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`w-[285px] shrink-0 rounded-2xl border p-2.5 flex flex-col gap-2.5 min-h-[420px] transition-colors ${
+      className={`w-[82vw] max-w-[300px] sm:w-[285px] snap-start shrink-0 rounded-2xl border p-2.5 flex flex-col gap-2.5 min-h-[340px] sm:min-h-[420px] transition-[background-color,border-color] duration-150 ${
         isOver
           ? 'bg-primary/5 border-primary/40'
           : 'bg-bg-secondary/50 border-border-light'
@@ -446,7 +446,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
-      <div className="flex gap-3 overflow-x-auto pb-4 items-start">
+      <div className="flex gap-3 overflow-x-auto pb-4 items-start snap-x snap-mandatory sm:snap-none scroll-px-3 overscroll-x-contain touch-pan-x">
         {columns.map(column => (
           <DroppableColumn
             key={String(column._id || column.key)}
