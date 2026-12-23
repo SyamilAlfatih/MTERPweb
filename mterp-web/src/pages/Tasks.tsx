@@ -5,6 +5,7 @@ import api, { sendTaskReminder } from '../api/api';
 import {
   bulkUpdateTasks,
   createTask,
+  createTaskSubtask,
   deleteTask,
   getSprints,
   getTaskSpaces,
@@ -105,6 +106,8 @@ export default function Tasks() {
     dueDate: '',
     assignees: [] as string[],
   });
+  const [initialSubtasks, setInitialSubtasks] = useState<string[]>([]);
+  const [newInitialSubtask, setNewInitialSubtask] = useState('');
 
   const canManage = Boolean(user?.role && TASK_MANAGE_ROLES.includes(user.role));
 
@@ -238,7 +241,7 @@ export default function Tasks() {
   };
 
   const handleMoveTask = async (task: TaskData, targetCol: TaskColumn) => {
-    if (targetCol.category === 'done' && !task.completionEvidence?.photoUrl) {
+    if (targetCol.category === 'done' && !task.parentTaskId && !task.completionEvidence?.photoUrl) {
       setCompletingTask(task);
       return;
     }
@@ -363,6 +366,8 @@ export default function Tasks() {
       dueDate: '',
       assignees: [],
     });
+    setInitialSubtasks([]);
+    setNewInitialSubtask('');
     setShowCreateModal(true);
   };
 
@@ -384,9 +389,20 @@ export default function Tasks() {
         projectId: formData.scope === 'project' ? formData.projectId : undefined,
         department: formData.scope === 'office' ? formData.department : undefined,
       });
-      setTasks(prev => [created, ...prev]);
+      let finalTask = created;
+      if (initialSubtasks.length > 0) {
+        for (const subTitle of initialSubtasks) {
+          const { parentStats } = await createTaskSubtask(created._id, { title: subTitle });
+          if (parentStats) {
+            finalTask = { ...finalTask, ...parentStats };
+          }
+        }
+      }
+      setTasks(prev => [finalTask, ...prev]);
+      setInitialSubtasks([]);
+      setNewInitialSubtask('');
       setShowCreateModal(false);
-      setAnnouncement(`Tugas baru "${created.title}" berhasil dibuat.`);
+      setAnnouncement(`Tugas baru "${finalTask.title}" berhasil dibuat.`);
       if (activeSpaceObj) refreshSprints(activeSpaceObj._id);
     } catch (err: any) {
       notify(err.response?.data?.msg || 'Gagal membuat tugas.');
@@ -598,6 +614,10 @@ export default function Tasks() {
         onSendReminder={handleSendReminder}
         onTaskReplaced={replaceTask}
         onShareWhatsApp={(t) => setWhatsappShareTasks([t])}
+        onOpenTask={(t) => setActiveTask(t)}
+        onParentStatsChanged={(parentId, stats) => {
+          setTasks(prev => prev.map(t => (t._id === parentId ? { ...t, ...stats } : t)));
+        }}
       />
 
       {/* Board Settings Modal */}
@@ -801,6 +821,53 @@ export default function Tasks() {
                     );
                   })}
                 </div>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span className="font-bold text-text-secondary">Subtugas Awal (opsional)</span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newInitialSubtask}
+                    onChange={(e) => setNewInitialSubtask(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && newInitialSubtask.trim()) {
+                        e.preventDefault();
+                        setInitialSubtasks(prev => [...prev, newInitialSubtask.trim()]);
+                        setNewInitialSubtask('');
+                      }
+                    }}
+                    placeholder="Ketik subtugas lalu Enter..."
+                    className="flex-1 px-3 py-1.5 rounded-xl border border-border-light bg-bg-secondary/40 text-text-primary font-normal"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (newInitialSubtask.trim()) {
+                        setInitialSubtasks(prev => [...prev, newInitialSubtask.trim()]);
+                        setNewInitialSubtask('');
+                      }
+                    }}
+                    className="pressable px-2.5 py-1.5 rounded-xl bg-bg-secondary border border-border-light font-semibold cursor-pointer"
+                  >
+                    <Plus size={14} />
+                  </button>
+                </div>
+                {initialSubtasks.length > 0 && (
+                  <div className="flex flex-col gap-1">
+                    {initialSubtasks.map((st, idx) => (
+                      <div key={idx} className="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-bg-secondary/40 text-[11px]">
+                        <span className="truncate">{st}</span>
+                        <button
+                          type="button"
+                          onClick={() => setInitialSubtasks(prev => prev.filter((_, i) => i !== idx))}
+                          className="text-text-muted hover:text-rose-600 cursor-pointer"
+                        >
+                          <X size={12} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

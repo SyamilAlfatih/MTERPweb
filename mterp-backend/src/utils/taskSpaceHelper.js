@@ -183,7 +183,10 @@ async function computeSprintMetrics(sprintId) {
     (space?.columns || []).filter(c => c.category === 'cancelled').map(c => String(c._id))
   );
 
-  const tasks = await Task.find({ sprintId }).select('storyPoints status columnId').lean();
+  const tasks = await Task.find({
+    sprintId,
+    $or: [{ parentTaskId: null }, { parentTaskId: { $exists: false } }],
+  }).select('storyPoints status columnId').lean();
 
   let totalScopePoints = 0;
   let completedPoints = 0;
@@ -251,6 +254,33 @@ async function recordSprintSnapshot(sprintId) {
   }
 }
 
+async function recomputeParentTaskStats(parentTaskId) {
+  if (!parentTaskId) return null;
+  const parent = await Task.findById(parentTaskId);
+  if (!parent) return null;
+
+  const [childTaskCount, childTaskDoneCount] = await Promise.all([
+    Task.countDocuments({ parentTaskId }),
+    Task.countDocuments({ parentTaskId, status: 'completed' }),
+  ]);
+
+  parent.childTaskCount = childTaskCount;
+  parent.childTaskDoneCount = childTaskDoneCount;
+
+  if (parent.status === 'completed') {
+    parent.progress = 100;
+  } else if (childTaskCount > 0) {
+    parent.progress = Math.min(99, Math.round((childTaskDoneCount / childTaskCount) * 100));
+  }
+
+  await parent.save();
+  return {
+    childTaskCount,
+    childTaskDoneCount,
+    progress: parent.progress,
+  };
+}
+
 module.exports = {
   CATEGORY_TO_LEGACY_STATUS,
   LEGACY_STATUS_TO_CATEGORY,
@@ -263,5 +293,6 @@ module.exports = {
   logTaskActivity,
   computeSprintMetrics,
   recordSprintSnapshot,
+  recomputeParentTaskStats,
   getWIBDayStart,
 };

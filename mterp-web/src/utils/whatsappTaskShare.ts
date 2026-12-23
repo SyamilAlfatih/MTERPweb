@@ -65,6 +65,9 @@ export function formatTaskWhatsAppMessage(task: TaskData, activeSpace?: TaskSpac
     assignees.length > 0
       ? `Pelaksana: ${assignees.map(u => u.fullName).join(', ')}`
       : 'Pelaksana: Belum ditugaskan',
+    (task.childTaskCount || 0) > 0
+      ? `Subtugas: ${task.childTaskDoneCount || 0}/${task.childTaskCount} selesai`
+      : null,
     subtasksTotal > 0 ? `Checklist: ${subtasksDone}/${subtasksTotal} selesai` : null,
     task.description?.trim() ? '' : null,
     task.description?.trim() ? `Catatan: ${task.description.trim()}` : null,

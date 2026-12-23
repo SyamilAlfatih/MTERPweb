@@ -27,6 +27,7 @@ import {
   AlertTriangle,
   Camera,
   MessageCircle,
+  GitBranch,
 } from 'lucide-react';
 import {
   TaskColumn,
@@ -67,6 +68,9 @@ function TaskCardContent({
   const assignees = getTaskAssignees(task);
   const subtasksTotal = task.subtasks?.length || 0;
   const subtasksDone = task.subtasks?.filter(s => s.isCompleted).length || 0;
+  const childTotal = task.childTaskCount || 0;
+  const childDone = task.childTaskDoneCount || 0;
+  const childPct = childTotal > 0 ? Math.round((childDone / childTotal) * 100) : 0;
   const priorityInfo = PRIORITY_STYLE[task.priority] || PRIORITY_STYLE.normal;
 
   const isDone = task.status === 'completed';
@@ -142,6 +146,21 @@ function TaskCardContent({
         </div>
       )}
 
+      {/* Child subtugas progress bar */}
+      {childTotal > 0 && (
+        <div className="flex items-center gap-2">
+          <div className="flex-1 h-1 rounded-full bg-bg-secondary overflow-hidden">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-[width] duration-200"
+              style={{ width: `${childPct}%` }}
+            />
+          </div>
+          <span className="text-[10px] font-mono text-text-muted shrink-0">
+            {childPct}%
+          </span>
+        </div>
+      )}
+
       {/* Meta footer */}
       <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-border-light/70">
         <div className="flex items-center gap-2 text-[11px] text-text-muted">
@@ -153,6 +172,15 @@ function TaskCardContent({
             >
               {isOverdue ? <AlertTriangle size={11} /> : <Calendar size={11} />}
               {formatWIBDate(task.dueDate, { day: 'numeric', month: 'short' })}
+            </span>
+          )}
+          {childTotal > 0 && (
+            <span
+              className="inline-flex items-center gap-0.5 font-mono text-primary font-semibold"
+              title={`${childDone}/${childTotal} subtugas selesai`}
+            >
+              <GitBranch size={11} />
+              {childDone}/{childTotal}
             </span>
           )}
           {subtasksTotal > 0 && (

@@ -188,6 +188,22 @@ const taskSchema = new mongoose.Schema({
     type: Number,
     default: 0,
   },
+  parentTaskId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Task',
+    default: null,
+    index: true,
+  },
+  childTaskCount: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
+  childTaskDoneCount: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
   progress: {
     type: Number,
     min: 0,
@@ -240,5 +256,6 @@ taskSchema.index({ projectId: 1, status: 1 });
 taskSchema.index({ department: 1, status: 1 });
 taskSchema.index({ spaceId: 1, columnId: 1, boardOrder: 1 });
 taskSchema.index({ spaceId: 1, sprintId: 1, boardOrder: 1 });
+taskSchema.index({ parentTaskId: 1, boardOrder: 1, createdAt: 1 });
 
 module.exports = mongoose.model('Task', taskSchema);

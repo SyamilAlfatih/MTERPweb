@@ -194,6 +194,9 @@ export interface TaskData {
   commentCount?: number;
   progress?: number;
   subtasks?: Subtask[];
+  parentTaskId?: string | null;
+  childTaskCount?: number;
+  childTaskDoneCount?: number;
   startDate?: string;
   dueDate?: string;
   workItemId?: string;

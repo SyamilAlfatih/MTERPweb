@@ -16,7 +16,10 @@ const {
   getColumnByCategory,
   logTaskActivity,
   recordSprintSnapshot,
+  recomputeParentTaskStats,
 } = require('../utils/taskSpaceHelper');
+
+const requiresCompletionEvidence = (task) => !task.parentTaskId;
 
 const router = express.Router();
 
@@ -84,10 +87,20 @@ router.get('/', auth, async (req, res) => {
       search,
       dueFrom,
       dueTo,
+      parentTaskId,
+      includeSubtasks,
     } = req.query;
 
     const query = {};
     const andConditions = [];
+
+    if (parentTaskId) {
+      query.parentTaskId = parentTaskId;
+    } else if (includeSubtasks !== 'true') {
+      andConditions.push({
+        $or: [{ parentTaskId: null }, { parentTaskId: { $exists: false } }],
+      });
+    }
 
     if (scope && scope !== 'all') query.scope = scope;
     if (department && department !== 'all') query.department = department;
@@ -156,10 +169,14 @@ router.get('/', auth, async (req, res) => {
 // GET /api/tasks/stats - High-level summary statistics
 router.get('/stats', auth, async (req, res) => {
   try {
-    const matchQuery = {};
+    const matchQuery = {
+      $or: [{ parentTaskId: null }, { parentTaskId: { $exists: false } }],
+    };
     if (req.query.spaceId) matchQuery.spaceId = req.query.spaceId;
     if (isFieldWorkerRole(req.user.role)) {
-      matchQuery.$or = [{ assignedTo: req.user._id }, { assignees: req.user._id }];
+      matchQuery.$and = [
+        { $or: [{ assignedTo: req.user._id }, { assignees: req.user._id }] },
+      ];
     }
 
     const now = nowWIB();
@@ -273,7 +290,7 @@ router.post('/bulk', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => 
         const space = task.spaceId ? await TaskSpace.findById(task.spaceId) : null;
         const targetCol = resolveColumn(space, columnId);
         if (targetCol) {
-          if (targetCol.category === 'done' && !task.completionEvidence?.photoUrl) {
+          if (targetCol.category === 'done' && requiresCompletionEvidence(task) && !task.completionEvidence?.photoUrl) {
             skipped.push({ taskId: task._id, issueKey: task.issueKey, reason: 'Bukti foto wajib untuk Done.' });
             continue;
           }
@@ -300,6 +317,9 @@ router.post('/bulk', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => 
       }
 
       await task.save();
+      if (task.parentTaskId) {
+        await recomputeParentTaskStats(task.parentTaskId);
+      }
       updated.push(task._id);
     }
 
@@ -491,6 +511,113 @@ router.post('/', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => {
   }
 });
 
+// GET /api/tasks/:id/subtasks - List true child subtugas for a parent task
+router.get('/:id/subtasks', auth, async (req, res) => {
+  try {
+    const parent = await Task.findById(req.params.id).select('assignedTo assignees assignedBy').lean();
+    if (!parent) {
+      return res.status(404).json({ msg: 'Tugas induk tidak ditemukan' });
+    }
+
+    const children = await populateTask(
+      Task.find({ parentTaskId: req.params.id }).sort({ boardOrder: 1, createdAt: 1 })
+    ).lean();
+
+    if (isFieldWorkerRole(req.user.role)) {
+      const assignedToParent = isUserAssigned(parent, req.user._id);
+      if (assignedToParent) return res.json(children);
+      return res.json(children.filter(c => isUserAssigned(c, req.user._id)));
+    }
+
+    res.json(children);
+  } catch (error) {
+    console.error('Get task subtasks error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/tasks/:id/subtasks - Create a 1-level child subtugas under parent task
+router.post('/:id/subtasks', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => {
+  try {
+    const parent = await Task.findById(req.params.id);
+    if (!parent) {
+      return res.status(404).json({ msg: 'Tugas induk tidak ditemukan' });
+    }
+    if (parent.parentTaskId) {
+      return res.status(400).json({
+        msg: 'Subtugas hanya mendukung 1 tingkat (tidak bisa membuat subtugas di dalam subtugas).',
+        code: 'MAX_NESTING_EXCEEDED',
+      });
+    }
+
+    const { title, description, assignedTo, assignees, priority, dueDate, storyPoints } = req.body;
+    if (!title || !title.trim()) {
+      return res.status(400).json({ msg: 'Judul subtugas wajib diisi.' });
+    }
+
+    const space = parent.spaceId
+      ? await TaskSpace.findById(parent.spaceId)
+      : await getOrCreateSpace({
+          scope: parent.scope || 'project',
+          projectId: parent.projectId,
+          department: parent.department,
+          userId: req.user._id,
+        });
+
+    const assigneeList = normalizeAssigneeIds({ assignedTo, assignees }) || [];
+    const targetColumn = resolveColumn(space, 'todo');
+    const issueKey = space ? await generateIssueKey(space._id) : undefined;
+    const lastChild = await Task.findOne({ parentTaskId: parent._id })
+      .sort({ boardOrder: -1 })
+      .select('boardOrder')
+      .lean();
+
+    const subtask = new Task({
+      title: title.trim(),
+      description,
+      parentTaskId: parent._id,
+      scope: parent.scope,
+      department: parent.department,
+      officeLocation: parent.officeLocation,
+      projectId: parent.projectId,
+      spaceId: space?._id,
+      issueKey,
+      columnId: targetColumn?._id,
+      boardOrder: lastChild ? (lastChild.boardOrder || 0) + 1 : 0,
+      status: targetColumn ? CATEGORY_TO_LEGACY_STATUS[targetColumn.category] : 'pending',
+      assignedTo: assigneeList[0] || undefined,
+      assignees: assigneeList,
+      assignedBy: req.user._id,
+      priority: priority || parent.priority || 'normal',
+      storyPoints: Math.max(0, Number(storyPoints) || 0),
+      sprintId: null, // Child subtugas stay out of sprint totals to avoid double-counting
+      dueDate: parseWIBDate(dueDate) || undefined,
+    });
+
+    await subtask.save();
+
+    await logTaskActivity({
+      taskId: parent._id,
+      actor: req.user._id,
+      action: 'child_task_added',
+      summary: `Menambahkan subtugas ${subtask.issueKey || ''} "${subtask.title}".`,
+    });
+    await logTaskActivity({
+      taskId: subtask._id,
+      actor: req.user._id,
+      action: 'created',
+      summary: `${req.user.fullName || 'Pengguna'} membuat subtugas dari ${parent.issueKey || parent.title}.`,
+    });
+
+    const parentStats = await recomputeParentTaskStats(parent._id);
+    await populateTask(subtask);
+    res.status(201).json({ subtask, parentStats });
+  } catch (error) {
+    console.error('Create subtask error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
 // PUT /api/tasks/:id/move - Fast drag-and-drop move between columns and sprints
 router.put('/:id/move', auth, async (req, res) => {
   try {
@@ -526,7 +653,7 @@ router.put('/:id/move', auth, async (req, res) => {
         return res.status(400).json({ msg: 'Kolom tujuan tidak ditemukan.' });
       }
 
-      if (targetCol.category === 'done' && !task.completionEvidence?.photoUrl) {
+      if (targetCol.category === 'done' && requiresCompletionEvidence(task) && !task.completionEvidence?.photoUrl) {
         return res.status(400).json({
           msg: 'Bukti penyelesaian tugas (foto/file) wajib diunggah untuk menandai tugas selesai.',
           code: 'EVIDENCE_REQUIRED',
@@ -580,6 +707,9 @@ router.put('/:id/move', auth, async (req, res) => {
 
     await task.save();
 
+    if (task.parentTaskId) {
+      await recomputeParentTaskStats(task.parentTaskId);
+    }
     if (oldSprintId) recordSprintSnapshot(oldSprintId).catch(() => {});
     if (task.sprintId) recordSprintSnapshot(task.sprintId).catch(() => {});
 
@@ -645,7 +775,7 @@ router.put('/:id', auth, async (req, res) => {
       };
     }
 
-    if (isCompleting && !task.completionEvidence?.photoUrl) {
+    if (isCompleting && requiresCompletionEvidence(task) && !task.completionEvidence?.photoUrl) {
       return res.status(400).json({
         msg: 'Bukti penyelesaian tugas (foto/file) wajib diunggah untuk menandai tugas selesai.',
         code: 'EVIDENCE_REQUIRED',
@@ -794,6 +924,9 @@ router.put('/:id', auth, async (req, res) => {
       });
     }
 
+    if (task.parentTaskId) {
+      await recomputeParentTaskStats(task.parentTaskId);
+    }
     if (oldSprintId) recordSprintSnapshot(oldSprintId).catch(() => {});
     if (task.sprintId) recordSprintSnapshot(task.sprintId).catch(() => {});
 
@@ -892,7 +1025,7 @@ router.put('/:id/status', auth, async (req, res) => {
       ? (columnId ? resolveColumn(space, columnId) : getColumnByCategory(space, LEGACY_STATUS_TO_CATEGORY[status] || 'todo'))
       : null;
 
-    if ((status === 'completed' || targetCol?.category === 'done' || progress === 100) && !task.completionEvidence?.photoUrl) {
+    if ((status === 'completed' || targetCol?.category === 'done' || progress === 100) && requiresCompletionEvidence(task) && !task.completionEvidence?.photoUrl) {
       return res.status(400).json({
         msg: 'Bukti penyelesaian tugas (foto/file) wajib diunggah untuk menandai tugas selesai.',
         code: 'EVIDENCE_REQUIRED',
@@ -917,6 +1050,9 @@ router.put('/:id/status', auth, async (req, res) => {
 
     await task.save();
 
+    if (task.parentTaskId) {
+      await recomputeParentTaskStats(task.parentTaskId);
+    }
     if (task.sprintId) recordSprintSnapshot(task.sprintId).catch(() => {});
 
     await populateTask(task);
@@ -951,7 +1087,7 @@ router.post('/:id/complete', auth, upload.single('evidence'), async (req, res) =
       });
     }
 
-    if (!req.file) {
+    if (!req.file && requiresCompletionEvidence(task)) {
       return res.status(400).json({
         msg: 'Bukti penyelesaian tugas (foto/dokumen) wajib diunggah.',
       });
@@ -960,21 +1096,23 @@ router.post('/:id/complete', auth, upload.single('evidence'), async (req, res) =
     const { notes } = req.body;
     let photoUrl = '';
 
-    if (req.file.mimetype.startsWith('image/')) {
-      const photosDir = path.join(__dirname, '../../uploads/photos');
-      try {
-        const { filename } = await compressImage(req.file.path, photosDir, {
-          maxWidth: 1920,
-          quality: 80,
-          prefix: `task-evidence-${Date.now()}-${Math.round(Math.random() * 1e6)}`,
-        });
-        photoUrl = `uploads/photos/${filename}`;
-      } catch (sharpErr) {
-        console.warn('Image compression error, falling back to original upload:', sharpErr);
-        photoUrl = `uploads/photos/${path.basename(req.file.path)}`;
+    if (req.file) {
+      if (req.file.mimetype.startsWith('image/')) {
+        const photosDir = path.join(__dirname, '../../uploads/photos');
+        try {
+          const { filename } = await compressImage(req.file.path, photosDir, {
+            maxWidth: 1920,
+            quality: 80,
+            prefix: `task-evidence-${Date.now()}-${Math.round(Math.random() * 1e6)}`,
+          });
+          photoUrl = `uploads/photos/${filename}`;
+        } catch (sharpErr) {
+          console.warn('Image compression error, falling back to original upload:', sharpErr);
+          photoUrl = `uploads/photos/${path.basename(req.file.path)}`;
+        }
+      } else {
+        photoUrl = `uploads/documents/${path.basename(req.file.path)}`;
       }
-    } else {
-      photoUrl = `uploads/documents/${path.basename(req.file.path)}`;
     }
 
     const space = task.spaceId ? await TaskSpace.findById(task.spaceId) : null;
@@ -986,21 +1124,31 @@ router.post('/:id/complete', auth, upload.single('evidence'), async (req, res) =
     task.status = 'completed';
     task.progress = 100;
     task.completedAt = nowWIB();
-    task.completionEvidence = {
-      photoUrl,
-      photos: [photoUrl],
-      notes: (notes || '').trim(),
-      submittedBy: req.user._id,
-      submittedAt: nowWIB(),
-    };
+    if (photoUrl) {
+      task.completionEvidence = {
+        photoUrl,
+        photos: [photoUrl],
+        notes: (notes || '').trim(),
+        submittedBy: req.user._id,
+        submittedAt: nowWIB(),
+      };
+    } else if (notes && notes.trim()) {
+      task.notes = notes.trim();
+    }
 
     await task.save();
+
+    if (task.parentTaskId) {
+      await recomputeParentTaskStats(task.parentTaskId);
+    }
 
     await logTaskActivity({
       taskId: task._id,
       actor: req.user._id,
       action: 'completed_with_evidence',
-      summary: `Menyelesaikan tugas dengan bukti pengerjaan.`,
+      summary: photoUrl
+        ? `Menyelesaikan tugas dengan bukti pengerjaan.`
+        : `Menyelesaikan subtugas.`,
     });
 
     if (task.sprintId) recordSprintSnapshot(task.sprintId).catch(() => {});
@@ -1256,7 +1404,7 @@ router.delete('/:id/attachments/:attachmentId', auth, async (req, res) => {
   }
 });
 
-// DELETE /api/tasks/:id - Delete task
+// DELETE /api/tasks/:id - Delete task (cascades to child subtugas)
 router.delete('/:id', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) => {
   try {
     const task = await Task.findByIdAndDelete(req.params.id);
@@ -1266,9 +1414,30 @@ router.delete('/:id', auth, authorize(...TASK_MANAGE_ROLES), async (req, res) =>
 
     await TaskComment.deleteMany({ taskId: task._id });
     await TaskActivity.deleteMany({ taskId: task._id });
+
+    let deletedSubtasksCount = 0;
+    if (!task.parentTaskId) {
+      const children = await Task.find({ parentTaskId: task._id }).select('_id').lean();
+      if (children.length > 0) {
+        const childIds = children.map(c => c._id);
+        await TaskComment.deleteMany({ taskId: { $in: childIds } });
+        await TaskActivity.deleteMany({ taskId: { $in: childIds } });
+        const resDel = await Task.deleteMany({ _id: { $in: childIds } });
+        deletedSubtasksCount = resDel.deletedCount || childIds.length;
+      }
+    } else {
+      await logTaskActivity({
+        taskId: task.parentTaskId,
+        actor: req.user._id,
+        action: 'child_task_removed',
+        summary: `Menghapus subtugas ${task.issueKey || ''} "${task.title}".`,
+      });
+      await recomputeParentTaskStats(task.parentTaskId);
+    }
+
     if (task.sprintId) recordSprintSnapshot(task.sprintId).catch(() => {});
 
-    res.json({ msg: 'Task deleted' });
+    res.json({ msg: 'Task deleted', deletedSubtasksCount });
   } catch (error) {
     console.error('Delete task error:', error);
     res.status(500).json({ msg: 'Server error' });

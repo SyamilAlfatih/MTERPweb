@@ -12,6 +12,8 @@ import {
   Camera,
   Bell,
   Upload,
+  GitBranch,
+  ArrowLeft,
 } from 'lucide-react';
 import { PhotoView } from 'react-photo-view';
 import {
@@ -35,7 +37,11 @@ import {
   getTaskActivity,
   uploadTaskAttachment,
   deleteTaskAttachment,
+  getTaskSubtasks,
+  createTaskSubtask,
+  moveTask,
 } from '../../api/tasks.api';
+import api from '../../api/api';
 import { getImageUrl } from '../../utils/image';
 import { formatDate as formatWIBDate } from '../../utils/date';
 import { notify } from '../../utils/feedback';
@@ -55,6 +61,8 @@ interface TaskDetailDrawerProps {
   onSendReminder: (task: TaskData) => Promise<void>;
   onTaskReplaced: (updated: TaskData) => void;
   onShareWhatsApp?: (task: TaskData) => void;
+  onOpenTask?: (task: TaskData) => void;
+  onParentStatsChanged?: (parentId: string, stats: { childTaskCount: number; childTaskDoneCount: number; progress: number }) => void;
 }
 
 export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
@@ -72,11 +80,16 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
   onSendReminder,
   onTaskReplaced,
   onShareWhatsApp,
+  onOpenTask,
+  onParentStatsChanged,
 }) => {
   const [tab, setTab] = useState<'comments' | 'activity'>('comments');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [newSubtask, setNewSubtask] = useState('');
+  const [childTasks, setChildTasks] = useState<TaskData[]>([]);
+  const [newChildTitle, setNewChildTitle] = useState('');
+  const [addingChild, setAddingChild] = useState(false);
   const [comments, setComments] = useState<TaskComment[]>([]);
   const [activities, setActivities] = useState<TaskActivity[]>([]);
   const [commentBody, setCommentBody] = useState('');
@@ -91,7 +104,12 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
     setDescription(task.description || '');
     getTaskComments(task._id).then(setComments).catch(() => setComments([]));
     getTaskActivity(task._id).then(setActivities).catch(() => setActivities([]));
-  }, [task?._id]);
+    if (!task.parentTaskId) {
+      getTaskSubtasks(task._id).then(setChildTasks).catch(() => setChildTasks([]));
+    } else {
+      setChildTasks([]);
+    }
+  }, [task?._id, task?.parentTaskId]);
 
   if (!task) return null;
 
@@ -187,6 +205,57 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
     }
   };
 
+  const handleAddChildTask = async () => {
+    if (!newChildTitle.trim() || task.parentTaskId) return;
+    setAddingChild(true);
+    try {
+      const { subtask, parentStats } = await createTaskSubtask(task._id, { title: newChildTitle.trim() });
+      setChildTasks(prev => [...prev, subtask]);
+      setNewChildTitle('');
+      if (parentStats) {
+        onTaskReplaced({ ...task, ...parentStats });
+        onParentStatsChanged?.(task._id, parentStats);
+      }
+      getTaskActivity(task._id).then(setActivities).catch(() => {});
+    } catch (err: any) {
+      notify(err.response?.data?.msg || 'Gagal menambahkan subtugas.');
+    } finally {
+      setAddingChild(false);
+    }
+  };
+
+  const handleToggleChildDone = async (child: TaskData) => {
+    const targetCategory = child.status === 'completed' ? 'todo' : 'done';
+    const targetCol = columns.find(c => c.category === targetCategory);
+    try {
+      const updated = await moveTask(child._id, { columnId: activeSpace ? targetCol?._id : targetCategory });
+      setChildTasks(prev => {
+        const next = prev.map(c => (c._id === updated._id ? updated : c));
+        const doneCount = next.filter(c => c.status === 'completed').length;
+        const stats = {
+          childTaskCount: next.length,
+          childTaskDoneCount: doneCount,
+          progress: task.status === 'completed' ? 100 : (next.length > 0 ? Math.min(99, Math.round((doneCount / next.length) * 100)) : task.progress || 0),
+        };
+        onTaskReplaced({ ...task, ...stats });
+        onParentStatsChanged?.(task._id, stats);
+        return next;
+      });
+    } catch (err: any) {
+      notify(err.response?.data?.msg || 'Gagal mengubah status subtugas.');
+    }
+  };
+
+  const handleOpenParent = async () => {
+    if (!task.parentTaskId || !onOpenTask) return;
+    try {
+      const res = await api.get(`/tasks/${task.parentTaskId}`);
+      onOpenTask(res.data);
+    } catch {
+      notify('Gagal membuka tugas induk.');
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-[950] flex items-end sm:items-stretch justify-end bg-black/40 backdrop-blur-xs animate-sheet-fade"
@@ -199,6 +268,17 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
         {/* Top bar */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-light bg-bg-secondary/40 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
+            {task.parentTaskId && onOpenTask && (
+              <button
+                type="button"
+                onClick={handleOpenParent}
+                className="pressable inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-primary/10 text-primary cursor-pointer shrink-0"
+                title="Kembali ke tugas induk"
+              >
+                <ArrowLeft size={12} />
+                Induk
+              </button>
+            )}
             {task.issueKey && (
               <span className="px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-bg-white border border-border-light text-text-secondary">
                 {task.issueKey}
@@ -452,7 +532,9 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
             ) : (
               <div className="flex items-center justify-between w-full gap-2 flex-wrap">
                 <span className="text-xs text-text-muted">
-                  Bukti foto wajib diunggah untuk menyelesaikan tugas ini.
+                  {task.parentTaskId
+                    ? 'Bukti foto / catatan bersifat opsional untuk subtugas.'
+                    : 'Bukti foto wajib diunggah untuk menyelesaikan tugas ini.'}
                 </span>
                 <button
                   type="button"
@@ -465,6 +547,101 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
               </div>
             )}
           </div>
+
+          {/* Child Subtugas (1-level Jira-style Task records) */}
+          {!task.parentTaskId && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-text-primary flex items-center gap-1.5">
+                  <GitBranch size={14} className="text-primary" />
+                  Subtugas ({childTasks.filter(c => c.status === 'completed').length}/{childTasks.length})
+                </span>
+                {childTasks.length > 0 && (
+                  <span className="text-[11px] font-mono text-text-muted">
+                    {Math.round((childTasks.filter(c => c.status === 'completed').length / childTasks.length) * 100)}%
+                  </span>
+                )}
+              </div>
+
+              {childTasks.length > 0 && (
+                <div className="h-1.5 rounded-full bg-bg-secondary overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-emerald-500 transition-[width] duration-200"
+                    style={{
+                      width: `${Math.round((childTasks.filter(c => c.status === 'completed').length / childTasks.length) * 100)}%`,
+                    }}
+                  />
+                </div>
+              )}
+
+              <div className="flex flex-col gap-1.5">
+                {childTasks.map(child => {
+                  const childDone = child.status === 'completed';
+                  return (
+                    <div
+                      key={child._id}
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-bg-secondary/40 border border-border-light/70"
+                    >
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <input
+                          type="checkbox"
+                          checked={childDone}
+                          onChange={() => handleToggleChildDone(child)}
+                          className="rounded border-border-medium cursor-pointer shrink-0"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onOpenTask?.(child)}
+                          className="flex items-center gap-1.5 min-w-0 flex-1 text-left cursor-pointer"
+                        >
+                          {child.issueKey && (
+                            <span className="text-[10px] font-mono font-bold text-text-muted shrink-0">
+                              {child.issueKey}
+                            </span>
+                          )}
+                          <span className={`text-xs font-semibold truncate ${childDone ? 'line-through text-text-muted' : 'text-text-primary hover:text-primary'}`}>
+                            {child.title}
+                          </span>
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {child.dueDate && (
+                          <span className="text-[10px] font-mono text-text-muted">
+                            {formatWIBDate(child.dueDate, { day: 'numeric', month: 'short' })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                {childTasks.length === 0 && (
+                  <p className="text-[11px] text-text-muted italic m-0">Belum ada subtugas.</p>
+                )}
+              </div>
+
+              {canManage && (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newChildTitle}
+                    onChange={(e) => setNewChildTitle(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') handleAddChildTask(); }}
+                    placeholder="Tambah subtugas baru..."
+                    className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-border-light bg-bg-secondary/40 text-text-primary"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddChildTask}
+                    disabled={!newChildTitle.trim() || addingChild}
+                    className="pressable px-2.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
+                    title="Tambah subtugas"
+                  >
+                    <Plus size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Subtasks / Checklists */}
           <div className="flex flex-col gap-2">

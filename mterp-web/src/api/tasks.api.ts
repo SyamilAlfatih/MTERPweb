@@ -135,8 +135,27 @@ export const bulkUpdateTasks = async (payload: {
   return res.data;
 };
 
-export const deleteTask = async (taskId: string): Promise<void> => {
-  await api.delete(`/tasks/${taskId}`);
+export const deleteTask = async (taskId: string): Promise<{ deletedSubtasksCount?: number }> => {
+  const res = await api.delete(`/tasks/${taskId}`);
+  return res.data;
+};
+
+// === CHILD SUBTUGAS (parentTaskId) ===
+
+export const getTaskSubtasks = async (parentId: string): Promise<TaskData[]> => {
+  const res = await api.get(`/tasks/${parentId}/subtasks`);
+  return res.data;
+};
+
+export const createTaskSubtask = async (
+  parentId: string,
+  payload: Record<string, unknown>
+): Promise<{
+  subtask: TaskData;
+  parentStats: { childTaskCount: number; childTaskDoneCount: number; progress: number } | null;
+}> => {
+  const res = await api.post(`/tasks/${parentId}/subtasks`, payload);
+  return res.data;
 };
 
 // === COMMENTS ===

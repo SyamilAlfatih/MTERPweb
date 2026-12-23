@@ -9,7 +9,9 @@ import {
   MessageSquare,
   MessageCircle,
   Plus,
+  GitBranch,
 } from 'lucide-react';
+import { getTaskSubtasks } from '../../api/tasks.api';
 import {
   ListGroupBy,
   Sprint,
@@ -70,6 +72,21 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
 }) => {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [quickTitleByGroup, setQuickTitleByGroup] = useState<Record<string, string>>({});
+  const [expandedParents, setExpandedParents] = useState<Record<string, boolean>>({});
+  const [childrenByParent, setChildrenByParent] = useState<Record<string, TaskData[]>>({});
+
+  const toggleExpandParent = async (task: TaskData) => {
+    const nextOpen = !expandedParents[task._id];
+    setExpandedParents(prev => ({ ...prev, [task._id]: nextOpen }));
+    if (nextOpen) {
+      try {
+        const list = await getTaskSubtasks(task._id);
+        setChildrenByParent(prev => ({ ...prev, [task._id]: list }));
+      } catch {
+        setChildrenByParent(prev => ({ ...prev, [task._id]: [] }));
+      }
+    }
+  };
 
   const columns = activeSpace?.columns?.length
     ? [...activeSpace.columns].sort((a, b) => a.order - b.order)
@@ -287,6 +304,19 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                           >
                             <div className="flex items-center gap-1.5 text-[11px] font-mono text-text-muted">
                               {task.issueKey && <span className="font-bold">{task.issueKey}</span>}
+                              {(task.childTaskCount || 0) > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleExpandParent(task);
+                                  }}
+                                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px]"
+                                >
+                                  <GitBranch size={10} />
+                                  {task.childTaskDoneCount || 0}/{task.childTaskCount}
+                                </button>
+                              )}
                               {task.completionEvidence?.photoUrl && (
                                 <Camera size={11} className="text-emerald-600 shrink-0" />
                               )}
@@ -350,6 +380,26 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                             </div>
                           )}
                         </div>
+
+                        {expandedParents[task._id] && (childrenByParent[task._id] || []).length > 0 && (
+                          <div className="ml-4 mt-1 pl-2.5 border-l-2 border-border-light flex flex-col gap-1.5">
+                            {(childrenByParent[task._id] || []).map(child => (
+                              <button
+                                key={child._id}
+                                type="button"
+                                onClick={() => onTaskClick(child)}
+                                className="flex items-center justify-between gap-2 text-left text-xs py-1 cursor-pointer"
+                              >
+                                <span className={`truncate ${child.status === 'completed' ? 'line-through text-text-muted' : 'text-text-primary font-medium'}`}>
+                                  {child.issueKey ? `${child.issueKey} ` : ''}{child.title}
+                                </span>
+                                <span className="text-[10px] font-mono text-text-muted shrink-0">
+                                  {child.status === 'completed' ? 'Done' : 'Open'}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -370,10 +420,13 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                       const isDone = task.status === 'completed';
                       const isOverdue = !isDone && task.dueDate && new Date(task.dueDate).getTime() < Date.now();
                       const selected = selectedIds.includes(task._id);
+                      const childCount = task.childTaskCount || 0;
+                      const isExpanded = Boolean(expandedParents[task._id]);
+                      const childRows = childrenByParent[task._id] || [];
 
                       return (
+                        <React.Fragment key={task._id}>
                         <tr
-                          key={task._id}
                           className={`border-b border-border-light/70 last:border-b-0 hover:bg-bg-secondary/40 transition-colors ${
                             selected ? 'bg-primary/5' : ''
                           }`}
@@ -396,9 +449,28 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                             onClick={() => onTaskClick(task)}
                           >
                             <div className="flex items-center gap-2">
+                              {childCount > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleExpandParent(task);
+                                  }}
+                                  className="p-0.5 rounded hover:bg-bg-secondary text-text-muted hover:text-primary cursor-pointer"
+                                  title="Tampilkan / sembunyikan subtugas"
+                                >
+                                  {isExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                                </button>
+                              )}
                               <span className="font-semibold text-text-primary hover:text-primary transition-colors">
                                 {task.title}
                               </span>
+                              {childCount > 0 && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-mono font-bold shrink-0">
+                                  <GitBranch size={10} />
+                                  {task.childTaskDoneCount || 0}/{childCount}
+                                </span>
+                              )}
                               {task.completionEvidence?.photoUrl && (
                                 <Camera size={12} className="text-emerald-600 shrink-0" />
                               )}
@@ -514,6 +586,35 @@ export const GroupedListView: React.FC<GroupedListViewProps> = ({
                             </div>
                           </td>
                         </tr>
+                        {isExpanded && childRows.map(child => (
+                          <tr
+                            key={`child-${child._id}`}
+                            className="border-b border-border-light/50 bg-bg-secondary/20 hover:bg-bg-secondary/40 text-[11px]"
+                          >
+                            {canManage && <td />}
+                            <td className="px-2 py-2 font-mono text-text-muted pl-4">
+                              {child.issueKey || '-'}
+                            </td>
+                            <td
+                              colSpan={2}
+                              className="px-2 py-2 pl-6 cursor-pointer"
+                              onClick={() => onTaskClick(child)}
+                            >
+                              <span className={child.status === 'completed' ? 'line-through text-text-muted' : 'text-text-primary font-medium hover:text-primary'}>
+                                ↳ {child.title}
+                              </span>
+                            </td>
+                            <td className="px-2 py-2 text-text-muted capitalize">{child.priority}</td>
+                            <td className="px-2 py-2 font-mono text-text-muted">{child.storyPoints || 0} pt</td>
+                            <td className="px-2 py-2 text-text-muted truncate">
+                              {getTaskAssignees(child)[0]?.fullName || '-'}
+                            </td>
+                            <td className="pl-2 pr-4 py-2 font-mono text-text-muted">
+                              {child.dueDate ? formatWIBDate(child.dueDate, { day: 'numeric', month: 'short' }) : '-'}
+                            </td>
+                          </tr>
+                        ))}
+                        </React.Fragment>
                       );
                     })}
                     {group.tasks.length === 0 && (

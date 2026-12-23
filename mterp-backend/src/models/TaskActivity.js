@@ -29,6 +29,8 @@ const taskActivitySchema = new mongoose.Schema({
       'attachment_removed',
       'comment_added',
       'completed_with_evidence',
+      'child_task_added',
+      'child_task_removed',
     ],
     required: true,
   },

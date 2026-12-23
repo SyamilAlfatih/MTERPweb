@@ -108,7 +108,8 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
     if (e) e.preventDefault();
     if (!task) return;
 
-    if (!file) {
+    const isChildSubtask = Boolean(task.parentTaskId);
+    if (!file && !isChildSubtask) {
       setErrorMessage('Foto bukti penyelesaian wajib diunggah.');
       return;
     }
@@ -118,7 +119,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
 
     try {
       const formData = new FormData();
-      formData.append('evidence', file);
+      if (file) formData.append('evidence', file);
       if (notes.trim()) {
         formData.append('notes', notes.trim());
       }
@@ -138,9 +139,13 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
 
   if (!isOpen || !task) return null;
 
+  const isChildSubtask = Boolean(task.parentTaskId);
   const subtasksTotal = task.subtasks?.length || 0;
   const subtasksDone = task.subtasks?.filter(s => s.isCompleted).length || 0;
   const pendingSubtasks = subtasksTotal - subtasksDone;
+  const childTotal = task.childTaskCount || 0;
+  const childDone = task.childTaskDoneCount || 0;
+  const pendingChildren = Math.max(0, childTotal - childDone);
 
   return (
     <div 
@@ -191,6 +196,20 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
             </div>
           )}
 
+          {/* Open child subtugas warning (non-blocking) */}
+          {!isChildSubtask && childTotal > 0 && pendingChildren > 0 && (
+            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-xs text-amber-800">
+              <CheckSquare size={16} className="shrink-0 mt-0.5 text-amber-700" />
+              <div>
+                <span className="font-semibold">Perhatian Subtugas: </span>
+                <span>
+                  Masih ada {pendingChildren} dari {childTotal} subtugas yang belum selesai.
+                  Anda tetap dapat menyelesaikan tugas induk ini jika diperlukan.
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Subtask notice if applicable */}
           {subtasksTotal > 0 && pendingSubtasks > 0 && (
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-xs text-amber-800">
@@ -208,7 +227,7 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
           {/* Evidence Upload Area */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-text-primary flex items-center justify-between">
-              <span>Foto Bukti Penyelesaian *</span>
+              <span>Foto Bukti Penyelesaian {isChildSubtask ? '(Opsional)' : '*'}</span>
               <span className="text-xs font-normal text-text-muted">Format: JPG, PNG, WEBP (Maks. 10MB)</span>
             </label>
 
@@ -332,11 +351,11 @@ export const TaskCompletionModal: React.FC<TaskCompletionModalProps> = ({
               disabled={submitting}
             />
             <Button
-              title="Selesaikan Tugas"
+              title={isChildSubtask ? 'Selesaikan Subtugas' : 'Selesaikan Tugas'}
               icon={CheckCircle2}
               onClick={handleSubmit}
               loading={submitting}
-              disabled={!file || submitting}
+              disabled={(!file && !isChildSubtask) || submitting}
               variant="primary"
             />
           </div>

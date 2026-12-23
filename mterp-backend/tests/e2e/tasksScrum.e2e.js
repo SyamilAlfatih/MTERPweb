@@ -293,6 +293,69 @@ async function main() {
     assert(rbacCol.status === 403 && rbacSprint.status === 403, 'RBAC failed for worker');
     console.log('✅ Worker RBAC checks verified');
 
+    // 11. Child subtugas (parentTaskId, 1-level guard, hidden from top-level, optional evidence, cascade delete)
+    const sub1Res = await apiFetch(`/api/tasks/${task2._id}/subtasks`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { title: 'Cek besi tulangan', assignees: [worker._id] },
+    });
+    assert(sub1Res.status === 201, `Create subtask failed: ${sub1Res.status}`);
+    const sub1 = sub1Res.data.subtask;
+    assert(String(sub1.parentTaskId) === String(task2._id), 'subtask parentTaskId mismatch');
+    assert(sub1.issueKey && sub1.issueKey.includes('-'), 'subtask missing issueKey');
+    assert(sub1Res.data.parentStats.childTaskCount === 1, 'parent childTaskCount expected 1');
+
+    // 1-level nesting guard
+    const nestedRes = await apiFetch(`/api/tasks/${sub1._id}/subtasks`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { title: 'Illegal nested subtask' },
+    });
+    assert(
+      nestedRes.status === 400 && nestedRes.data.code === 'MAX_NESTING_EXCEEDED',
+      `Expected 400 MAX_NESTING_EXCEEDED, got ${nestedRes.status}`
+    );
+
+    // Hidden from top-level GET /api/tasks by default
+    const topLevelRes = await apiFetch('/api/tasks', { token: ownerToken });
+    assert(!topLevelRes.data.some(t => t._id === sub1._id), 'Child subtask leaked into top-level GET /api/tasks');
+    const subListRes = await apiFetch(`/api/tasks/${task2._id}/subtasks`, { token: ownerToken });
+    assert(subListRes.status === 200 && subListRes.data.length === 1, 'GET /:id/subtasks failed');
+
+    // Child subtask can move to Done WITHOUT photo evidence; updates parent stats & caps progress at 99%
+    const sub2Res = await apiFetch(`/api/tasks/${task2._id}/subtasks`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { title: 'Foto bekisting sisi barat' },
+    });
+    const sub2 = sub2Res.data.subtask;
+    const subDoneRes = await apiFetch(`/api/tasks/${sub1._id}/move`, {
+      method: 'PUT',
+      token: workerToken,
+      body: { columnId: doneCol._id },
+    });
+    assert(subDoneRes.status === 200 && subDoneRes.data.status === 'completed', 'Child subtask Done without photo failed');
+
+    const parentCheck = await apiFetch(`/api/tasks/${task2._id}`, { token: ownerToken });
+    assert(parentCheck.data.childTaskCount === 2 && parentCheck.data.childTaskDoneCount === 1, 'Parent subtugas counters mismatch');
+    assert(parentCheck.data.progress === 50, `Expected parent progress 50, got ${parentCheck.data.progress}`);
+
+    // Completing second subtask caps parent progress at 99% (never auto-completes parent without photo)
+    await apiFetch(`/api/tasks/${sub2._id}/move`, {
+      method: 'PUT',
+      token: ownerToken,
+      body: { columnId: doneCol._id },
+    });
+    const parentCheck2 = await apiFetch(`/api/tasks/${task2._id}`, { token: ownerToken });
+    assert(parentCheck2.data.progress === 99, `Expected parent progress capped at 99, got ${parentCheck2.data.progress}`);
+
+    // Cascade delete parent deletes child subtasks
+    const delParentRes = await apiFetch(`/api/tasks/${task2._id}`, { method: 'DELETE', token: ownerToken });
+    assert(delParentRes.status === 200 && delParentRes.data.deletedSubtasksCount === 2, 'Cascade delete count mismatch');
+    const orphanRes = await apiFetch(`/api/tasks/${sub1._id}`, { token: ownerToken });
+    assert(orphanRes.status === 404, 'Child subtask was not cascade-deleted');
+    console.log('✅ Subtugas (1-level, hidden, optional evidence, stats, cascade delete) verified');
+
     console.log('\n🎉 ALL TASKS + SCRUM E2E CHECKS PASSED!');
   } finally {
     if (serverProc) serverProc.kill('SIGTERM');
