@@ -20,6 +20,9 @@ import { recordToolMovement } from '../../api/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import CaptureWatermarkModal from './CaptureWatermarkModal';
+import { ScannedToolUnit } from './ToolScannerModal';
+
+const SIMPLE_ACTIONS = new Set<MovementAction>(['relocation', 'condition_change']);
 
 export type MovementAction =
   | 'check_out'
@@ -94,6 +97,7 @@ interface ToolMovementModalProps {
   projects: Array<{ _id: string; nama: string; code?: string }>;
   onSuccess: (updatedTool: Tool, message: string) => void;
   defaultAction?: MovementAction;
+  unit?: ScannedToolUnit | null;
 }
 
 export default function ToolMovementModal({
@@ -105,6 +109,7 @@ export default function ToolMovementModal({
   projects,
   onSuccess,
   defaultAction = 'check_out',
+  unit = null,
 }: ToolMovementModalProps) {
   const { user } = useAuth();
   const modalRef = useRef<HTMLDivElement>(null);
@@ -221,7 +226,8 @@ export default function ToolMovementModal({
       return;
     }
 
-    if (!capturedPhoto) {
+    const isSimpleAction = SIMPLE_ACTIONS.has(action);
+    if (!isSimpleAction && !capturedPhoto) {
       setErrorMsg('Foto bukti fisik dengan watermark GPS wajib diambil sebelum menyimpan');
       return;
     }
@@ -230,6 +236,7 @@ export default function ToolMovementModal({
     try {
       const formData = new FormData();
       formData.append('toolId', tool._id);
+      if (unit?._id) formData.append('unitId', unit._id);
       formData.append('action', action);
       formData.append('qty', String(qty || 1));
       formData.append('condition', condition);
@@ -244,17 +251,19 @@ export default function ToolMovementModal({
       if (assignedTo) formData.append('assignedTo', assignedTo);
       if (projectId) formData.append('projectId', projectId);
 
-      // Watermark GPS Evidence
-      if (capturedPhoto.lat !== null && capturedPhoto.lng !== null) {
-        formData.append('lat', String(capturedPhoto.lat));
-        formData.append('lng', String(capturedPhoto.lng));
+      // Watermark GPS Evidence (optional for simple internal moves)
+      if (capturedPhoto) {
+        if (capturedPhoto.lat !== null && capturedPhoto.lng !== null) {
+          formData.append('lat', String(capturedPhoto.lat));
+          formData.append('lng', String(capturedPhoto.lng));
+        }
+        if (capturedPhoto.accuracy !== null) {
+          formData.append('accuracy', String(capturedPhoto.accuracy));
+        }
+        formData.append('capturedAt', capturedPhoto.capturedAt);
+        formData.append('isManualGpsOverride', String(capturedPhoto.isManualGpsOverride));
+        formData.append('photo', capturedPhoto.file);
       }
-      if (capturedPhoto.accuracy !== null) {
-        formData.append('accuracy', String(capturedPhoto.accuracy));
-      }
-      formData.append('capturedAt', capturedPhoto.capturedAt);
-      formData.append('isManualGpsOverride', String(capturedPhoto.isManualGpsOverride));
-      formData.append('photo', capturedPhoto.file);
 
       const result = await recordToolMovement(formData);
 
@@ -636,7 +645,7 @@ export default function ToolMovementModal({
             <button
               type="button"
               onClick={handleSubmit}
-              disabled={submitting || !capturedPhoto}
+              disabled={submitting || (!SIMPLE_ACTIONS.has(action) && !capturedPhoto)}
               className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {submitting ? (

@@ -2,7 +2,20 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const ExcelJS = require('exceljs');
-const { Tool, ToolMovement, Warehouse } = require('../models');
+const { Tool, ToolMovement, ToolUnit, Warehouse } = require('../models');
+
+const SIMPLE_ACTIONS = new Set(['relocation', 'condition_change']);
+
+function formatAssetTag(num) {
+  return `TL-${String(num).padStart(6, '0')}`;
+}
+
+async function getNextAssetTagSeq() {
+  const last = await ToolUnit.findOne({}).sort({ assetTag: -1 }).select('assetTag').lean();
+  if (!last?.assetTag) return 1;
+  const match = last.assetTag.match(/(\d+)$/);
+  return match ? parseInt(match[1], 10) + 1 : 1;
+}
 const { auth, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const { nowWIB } = require('../utils/date');
@@ -942,6 +955,121 @@ router.post('/bulk-relocate', auth, authorize('owner', 'director', 'asset_admin'
   }
 });
 
+// GET /api/tools/units/all - List every ToolUnit across all tools for bulk QR sheet printing
+router.get('/units/all', auth, async (req, res) => {
+  try {
+    const units = await ToolUnit.find({})
+      .populate('toolId', 'nama kategori')
+      .sort({ assetTag: 1 })
+      .lean();
+    res.json(units);
+  } catch (error) {
+    console.error('Get all tool units error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// GET /api/tools/scan/:assetTag - Instant QR scan lookup for a physical ToolUnit
+router.get('/scan/:assetTag', auth, async (req, res) => {
+  try {
+    const tag = String(req.params.assetTag || '').trim().toUpperCase();
+    if (!tag) return res.status(400).json({ msg: 'Kode aset tidak valid' });
+
+    const unit = await ToolUnit.findOne({ assetTag: tag })
+      .populate('assignedTo', 'fullName username role phone')
+      .populate('projectId', 'nama code')
+      .populate('warehouseId', 'name code type geo zones isDefault')
+      .lean();
+
+    if (!unit) {
+      return res.status(404).json({ msg: `Unit dengan kode "${tag}" tidak ditemukan` });
+    }
+
+    const tool = await Tool.findById(unit.toolId)
+      .populate('assignedTo', 'fullName username role phone')
+      .populate('projectId', 'nama code')
+      .populate('warehouseId', 'name code type geo zones isDefault')
+      .lean();
+
+    if (!tool) {
+      return res.status(404).json({ msg: 'Data induk alat tidak ditemukan' });
+    }
+
+    res.json({ unit, tool });
+  } catch (error) {
+    console.error('Scan tool error:', error);
+    res.status(500).json({ msg: 'Server error saat memindai alat' });
+  }
+});
+
+// GET /api/tools/:id/units - List physical ToolUnit records for a tool
+router.get('/:id/units', auth, async (req, res) => {
+  try {
+    const units = await ToolUnit.find({ toolId: req.params.id })
+      .populate('assignedTo', 'fullName username role')
+      .populate('projectId', 'nama code')
+      .populate('warehouseId', 'name code')
+      .sort({ unitIndex: 1 })
+      .lean();
+    res.json(units);
+  } catch (error) {
+    console.error('Get tool units error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
+// POST /api/tools/:id/units/generate - Generate missing per-unit QR records up to tool.stok
+router.post('/:id/units/generate', auth, authorize('owner', 'director', 'asset_admin'), async (req, res) => {
+  try {
+    const tool = await Tool.findById(req.params.id);
+    if (!tool) return res.status(404).json({ msg: 'Alat tidak ditemukan' });
+
+    const targetCount = Math.max(1, Number(tool.stok) || 1);
+    const existing = await ToolUnit.find({ toolId: tool._id }).select('unitIndex').lean();
+    const existingSet = new Set(existing.map(u => u.unitIndex));
+
+    let seq = await getNextAssetTagSeq();
+    const docs = [];
+    for (let idx = 1; idx <= targetCount; idx += 1) {
+      if (existingSet.has(idx)) continue;
+      docs.push({
+        toolId: tool._id,
+        assetTag: formatAssetTag(seq++),
+        unitIndex: idx,
+        kondisi: tool.kondisi || 'Baik',
+        status: tool.kondisi === 'Maintenance'
+          ? 'maintenance'
+          : tool.assignedTo
+          ? 'in_use'
+          : 'available',
+        warehouseId: tool.warehouseId || null,
+        binRef: tool.binRef || '',
+        lokasi: tool.lokasi || '',
+        assignedTo: tool.assignedTo || null,
+        projectId: tool.projectId || null,
+        lastMovedAt: tool.lastMovedAt || null,
+        lastChecked: tool.lastChecked || null,
+      });
+    }
+
+    if (docs.length > 0) {
+      await ToolUnit.insertMany(docs);
+    }
+
+    const units = await ToolUnit.find({ toolId: tool._id })
+      .populate('assignedTo', 'fullName username role')
+      .populate('projectId', 'nama code')
+      .populate('warehouseId', 'name code')
+      .sort({ unitIndex: 1 })
+      .lean();
+
+    res.json({ created: docs.length, units });
+  } catch (error) {
+    console.error('Generate tool units error:', error);
+    res.status(500).json({ msg: 'Server error' });
+  }
+});
+
 // GET /api/tools/:id - Get single tool (MUST be after static routes)
 router.get('/:id', auth, async (req, res) => {
   try {
@@ -987,6 +1115,7 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
   try {
     const {
       toolId,
+      unitId,
       action,
       qty,
       toWarehouseId,
@@ -995,6 +1124,7 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
       assignedTo,
       projectId,
       condition,
+      expectedReturnAt,
       lat,
       lng,
       accuracy,
@@ -1033,11 +1163,12 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
       }
     }
 
-    // Validate GPS / Manual Override
+    // Validate GPS / Manual Override (skipped for simple internal moves: relocation, condition_change)
+    const isSimpleAction = SIMPLE_ACTIONS.has(action);
     const hasGps = lat !== undefined && lat !== null && lat !== '' && !isNaN(Number(lat)) &&
                    lng !== undefined && lng !== null && lng !== '' && !isNaN(Number(lng));
     const manualOverride = isManualGpsOverride === 'true' || isManualGpsOverride === true;
-    if (!hasGps) {
+    if (!isSimpleAction && !hasGps) {
       if (!manualOverride) {
         return res.status(400).json({ msg: 'Lokasi GPS tidak terdeteksi. Aktifkan GPS pada perangkat atau minta Asset Admin untuk mengesahkan override manual.' });
       }
@@ -1158,9 +1289,37 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
 
     await tool.save();
 
+    // Update specific ToolUnit if unitId was provided
+    let updatedUnit = null;
+    if (unitId) {
+      const unit = await ToolUnit.findOne({ _id: unitId, toolId: tool._id });
+      if (unit) {
+        unit.kondisi = tool.kondisi;
+        unit.warehouseId = tool.warehouseId || null;
+        unit.binRef = tool.binRef || '';
+        unit.lokasi = tool.lokasi || '';
+        unit.assignedTo = tool.assignedTo || null;
+        unit.projectId = tool.projectId || null;
+        unit.lastMovedAt = now;
+        unit.lastChecked = now;
+        if (action === 'check_out' || action === 'hand_over') {
+          unit.status = 'in_use';
+          if (expectedReturnAt) unit.expectedReturnAt = new Date(expectedReturnAt);
+        } else if (action === 'return' || action === 'maintenance_out') {
+          unit.status = 'available';
+          unit.expectedReturnAt = null;
+        } else if (action === 'maintenance_in') {
+          unit.status = 'maintenance';
+        }
+        await unit.save();
+        updatedUnit = unit;
+      }
+    }
+
     // Create ToolMovement record
     const movement = new ToolMovement({
       toolId: tool._id,
+      unitId: updatedUnit?._id || null,
       fromWarehouseId,
       fromBin,
       fromLokasi,
@@ -1215,6 +1374,7 @@ router.post('/movement', auth, upload.single('photo'), async (req, res) => {
       success: true,
       msg: 'Perpindahan alat berhasil dicatat',
       tool: updatedTool,
+      unit: updatedUnit,
       movement,
       purgedCount,
     });
@@ -1264,6 +1424,30 @@ router.post('/', auth, authorize('owner', 'director', 'asset_admin'), upload.sin
     
     await tool.save();
 
+    // Auto-generate per-unit ToolUnit QR records for newly added tool
+    let createdUnits = [];
+    try {
+      const targetCount = Math.max(1, Number(tool.stok) || 1);
+      let seq = await getNextAssetTagSeq();
+      const unitDocs = [];
+      for (let idx = 1; idx <= targetCount; idx += 1) {
+        unitDocs.push({
+          toolId: tool._id,
+          assetTag: formatAssetTag(seq++),
+          unitIndex: idx,
+          kondisi: tool.kondisi || 'Baik',
+          status: tool.kondisi === 'Maintenance' ? 'maintenance' : 'available',
+          warehouseId: tool.warehouseId || null,
+          binRef: tool.binRef || '',
+          lokasi: tool.lokasi || '',
+          lastChecked: nowWIB(),
+        });
+      }
+      createdUnits = await ToolUnit.insertMany(unitDocs);
+    } catch (unitErr) {
+      console.warn('Auto-generate ToolUnit warning:', unitErr.message);
+    }
+
     // Create initial register movement record
     try {
       const initialMovement = new ToolMovement({
@@ -1294,9 +1478,14 @@ router.post('/', auth, authorize('owner', 'director', 'asset_admin'), upload.sin
     const populated = await Tool.findById(tool._id)
       .populate('assignedTo', 'fullName username role')
       .populate('projectId', 'nama code')
-      .populate('warehouseId', 'name code type geo zones isDefault');
+      .populate('warehouseId', 'name code type geo zones isDefault')
+      .lean();
 
-    res.status(201).json(populated);
+    res.status(201).json({
+      ...populated,
+      units: createdUnits,
+      generatedUnitsCount: createdUnits.length,
+    });
   } catch (error) {
     console.error('Create tool error:', error);
     res.status(500).json({ msg: 'Server error' });

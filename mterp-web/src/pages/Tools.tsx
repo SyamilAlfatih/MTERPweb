@@ -5,7 +5,7 @@ import {
   CheckCircle2, Settings, Archive, Camera, UserX, Warehouse as WarehouseIcon,
   LayoutGrid, List, FileSpreadsheet, Download, UploadCloud, Layers, Filter, Check,
   History, Compass, ShieldCheck, ArrowRightLeft, Building2, PieChart as PieChartIcon,
-  RefreshCw, Database, Columns3
+  RefreshCw, Database, Columns3, QrCode, Printer
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
@@ -35,6 +35,8 @@ import ToolMovementsDrawer from '../components/tools/ToolMovementsDrawer';
 import WarehouseManagementModal from '../components/tools/WarehouseManagementModal';
 import ToolsMapView from '../components/tools/ToolsMapView';
 import CaptureWatermarkModal from '../components/tools/CaptureWatermarkModal';
+import ToolScannerModal, { ScannedToolUnit } from '../components/tools/ToolScannerModal';
+import ToolLabelPrintModal, { printAllToolLabelsPdf } from '../components/tools/ToolLabelPrintModal';
 import {notify, confirmDialog } from '../utils/feedback';
 
 const COLORS = ['#10B981', '#3B82F6', '#F59E0B', '#EF4444'];
@@ -269,6 +271,12 @@ export default function Tools() {
   const [selectedToolForHistory, setSelectedToolForHistory] = useState<Tool | null>(null);
 
   const [warehouseModalOpen, setWarehouseModalOpen] = useState(false);
+  const [scannerModalOpen, setScannerModalOpen] = useState(false);
+  const [scannedUnit, setScannedUnit] = useState<ScannedToolUnit | null>(null);
+  const [labelPrintTool, setLabelPrintTool] = useState<Tool | null>(null);
+  const [isPrintingAllQr, setIsPrintingAllQr] = useState(false);
+  const [showOptionalFields, setShowOptionalFields] = useState(false);
+  const [lastCreatedTool, setLastCreatedTool] = useState<Tool | null>(null);
 
   // Modal states
   const [showAddModal, setShowAddModal] = useState(false);
@@ -584,10 +592,6 @@ export default function Tools() {
       notify(t('tools.messages.nameRequired', 'Nama alat / mesin wajib diisi'));
       return;
     }
-    if (!editingTool && !photo) {
-      notify(t('tools.messages.photoRequired', 'Bukti foto fisik alat wajib dilampirkan'));
-      return;
-    }
     
     setSubmitting(true);
     try {
@@ -611,12 +615,18 @@ export default function Tools() {
         await api.put(`/tools/${editingTool._id}`, data, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
+        setLastCreatedTool(null);
         setToastMessage({ type: 'success', text: 'Data inventaris alat berhasil diperbarui' });
       } else {
-        await api.post('/tools', data, {
+        const res = await api.post('/tools', data, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
-        setToastMessage({ type: 'success', text: 'Alat baru berhasil didaftarkan ke inventaris' });
+        const createdCount = res.data?.generatedUnitsCount || formData.stok || 1;
+        setLastCreatedTool(res.data);
+        setToastMessage({
+          type: 'success',
+          text: `Alat ditambahkan & ${createdCount} kode QR unit otomatis dibuat.`,
+        });
       }
       setShowAddModal(false);
       setEditingTool(null);
@@ -751,12 +761,31 @@ export default function Tools() {
             <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
             <span>{toastMessage.text}</span>
           </div>
-          <button
-            onClick={() => setToastMessage(null)}
-            className="text-text-muted hover:text-text-primary p-0.5 cursor-pointer bg-transparent border-none"
-          >
-            <X size={14} />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {lastCreatedTool && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLabelPrintTool(lastCreatedTool);
+                  setLastCreatedTool(null);
+                  setToastMessage(null);
+                }}
+                className="pressable inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+              >
+                <QrCode size={13} />
+                Cetak QR
+              </button>
+            )}
+            <button
+              onClick={() => {
+                setToastMessage(null);
+                setLastCreatedTool(null);
+              }}
+              className="text-text-muted hover:text-text-primary p-0.5 cursor-pointer bg-transparent border-none"
+            >
+              <X size={14} />
+            </button>
+          </div>
         </div>
       )}
 
@@ -772,6 +801,41 @@ export default function Tools() {
           </div>
         </div>
         <div className="flex items-center gap-2 max-sm:w-full max-sm:overflow-x-auto max-sm:pb-1 no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setScannerModalOpen(true)}
+            className="pressable flex items-center gap-1.5 py-2 px-3 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap min-h-[38px] shrink-0"
+            title="Pindai QR Code Stiker Alat"
+          >
+            <QrCode size={15} />
+            <span>Scan QR</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={isPrintingAllQr}
+            onClick={async () => {
+              setIsPrintingAllQr(true);
+              try {
+                const count = await printAllToolLabelsPdf();
+                if (count === 0) {
+                  notify('Belum ada label QR untuk dicetak.');
+                } else {
+                  setToastMessage({ type: 'success', text: `PDF berisi ${count} label QR berhasil diunduh.` });
+                }
+              } catch {
+                notify('Gagal membuat PDF semua label QR.');
+              } finally {
+                setIsPrintingAllQr(false);
+              }
+            }}
+            className="pressable flex items-center gap-1.5 py-2 px-3 bg-bg-white hover:bg-bg-secondary text-text-primary border border-border-light rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap min-h-[38px] shrink-0 disabled:opacity-50"
+            title="Unduh semua stiker QR dalam satu PDF A4"
+          >
+            <Printer size={15} />
+            <span>{isPrintingAllQr ? 'Menyiapkan...' : 'Cetak Semua QR'}</span>
+          </button>
+
           {canManage && (
             <button
               type="button"
@@ -1533,6 +1597,14 @@ export default function Tools() {
                                     </button>
                                     <button
                                       type="button"
+                                      onClick={() => setLabelPrintTool(tool)}
+                                      className="p-1.5 min-w-[30px] min-h-[30px] rounded-lg border border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 active:scale-95 cursor-pointer flex items-center justify-center"
+                                      title="Lihat & Cetak Label QR"
+                                    >
+                                      <QrCode size={13} />
+                                    </button>
+                                    <button
+                                      type="button"
                                       onClick={() => openHistoryDrawer(tool)}
                                       className="p-1.5 min-w-[30px] min-h-[30px] rounded-lg border border-border-light bg-bg-secondary text-text-secondary hover:bg-slate-200 active:scale-95 cursor-pointer flex items-center justify-center font-bold"
                                       title="Riwayat Audit"
@@ -1875,6 +1947,14 @@ export default function Tools() {
                                         </button>
                                         <button
                                           type="button"
+                                          onClick={() => setLabelPrintTool(tool)}
+                                          className="p-1.5 min-w-[30px] min-h-[30px] rounded-lg hover:bg-primary/15 text-primary transition-colors active:scale-95 cursor-pointer flex items-center justify-center border border-transparent hover:border-primary/30"
+                                          title="Lihat & Cetak Label QR"
+                                        >
+                                          <QrCode size={14} />
+                                        </button>
+                                        <button
+                                          type="button"
                                           onClick={() => openHistoryDrawer(tool)}
                                           className="p-1.5 min-w-[30px] min-h-[30px] rounded-lg hover:bg-slate-200 text-text-secondary transition-colors active:scale-95 cursor-pointer flex items-center justify-center border border-transparent hover:border-border-light"
                                           title="Lihat Riwayat Pergerakan & Bukti Foto"
@@ -2056,6 +2136,14 @@ export default function Tools() {
                                     </button>
                                     <button
                                       type="button"
+                                      onClick={() => setLabelPrintTool(tool)}
+                                      className="p-2 min-h-[38px] min-w-[38px] rounded-xl border border-primary/25 bg-primary/10 hover:bg-primary/15 text-primary flex items-center justify-center cursor-pointer transition-colors active:scale-95"
+                                      title="Lihat & Cetak Label QR"
+                                    >
+                                      <QrCode size={15} />
+                                    </button>
+                                    <button
+                                      type="button"
                                       onClick={() => openHistoryDrawer(tool)}
                                       className="p-2 min-h-[38px] min-w-[38px] rounded-xl border border-border-light bg-bg-white hover:bg-bg-secondary text-text-secondary flex items-center justify-center cursor-pointer transition-colors active:scale-95"
                                       title="Riwayat Audit & Watermark"
@@ -2141,124 +2229,41 @@ export default function Tools() {
 
             {/* Scrollable Form Body */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {/* Photo Evidence Section (Mandatory Watermark Camera) */}
-              <div>
-                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                  Bukti Foto Fisik & Watermark GPS {!editingTool && <span className="text-rose-600">* (Wajib)</span>}
-                </label>
-
-                {photoPreview ? (
-                  <div className="relative p-3 bg-bg-secondary rounded-xl border border-emerald-500/40 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <PhotoView src={photoPreview}>
-                        <img 
-                          src={photoPreview} 
-                          alt="Tool Preview" 
-                          className="w-16 h-16 rounded-lg object-cover border border-border-light shadow-xs cursor-pointer hover:opacity-90 transition-opacity" 
-                        />
-                      </PhotoView>
-                      <div className="text-xs">
-                        <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
-                          <ShieldCheck size={14} />
-                          <span>Foto & Watermark Siap</span>
-                        </div>
-                        <div className="text-xs text-text-muted font-mono mt-0.5">
-                          {capturedGpsInfo?.lat != null
-                            ? `GPS: ${capturedGpsInfo.lat.toFixed(5)}, ${capturedGpsInfo.lng?.toFixed(5)}`
-                            : photo
-                            ? `${(photo.size / 1024).toFixed(0)} KB • Foto Terlampir`
-                            : 'Foto tersimpan'}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setIsAddToolCameraOpen(true)}
-                        className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold text-text-primary transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
-                        title="Ambil foto ulang menggunakan kamera watermark"
-                      >
-                        <RefreshCw size={13} />
-                        <span>Foto Ulang</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => document.getElementById('tool-photo-input')?.click()}
-                        className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-text-secondary text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer"
-                        title="Pilih file lain dari perangkat"
-                      >
-                        <UploadCloud size={14} />
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsAddToolCameraOpen(true)}
-                      className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 border-dashed border-cyan-500/60 hover:border-cyan-500 bg-cyan-500/5 hover:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-xs cursor-pointer"
-                    >
-                      <Camera size={18} />
-                      <span>Nyalakan Kamera & Ambil Foto Bukti Watermark</span>
-                    </button>
-                    <div className="flex items-center justify-between text-xs text-text-muted px-1">
-                      <span className="text-rose-600 font-semibold">* Registrasi alat baru mewajibkan bukti fisik foto</span>
-                      <button
-                        type="button"
-                        onClick={() => document.getElementById('tool-photo-input')?.click()}
-                        className="text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer font-medium flex items-center gap-1"
-                      >
-                        <UploadCloud size={12} />
-                        <span>Pilih dari Galeri / File</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-                <input 
-                  id="tool-photo-input"
-                  type="file" 
-                  accept="image/*" 
-                  className="hidden" 
-                  onChange={handlePhotoChange}
-                />
-              </div>
-
-              {/* Tool Name */}
+              {/* Primary fields: Nama, Stok, Gudang, Kondisi */}
               <div>
                 <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
                   {t('tools.modal.name', 'Nama Alat / Mesin')} <span className="text-rose-600">*</span>
                 </label>
                 <input
-                  className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  className="w-full py-2.5 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                   value={formData.nama}
                   onChange={e => setFormData(p => ({ ...p, nama: e.target.value }))}
-                  placeholder="Contoh: Total Station Leica TS07 / Bar Bender 32mm"
+                  placeholder="Contoh: Bor Beton Bosch / Bar Bender 32mm"
                 />
               </div>
 
-              {/* Category & Warehouse */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                    {t('tools.modal.category', 'Kategori')}
+                    {t('tools.modal.stock', 'Jumlah Unit (Stok)')} <span className="text-rose-600">*</span>
                   </label>
                   <input
-                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                    value={formData.kategori}
-                    onChange={e => setFormData(p => ({ ...p, kategori: e.target.value }))}
-                    placeholder="Contoh: Surveying / Power Tools"
-                    list="category-suggestions"
+                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-bold text-text-primary focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                    type="number"
+                    min="1"
+                    value={formData.stok}
+                    onChange={e => setFormData(p => ({ ...p, stok: Math.max(1, parseInt(e.target.value) || 1) }))}
                   />
-                  <datalist id="category-suggestions">
-                    {categories.map(c => (
-                      <option key={c} value={c} />
-                    ))}
-                  </datalist>
+                  {!editingTool && (
+                    <span className="text-[10px] text-text-muted mt-1 block">
+                      Otomatis membuat {formData.stok} kode QR unik.
+                    </span>
+                  )}
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                    Fasilitas Gudang Penyimpanan
+                    Fasilitas Gudang
                   </label>
                   <select
                     className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer"
@@ -2273,53 +2278,13 @@ export default function Tools() {
                       }));
                     }}
                   >
-                    <option value="">-- Pilih Fasilitas Gudang --</option>
+                    <option value="">-- Pilih Gudang --</option>
                     {warehouses.map((w) => (
                       <option key={w._id} value={w._id}>
                         {w.name} {w.isDefault ? '(Head Office)' : `[${w.code}]`}
                       </option>
                     ))}
                   </select>
-                </div>
-              </div>
-
-              {/* Bin / Shelf Reference */}
-              <div>
-                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                  Posisi Rak / Bin Penyimpanan (Opsional)
-                </label>
-                <input
-                  className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-medium text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                  value={formData.binRef}
-                  onChange={e => setFormData(p => ({ ...p, binRef: e.target.value }))}
-                  placeholder="Contoh: Zona A / Rak 1 / B-02"
-                />
-              </div>
-
-              {/* Stock & Unit */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                    {t('tools.modal.stock', 'Stok')} <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-bold text-text-primary focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                    type="number"
-                    min="1"
-                    value={formData.stok}
-                    onChange={e => setFormData(p => ({ ...p, stok: Math.max(1, parseInt(e.target.value) || 1) }))}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                    {t('tools.modal.unit', 'Satuan')}
-                  </label>
-                  <input
-                    className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                    value={formData.satuan}
-                    onChange={e => setFormData(p => ({ ...p, satuan: e.target.value }))}
-                    placeholder="unit / set / pcs"
-                  />
                 </div>
               </div>
 
@@ -2342,7 +2307,7 @@ export default function Tools() {
                       <button
                         key={k}
                         type="button"
-                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold transition-[transform,background-color,border-color,color,opacity,box-shadow] cursor-pointer ${
+                        className={`pressable flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-bold cursor-pointer ${
                           isActive
                             ? 'shadow-xs ring-2 ring-cyan-500/30'
                             : 'border-border-light bg-bg-secondary text-text-secondary hover:bg-bg-secondary dark:hover:bg-slate-800'
@@ -2358,31 +2323,120 @@ export default function Tools() {
                 </div>
               </div>
 
-              {/* Notes / Serial Number */}
-              <div>
-                <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
-                  Catatan / Nomor Seri / Spesifikasi (Opsional)
-                </label>
-                <textarea
-                  rows={2}
-                  className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-medium text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                  value={formData.notes || ''}
-                  onChange={e => setFormData(p => ({ ...p, notes: e.target.value }))}
-                  placeholder="Contoh: SN: LK-2026-908, masa kalibrasi hingga Desember 2026, baterai cadangan 2 unit..."
-                />
-              </div>
+              {/* Collapsible Optional Details */}
+              <div className="border-t border-border-light pt-3">
+                <button
+                  type="button"
+                  onClick={() => setShowOptionalFields(prev => !prev)}
+                  className="pressable w-full flex items-center justify-between px-3 py-2 rounded-xl bg-bg-secondary/60 hover:bg-bg-secondary text-xs font-bold text-text-secondary cursor-pointer"
+                >
+                  <span>Detail Opsional (Kategori, Rak, Satuan, Catatan, Foto)</span>
+                  {showOptionalFields ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
 
-              {/* Storage Optimization Policy Rule */}
-              <div className="p-3 bg-bg-secondary rounded-xl border border-border-light flex items-start gap-2.5 text-xs text-text-secondary">
-                <Database size={16} className="text-cyan-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-text-primary">
-                    Kebijakan Audit Fisik Terverifikasi (Verifiable Physical Evidence):
-                  </span>
-                  <p className="text-xs text-text-muted mt-0.5">
-                    Watermark otomatis membubuhkan koordinat GPS, timestamp WIB, dan identitas petugas langsung pada canvas gambar untuk validitas audit aset konstruksi.
-                  </p>
-                </div>
+                {showOptionalFields && (
+                  <div className="pt-3 space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
+                          {t('tools.modal.category', 'Kategori')}
+                        </label>
+                        <input
+                          className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                          value={formData.kategori}
+                          onChange={e => setFormData(p => ({ ...p, kategori: e.target.value }))}
+                          placeholder="Contoh: Power Tools"
+                          list="category-suggestions"
+                        />
+                        <datalist id="category-suggestions">
+                          {categories.map(c => (
+                            <option key={c} value={c} />
+                          ))}
+                        </datalist>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
+                          {t('tools.modal.unit', 'Satuan')}
+                        </label>
+                        <input
+                          className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-semibold text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                          value={formData.satuan}
+                          onChange={e => setFormData(p => ({ ...p, satuan: e.target.value }))}
+                          placeholder="unit / set / pcs"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
+                        Posisi Rak / Bin
+                      </label>
+                      <input
+                        className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-medium text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                        value={formData.binRef}
+                        onChange={e => setFormData(p => ({ ...p, binRef: e.target.value }))}
+                        placeholder="Contoh: Zona A / Rak 1 / B-02"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
+                        Catatan / Nomor Seri
+                      </label>
+                      <textarea
+                        rows={2}
+                        className="w-full py-2 px-3 bg-bg-secondary border border-border-light rounded-xl text-xs font-medium text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                        value={formData.notes || ''}
+                        onChange={e => setFormData(p => ({ ...p, notes: e.target.value }))}
+                        placeholder="Nomor seri, kalibrasi, atau kelengkapan..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-text-secondary uppercase tracking-wider mb-1.5">
+                        Foto Alat (Opsional)
+                      </label>
+                      {photoPreview ? (
+                        <div className="p-2.5 bg-bg-secondary rounded-xl border border-emerald-500/40 flex items-center justify-between gap-3">
+                          <img src={photoPreview} alt="Preview" className="w-12 h-12 rounded-lg object-cover border border-border-light" />
+                          <button
+                            type="button"
+                            onClick={() => setIsAddToolCameraOpen(true)}
+                            className="py-1.5 px-3 rounded-lg bg-bg-white border border-border-light text-xs font-bold cursor-pointer"
+                          >
+                            Foto Ulang
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setIsAddToolCameraOpen(true)}
+                            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-dashed border-cyan-500/60 bg-cyan-500/5 text-cyan-600 dark:text-cyan-400 font-bold text-xs cursor-pointer"
+                          >
+                            <Camera size={15} />
+                            Ambil Foto
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => document.getElementById('tool-photo-input')?.click()}
+                            className="py-2.5 px-3 rounded-xl border border-border-light bg-bg-secondary text-text-secondary text-xs font-semibold cursor-pointer"
+                          >
+                            Galeri
+                          </button>
+                        </div>
+                      )}
+                      <input
+                        id="tool-photo-input"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={handlePhotoChange}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -2399,7 +2453,7 @@ export default function Tools() {
               <button
                 type="button"
                 onClick={handleSave}
-                disabled={submitting || !formData.nama.trim() || (!editingTool && !photo)}
+                disabled={submitting || !formData.nama.trim()}
                 className="flex items-center gap-2 py-2.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white text-xs font-bold uppercase tracking-wider transition-[transform,background-color,border-color,color,opacity,box-shadow] shadow-lg shadow-cyan-600/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting ? (
@@ -2718,8 +2772,10 @@ export default function Tools() {
         onClose={() => {
           setMovementModalOpen(false);
           setSelectedToolForMovement(null);
+          setScannedUnit(null);
         }}
         tool={selectedToolForMovement}
+        unit={scannedUnit}
         warehouses={warehouses}
         users={usersList}
         projects={projectsList}
@@ -2728,6 +2784,31 @@ export default function Tools() {
           fetchData();
           setToastMessage({ type: 'success', text: msg });
         }}
+      />
+
+      {/* QR Camera Scanner Modal */}
+      <ToolScannerModal
+        isOpen={scannerModalOpen}
+        onClose={() => setScannerModalOpen(false)}
+        onScanSuccess={({ tool, unit }) => {
+          setSelectedToolForMovement(tool);
+          setScannedUnit(unit);
+          const smartAction: MovementAction =
+            unit.status === 'in_use'
+              ? 'return'
+              : unit.status === 'maintenance'
+              ? 'maintenance_out'
+              : 'check_out';
+          setMovementDefaultAction(smartAction);
+          setMovementModalOpen(true);
+        }}
+      />
+
+      {/* Per-Unit QR Label Printer Modal */}
+      <ToolLabelPrintModal
+        isOpen={Boolean(labelPrintTool)}
+        onClose={() => setLabelPrintTool(null)}
+        tool={labelPrintTool}
       />
 
       {/* Tool Movement History & Audit Drawer */}

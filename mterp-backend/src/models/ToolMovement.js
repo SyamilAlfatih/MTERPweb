@@ -7,6 +7,12 @@ const toolMovementSchema = new mongoose.Schema({
     required: true,
     index: true,
   },
+  unitId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'ToolUnit',
+    default: null,
+    index: true,
+  },
   fromWarehouseId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Warehouse',

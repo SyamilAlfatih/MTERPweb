@@ -32,6 +32,7 @@ const TaskSpace = require('./TaskSpace');
 const Sprint = require('./Sprint');
 const TaskComment = require('./TaskComment');
 const TaskActivity = require('./TaskActivity');
+const ToolUnit = require('./ToolUnit');
 
 module.exports = {
   User,
@@ -68,4 +69,5 @@ module.exports = {
   Sprint,
   TaskComment,
   TaskActivity,
+  ToolUnit,
 };
